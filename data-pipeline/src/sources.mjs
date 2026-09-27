@@ -1,0 +1,84 @@
+// Every upstream source the pipeline uses, with its license.
+// Only sources that are public domain or CC BY / CC BY-SA belong here.
+// Raw files are downloaded into sources/ (git-ignored) and never committed:
+// STEPBible asks that their data be fetched from their repository.
+
+const STEP = 'https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master';
+const step = (dir, file) => ({ url: `${STEP}/${encodeURIComponent(dir)}/${encodeURIComponent(file)}`, file: `stepbible/${file}` });
+const tahot = (range) => step('Translators Amalgamated OT+NT', `TAHOT ${range} - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt`);
+const tagnt = (range) => step('Translators Amalgamated OT+NT', `TAGNT ${range} - Translators Amalgamated Greek NT - STEPBible.org CC-BY.txt`);
+
+export const STEPBIBLE = {
+  name: 'STEPBible Data (Tyndale House, Cambridge)',
+  license: 'CC BY 4.0',
+  homepage: 'https://github.com/STEPBible/STEPBible-Data',
+  hebrew: ['Gen-Deu', 'Jos-Est', 'Job-Sng', 'Isa-Mal'].map(tahot),
+  greek: ['Mat-Jhn', 'Act-Rev'].map(tagnt),
+  lexHebrew: step('Lexicons', 'TBESH - Translators Brief lexicon of Extended Strongs for Hebrew - STEPBible.org CC BY.txt'),
+  lexGreek: step('Lexicons', 'TBESG - Translators Brief lexicon of Extended Strongs for Greek - STEPBible.org CC BY.txt'),
+  morphHebrew: step('Morphology codes', 'TEHMC - Translators Expansion of Hebrew Morphology Codes - STEPBible.org CC BY.txt'),
+  morphGreek: step('Morphology codes', 'TEGMC - Translators Expansion of Greek Morphhology Codes - STEPBible.org CC BY.txt'),
+};
+
+// Semantic dictionaries with a sense for (almost) every occurrence: these give
+// the contextual meaning of each word. CC BY-SA 4.0.
+const UBS = 'https://raw.githubusercontent.com/ubsicap/ubs-open-license/main/dictionaries';
+export const UBS_GREEK = {
+  name: 'UBS Dictionary of New Testament Greek',
+  license: 'CC BY-SA 4.0',
+  homepage: 'https://github.com/ubsicap/ubs-open-license',
+  attribution: 'UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary '
+    + 'of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New '
+    + 'Testament: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989.',
+  url: `${UBS}/greek/JSON/UBSGreekNTDic-v1.1-en.JSON`,
+  file: 'ubs/UBSGreekNTDic-v1.1-en.JSON',
+};
+export const UBS_HEBREW = {
+  name: 'UBS Dictionary of Biblical Hebrew',
+  license: 'CC BY-SA 4.0',
+  homepage: 'https://github.com/ubsicap/ubs-open-license',
+  attribution: 'UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of '
+    + 'Biblical Hebrew © 2000-2023 United Bible Societies.',
+  url: `${UBS}/hebrew/JSON/UBSHebrewDic-v0.9.3-en.JSON`,
+  file: 'ubs/UBSHebrewDic-v0.9.3-en.JSON',
+};
+
+export const BSB = {
+  name: 'Berean Standard Bible',
+  license: 'Public Domain',
+  homepage: 'https://berean.bible',
+  url: 'https://bereanbible.com/bsb.txt',
+  file: 'bsb/bsb.txt',
+};
+
+// Language packs: full verse text in the reader's language.
+// Word-level glosses for these languages come from the alignment step (planned).
+export const PACKS = [
+  {
+    lang: 'te', name: 'Telugu', translation: 'Indian Revised Version (IRV) Telugu 2019', abbr: 'IRVTel',
+    ebibleId: 'tel2017', license: 'CC BY-SA 4.0',
+    copyright: 'Copyright © 2017, 2019 Bridge Connectivity Solutions',
+  },
+  {
+    lang: 'hi', name: 'Hindi', translation: 'Indian Revised Version (IRV) Hindi 2019', abbr: 'IRVHin',
+    ebibleId: 'hin2017', license: 'CC BY-SA 4.0',
+    copyright: 'Copyright © 2017, 2018, 2019 Bridge Connectivity Solutions',
+  },
+  {
+    lang: 'ta', name: 'Tamil', translation: 'Indian Revised Version (IRV) Tamil 2019', abbr: 'IRVTam',
+    ebibleId: 'tam2017', license: 'CC BY-SA 4.0',
+    copyright: 'Copyright © 2017, 2019 Bridge Connectivity Solutions',
+  },
+].map((p) => ({
+  ...p,
+  homepage: `https://ebible.org/find/details.php?id=${p.ebibleId}`,
+  url: `https://ebible.org/Scriptures/${p.ebibleId}_vpl.zip`,
+  file: `ebible/${p.ebibleId}_vpl.zip`,
+  vplEntry: `${p.ebibleId}_vpl.txt`,
+}));
+
+export const allDownloads = () => [
+  ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
+  STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
+  UBS_GREEK, UBS_HEBREW, BSB, ...PACKS,
+];

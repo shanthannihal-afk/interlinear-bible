@@ -1,0 +1,14 @@
+{
+  "name": "interlinear-bible-data-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Open Interlinear Bible app databases from openly licensed sources",
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "download": "node src/download.mjs",
+    "build": "node --disable-warning=ExperimentalWarning src/build.mjs",
+    "verify": "node --disable-warning=ExperimentalWarning src/verify.mjs",
+    "all": "npm run download && npm run build && npm run verify"
+  }
+}

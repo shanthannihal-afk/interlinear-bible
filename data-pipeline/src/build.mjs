@@ -1,0 +1,259 @@
+// Builds the app databases from downloaded sources:
+//   out/bible-core.db   books, verses (+ BSB English), original-language words,
+//                       lexicon, morphology codes, source attributions
+//   out/pack-<lang>.db  language packs (verse text; Spanish NT word glosses)
+import { mkdirSync, rmSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { BOOKS } from './books.mjs';
+import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
+import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW } from './sources.mjs';
+import { loadUbs, assignSenses } from './senses.mjs';
+import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
+import { parseBsb, parseVplZip } from './parse-texts.mjs';
+
+// Bump when the schema changes; the app checks PRAGMA user_version.
+const SCHEMA_VERSION = 3;
+const DATA_VERSION = new Date().toISOString().slice(0, 10).replaceAll('-', '');
+
+const src = (entry) => {
+  const path = join(SOURCES_DIR, entry.file);
+  if (!existsSync(path)) throw new Error(`missing ${entry.file} — run "npm run download" first`);
+  return path;
+};
+
+function openFresh(name) {
+  mkdirSync(OUT_DIR, { recursive: true });
+  const path = join(OUT_DIR, name);
+  rmSync(path, { force: true });
+  const db = new DatabaseSync(path);
+  db.exec(`PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; PRAGMA user_version = ${SCHEMA_VERSION};`);
+  return db;
+}
+
+function inTransaction(db, fn) {
+  db.exec('BEGIN');
+  try { fn(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
+function finish(db, label) {
+  db.exec('ANALYZE; VACUUM;');
+  db.close();
+  console.log(`wrote ${label}`);
+}
+
+const META_SQL = 'CREATE TABLE meta (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);';
+const putMeta = (db, entries) => {
+  const st = db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)');
+  for (const [k, v] of Object.entries(entries)) st.run(k, String(v));
+};
+
+// ---------------------------------------------------------------- core ----
+
+function buildCore() {
+  console.log('parsing STEPBible Hebrew & Greek…');
+  const words = [];
+  for (const f of STEPBIBLE.hebrew) words.push(...parseTahot(src(f)));
+  for (const f of STEPBIBLE.greek) words.push(...parseTagnt(src(f)));
+
+  // Canonical order; file order is preserved within a verse.
+  words.forEach((w, i) => { w.seq = i; });
+  words.sort((a, b) => a.verseId - b.verseId || a.seq - b.seq);
+
+  const lexicon = [
+    ...parseLexicon(src(STEPBIBLE.lexHebrew), 'H'),
+    ...parseLexicon(src(STEPBIBLE.lexGreek), 'G'),
+  ];
+  const lemmaOf = new Map(lexicon.map((e) => [e.strongs, e.lemma]));
+
+  console.log('matching UBS contextual senses…');
+  const greek = loadUbs(src(UBS_GREEK), 'G');
+  const hebrew = loadUbs(src(UBS_HEBREW), 'H');
+  const matched = assignSenses(words, greek, hebrew, (s) => lemmaOf.get(s));
+  console.log(`  senses: ${greek.senses.length} Greek, ${hebrew.senses.length} Hebrew; words matched ${matched.exact} + ${matched.byNeighbours} by position`);
+
+  const bsb = new Map([...parseBsb(src(BSB))].map((v) => [v.verseId, v.text]));
+
+  // Verses = union of verses that have original-language words or English text.
+  const verses = new Map();
+  const touch = (id) => {
+    if (!verses.has(id)) {
+      verses.set(id, { id, book: Math.floor(id / 1e6), chapter: Math.floor(id / 1000) % 1000, verse: id % 1000, altRef: null });
+    }
+    return verses.get(id);
+  };
+  for (const w of words) {
+    const v = touch(w.verseId);
+    if (w.altRef && !v.altRef) v.altRef = w.altRef;
+  }
+  for (const id of bsb.keys()) touch(id);
+
+  const db = openFresh('bible-core.db');
+  db.exec(`
+    ${META_SQL}
+    CREATE TABLE source (
+      id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, license TEXT NOT NULL,
+      url TEXT NOT NULL, usage TEXT NOT NULL);
+    CREATE TABLE book (
+      id INTEGER PRIMARY KEY NOT NULL, osis TEXT NOT NULL, usfm TEXT NOT NULL,
+      name TEXT NOT NULL, testament TEXT NOT NULL, chapters INTEGER NOT NULL);
+    CREATE TABLE verse (
+      id INTEGER PRIMARY KEY NOT NULL,          -- BBCCCVVV
+      book_id INTEGER NOT NULL, chapter INTEGER NOT NULL, verse INTEGER NOT NULL,
+      alt_ref TEXT,                             -- other versification: (Heb/NA) [KJV] {other}
+      text_en TEXT);                            -- Berean Standard Bible
+    CREATE TABLE word (
+      id INTEGER PRIMARY KEY NOT NULL,
+      verse_id INTEGER NOT NULL, pos INTEGER NOT NULL,
+      lang TEXT NOT NULL,                       -- H Hebrew, A Aramaic, G Greek
+      text TEXT NOT NULL,                       -- Hebrew keeps "/" morpheme and "\\" punctuation splits
+      translit TEXT,
+      pron TEXT,                                -- syllables "·", stressed in capitals: be·re·SHIT
+      gloss TEXT NOT NULL,                      -- English; "/" mirrors Hebrew morphemes
+      strongs TEXT,                             -- root, disambiguated (e.g. H7225G)
+      strongs_all TEXT,                         -- all elements incl. prefixes/suffixes
+      morph TEXT NOT NULL,                      -- STEPBible/OpenScriptures codes
+      editions INTEGER,                         -- Greek only: bitmask, see meta.editions
+      type TEXT NOT NULL,                       -- source/variant marker (L, Q(K), NKO, K, …)
+      note TEXT,                                -- meaning variants
+      sense INTEGER,                            -- contextual meaning here (sense.id)
+      sense2 INTEGER);                          -- alternative meaning, when the dictionary lists two
+    CREATE TABLE sense (                        -- UBS semantic dictionaries
+      id INTEGER PRIMARY KEY NOT NULL, lang TEXT NOT NULL,
+      entry TEXT NOT NULL,                      -- groups the senses of one dictionary word
+      lemma TEXT NOT NULL, strongs TEXT, code TEXT, domain TEXT,
+      definition TEXT, glosses TEXT, comment TEXT, occurrences INTEGER NOT NULL);
+    CREATE TABLE lexicon (
+      strongs TEXT PRIMARY KEY NOT NULL, language TEXT NOT NULL,
+      lemma TEXT NOT NULL, translit TEXT, morph TEXT, gloss TEXT NOT NULL,
+      definition TEXT, relation TEXT);
+    CREATE TABLE morph (
+      code TEXT PRIMARY KEY NOT NULL, language TEXT NOT NULL,
+      summary TEXT NOT NULL, detail TEXT NOT NULL, meaning TEXT);
+  `);
+
+  inTransaction(db, () => {
+    putMeta(db, {
+      schema_version: SCHEMA_VERSION,
+      data_version: DATA_VERSION,
+      editions: JSON.stringify({ NA28: 1, NA27: 2, Tyn: 4, SBL: 8, WH: 16, Treg: 32, TR: 64, Byz: 128 }),
+    });
+
+    const s = db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)');
+    s.run('stepbible', STEPBIBLE.name, STEPBIBLE.license, STEPBIBLE.homepage,
+      'Hebrew & Greek text, transliteration, English glosses, Strong\'s tags, morphology, lexicons. Reformatted; see DATA_LICENSE.md for changes.');
+    s.run('bsb', BSB.name, BSB.license, BSB.homepage, 'English verse text');
+    s.run('ubs-greek', UBS_GREEK.name, UBS_GREEK.license, UBS_GREEK.homepage,
+      `Contextual meaning of each Greek word. ${UBS_GREEK.attribution} Markup converted to plain text.`);
+    s.run('ubs-hebrew', UBS_HEBREW.name, UBS_HEBREW.license, UBS_HEBREW.homepage,
+      `Contextual meaning of each Hebrew word. ${UBS_HEBREW.attribution} Markup converted to plain text.`);
+
+    const chapterCount = new Map();
+    for (const v of verses.values()) chapterCount.set(v.book, Math.max(chapterCount.get(v.book) ?? 0, v.chapter));
+    const b = db.prepare('INSERT INTO book VALUES (?, ?, ?, ?, ?, ?)');
+    for (const book of BOOKS) {
+      if (chapterCount.get(book.id) !== book.chapters) {
+        throw new Error(`${book.name}: expected ${book.chapters} chapters, data has ${chapterCount.get(book.id)}`);
+      }
+      b.run(book.id, book.osis, book.usfm, book.name, book.testament, book.chapters);
+    }
+
+    const v = db.prepare('INSERT INTO verse VALUES (?, ?, ?, ?, ?, ?)');
+    for (const x of [...verses.values()].sort((a, b) => a.id - b.id)) {
+      v.run(x.id, x.book, x.chapter, x.verse, x.altRef, bsb.get(x.id) ?? null);
+    }
+
+    const w = db.prepare('INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    let id = 0, pos = 0, lastVerse = 0;
+    for (const x of words) {
+      pos = x.verseId === lastVerse ? pos + 1 : 1;
+      lastVerse = x.verseId;
+      x.id = ++id;
+      w.run(x.id, x.verseId, pos, x.lang, x.text, x.translit, x.pron, x.gloss, x.strongs,
+        x.strongsAll, x.morph, x.editions, x.type, x.note, x.sense ?? null, x.sense2 ?? null);
+    }
+
+    const l = db.prepare('INSERT OR IGNORE INTO lexicon VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    for (const e of lexicon) l.run(e.strongs, e.language, e.lemma, e.translit, e.morph, e.gloss, e.definition, e.relation);
+
+    const sn = db.prepare('INSERT INTO sense VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    for (const x of [...greek.senses, ...hebrew.senses]) {
+      sn.run(x.id, x.lang, x.entry, x.lemma, x.strongs, x.code, x.domain, x.definition, x.glosses, x.comment, x.occurrences);
+    }
+
+    // A few words carry disambiguated tags the lexicon lacks (e.g. H0430J while
+    // the lexicon has H0430G). Add an alias row pointing at the nearest entry
+    // with the same base number so every word resolves to a definition.
+    const missing = db.prepare(`SELECT DISTINCT strongs FROM word
+      WHERE strongs IS NOT NULL AND strongs NOT IN (SELECT strongs FROM lexicon)`).all();
+    const nearest = db.prepare('SELECT * FROM lexicon WHERE strongs LIKE ? ORDER BY strongs LIMIT 1');
+    for (const { strongs } of missing) {
+      const base = strongs.slice(0, 5); // H0430J -> H0430, G20447 -> G2044
+      const e = nearest.get(`${base}%`);
+      if (!e) { console.warn(`no lexicon entry for ${strongs}`); continue; }
+      l.run(strongs, e.language, e.lemma, e.translit, e.morph, e.gloss, e.definition, `alias of ${e.strongs}`);
+    }
+
+    const m = db.prepare('INSERT OR IGNORE INTO morph VALUES (?, ?, ?, ?, ?)');
+    for (const [file, lang] of [[STEPBIBLE.morphHebrew, 'H'], [STEPBIBLE.morphGreek, 'G']]) {
+      for (const e of parseMorphCodes(src(file), lang)) m.run(e.code, e.language, e.summary, e.detail, e.meaning);
+    }
+  });
+
+  db.exec(`
+    CREATE INDEX word_verse ON word (verse_id, pos);
+    CREATE INDEX word_strongs ON word (strongs);
+    CREATE INDEX verse_chapter ON verse (book_id, chapter);
+    CREATE INDEX sense_entry ON sense (entry);
+  `);
+  finish(db, `bible-core.db (${verses.size} verses, ${words.length} words)`);
+  return words;
+}
+
+// --------------------------------------------------------------- packs ----
+
+function createPack(lang, info) {
+  const db = openFresh(`pack-${lang}.db`);
+  db.exec(`
+    ${META_SQL}
+    CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL);
+    CREATE TABLE word_gloss (word_id INTEGER PRIMARY KEY NOT NULL, gloss TEXT NOT NULL);
+  `);
+  putMeta(db, { schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, lang, ...info });
+  return db;
+}
+
+function buildTranslationPack(pack) {
+  const db = createPack(pack.lang, {
+    name: pack.name, translation: pack.translation, abbr: pack.abbr,
+    license: pack.license, copyright: pack.copyright, url: pack.homepage,
+  });
+  let n = 0;
+  inTransaction(db, () => {
+    const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
+    for (const v of parseVplZip(src(pack), pack.vplEntry)) { st.run(v.verseId, v.text); n++; }
+  });
+  finish(db, `pack-${pack.lang}.db (${n} verses)`);
+}
+
+// Spanish word glosses ship with TAGNT (from the OpenGNT project, CC BY-SA).
+// Word ids tie the pack to the core build with the same data_version.
+function buildSpanishPack(words) {
+  const db = createPack('es', {
+    name: 'Español', translation: 'Glosas del NT griego (STEPBible TAGNT / OpenGNT)',
+    abbr: 'ES', license: 'CC BY 4.0 (STEPBible) / CC BY-SA 4.0 (OpenGNT)',
+    copyright: 'STEPBible.org, Tyndale House; Open Greek New Testament Project, Eliran Wong; '
+      + 'Spanish literal translation mapped and adjusted by E. Barrientos (GALEED Project 2017)',
+    url: STEPBIBLE.homepage,
+  });
+  let n = 0;
+  inTransaction(db, () => {
+    const st = db.prepare('INSERT INTO word_gloss VALUES (?, ?)');
+    for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
+  });
+  finish(db, `pack-es.db (${n} word glosses)`);
+}
+
+const words = buildCore();
+for (const pack of PACKS) buildTranslationPack(pack);
+buildSpanishPack(words);

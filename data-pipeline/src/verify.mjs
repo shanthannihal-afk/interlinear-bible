@@ -1,0 +1,107 @@
+// Sanity checks on the built databases. Exits non-zero on failure.
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { OUT_DIR } from './paths.mjs';
+import { PACKS } from './sources.mjs';
+
+const core = new DatabaseSync(join(OUT_DIR, 'bible-core.db'), { readOnly: true });
+const one = (sql, ...p) => core.prepare(sql).get(...p);
+const all = (sql, ...p) => core.prepare(sql).all(...p);
+let failures = 0;
+
+function check(label, ok, detail = '') {
+  console.log(`${ok ? 'ok  ' : 'FAIL'}  ${label}${detail ? ` — ${detail}` : ''}`);
+  if (!ok) failures++;
+}
+
+// Counts
+const counts = Object.fromEntries(all('SELECT lang, COUNT(*) n FROM word GROUP BY lang').map((r) => [r.lang, r.n]));
+check('Hebrew+Aramaic word count', counts.H + counts.A > 280_000, `H=${counts.H} A=${counts.A}`);
+check('Greek word count', counts.G > 140_000, `G=${counts.G}`);
+check('66 books', one('SELECT COUNT(*) n FROM book').n === 66);
+const withEn = one('SELECT COUNT(*) n FROM verse WHERE text_en IS NOT NULL').n;
+check('BSB English verses', withEn > 31_000, `${withEn}`);
+
+// Known verses
+const gen11 = all('SELECT text, gloss, strongs FROM word WHERE verse_id = 1001001 ORDER BY pos');
+check('Gen 1:1 has 7 Hebrew words', gen11.length === 7, gen11.map((w) => w.text.replace(/[/\\]/g, '')).join(' '));
+check('Gen 1:1 word 3 is Elohim (H0430G)', gen11[2]?.strongs === 'H0430G', gen11[2]?.gloss);
+const jhn316 = all('SELECT text FROM word WHERE verse_id = 43003016 AND editions & 1 ORDER BY pos').map((w) => w.text).join(' ');
+check('John 3:16 NA28 text', jhn316.startsWith('οὕτως γὰρ ἠγάπησεν'), jhn316.slice(0, 60));
+check('John 3:16 BSB', /For God so loved the world/.test(one('SELECT text_en FROM verse WHERE id = 43003016').text_en));
+
+// Edition filtering: the doxology of Mat 6:13 is in TR but not NA28
+const doxTR = one('SELECT COUNT(*) n FROM word WHERE verse_id = 40006013 AND editions & 64 AND NOT editions & 1').n;
+check('Mat 6:13 doxology only in TR', doxTR > 10, `${doxTR} TR-only words`);
+
+// Pronunciation guides
+const pron = (vid, pos) => one('SELECT pron FROM word WHERE verse_id = ? AND pos = ?', vid, pos)?.pron;
+check('Hebrew guide: Gen 1:1 bereshit', pron(1001001, 1) === 'be·re·SHIT', pron(1001001, 1));
+check('Hebrew guide: Gen 1:1 Elohim', pron(1001001, 3) === "'e·lo·HIM", pron(1001001, 3));
+const jhn11 = all('SELECT translit, pron FROM word WHERE verse_id = 43001001 AND editions & 1 ORDER BY pos');
+check('Greek guide: John 1:1 archē', jhn11[1]?.pron === 'ar·CHĒ' && jhn11[1]?.translit === 'archē', JSON.stringify(jhn11[1]));
+const noPron = one("SELECT COUNT(*) n FROM word WHERE pron IS NULL AND text <> ''").n;
+check('every word has a pronunciation guide', noPron === 0, `${noPron} missing`);
+
+// Contextual senses (UBS)
+const senseAt = (vid, strongs) => one(`SELECT s.code, s.definition, s.glosses FROM word w JOIN sense s ON s.id = w.sense
+  WHERE w.verse_id = ? AND w.strongs LIKE ? || '%' AND (w.editions IS NULL OR w.editions & 1) LIMIT 1`, vid, strongs);
+const agapao = senseAt(43021015, 'G0025'), phileo = senseAt(43021015, 'G5368');
+check('John 21:15 ἀγαπάω = love from high regard (25.43)', agapao?.code === '25.43', agapao?.definition);
+check('John 21:15 φιλέω = love from association (25.33)', phileo?.code === '25.33', phileo?.definition);
+const logos = senseAt(43001001, 'G3056');
+check('John 1:1 λόγος = title for Jesus (33.100)', logos?.code === '33.100', logos?.glosses);
+const hesed = senseAt(1024012, 'H2617');
+check('Gen 24:12 חֶסֶד = loyalty/faithfulness', /loyalty|faithful/i.test(hesed?.glosses ?? ''), hesed?.glosses);
+const covered = (lang) => one(`SELECT ROUND(100.0 * SUM(sense IS NOT NULL) / COUNT(*), 1) p FROM word
+  WHERE lang ${lang === 'G' ? "= 'G' AND editions & 1" : "IN ('H','A')"} AND text <> ''`).p;
+check('Greek words with a contextual sense ≥ 85%', covered('G') >= 85, `${covered('G')}%`);
+check('Hebrew words with a contextual sense ≥ 75%', covered('H') >= 75, `${covered('H')}%`);
+const markup = one("SELECT COUNT(*) n FROM sense WHERE definition LIKE '%{%' OR comment LIKE '%{%' OR glosses LIKE '%{%'").n;
+check('no UBS markup left in sense text', markup === 0, `${markup} senses`);
+
+// Aramaic sections
+check('Daniel 2:4b onwards is Aramaic', one('SELECT lang FROM word WHERE verse_id = 27002010 LIMIT 1').lang === 'A');
+
+// Lexicon coverage of root Strong's numbers
+const missingLex = all(`SELECT strongs, COUNT(*) n FROM word
+  WHERE strongs IS NOT NULL AND strongs NOT IN (SELECT strongs FROM lexicon)
+  GROUP BY strongs ORDER BY n DESC`);
+check('every tagged word has a lexicon entry', missingLex.length === 0,
+  missingLex.slice(0, 5).map((r) => `${r.strongs}×${r.n}`).join(', '));
+
+// Ketiv-without-Qere: written in the manuscript but not read, so no text
+const unread = one("SELECT COUNT(*) n FROM word WHERE text = ''").n;
+check('only Ketiv-without-Qere words have empty text', unread === one("SELECT COUNT(*) n FROM word WHERE text = '' AND type LIKE 'Q(K%'").n, `${unread}`);
+
+// Morphology coverage: split compound codes the same way the app will
+const morphCodes = new Set(all('SELECT code FROM morph').map((r) => r.code));
+const segments = (lang, code) => {
+  if (lang === 'G') return code.split(' + ');
+  const [first, ...rest] = code.split('/');
+  return [first, ...rest.filter(Boolean).map((s) => first[0] + s)];
+};
+let morphTotal = 0, morphMissing = 0;
+const missingMorph = new Map();
+for (const { lang, morph, n } of all("SELECT lang, morph, COUNT(*) n FROM word WHERE morph <> '' GROUP BY lang, morph")) {
+  for (const seg of segments(lang, morph)) {
+    morphTotal += n;
+    if (!morphCodes.has(seg)) { morphMissing += n; missingMorph.set(seg, (missingMorph.get(seg) ?? 0) + n); }
+  }
+}
+const topMorph = [...missingMorph].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => `${c}×${n}`).join(', ');
+check('morph table covers ≥99% of segments', morphMissing / morphTotal < 0.01, `${morphMissing}/${morphTotal} missing; top: ${topMorph}`);
+
+// Packs
+for (const p of [...PACKS.map((x) => x.lang), 'es']) {
+  const db = new DatabaseSync(join(OUT_DIR, `pack-${p}.db`), { readOnly: true });
+  const v = db.prepare('SELECT COUNT(*) n FROM verse_text').get().n;
+  const g = db.prepare('SELECT COUNT(*) n FROM word_gloss').get().n;
+  const sample = db.prepare('SELECT text FROM verse_text WHERE verse_id = 43003016').get()?.text ?? '';
+  check(`pack-${p}`, p === 'es' ? g > 130_000 : v > 30_000, `${v} verses, ${g} glosses ${sample.slice(0, 40)}`);
+  db.close();
+}
+
+core.close();
+if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
+console.log('\nall checks passed');
