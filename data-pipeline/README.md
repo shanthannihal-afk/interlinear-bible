@@ -31,7 +31,9 @@ npm run all        # all three
     Greek transliteration is generated from the Greek text (`src/pronounce.mjs`).
   - `gloss`: English. For Hebrew, `/` mirrors the morpheme boundaries.
     `<obj.>` marks a word that is best left untranslated; `[the]` marks an implied word.
-  - `strongs`: root lexical tag; joins to `lexicon.strongs`. `strongs_all` holds every element.
+  - `strongs`: root lexical tag; joins to `lexicon.strongs`.
+  - Indexes on `word(verse_id, pos)` and `word(strongs)` are created by the app on
+    first launch, not shipped (saves ~13 MB).
   - `morph`: Hebrew codes are `/`-joined, and only the first segment carries the
     language letter (`HR/Ncfsa` → `HR` + `HNcfsa`). Greek compound codes are
     joined with ` + `. Each segment joins to `morph.code`.

@@ -4,7 +4,13 @@ import { DatabaseSync } from 'node:sqlite';
 import { OUT_DIR } from './paths.mjs';
 import { PACKS } from './sources.mjs';
 
-const core = new DatabaseSync(join(OUT_DIR, 'bible-core.db'), { readOnly: true });
+// Work on an in-memory copy with the indexes the app creates on first launch.
+const core = new DatabaseSync(':memory:');
+core.exec(`ATTACH DATABASE '${join(OUT_DIR, 'bible-core.db').replaceAll("'", "''")}' AS disk;`);
+for (const { name, sql } of core.prepare("SELECT name, sql FROM disk.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all()) {
+  core.exec(sql); core.exec(`INSERT INTO main.${name} SELECT * FROM disk.${name}`);
+}
+core.exec('DETACH DATABASE disk; CREATE INDEX word_verse ON word (verse_id, pos); CREATE INDEX word_strongs ON word (strongs);');
 const one = (sql, ...p) => core.prepare(sql).get(...p);
 const all = (sql, ...p) => core.prepare(sql).all(...p);
 let failures = 0;

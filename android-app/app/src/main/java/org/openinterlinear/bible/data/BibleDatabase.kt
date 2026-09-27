@@ -43,6 +43,7 @@ class BibleDatabase(context: Context) {
             val target = File(dir, name)
             if (stale || !target.exists()) copyAsset(name, target)
         }
+        createIndexes(File(dir, CORE))
         prefs.edit().putLong(KEY_STAMP, stamp).apply()
 
         packLanguages = names.mapNotNull { PACK_NAME.matchEntire(it)?.groupValues?.get(1) }.sorted()
@@ -62,6 +63,14 @@ class BibleDatabase(context: Context) {
         }
         target.delete()
         check(tmp.renameTo(target)) { "Could not install $name" }
+    }
+
+    // Not shipped in the APK to keep it small; built once on the phone (a few seconds).
+    private fun createIndexes(file: File) {
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+            db.execSQL("CREATE INDEX IF NOT EXISTS word_verse ON word (verse_id, pos)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS word_strongs ON word (strongs)")
+        }
     }
 
     private fun open(name: String): SQLiteDatabase =

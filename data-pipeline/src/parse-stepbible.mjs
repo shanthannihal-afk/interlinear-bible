@@ -31,11 +31,10 @@ function parseRef(field) {
 // dStrongs field, e.g. "H9009/{H0776G}\H9016" or "{H1008G}+\H9014".
 // The root is in braces; "\" separates punctuation; "+" means the tag spans
 // the next word too.
-function parseHebrewStrongs(field) {
+function hebrewRootStrongs(field) {
   const [lexical] = field.split('\\');
   const tags = lexical.split('/').map((t) => t.replace(/[{}+]/g, '')).filter(Boolean);
-  const root = /\{([HG]\d+[A-Za-z]?)\}/.exec(field)?.[1] ?? tags[tags.length - 1] ?? null;
-  return { strongs: root, strongsAll: tags.join(' ') };
+  return /\{([HG]\d+[A-Za-z]?)\}/.exec(field)?.[1] ?? tags[tags.length - 1] ?? null;
 }
 
 // Hebrew transliteration "be./re.Shit" -> "bereshit"
@@ -48,7 +47,7 @@ export function* parseTahot(path) {
     const f = line.split('\t');
     const ref = parseRef(f[0]);
     if (!ref) continue;
-    const { strongs, strongsAll } = parseHebrewStrongs(f[4]);
+    const strongs = hebrewRootStrongs(f[4]);
     const morph = f[5].trim();
     yield {
       ...ref,
@@ -58,7 +57,6 @@ export function* parseTahot(path) {
       pron: f[2].trim() ? hebrewPron(f[2]) : null,
       gloss: f[3].trim(), // "/" mirrors the Hebrew morpheme boundaries
       strongs,
-      strongsAll,
       morph,
       editions: null,
       glossEs: null,
@@ -101,7 +99,6 @@ export function* parseTagnt(path) {
       pron: guide?.pron ?? null,
       gloss: f[2].trim(),
       strongs: parts[0][0],
-      strongsAll: parts.map((p) => p[0]).join(' '),
       morph: parts.map((p) => p[1]).join(' + '),
       editions: editionMask(f[5] ?? ''),
       glossEs: f[8]?.trim() || null,

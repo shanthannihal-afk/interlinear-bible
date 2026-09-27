@@ -111,7 +111,6 @@ function buildCore() {
       pron TEXT,                                -- syllables "·", stressed in capitals: be·re·SHIT
       gloss TEXT NOT NULL,                      -- English; "/" mirrors Hebrew morphemes
       strongs TEXT,                             -- root, disambiguated (e.g. H7225G)
-      strongs_all TEXT,                         -- all elements incl. prefixes/suffixes
       morph TEXT NOT NULL,                      -- STEPBible/OpenScriptures codes
       editions INTEGER,                         -- Greek only: bitmask, see meta.editions
       type TEXT NOT NULL,                       -- source/variant marker (L, Q(K), NKO, K, …)
@@ -163,14 +162,14 @@ function buildCore() {
       v.run(x.id, x.book, x.chapter, x.verse, x.altRef, bsb.get(x.id) ?? null);
     }
 
-    const w = db.prepare('INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    const w = db.prepare('INSERT INTO word VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     let id = 0, pos = 0, lastVerse = 0;
     for (const x of words) {
       pos = x.verseId === lastVerse ? pos + 1 : 1;
       lastVerse = x.verseId;
       x.id = ++id;
       w.run(x.id, x.verseId, pos, x.lang, x.text, x.translit, x.pron, x.gloss, x.strongs,
-        x.strongsAll, x.morph, x.editions, x.type, x.note, x.sense ?? null, x.sense2 ?? null);
+        x.morph, x.editions, x.type, x.note, x.sense ?? null, x.sense2 ?? null);
     }
 
     const l = db.prepare('INSERT OR IGNORE INTO lexicon VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
@@ -201,8 +200,8 @@ function buildCore() {
   });
 
   db.exec(`
-    CREATE INDEX word_verse ON word (verse_id, pos);
-    CREATE INDEX word_strongs ON word (strongs);
+    -- The large word indexes (~13 MB) are not shipped: the app builds them on
+    -- first launch (BibleDatabase.install), which keeps the APK small.
     CREATE INDEX verse_chapter ON verse (book_id, chapter);
     CREATE INDEX sense_entry ON sense (entry);
   `);
