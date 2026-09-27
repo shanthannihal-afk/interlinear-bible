@@ -9,19 +9,23 @@ import org.openinterlinear.bible.text.Display
 
 class BibleRepository(private val db: BibleDatabase) {
 
-    @Volatile
-    private var bookCache: List<Book>? = null
+    private val bookCache = java.util.concurrent.ConcurrentHashMap<String, List<Book>>()
 
     suspend fun install() = withContext(Dispatchers.IO) { db.install() }
 
-    suspend fun books(): List<Book> = bookCache ?: withContext(Dispatchers.IO) {
+    /** The 66 books, named in [lang] when a language pack has book names for it. */
+    suspend fun books(lang: String = "en"): List<Book> = bookCache[lang] ?: withContext(Dispatchers.IO) {
+        val names = db.pack(lang)
+            ?.list("SELECT book_id, name FROM book_name") { it.getInt(0) to it.getString(1) }
+            ?.toMap()
+            .orEmpty()
         db.core.list("SELECT id, name, testament, chapters FROM book ORDER BY id") {
-            Book(it.getInt(0), it.getString(1), it.getString(2), it.getInt(3))
-        }.also { bookCache = it }
+            Book(it.getInt(0), names[it.getInt(0)] ?: it.getString(1), it.getString(2), it.getInt(3))
+        }.also { bookCache[lang] = it }
     }
 
-    suspend fun reference(verseId: Int): String {
-        val book = books().getOrNull(Ref.book(verseId) - 1)?.name ?: "?"
+    suspend fun reference(verseId: Int, lang: String = "en"): String {
+        val book = books(lang).getOrNull(Ref.book(verseId) - 1)?.name ?: "?"
         return "$book ${Ref.chapter(verseId)}:${Ref.verse(verseId)}"
     }
 

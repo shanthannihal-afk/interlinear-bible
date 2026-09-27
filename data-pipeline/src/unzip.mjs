@@ -1,8 +1,8 @@
-// Minimal zip reader: extracts one entry by name using the central directory.
-// Enough for eBible.org downloads; avoids a dependency.
+// Minimal zip reader using the central directory. Enough for eBible.org
+// downloads; avoids a dependency.
 import { inflateRawSync } from 'node:zlib';
 
-export function readZipEntry(zip, name) {
+function* entries(zip) {
   const eocd = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
   if (eocd < 0) throw new Error('not a zip file');
   const count = zip.readUInt16LE(eocd + 10);
@@ -14,8 +14,8 @@ export function readZipEntry(zip, name) {
     const extraLen = zip.readUInt16LE(p + 30);
     const commentLen = zip.readUInt16LE(p + 32);
     const localOffset = zip.readUInt32LE(p + 42);
-    const entryName = zip.toString('utf8', p + 46, p + 46 + nameLen);
-    if (entryName === name || entryName.endsWith(`/${name}`)) {
+    const name = zip.toString('utf8', p + 46, p + 46 + nameLen);
+    const read = () => {
       const lNameLen = zip.readUInt16LE(localOffset + 26);
       const lExtraLen = zip.readUInt16LE(localOffset + 28);
       const start = localOffset + 30 + lNameLen + lExtraLen;
@@ -23,8 +23,21 @@ export function readZipEntry(zip, name) {
       if (method === 0) return data;
       if (method === 8) return inflateRawSync(data);
       throw new Error(`unsupported zip compression method ${method}`);
-    }
+    };
+    yield { name, read };
     p += 46 + nameLen + extraLen + commentLen;
   }
+}
+
+/** Extracts one entry by name. */
+export function readZipEntry(zip, name) {
+  for (const e of entries(zip)) {
+    if (e.name === name || e.name.endsWith(`/${name}`)) return e.read();
+  }
   throw new Error(`zip entry not found: ${name}`);
+}
+
+/** Yields [name, Buffer] for every entry whose name matches [filter]. */
+export function* readZipEntries(zip, filter = () => true) {
+  for (const e of entries(zip)) if (filter(e.name)) yield [e.name, e.read()];
 }

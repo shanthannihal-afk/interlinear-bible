@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hindi. Please have a native speaker review before publishing. -->
+<resources>
+    <string name="preparing">बाइबिल का पाठ तैयार किया जा रहा है…</string>
+    <string name="load_error">बाइबिल डेटा लोड नहीं हो सका:\n%1$s</string>
+
+    <string name="action_search">खोजें</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_about">जानकारी</string>
+    <string name="action_back">वापस</string>
+    <string name="previous_chapter">पिछला अध्याय</string>
+    <string name="next_chapter">अगला अध्याय</string>
+    <string name="cancel">रद्द करें</string>
+
+    <string name="continue_reading">पढ़ना जारी रखें</string>
+    <string name="book_chapter">%1$s %2$d</string>
+    <string name="old_testament">पुराना नियम · इब्रानी और अरामी</string>
+    <string name="new_testament">नया नियम · यूनानी</string>
+    <string name="chapters_shown">अध्याय दिखाए गए</string>
+    <string name="chapters_hidden">अध्याय छिपे हैं</string>
+    <string name="book_chapter_description">%1$s, अध्याय %2$d</string>
+
+    <string name="psalm_title">शीर्षक</string>
+    <string name="psalm_title_description">भजन का शीर्षक</string>
+    <string name="verse_description">पद %1$d</string>
+    <string name="listen_verse">यह पद %1$s में सुनें</string>
+    <string name="lang_hebrew">इब्रानी</string>
+    <string name="lang_greek">यूनानी</string>
+    <string name="show_word_details">शब्द का विवरण दिखाएँ</string>
+    <string name="strongs_number">Strong\'s %1$s</string>
+
+    <string name="say_it">ऐसे बोलें: %1$s</string>
+    <string name="meaning_here">यहाँ अर्थ</string>
+    <string name="also_possible">यहाँ यह भी संभव है:</string>
+    <string name="note">टिप्पणी</string>
+    <string name="note_from">टिप्पणी: %1$s से</string>
+    <string name="dictionary_form">शब्दकोश रूप</string>
+    <string name="times_in_bible">बाइबिल में %1$d बार</string>
+    <string name="times_with_meaning">इस अर्थ में %1$d बार</string>
+    <string name="other_meanings">%1$s के अन्य अर्थ</string>
+    <string name="possible_meanings">%1$s के संभावित अर्थ</string>
+    <string name="show_fewer">कम दिखाएँ</string>
+    <string name="show_all_meanings">सभी %1$d अर्थ दिखाएँ</string>
+    <string name="meanings_credit">अर्थ: %1$s (CC BY-SA 4.0)</string>
+    <string name="grammar">व्याकरण</string>
+    <string name="manuscripts">पांडुलिपियाँ</string>
+    <string name="variant">पाठभेद: %1$s</string>
+    <string name="definition">परिभाषा</string>
+    <string name="find_all">सभी %1$d स्थान खोजें</string>
+    <string name="pronounce_word">यह शब्द सुनें</string>
+    <string name="pronounce_lemma">शब्दकोश रूप सुनें</string>
+    <string name="source_found_in">इनमें मिलता है: %1$s</string>
+    <string name="source_qere">क़ेरे: शास्त्रियों का हाशिये वाला पाठ, जिसे अनुवाद अपनाते हैं</string>
+    <string name="source_restored">समानांतर अंश से पुनर्स्थापित (लेनिनग्राद पांडुलिपि में नहीं)</string>
+    <string name="source_lxx">यूनानी सेप्टुआजिंट में सुरक्षित अतिरिक्त पाठ</string>
+
+    <string name="search_hint">शब्द, Strong\'s संख्या (H430, G3056) या यूनानी/इब्रानी</string>
+    <string name="search_none">कोई पद नहीं मिला</string>
+    <string name="search_first_500">पहले 500 पद दिखाए जा रहे हैं</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d पद</item>
+        <item quantity="other">%1$d पद</item>
+    </plurals>
+
+    <string name="app_language">ऐप की भाषा</string>
+    <string name="app_language_phone">फ़ोन की भाषा</string>
+    <string name="english_only_note">शब्दकोश की परिभाषाएँ और व्याकरण की व्याख्याएँ अभी अंग्रेज़ी में हैं।</string>
+    <string name="verse_translation">पद का अनुवाद</string>
+    <string name="english_bsb">English (BSB)</string>
+    <string name="word_meanings">शब्दों के अर्थ</string>
+    <string name="english">अंग्रेज़ी</string>
+    <string name="new_testament_only">%1$s (नया नियम)</string>
+    <string name="nt_text">नए नियम का यूनानी पाठ</string>
+    <string name="nt_critical">आलोचनात्मक (NA28)</string>
+    <string name="nt_traditional">Textus Receptus (KJV)</string>
+    <string name="nt_byzantine">बीजान्टिन</string>
+    <string name="appearance">रूप-रंग</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="high_contrast">हाई कंट्रास्ट</string>
+    <string name="high_contrast_desc">कम दृष्टि वालों के लिए काला-सफ़ेद और गहरे रंग</string>
+    <string name="wallpaper_colours">वॉलपेपर के रंग</string>
+    <string name="wallpaper_colours_desc">अपने फ़ोन की रंग थीम से मिलाएँ</string>
+    <string name="wallpaper_colours_off">हाई कंट्रास्ट चालू होने पर बंद</string>
+    <string name="reading_accessibility">पढ़ना और सुलभता</string>
+    <string name="preview">पूर्वावलोकन</string>
+    <string name="preview_sentence">आदि में वचन था।</string>
+    <string name="text_size_value">अक्षर का आकार %1$d%%</string>
+    <string name="text_size">अक्षर का आकार</string>
+    <string name="bold_text">बोल्ड अक्षर</string>
+    <string name="spacing">शब्दों और पंक्तियों के बीच दूरी</string>
+    <string name="spacing_compact">सघन</string>
+    <string name="spacing_normal">सामान्य</string>
+    <string name="spacing_relaxed">खुला</string>
+    <string name="reading_font">पढ़ने का फ़ॉन्ट</string>
+    <string name="original_font">इब्रानी और यूनानी फ़ॉन्ट</string>
+    <string name="font_sans">सैन्स-सेरिफ़</string>
+    <string name="font_serif">सेरिफ़</string>
+    <string name="accessibility_tip">सुझाव: आपके फ़ोन का अक्षर आकार और TalkBack स्क्रीन रीडर भी इस ऐप में काम करते हैं।</string>
+    <string name="show">दिखाएँ</string>
+    <string name="show_verse_text">पूरा पद</string>
+    <string name="show_translit">लिप्यंतरण</string>
+    <string name="show_strongs">Strong\'s संख्याएँ</string>
+    <string name="show_morph">व्याकरण कोड</string>
+    <string name="show_cantillation">इब्रानी स्वर-चिह्न (कैंटिलेशन)</string>
+    <string name="pronunciation">उच्चारण</string>
+    <string name="pronunciation_desc">आपके फ़ोन की इब्रानी और यूनानी आवाज़ों का उपयोग करता है (आधुनिक इस्राएली इब्रानी और आधुनिक यूनानी उच्चारण)।</string>
+    <string name="try_hebrew">इब्रानी सुनें</string>
+    <string name="try_greek">यूनानी सुनें</string>
+    <string name="phone_voice_settings">फ़ोन की आवाज़ सेटिंग्स</string>
+    <string name="speed_value">गति %1$d%%</string>
+    <string name="speed">उच्चारण की गति</string>
+
+    <string name="voice_missing_title">%1$s आवाज़ इंस्टॉल नहीं है</string>
+    <string name="voice_missing_text">%1$s शब्द सुनने के लिए अपने फ़ोन की टेक्स्ट-टू-स्पीच सेटिंग्स में %1$s आवाज़ इंस्टॉल करें। एक बार डाउनलोड होने पर यह ऑफ़लाइन काम करती है।</string>
+    <string name="no_engine_title">कोई स्पीच इंजन नहीं</string>
+    <string name="no_engine_text">आपके फ़ोन में टेक्स्ट-टू-स्पीच इंजन नहीं है। ऐप स्टोर से \"Speech Services by Google\" (या %1$s वाला कोई अन्य इंजन) इंस्टॉल करें।</string>
+    <string name="open_voice_settings">आवाज़ सेटिंग्स खोलें</string>
+
+    <string name="about_text">बाइबिल को इब्रानी, अरामी और यूनानी में शब्द-दर-शब्द पढ़ें। सबके लिए मुफ़्त: कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, ऑफ़लाइन काम करता है।</string>
+    <string name="about_licenses">ऐप कोड: GNU GPL v3 या बाद का। बाइबिल डेटा: CC BY-SA 4.0।</string>
+    <string name="sources">स्रोत</string>
+</resources>

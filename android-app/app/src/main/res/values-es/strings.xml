@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preparing">Preparando el texto bíblico…</string>
+    <string name="load_error">No se pudieron cargar los datos de la Biblia:\n%1$s</string>
+
+    <string name="action_search">Buscar</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_about">Acerca de</string>
+    <string name="action_back">Atrás</string>
+    <string name="previous_chapter">Capítulo anterior</string>
+    <string name="next_chapter">Capítulo siguiente</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="continue_reading">Seguir leyendo</string>
+    <string name="book_chapter">%1$s %2$d</string>
+    <string name="old_testament">Antiguo Testamento · hebreo y arameo</string>
+    <string name="new_testament">Nuevo Testamento · griego</string>
+    <string name="chapters_shown">capítulos visibles</string>
+    <string name="chapters_hidden">capítulos ocultos</string>
+    <string name="book_chapter_description">%1$s, capítulo %2$d</string>
+
+    <string name="psalm_title">Título</string>
+    <string name="psalm_title_description">Título del salmo</string>
+    <string name="verse_description">Versículo %1$d</string>
+    <string name="listen_verse">Escuchar este versículo en %1$s</string>
+    <string name="lang_hebrew">hebreo</string>
+    <string name="lang_greek">griego</string>
+    <string name="show_word_details">ver detalles de la palabra</string>
+    <string name="strongs_number">Strong %1$s</string>
+
+    <string name="say_it">Se pronuncia: %1$s</string>
+    <string name="meaning_here">Significado aquí</string>
+    <string name="also_possible">También posible aquí:</string>
+    <string name="note">Nota</string>
+    <string name="note_from">Nota, de %1$s</string>
+    <string name="dictionary_form">Forma de diccionario</string>
+    <string name="times_in_bible">%1$d× en la Biblia</string>
+    <string name="times_with_meaning">%1$d× con este significado</string>
+    <string name="other_meanings">Otros significados de %1$s</string>
+    <string name="possible_meanings">Posibles significados de %1$s</string>
+    <string name="show_fewer">Mostrar menos</string>
+    <string name="show_all_meanings">Mostrar los %1$d significados</string>
+    <string name="meanings_credit">Significados: %1$s (CC BY-SA 4.0)</string>
+    <string name="grammar">Gramática</string>
+    <string name="manuscripts">Manuscritos</string>
+    <string name="variant">Variante: %1$s</string>
+    <string name="definition">Definición</string>
+    <string name="find_all">Buscar las %1$d apariciones</string>
+    <string name="pronounce_word">Pronunciar esta palabra</string>
+    <string name="pronounce_lemma">Pronunciar la forma de diccionario</string>
+    <string name="source_found_in">Aparece en: %1$s</string>
+    <string name="source_qere">Qere: la lectura marginal de los escribas, que siguen las traducciones</string>
+    <string name="source_restored">Restaurado a partir de un pasaje paralelo (falta en el Códice de Leningrado)</string>
+    <string name="source_lxx">Texto adicional conservado en la Septuaginta griega</string>
+
+    <string name="search_hint">Palabra, número Strong (H430, G3056) o griego/hebreo</string>
+    <string name="search_none">No se encontraron versículos</string>
+    <string name="search_first_500">Se muestran los primeros 500 versículos</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d versículo</item>
+        <item quantity="other">%1$d versículos</item>
+    </plurals>
+
+    <string name="app_language">Idioma de la app</string>
+    <string name="app_language_phone">Idioma del teléfono</string>
+    <string name="english_only_note">Las definiciones del diccionario y las explicaciones gramaticales están en inglés por ahora.</string>
+    <string name="verse_translation">Traducción del versículo</string>
+    <string name="english_bsb">English (BSB)</string>
+    <string name="word_meanings">Significado de las palabras</string>
+    <string name="english">Inglés</string>
+    <string name="new_testament_only">%1$s (Nuevo Testamento)</string>
+    <string name="nt_text">Texto griego del Nuevo Testamento</string>
+    <string name="nt_critical">Crítico (NA28)</string>
+    <string name="nt_traditional">Textus Receptus (KJV)</string>
+    <string name="nt_byzantine">Bizantino</string>
+    <string name="appearance">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="high_contrast">Alto contraste</string>
+    <string name="high_contrast_desc">Blanco y negro con colores más intensos, para baja visión</string>
+    <string name="wallpaper_colours">Colores del fondo de pantalla</string>
+    <string name="wallpaper_colours_desc">Usar el tema de color de tu teléfono</string>
+    <string name="wallpaper_colours_off">Desactivado con alto contraste</string>
+    <string name="reading_accessibility">Lectura y accesibilidad</string>
+    <string name="preview">Vista previa</string>
+    <string name="preview_sentence">En el principio era el Verbo.</string>
+    <string name="text_size_value">Tamaño del texto %1$d%%</string>
+    <string name="text_size">Tamaño del texto</string>
+    <string name="bold_text">Texto en negrita</string>
+    <string name="spacing">Espacio entre palabras y líneas</string>
+    <string name="spacing_compact">Compacto</string>
+    <string name="spacing_normal">Normal</string>
+    <string name="spacing_relaxed">Amplio</string>
+    <string name="reading_font">Fuente de lectura</string>
+    <string name="original_font">Fuente para hebreo y griego</string>
+    <string name="font_sans">Sans serif</string>
+    <string name="font_serif">Serif</string>
+    <string name="accessibility_tip">Consejo: el tamaño de letra de tu teléfono y el lector de pantalla TalkBack también funcionan en esta app.</string>
+    <string name="show">Mostrar</string>
+    <string name="show_verse_text">Versículo completo</string>
+    <string name="show_translit">Transliteración</string>
+    <string name="show_strongs">Números Strong</string>
+    <string name="show_morph">Códigos gramaticales</string>
+    <string name="show_cantillation">Signos de cantilación hebreos</string>
+    <string name="pronunciation">Pronunciación</string>
+    <string name="pronunciation_desc">Usa las voces en hebreo y griego de tu teléfono (pronunciación del hebreo israelí moderno y del griego moderno).</string>
+    <string name="try_hebrew">Probar hebreo</string>
+    <string name="try_greek">Probar griego</string>
+    <string name="phone_voice_settings">Voces del teléfono</string>
+    <string name="speed_value">Velocidad %1$d%%</string>
+    <string name="speed">Velocidad de pronunciación</string>
+
+    <string name="voice_missing_title">Voz en %1$s no instalada</string>
+    <string name="voice_missing_text">Para oír palabras en %1$s, instala la voz en %1$s en los ajustes de texto a voz de tu teléfono. Funciona sin conexión una vez descargada.</string>
+    <string name="no_engine_title">Sin motor de voz</string>
+    <string name="no_engine_text">Tu teléfono no tiene un motor de texto a voz. Instala \"Speech Services by Google\" (u otro motor con %1$s) desde tu tienda de apps.</string>
+    <string name="open_voice_settings">Abrir ajustes de voz</string>
+
+    <string name="about_text">Lee la Biblia palabra por palabra en hebreo, arameo y griego. Gratis para todos: sin anuncios, sin rastreo, funciona sin conexión.</string>
+    <string name="about_licenses">Código de la app: GNU GPL v3 o posterior. Datos bíblicos: CC BY-SA 4.0.</string>
+    <string name="sources">Fuentes</string>
+</resources>

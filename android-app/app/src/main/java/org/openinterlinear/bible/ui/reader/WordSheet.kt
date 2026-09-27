@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -34,6 +35,7 @@ import org.openinterlinear.bible.data.Sense
 import org.openinterlinear.bible.data.Settings
 import org.openinterlinear.bible.data.WordDetails
 import org.openinterlinear.bible.text.Display
+import org.openinterlinear.bible.text.WordSource
 import org.openinterlinear.bible.ui.theme.family
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,46 +62,46 @@ fun WordSheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(Display.original(word, settings.showCantillation), style = type.displaySmall, fontFamily = settings.originalFont.family)
-                SpeakButton("Pronounce this word") { onSpeak(Display.speakable(word.text, word.lang), word.lang) }
+                SpeakButton(stringResource(R.string.pronounce_word)) { onSpeak(Display.speakable(word.text, word.lang), word.lang) }
             }
             word.translit?.let { Text(it, style = type.titleMedium, fontStyle = FontStyle.Italic, color = colors.onSurfaceVariant) }
-            word.pron?.let { Text("Say it: $it", style = type.bodyMedium, color = colors.onSurfaceVariant) }
+            word.pron?.let { Text(stringResource(R.string.say_it, it), style = type.bodyMedium, color = colors.onSurfaceVariant) }
             Text("“${Display.gloss(word.gloss)}”", style = type.titleMedium, color = colors.primary)
 
             details.senses.firstOrNull()?.let { here ->
-                Section("Meaning here")
+                Section(stringResource(R.string.meaning_here))
                 SenseText(here, emphasis = true)
                 details.senses.getOrNull(1)?.let { alt ->
-                    Text("Also possible here:", Modifier.padding(top = 8.dp), style = type.labelLarge)
+                    Text(stringResource(R.string.also_possible), Modifier.padding(top = 8.dp), style = type.labelLarge)
                     SenseText(alt, emphasis = false)
                 }
                 here.comment?.let { note ->
-                    Section("Note")
+                    Section(stringResource(R.string.note))
                     Text(note, style = type.bodyMedium)
                 }
             }
             details.relatedNote?.let { (fromLemma, note) ->
-                Section("Note, from", word = fromLemma)
+                Section(stringResource(R.string.note_from, fromLemma))
                 Text(note, style = type.bodyMedium)
             }
 
             if (lex != null) {
-                Section("Dictionary form")
+                Section(stringResource(R.string.dictionary_form))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(lex.lemma, style = type.headlineSmall, fontFamily = settings.originalFont.family)
                     // Some lemmas list spelling variants ("Δαυείδ, Δαυίδ, Δαβίδ"); say the first.
-                    SpeakButton("Pronounce the dictionary form") {
+                    SpeakButton(stringResource(R.string.pronounce_lemma)) {
                         onSpeak(Display.speakable(lex.lemma.substringBefore(','), word.lang), word.lang)
                     }
                 }
-                val line = listOfNotNull(lex.translit, lex.strongs, "${details.occurrences}× in the Bible").joinToString(" · ")
+                val line = listOfNotNull(lex.translit, lex.strongs, stringResource(R.string.times_in_bible, details.occurrences)).joinToString(" · ")
                 Text(line, style = type.bodyMedium, color = colors.onSurfaceVariant)
                 Text(lex.gloss, style = type.titleMedium, modifier = Modifier.padding(top = 4.dp))
             }
 
             if (details.otherSenses.isNotEmpty()) {
                 val lemma = details.senses.firstOrNull()?.lemma ?: details.otherSenses.first().lemma
-                Section(if (details.senses.isEmpty()) "Possible meanings of" else "Other meanings of", word = lemma)
+                Section(stringResource(if (details.senses.isEmpty()) R.string.possible_meanings else R.string.other_meanings, lemma))
                 var showAll by remember(details) { mutableStateOf(false) }
                 val shown = if (showAll) details.otherSenses else details.otherSenses.take(3)
                 for (s in shown) {
@@ -107,14 +109,17 @@ fun WordSheet(
                 }
                 if (details.otherSenses.size > 3) {
                     TextButton(onClick = { showAll = !showAll }) {
-                        Text(if (showAll) "Show fewer" else "Show all ${details.otherSenses.size} meanings")
+                        Text(if (showAll) stringResource(R.string.show_fewer) else stringResource(R.string.show_all_meanings, details.otherSenses.size))
                     }
                 }
             }
 
             if (details.senses.isNotEmpty() || details.otherSenses.isNotEmpty()) {
                 Text(
-                    "Meanings: UBS Dictionary of ${if (word.lang == 'G') "New Testament Greek" else "Biblical Hebrew"} (CC BY-SA 4.0)",
+                    stringResource(
+                        R.string.meanings_credit,
+                        if (word.lang == 'G') "UBS Dictionary of New Testament Greek" else "UBS Dictionary of Biblical Hebrew",
+                    ),
                     Modifier.padding(top = 8.dp),
                     style = type.labelSmall,
                     color = colors.onSurfaceVariant,
@@ -122,29 +127,35 @@ fun WordSheet(
             }
 
             if (details.parsing.isNotEmpty()) {
-                Section("Grammar")
+                Section(stringResource(R.string.grammar))
                 for (p in details.parsing) {
                     Text(p.summary, style = type.bodyLarge)
                     p.meaning?.let { Text(it, style = type.bodySmall, color = colors.onSurfaceVariant) }
                 }
             }
 
-            val source = Display.source(word)
+            val source = when (val s = Display.source(word)) {
+                is WordSource.Editions -> stringResource(R.string.source_found_in, s.names)
+                WordSource.Qere -> stringResource(R.string.source_qere)
+                WordSource.Restored -> stringResource(R.string.source_restored)
+                WordSource.Septuagint -> stringResource(R.string.source_lxx)
+                null -> null
+            }
             if (source != null || word.note != null) {
-                Section("Manuscripts")
+                Section(stringResource(R.string.manuscripts))
                 source?.let { Text(it, style = type.bodyMedium) }
-                word.note?.let { Text("Variant: $it", style = type.bodySmall, color = colors.onSurfaceVariant) }
+                word.note?.let { Text(stringResource(R.string.variant, it), style = type.bodySmall, color = colors.onSurfaceVariant) }
             }
 
             lex?.definition?.takeIf { it.isNotBlank() }?.let { html ->
-                Section("Definition")
+                Section(stringResource(R.string.definition))
                 Text(AnnotatedString.fromHtml(Display.lexiconHtml(html)), style = type.bodyMedium)
             }
 
             val strongs = word.strongs
             if (strongs != null && details.occurrences > 1) {
                 Button(onClick = { onFindAll(strongs) }, Modifier.padding(top = 24.dp).fillMaxWidth()) {
-                    Text("Find all ${details.occurrences} occurrences")
+                    Text(stringResource(R.string.find_all, details.occurrences))
                 }
             }
         }
@@ -160,7 +171,7 @@ private fun SenseText(sense: Sense, emphasis: Boolean) {
         Text(it, style = if (emphasis) type.titleMedium else type.titleSmall, color = colors.primary)
     }
     sense.definition?.let { Text(it, style = if (emphasis) type.bodyLarge else type.bodyMedium) }
-    val meta = listOfNotNull(sense.domain, "${sense.occurrences}× with this meaning").joinToString(" · ")
+    val meta = listOfNotNull(sense.domain, stringResource(R.string.times_with_meaning, sense.occurrences)).joinToString(" · ")
     Text(meta, style = type.labelMedium, color = colors.onSurfaceVariant)
 }
 
@@ -172,11 +183,12 @@ private fun SpeakButton(description: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Section(title: String, word: String? = null) {
+private fun Section(title: String) {
     HorizontalDivider(Modifier.padding(top = 16.dp, bottom = 8.dp))
-    // Only the label is capitalised; Greek/Hebrew words keep their normal form.
+    // Not upper-cased: Greek/Hebrew words in titles keep their form, and most
+    // scripts have no capitals anyway.
     Text(
-        title.uppercase() + (word?.let { " $it" } ?: ""),
+        title,
         Modifier.semantics { heading() },
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.primary,

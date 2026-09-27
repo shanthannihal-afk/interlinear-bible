@@ -61,11 +61,23 @@ object Display {
     fun lexiconHtml(html: String): String = REF_TAG.replace(html, "")
 
     /** Where the word comes from, when that is worth telling the reader. */
-    fun source(word: Word): String? = when {
-        word.editions != null -> "Found in: " + Edition.from(word.editions).joinToString(", ") { it.label }
-        word.type.startsWith("Q") -> "Qere: the scribes' marginal reading, followed by translations"
-        word.type.startsWith("R") -> "Restored from a parallel passage (missing in the Leningrad Codex)"
-        word.type.startsWith("X") -> "Extra text preserved in the Greek Septuagint"
+    fun source(word: Word): WordSource? = when {
+        word.editions != null -> WordSource.Editions(Edition.from(word.editions).joinToString(", ") { it.label })
+        word.type.startsWith("Q") -> WordSource.Qere
+        word.type.startsWith("R") -> WordSource.Restored
+        word.type.startsWith("X") -> WordSource.Septuagint
         else -> null
     }
+}
+
+/** Manuscript source of a word; the UI turns it into translated text. */
+sealed interface WordSource {
+    /** Greek editions containing the word (edition names are proper names, not translated). */
+    data class Editions(val names: String) : WordSource
+    /** Hebrew Qere: the scribes' marginal reading. */
+    data object Qere : WordSource
+    /** Restored from a parallel passage. */
+    data object Restored : WordSource
+    /** Extra text preserved in the Septuagint. */
+    data object Septuagint : WordSource
 }

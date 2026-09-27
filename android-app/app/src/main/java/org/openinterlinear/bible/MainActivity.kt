@@ -1,5 +1,6 @@
 package org.openinterlinear.bible
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -24,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.data.ThemeMode
@@ -31,6 +33,10 @@ import org.openinterlinear.bible.ui.AppNavHost
 import org.openinterlinear.bible.ui.theme.BibleTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val container = (application as BibleApp).container
@@ -80,10 +86,10 @@ private fun InstallGate(container: AppContainer, content: @Composable () -> Unit
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             CircularProgressIndicator()
-            Text("Preparing the Bible text…", Modifier.padding(top = 16.dp))
+            Text(stringResource(R.string.preparing), Modifier.padding(top = 16.dp))
         }
         r.isFailure -> Text(
-            "Could not load the Bible data:\n${r.exceptionOrNull()?.message}",
+            stringResource(R.string.load_error, r.exceptionOrNull()?.message.orEmpty()),
             Modifier.padding(24.dp),
             color = MaterialTheme.colorScheme.error,
         )

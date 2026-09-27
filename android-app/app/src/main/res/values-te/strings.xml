@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telugu. Please have a native speaker review before publishing. -->
+<resources>
+    <string name="preparing">బైబిల్ పాఠాన్ని సిద్ధం చేస్తున్నాం…</string>
+    <string name="load_error">బైబిల్ డేటాను లోడ్ చేయలేకపోయాం:\n%1$s</string>
+
+    <string name="action_search">శోధన</string>
+    <string name="action_settings">సెట్టింగ్‌లు</string>
+    <string name="action_about">గురించి</string>
+    <string name="action_back">వెనుకకు</string>
+    <string name="previous_chapter">మునుపటి అధ్యాయం</string>
+    <string name="next_chapter">తర్వాతి అధ్యాయం</string>
+    <string name="cancel">రద్దు చేయి</string>
+
+    <string name="continue_reading">చదవడం కొనసాగించండి</string>
+    <string name="book_chapter">%1$s %2$d</string>
+    <string name="old_testament">పాత నిబంధన · హీబ్రూ &amp; అరామిక్</string>
+    <string name="new_testament">క్రొత్త నిబంధన · గ్రీకు</string>
+    <string name="chapters_shown">అధ్యాయాలు చూపబడ్డాయి</string>
+    <string name="chapters_hidden">అధ్యాయాలు దాచబడ్డాయి</string>
+    <string name="book_chapter_description">%1$s, అధ్యాయం %2$d</string>
+
+    <string name="psalm_title">శీర్షిక</string>
+    <string name="psalm_title_description">కీర్తన శీర్షిక</string>
+    <string name="verse_description">వచనం %1$d</string>
+    <string name="listen_verse">ఈ వచనాన్ని %1$sలో వినండి</string>
+    <string name="lang_hebrew">హీబ్రూ</string>
+    <string name="lang_greek">గ్రీకు</string>
+    <string name="show_word_details">పద వివరాలు చూపించు</string>
+    <string name="strongs_number">Strong\'s %1$s</string>
+
+    <string name="say_it">ఇలా పలకండి: %1$s</string>
+    <string name="meaning_here">ఇక్కడ అర్థం</string>
+    <string name="also_possible">ఇక్కడ ఇలా కూడా కావచ్చు:</string>
+    <string name="note">గమనిక</string>
+    <string name="note_from">గమనిక: %1$s నుండి</string>
+    <string name="dictionary_form">నిఘంటు రూపం</string>
+    <string name="times_in_bible">బైబిల్‌లో %1$d సార్లు</string>
+    <string name="times_with_meaning">ఈ అర్థంతో %1$d సార్లు</string>
+    <string name="other_meanings">%1$s యొక్క ఇతర అర్థాలు</string>
+    <string name="possible_meanings">%1$s యొక్క సాధ్యమైన అర్థాలు</string>
+    <string name="show_fewer">తక్కువ చూపించు</string>
+    <string name="show_all_meanings">మొత్తం %1$d అర్థాలు చూపించు</string>
+    <string name="meanings_credit">అర్థాలు: %1$s (CC BY-SA 4.0)</string>
+    <string name="grammar">వ్యాకరణం</string>
+    <string name="manuscripts">వ్రాతప్రతులు</string>
+    <string name="variant">పాఠాంతరం: %1$s</string>
+    <string name="definition">నిర్వచనం</string>
+    <string name="find_all">మొత్తం %1$d చోట్లు వెతకండి</string>
+    <string name="pronounce_word">ఈ పదాన్ని పలకండి</string>
+    <string name="pronounce_lemma">నిఘంటు రూపాన్ని పలకండి</string>
+    <string name="source_found_in">ఇందులో ఉంది: %1$s</string>
+    <string name="source_qere">కెరే: లేఖికుల అంచు పఠనం, అనువాదాలు దీనిని అనుసరిస్తాయి</string>
+    <string name="source_restored">సమాంతర భాగం నుండి పునరుద్ధరించబడింది (లెనిన్‌గ్రాడ్ ప్రతిలో లేదు)</string>
+    <string name="source_lxx">గ్రీకు సెప్టువాజింట్‌లో భద్రపరచబడిన అదనపు పాఠం</string>
+
+    <string name="search_hint">పదం, Strong\'s సంఖ్య (H430, G3056) లేదా గ్రీకు/హీబ్రూ</string>
+    <string name="search_none">వచనాలు కనబడలేదు</string>
+    <string name="search_first_500">మొదటి 500 వచనాలు చూపిస్తున్నాం</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$d వచనం</item>
+        <item quantity="other">%1$d వచనాలు</item>
+    </plurals>
+
+    <string name="app_language">యాప్ భాష</string>
+    <string name="app_language_phone">ఫోన్ భాష</string>
+    <string name="english_only_note">నిఘంటు నిర్వచనాలు, వ్యాకరణ వివరణలు ప్రస్తుతం ఆంగ్లంలో ఉన్నాయి.</string>
+    <string name="verse_translation">వచన అనువాదం</string>
+    <string name="english_bsb">English (BSB)</string>
+    <string name="word_meanings">పదాల అర్థాలు</string>
+    <string name="english">ఆంగ్లం</string>
+    <string name="new_testament_only">%1$s (క్రొత్త నిబంధన)</string>
+    <string name="nt_text">క్రొత్త నిబంధన గ్రీకు పాఠం</string>
+    <string name="nt_critical">విమర్శనాత్మక (NA28)</string>
+    <string name="nt_traditional">Textus Receptus (KJV)</string>
+    <string name="nt_byzantine">బైజాంటైన్</string>
+    <string name="appearance">రూపం</string>
+    <string name="theme_system">సిస్టమ్</string>
+    <string name="theme_light">లైట్</string>
+    <string name="theme_dark">డార్క్</string>
+    <string name="high_contrast">అధిక కాంట్రాస్ట్</string>
+    <string name="high_contrast_desc">తక్కువ చూపు ఉన్నవారి కోసం నలుపు-తెలుపు, బలమైన రంగులు</string>
+    <string name="wallpaper_colours">వాల్‌పేపర్ రంగులు</string>
+    <string name="wallpaper_colours_desc">మీ ఫోన్ రంగు థీమ్‌కు సరిపోయేలా</string>
+    <string name="wallpaper_colours_off">అధిక కాంట్రాస్ట్ ఆన్‌లో ఉన్నప్పుడు ఆఫ్</string>
+    <string name="reading_accessibility">చదవడం &amp; సౌలభ్యం</string>
+    <string name="preview">నమూనా</string>
+    <string name="preview_sentence">ఆదిలో వాక్యం ఉంది.</string>
+    <string name="text_size_value">అక్షర పరిమాణం %1$d%%</string>
+    <string name="text_size">అక్షర పరిమాణం</string>
+    <string name="bold_text">బోల్డ్ అక్షరాలు</string>
+    <string name="spacing">పదాలు, వరుసల మధ్య దూరం</string>
+    <string name="spacing_compact">దగ్గరగా</string>
+    <string name="spacing_normal">సాధారణం</string>
+    <string name="spacing_relaxed">విశాలంగా</string>
+    <string name="reading_font">చదివే ఫాంట్</string>
+    <string name="original_font">హీబ్రూ &amp; గ్రీకు ఫాంట్</string>
+    <string name="font_sans">సాన్స్-సెరిఫ్</string>
+    <string name="font_serif">సెరిఫ్</string>
+    <string name="accessibility_tip">చిట్కా: మీ ఫోన్ అక్షర పరిమాణం, TalkBack స్క్రీన్ రీడర్ కూడా ఈ యాప్‌లో పనిచేస్తాయి.</string>
+    <string name="show">చూపించు</string>
+    <string name="show_verse_text">పూర్తి వచనం</string>
+    <string name="show_translit">లిప్యంతరీకరణ</string>
+    <string name="show_strongs">Strong\'s సంఖ్యలు</string>
+    <string name="show_morph">వ్యాకరణ కోడ్‌లు</string>
+    <string name="show_cantillation">హీబ్రూ స్వర చిహ్నాలు (కాంటిలేషన్)</string>
+    <string name="pronunciation">ఉచ్చారణ</string>
+    <string name="pronunciation_desc">మీ ఫోన్‌లోని హీబ్రూ, గ్రీకు స్వరాలను ఉపయోగిస్తుంది (ఆధునిక ఇశ్రాయేలీ హీబ్రూ, ఆధునిక గ్రీకు ఉచ్చారణ).</string>
+    <string name="try_hebrew">హీబ్రూ విని చూడండి</string>
+    <string name="try_greek">గ్రీకు విని చూడండి</string>
+    <string name="phone_voice_settings">ఫోన్ వాయిస్ సెట్టింగ్‌లు</string>
+    <string name="speed_value">వేగం %1$d%%</string>
+    <string name="speed">ఉచ్చారణ వేగం</string>
+
+    <string name="voice_missing_title">%1$s స్వరం ఇన్‌స్టాల్ కాలేదు</string>
+    <string name="voice_missing_text">%1$s పదాలు వినడానికి, ఫోన్ టెక్స్ట్-టు-స్పీచ్ సెట్టింగ్‌లలో %1$s స్వరాన్ని ఇన్‌స్టాల్ చేయండి. ఒకసారి డౌన్‌లోడ్ చేస్తే ఆఫ్‌లైన్‌లో పనిచేస్తుంది.</string>
+    <string name="no_engine_title">స్పీచ్ ఇంజిన్ లేదు</string>
+    <string name="no_engine_text">మీ ఫోన్‌లో టెక్స్ట్-టు-స్పీచ్ ఇంజిన్ లేదు. యాప్ స్టోర్ నుండి \"Speech Services by Google\" (లేదా %1$s ఉన్న మరొక ఇంజిన్) ఇన్‌స్టాల్ చేయండి.</string>
+    <string name="open_voice_settings">వాయిస్ సెట్టింగ్‌లు తెరవండి</string>
+
+    <string name="about_text">బైబిల్‌ను హీబ్రూ, అరామిక్, గ్రీకు భాషలలో పదం పదంగా చదవండి. అందరికీ ఉచితం: ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, ఆఫ్‌లైన్‌లో పనిచేస్తుంది.</string>
+    <string name="about_licenses">యాప్ కోడ్: GNU GPL v3 లేదా తదుపరి. బైబిల్ డేటా: CC BY-SA 4.0.</string>
+    <string name="sources">మూలాలు</string>
+</resources>

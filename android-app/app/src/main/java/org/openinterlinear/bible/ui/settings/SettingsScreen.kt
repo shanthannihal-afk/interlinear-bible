@@ -1,18 +1,7 @@
 package org.openinterlinear.bible.ui.settings
 
 import android.os.Build
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Surface
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.sp
-import org.openinterlinear.bible.data.FontChoice
-import org.openinterlinear.bible.data.Spacing
-import org.openinterlinear.bible.data.ThemeMode
-import org.openinterlinear.bible.data.Word
-import org.openinterlinear.bible.ui.reader.WordCard
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -21,30 +10,46 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.AppContainer
+import org.openinterlinear.bible.AppLanguage
+import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.FontChoice
 import org.openinterlinear.bible.data.NtText
 import org.openinterlinear.bible.data.PackInfo
 import org.openinterlinear.bible.data.Settings
+import org.openinterlinear.bible.data.Spacing
+import org.openinterlinear.bible.data.ThemeMode
+import org.openinterlinear.bible.data.Word
 import org.openinterlinear.bible.speech.openVoiceSettings
 import org.openinterlinear.bible.speech.rememberSpeaker
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.reader.WordCard
 
 @Composable
 fun SettingsScreen(container: AppContainer, onBack: () -> Unit) {
@@ -52,117 +57,144 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit) {
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
     val update = container.settings::update
     val context = LocalContext.current
+    val activity = LocalActivity.current
     val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
+    val appLanguage = remember { AppLanguage.current(context) }
 
-    Scaffold(topBar = { BackTopBar("Settings", onBack) }) { padding ->
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.action_settings), onBack) }) { padding ->
         Column(
             Modifier
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
-            Heading("Verse translation")
+            Heading(stringResource(R.string.app_language))
             Choices(
-                options = listOf("en" to "English (BSB)") + packs.filter { it.hasVerses }.map { it.lang to it.name },
+                options = listOf("" to stringResource(R.string.app_language_phone)) +
+                    AppLanguage.supported.map { it to AppLanguage.nativeName(it) },
+                selected = appLanguage,
+                onSelect = { tag ->
+                    // Someone switching the app to Telugu most likely wants Telugu verses too.
+                    update { s ->
+                        when {
+                            s.verseLang == "en" && packs.any { it.lang == tag && it.hasVerses } -> s.copy(verseLang = tag)
+                            s.glossLang == "en" && packs.any { it.lang == tag && it.hasGlosses } -> s.copy(glossLang = tag)
+                            else -> s
+                        }
+                    }
+                    activity?.let { AppLanguage.set(it, tag) }
+                },
+            )
+            Note(stringResource(R.string.english_only_note))
+
+            Heading(stringResource(R.string.verse_translation))
+            Choices(
+                options = listOf("en" to stringResource(R.string.english_bsb)) +
+                    packs.filter { it.hasVerses }.map { it.lang to AppLanguage.nativeName(it.lang) },
                 selected = settings.verseLang,
                 onSelect = { lang -> update { it.copy(verseLang = lang) } },
             )
 
-            Heading("Word meanings")
+            Heading(stringResource(R.string.word_meanings))
+            val ntOnly = stringResource(R.string.new_testament_only)
             Choices(
-                options = listOf("en" to "English") + packs.filter { it.hasGlosses }.map { it.lang to "${it.name} (NT)" },
+                options = listOf("en" to stringResource(R.string.english)) +
+                    packs.filter { it.hasGlosses }.map { it.lang to ntOnly.format(AppLanguage.nativeName(it.lang)) },
                 selected = settings.glossLang,
                 onSelect = { lang -> update { it.copy(glossLang = lang) } },
             )
 
-            Heading("New Testament Greek text")
+            Heading(stringResource(R.string.nt_text))
             Choices(
-                options = NtText.entries.map { it to it.label },
+                options = NtText.entries.map { it to stringResource(it.label) },
                 selected = settings.ntText,
                 onSelect = { text -> update { it.copy(ntText = text) } },
             )
 
-            Heading("Appearance")
+            Heading(stringResource(R.string.appearance))
             Choices(
-                options = ThemeMode.entries.map { it to it.label },
+                options = ThemeMode.entries.map { it to stringResource(it.label) },
                 selected = settings.themeMode,
                 onSelect = { mode -> update { it.copy(themeMode = mode) } },
             )
             Toggle(
-                "High contrast",
+                stringResource(R.string.high_contrast),
                 settings.highContrast,
-                description = "Black and white with stronger colours, for low vision",
+                description = stringResource(R.string.high_contrast_desc),
             ) { v -> update { it.copy(highContrast = v) } }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 Toggle(
-                    "Wallpaper colours",
+                    stringResource(R.string.wallpaper_colours),
                     settings.dynamicColor,
-                    description = if (settings.highContrast) "Off while high contrast is on" else "Match your phone's colour theme",
+                    description = stringResource(
+                        if (settings.highContrast) R.string.wallpaper_colours_off else R.string.wallpaper_colours_desc,
+                    ),
                     enabled = !settings.highContrast,
                 ) { v -> update { it.copy(dynamicColor = v) } }
             }
 
-            Heading("Reading & accessibility")
+            Heading(stringResource(R.string.reading_accessibility))
             SamplePreview(settings)
-            Text("Text size ${"%.0f".format(settings.textScale * 100)}%", style = MaterialTheme.typography.labelLarge)
+            Text(
+                stringResource(R.string.text_size_value, (settings.textScale * 100).toInt()),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            val textSizeLabel = stringResource(R.string.text_size)
             Slider(
                 value = settings.textScale,
                 onValueChange = { v -> update { it.copy(textScale = v) } },
                 valueRange = 0.8f..2f,
                 steps = 11,
-                modifier = Modifier.semantics { contentDescription = "Text size" },
+                modifier = Modifier.semantics { contentDescription = textSizeLabel },
             )
-            Toggle("Bold text", settings.boldText) { v -> update { it.copy(boldText = v) } }
-            Label("Spacing between words and lines")
+            Toggle(stringResource(R.string.bold_text), settings.boldText) { v -> update { it.copy(boldText = v) } }
+            Label(stringResource(R.string.spacing))
             Choices(
-                options = Spacing.entries.map { it to it.label },
+                options = Spacing.entries.map { it to stringResource(it.label) },
                 selected = settings.spacing,
                 onSelect = { s -> update { it.copy(spacing = s) } },
             )
-            Label("Reading font")
+            Label(stringResource(R.string.reading_font))
             Choices(
-                options = FontChoice.entries.map { it to it.label },
+                options = FontChoice.entries.map { it to stringResource(it.label) },
                 selected = settings.readingFont,
                 onSelect = { f -> update { it.copy(readingFont = f) } },
             )
-            Label("Hebrew & Greek font")
+            Label(stringResource(R.string.original_font))
             Choices(
-                options = FontChoice.entries.map { it to it.label },
+                options = FontChoice.entries.map { it to stringResource(it.label) },
                 selected = settings.originalFont,
                 onSelect = { f -> update { it.copy(originalFont = f) } },
             )
-            Text(
-                "Tip: your phone's own font size and TalkBack screen reader also work in this app.",
-                Modifier.padding(top = 8.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Note(stringResource(R.string.accessibility_tip))
 
-            Heading("Show")
-            Toggle("Full verse text", settings.showVerseText) { v -> update { it.copy(showVerseText = v) } }
-            Toggle("Transliteration", settings.showTranslit) { v -> update { it.copy(showTranslit = v) } }
-            Toggle("Strong's numbers", settings.showStrongs) { v -> update { it.copy(showStrongs = v) } }
-            Toggle("Grammar codes", settings.showMorph) { v -> update { it.copy(showMorph = v) } }
-            Toggle("Hebrew cantillation marks", settings.showCantillation) { v -> update { it.copy(showCantillation = v) } }
-
-            Heading("Pronunciation")
-            Text(
-                "Uses your phone's Hebrew and Greek voices (modern Israeli Hebrew and modern Greek pronunciation).",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { speak(HEBREW_SAMPLE, 'H') }) { Text("Try Hebrew") }
-                OutlinedButton(onClick = { speak(GREEK_SAMPLE, 'G') }) { Text("Try Greek") }
+            Heading(stringResource(R.string.show))
+            Toggle(stringResource(R.string.show_verse_text), settings.showVerseText) { v -> update { it.copy(showVerseText = v) } }
+            Toggle(stringResource(R.string.show_translit), settings.showTranslit) { v -> update { it.copy(showTranslit = v) } }
+            Toggle(stringResource(R.string.show_strongs), settings.showStrongs) { v -> update { it.copy(showStrongs = v) } }
+            Toggle(stringResource(R.string.show_morph), settings.showMorph) { v -> update { it.copy(showMorph = v) } }
+            Toggle(stringResource(R.string.show_cantillation), settings.showCantillation) { v ->
+                update { it.copy(showCantillation = v) }
             }
-            TextButton(onClick = { openVoiceSettings(context) }) { Text("Phone voice settings") }
-            Text("Speed ${"%.0f".format(settings.speechRate * 100)}%", style = MaterialTheme.typography.labelMedium)
+
+            Heading(stringResource(R.string.pronunciation))
+            Note(stringResource(R.string.pronunciation_desc))
+            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { speak(HEBREW_SAMPLE, 'H') }) { Text(stringResource(R.string.try_hebrew)) }
+                OutlinedButton(onClick = { speak(GREEK_SAMPLE, 'G') }) { Text(stringResource(R.string.try_greek)) }
+            }
+            TextButton(onClick = { openVoiceSettings(context) }) { Text(stringResource(R.string.phone_voice_settings)) }
+            Text(
+                stringResource(R.string.speed_value, (settings.speechRate * 100).toInt()),
+                style = MaterialTheme.typography.labelMedium,
+            )
+            val speedLabel = stringResource(R.string.speed)
             Slider(
                 value = settings.speechRate,
                 onValueChange = { v -> update { it.copy(speechRate = v) } },
                 valueRange = 0.5f..1.25f,
                 steps = 5,
-                modifier = Modifier.semantics { contentDescription = "Pronunciation speed" },
+                modifier = Modifier.semantics { contentDescription = speedLabel },
             )
         }
     }
@@ -187,6 +219,16 @@ private fun Label(text: String) {
     Text(text, Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
 }
 
+@Composable
+private fun Note(text: String) {
+    Text(
+        text,
+        Modifier.padding(top = 8.dp),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
 private val SAMPLE_WORDS = listOf(
     // בְּ/רֵאשִׁ֖ית (Gen 1:1) and λόγος (John 1:1)
     Word(0, 'H', "בְּ/רֵאשִׁ֖ית", "bereshit", "be·re·SHIT",
@@ -204,9 +246,13 @@ private fun SamplePreview(settings: Settings) {
         color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Column(Modifier.padding(12.dp)) {
-            Text("Preview", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                "In the beginning was the Word.",
+                stringResource(R.string.preview),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                stringResource(R.string.preview_sentence),
                 style = MaterialTheme.typography.bodyLarge,
                 fontSize = 16.sp * settings.textScale,
             )

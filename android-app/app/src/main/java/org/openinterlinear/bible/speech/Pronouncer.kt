@@ -41,7 +41,5 @@ class Pronouncer(context: Context) {
     companion object {
         val HEBREW: Locale = Locale.forLanguageTag("he-IL")
         val GREEK: Locale = Locale.forLanguageTag("el-GR")
-
-        fun languageName(lang: Char) = if (lang == 'G') "Greek" else "Hebrew"
     }
 }

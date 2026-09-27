@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -55,9 +56,10 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Settings
 import org.openinterlinear.bible.data.Verse
 import org.openinterlinear.bible.data.Word
-import org.openinterlinear.bible.speech.Pronouncer
 import org.openinterlinear.bible.speech.rememberSpeaker
 import org.openinterlinear.bible.text.Display
+import org.openinterlinear.bible.ui.languageName
+import org.openinterlinear.bible.ui.uiLanguage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,6 +79,8 @@ fun ReaderScreen(
     val listState = rememberLazyListState()
     var scrolledToInitialVerse by rememberSaveable { mutableStateOf(false) }
     val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
+    val lang = uiLanguage()
+    LaunchedEffect(lang) { vm.setLanguage(lang) }
 
     // Jump to the requested verse once; after chapter changes, start at the top.
     LaunchedEffect(state.position, state.loading) {
@@ -97,17 +101,17 @@ fun ReaderScreen(
             TopAppBar(
                 title = { Text(state.title) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
                 },
                 actions = {
                     IconButton(onClick = vm::previous) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous chapter")
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.previous_chapter))
                     }
                     IconButton(onClick = vm::next) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next chapter")
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.next_chapter))
                     }
-                    IconButton(onClick = { onSearch("") }) { Icon(Icons.Default.Search, contentDescription = "Search") }
-                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = "Settings") }
+                    IconButton(onClick = { onSearch("") }) { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) }
+                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.action_settings)) }
                 },
             )
         },
@@ -147,14 +151,16 @@ private fun VerseItem(
 ) {
     val scale = settings.textScale
     val space = settings.spacing.factor
+    val verseLabel = if (verse.number == 0) stringResource(R.string.psalm_title_description)
+    else stringResource(R.string.verse_description, verse.number)
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp * space)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                if (verse.number == 0) "Title" else verse.number.toString(),
+                if (verse.number == 0) stringResource(R.string.psalm_title) else verse.number.toString(),
                 // Screen readers can jump verse to verse via headings.
                 Modifier.semantics {
                     heading()
-                    contentDescription = if (verse.number == 0) "Psalm title" else "Verse ${verse.number}"
+                    contentDescription = verseLabel
                 },
                 style = MaterialTheme.typography.titleSmall,
                 fontSize = 14.sp * scale,
@@ -173,7 +179,7 @@ private fun VerseItem(
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_volume_up),
-                        contentDescription = "Listen to this verse in ${Pronouncer.languageName(lang)}",
+                        contentDescription = stringResource(R.string.listen_verse, languageName(lang)),
                         modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )

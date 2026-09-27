@@ -27,7 +27,7 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
     val type = MaterialTheme.typography
 
-    Scaffold(topBar = { BackTopBar("About", onBack) }) { padding ->
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.action_about), onBack) }) { padding ->
         Column(
             Modifier
                 .padding(padding)
@@ -36,14 +36,13 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
         ) {
             Text(stringResource(R.string.app_name), style = type.headlineSmall)
             Text(
-                "Read the Bible word by word in Hebrew, Aramaic and Greek. Free for everyone: " +
-                    "no ads, no tracking, works offline.",
+                stringResource(R.string.about_text),
                 Modifier.padding(vertical = 8.dp),
                 style = type.bodyMedium,
             )
-            Text("App code: GNU GPL v3 or later. Bible data: CC BY-SA 4.0.", style = type.bodyMedium)
+            Text(stringResource(R.string.about_licenses), style = type.bodyMedium)
 
-            Text("Sources", Modifier.padding(top = 24.dp, bottom = 8.dp), style = type.titleMedium)
+            Text(stringResource(R.string.sources), Modifier.padding(top = 24.dp, bottom = 8.dp), style = type.titleMedium)
             for (s in sources) {
                 Credit(s.name, s.license, s.usage, s.url)
             }

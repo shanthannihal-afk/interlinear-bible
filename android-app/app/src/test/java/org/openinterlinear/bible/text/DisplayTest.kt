@@ -73,11 +73,12 @@ class DisplayTest {
 
     @Test
     fun sourceDescribesEditionsAndVariants() {
-        assertEquals("Found in: Textus Receptus, Byzantine", Display.source(word('G', "", "N-NSF", "K", 64 or 128)))
-        assertNull(Display.source(word('H', "", "HR")))
         assertEquals(
-            "Extra text preserved in the Greek Septuagint",
-            Display.source(word('H', "", "HR", type = "X")),
+            WordSource.Editions("Textus Receptus, Byzantine"),
+            Display.source(word('G', "", "N-NSF", "K", 64 or 128)),
         )
+        assertNull(Display.source(word('H', "", "HR")))
+        assertEquals(WordSource.Septuagint, Display.source(word('H', "", "HR", type = "X")))
+        assertEquals(WordSource.Qere, Display.source(word('H', "", "HR", type = "Q(K)")))
     }
 }

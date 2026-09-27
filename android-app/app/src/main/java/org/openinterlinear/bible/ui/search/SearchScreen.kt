@@ -26,13 +26,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.data.SearchHit
+import org.openinterlinear.bible.R
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.uiLanguage
 
 private data class ResultRow(val hit: SearchHit, val reference: String)
 
@@ -44,30 +48,31 @@ fun SearchScreen(
     onOpen: (verseId: Int) -> Unit,
 ) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
+    val lang = uiLanguage()
     var input by rememberSaveable { mutableStateOf(initialQuery) }
     var submitted by rememberSaveable { mutableStateOf(initialQuery) }
     var results by remember { mutableStateOf<List<ResultRow>?>(null) }
     var searching by remember { mutableStateOf(false) }
 
-    LaunchedEffect(submitted, settings.verseLang, settings.ntText) {
+    LaunchedEffect(submitted, settings.verseLang, settings.ntText, lang) {
         if (submitted.isBlank()) { results = null; return@LaunchedEffect }
         searching = true
         results = container.repository.search(submitted, settings).map {
-            ResultRow(it, container.repository.reference(it.verseId))
+            ResultRow(it, container.repository.reference(it.verseId, lang))
         }
         searching = false
     }
 
-    Scaffold(topBar = { BackTopBar("Search", onBack) }) { padding ->
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.action_search), onBack) }) { padding ->
         Column(Modifier.padding(padding)) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 singleLine = true,
-                label = { Text("Word, Strong's number (H430, G3056) or Greek/Hebrew") },
+                label = { Text(stringResource(R.string.search_hint)) },
                 trailingIcon = {
-                    IconButton(onClick = { submitted = input }) { Icon(Icons.Default.Search, contentDescription = "Search") }
+                    IconButton(onClick = { submitted = input }) { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) }
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { submitted = input }),
@@ -75,11 +80,10 @@ fun SearchScreen(
             if (searching) LinearProgressIndicator(Modifier.fillMaxWidth())
             results?.let { rows ->
                 Text(
-                    when (rows.size) {
-                        0 -> "No verses found"
-                        1 -> "1 verse"
-                        in 500..Int.MAX_VALUE -> "Showing the first 500 verses"
-                        else -> "${rows.size} verses"
+                    when {
+                        rows.isEmpty() -> stringResource(R.string.search_none)
+                        rows.size >= 500 -> stringResource(R.string.search_first_500)
+                        else -> pluralStringResource(R.plurals.search_count, rows.size, rows.size)
                     },
                     Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelMedium,

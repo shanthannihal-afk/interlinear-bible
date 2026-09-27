@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Book
+import org.openinterlinear.bible.ui.uiLanguage
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -50,18 +51,25 @@ fun BooksScreen(
     onSettings: () -> Unit,
     onAbout: () -> Unit,
 ) {
-    val books by produceState(emptyList<Book>()) { value = container.repository.books() }
+    val lang = uiLanguage()
+    val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
     val last by container.settings.lastPosition.collectAsStateWithLifecycle()
     var expanded by rememberSaveable { mutableIntStateOf(0) }
+    val chaptersShown = stringResource(R.string.chapters_shown)
+    val chaptersHidden = stringResource(R.string.chapters_hidden)
+    val chapterDescription = stringResource(R.string.book_chapter_description)
+    val continueReading = stringResource(R.string.continue_reading)
+    val bookChapter = stringResource(R.string.book_chapter)
+    val testaments = listOf("OT" to stringResource(R.string.old_testament), "NT" to stringResource(R.string.new_testament))
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    IconButton(onClick = onSearch) { Icon(Icons.Default.Search, contentDescription = "Search") }
-                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = "Settings") }
-                    IconButton(onClick = onAbout) { Icon(Icons.Default.Info, contentDescription = "About") }
+                    IconButton(onClick = onSearch) { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) }
+                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.action_settings)) }
+                    IconButton(onClick = onAbout) { Icon(Icons.Default.Info, contentDescription = stringResource(R.string.action_about)) }
                 },
             )
         },
@@ -77,15 +85,15 @@ fun BooksScreen(
                         Card(
                             Modifier.fillMaxWidth().padding(16.dp).clickable { onOpen(pos.book, pos.chapter) },
                         ) {
-                            Text("Continue reading", Modifier.padding(start = 16.dp, top = 12.dp),
+                            Text(continueReading, Modifier.padding(start = 16.dp, top = 12.dp),
                                 style = MaterialTheme.typography.labelMedium)
-                            Text("$name ${pos.chapter}", Modifier.padding(start = 16.dp, bottom = 12.dp, end = 16.dp),
+                            Text(bookChapter.format(name, pos.chapter), Modifier.padding(start = 16.dp, bottom = 12.dp, end = 16.dp),
                                 style = MaterialTheme.typography.titleLarge)
                         }
                     }
                 }
             }
-            for ((testament, label) in listOf("OT" to "Old Testament · Hebrew & Aramaic", "NT" to "New Testament · Greek")) {
+            for ((testament, label) in testaments) {
                 item(key = testament) {
                     Text(label, Modifier.padding(start = 16.dp, top = 20.dp, bottom = 8.dp),
                         style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
@@ -97,7 +105,7 @@ fun BooksScreen(
                             .fillMaxWidth()
                             .clickable { expanded = if (expanded == book.id) 0 else book.id }
                             .semantics {
-                                stateDescription = if (expanded == book.id) "chapters shown" else "chapters hidden"
+                                stateDescription = if (expanded == book.id) chaptersShown else chaptersHidden
                             }
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         style = MaterialTheme.typography.bodyLarge,
@@ -114,7 +122,7 @@ fun BooksScreen(
                                     onClick = { onOpen(book.id, chapter) },
                                     modifier = Modifier
                                         .size(56.dp)
-                                        .semantics { contentDescription = "${book.name}, chapter $chapter" },
+                                        .semantics { contentDescription = chapterDescription.format(book.name, chapter) },
                                     contentPadding = PaddingValues(0.dp),
                                 ) {
                                     Text("$chapter", maxLines = 1)

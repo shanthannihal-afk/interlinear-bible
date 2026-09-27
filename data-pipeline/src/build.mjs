@@ -7,10 +7,10 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, SPANISH_BOOK_NAMES } from './sources.mjs';
 import { loadUbs, assignSenses } from './senses.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
-import { parseBsb, parseVplZip } from './parse-texts.mjs';
+import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName } from './parse-texts.mjs';
 
 // Bump when the schema changes; the app checks PRAGMA user_version.
 const SCHEMA_VERSION = 3;
@@ -217,6 +217,7 @@ function createPack(lang, info) {
     ${META_SQL}
     CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL);
     CREATE TABLE word_gloss (word_id INTEGER PRIMARY KEY NOT NULL, gloss TEXT NOT NULL);
+    CREATE TABLE book_name (book_id INTEGER PRIMARY KEY NOT NULL, name TEXT NOT NULL);
   `);
   putMeta(db, { schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, lang, ...info });
   return db;
@@ -227,12 +228,18 @@ function buildTranslationPack(pack) {
     name: pack.name, translation: pack.translation, abbr: pack.abbr,
     license: pack.license, copyright: pack.copyright, url: pack.homepage,
   });
-  let n = 0;
+  let n = 0, names = 0;
   inTransaction(db, () => {
     const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
     for (const v of parseVplZip(src(pack), pack.vplEntry)) { st.run(v.verseId, v.text); n++; }
+    const bn = db.prepare('INSERT OR REPLACE INTO book_name VALUES (?, ?)');
+    for (const b of parseUsfmBookNames(src(pack.usfm))) {
+      bn.run(b.bookId, pack.lang === 'te' ? shortTeluguBookName(b.name) : b.name);
+      names++;
+    }
   });
-  finish(db, `pack-${pack.lang}.db (${n} verses)`);
+  if (names !== 66) throw new Error(`pack-${pack.lang}: expected 66 book names, got ${names}`);
+  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names)`);
 }
 
 // Spanish word glosses ship with TAGNT (from the OpenGNT project, CC BY-SA).
@@ -249,6 +256,8 @@ function buildSpanishPack(words) {
   inTransaction(db, () => {
     const st = db.prepare('INSERT INTO word_gloss VALUES (?, ?)');
     for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
+    const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');
+    SPANISH_BOOK_NAMES.forEach((name, i) => bn.run(i + 1, name));
   });
   finish(db, `pack-es.db (${n} word glosses)`);
 }

@@ -10,12 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Settings
 import org.openinterlinear.bible.data.Word
 import org.openinterlinear.bible.text.Display
@@ -28,18 +30,16 @@ fun WordCard(word: Word, settings: Settings, onClick: () -> Unit) {
     val space = settings.spacing.factor
     val colors = MaterialTheme.colorScheme
     val gloss = Display.gloss(word.gloss)
+    val strongsLabel = word.strongs?.let { stringResource(R.string.strongs_number, it) }
+    val detailsLabel = stringResource(R.string.show_word_details)
     Column(
         Modifier
             .clip(MaterialTheme.shapes.small)
-            .clickable(onClickLabel = "show word details", onClick = onClick)
+            .clickable(onClickLabel = detailsLabel, onClick = onClick)
             // Screen readers announce the pronunciation and meaning rather than
             // trying to read pointed Hebrew or polytonic Greek letter by letter.
             .semantics {
-                contentDescription = listOfNotNull(
-                    word.translit,
-                    gloss,
-                    word.strongs?.let { "Strong's $it" },
-                ).joinToString(", ")
+                contentDescription = listOfNotNull(word.translit, gloss, strongsLabel).joinToString(", ")
             }
             .padding(horizontal = 6.dp * space, vertical = 4.dp * space),
         horizontalAlignment = Alignment.CenterHorizontally,

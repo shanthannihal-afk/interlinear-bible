@@ -16,7 +16,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
+import org.openinterlinear.bible.R
+import org.openinterlinear.bible.ui.languageName
 
 /**
  * Returns a function that pronounces text, and shows a dialog explaining how to
@@ -32,25 +35,25 @@ fun rememberSpeaker(pronouncer: Pronouncer, rate: Float): (text: String, lang: C
     DisposableEffect(pronouncer) { onDispose { pronouncer.stop() } }
 
     problem?.let { (result, lang) ->
-        val language = Pronouncer.languageName(lang)
+        val language = languageName(lang)
         AlertDialog(
             onDismissRequest = { problem = null },
-            title = { Text(if (result == Pronouncer.Result.NO_VOICE) "$language voice not installed" else "No speech engine") },
+            title = {
+                Text(
+                    if (result == Pronouncer.Result.NO_VOICE) stringResource(R.string.voice_missing_title, language)
+                    else stringResource(R.string.no_engine_title),
+                )
+            },
             text = {
                 Text(
-                    if (result == Pronouncer.Result.NO_VOICE) {
-                        "To hear $language words, install the $language voice in your phone's text-to-speech settings. " +
-                            "It works offline once downloaded."
-                    } else {
-                        "Your phone has no text-to-speech engine. Install \"Speech Services by Google\" " +
-                            "(or another engine with $language) from your app store."
-                    },
+                    if (result == Pronouncer.Result.NO_VOICE) stringResource(R.string.voice_missing_text, language)
+                    else stringResource(R.string.no_engine_text, language),
                 )
             },
             confirmButton = {
-                TextButton(onClick = { problem = null; openVoiceSettings(context) }) { Text("Open voice settings") }
+                TextButton(onClick = { problem = null; openVoiceSettings(context) }) { Text(stringResource(R.string.open_voice_settings)) }
             },
-            dismissButton = { TextButton(onClick = { problem = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { problem = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 

@@ -38,6 +38,7 @@ class ReaderViewModel(
 ) : ViewModel() {
     val initialPosition = Position(book, chapter)
     private val position = MutableStateFlow(initialPosition)
+    private val language = MutableStateFlow("en")
     private var books: List<Book> = emptyList()
 
     // Only settings that change the loaded data trigger a reload; display settings
@@ -46,10 +47,10 @@ class ReaderViewModel(
     val state: StateFlow<ReaderState> = combine(
         position,
         settingsStore.state.map { it.dataKey }.distinctUntilChanged(),
-        ::Pair,
-    )
-        .mapLatest { (pos, _) ->
-            books = repository.books()
+        language,
+    ) { pos, _, lang -> pos to lang }
+        .mapLatest { (pos, lang) ->
+            books = repository.books(lang)
             val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
             val verses = repository.chapter(pos.book, pos.chapter, settingsStore.state.value)
             ReaderState(pos, "$name ${pos.chapter}", verses, loading = false)
@@ -63,6 +64,11 @@ class ReaderViewModel(
         viewModelScope.launch {
             position.collect { settingsStore.saveLastPosition(it.book, it.chapter) }
         }
+    }
+
+    /** UI language, for book names in the title. */
+    fun setLanguage(lang: String) {
+        language.value = lang
     }
 
     fun select(word: Word) {

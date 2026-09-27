@@ -1,28 +1,37 @@
 package org.openinterlinear.bible.data
 
 import android.content.Context
+import androidx.annotation.StringRes
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.updateAndGet
+import org.openinterlinear.bible.R
 
 /** Which Greek New Testament text to show; [mask] matches word.editions. */
-enum class NtText(val mask: Int, val label: String) {
-    CRITICAL(Edition.NA28.bit, "Critical (NA28)"),
-    TRADITIONAL(Edition.TR.bit, "Textus Receptus (KJV)"),
-    BYZANTINE(Edition.BYZ.bit, "Byzantine"),
+enum class NtText(val mask: Int, @StringRes val label: Int) {
+    CRITICAL(Edition.NA28.bit, R.string.nt_critical),
+    TRADITIONAL(Edition.TR.bit, R.string.nt_traditional),
+    BYZANTINE(Edition.BYZ.bit, R.string.nt_byzantine),
 }
 
-enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
+enum class ThemeMode(@StringRes val label: Int) {
+    SYSTEM(R.string.theme_system), LIGHT(R.string.theme_light), DARK(R.string.theme_dark),
+}
 
-enum class FontChoice(val label: String) { SANS("Sans-serif"), SERIF("Serif") }
+enum class FontChoice(@StringRes val label: Int) { SANS(R.string.font_sans), SERIF(R.string.font_serif) }
 
 /** Space between interlinear words and lines. */
-enum class Spacing(val label: String, val factor: Float) {
-    COMPACT("Compact", 0.7f),
-    NORMAL("Normal", 1f),
-    RELAXED("Relaxed", 1.6f),
+enum class Spacing(@StringRes val label: Int, val factor: Float) {
+    COMPACT(R.string.spacing_compact, 0.7f),
+    NORMAL(R.string.spacing_normal, 1f),
+    RELAXED(R.string.spacing_relaxed, 1.6f),
 }
+
+/** Verse text and word meanings default to the phone's language when there's a pack for it. */
+private fun defaultVerseLang() = Locale.getDefault().language.takeIf { it in setOf("te", "hi", "ta") } ?: "en"
+private fun defaultGlossLang() = if (Locale.getDefault().language == "es") "es" else "en"
 
 data class Settings(
     /** Language of the full verse text: "en" (BSB) or a pack language. */
@@ -99,7 +108,7 @@ class SettingsStore(context: Context) {
         prefs.getString(key, null)?.let { name -> enumValues<E>().firstOrNull { it.name == name } } ?: default
 
     private fun load(): Settings {
-        val d = Settings()
+        val d = Settings(verseLang = defaultVerseLang(), glossLang = defaultGlossLang())
         return Settings(
             verseLang = prefs.getString("verseLang", d.verseLang) ?: d.verseLang,
             glossLang = prefs.getString("glossLang", d.glossLang) ?: d.glossLang,
