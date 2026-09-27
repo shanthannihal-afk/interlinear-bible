@@ -1,0 +1,84 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+}
+
+// Databases produced by ../data-pipeline ("npm run all") are bundled as assets.
+val bibleData: File = rootProject.file("../data-pipeline/out")
+
+android {
+    namespace = "org.openinterlinear.bible"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "org.openinterlinear.bible"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            // Signed with the local debug key so test builds install on a phone.
+            // Replace with a real release key before publishing to any store.
+            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose = true
+    }
+    sourceSets {
+        getByName("main") {
+            assets.srcDir(bibleData)
+        }
+    }
+    // No Google dependency metadata blob, as required for F-Droid.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
+    }
+}
+
+val checkBibleData by tasks.registering {
+    val core = bibleData.resolve("bible-core.db")
+    doLast {
+        if (!core.exists()) {
+            throw GradleException("Missing $core. Build the data first: cd data-pipeline && npm run all")
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(checkBibleData) }
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.coroutines.android)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    testImplementation(libs.junit)
+}

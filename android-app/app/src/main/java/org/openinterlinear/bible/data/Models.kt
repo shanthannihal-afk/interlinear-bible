@@ -1,0 +1,108 @@
+package org.openinterlinear.bible.data
+
+/** Verse ids are BBCCCVVV, matching the data pipeline. Verse 0 = Psalm title. */
+object Ref {
+    fun id(book: Int, chapter: Int, verse: Int) = book * 1_000_000 + chapter * 1000 + verse
+    fun book(id: Int) = id / 1_000_000
+    fun chapter(id: Int) = id / 1000 % 1000
+    fun verse(id: Int) = id % 1000
+}
+
+data class Book(val id: Int, val name: String, val testament: String, val chapters: Int)
+
+data class Word(
+    val id: Long,
+    /** H = Hebrew, A = Aramaic, G = Greek */
+    val lang: Char,
+    /** Hebrew keeps "/" between morphemes and "\" before punctuation; see Display. */
+    val text: String,
+    val translit: String?,
+    /** Pronunciation guide: syllables joined by "·", stressed syllable in capitals. */
+    val pron: String?,
+    val gloss: String,
+    val strongs: String?,
+    val morph: String,
+    /** Greek only: bitmask of editions containing this word, see [Edition]. */
+    val editions: Int?,
+    val type: String,
+    val note: String?,
+    /** Contextual meaning in this verse (UBS semantic dictionary), if matched. */
+    val sense: Int? = null,
+    /** A second possible meaning, when the dictionary lists two for this occurrence. */
+    val sense2: Int? = null,
+) {
+    val isHebrew get() = lang == 'H' || lang == 'A'
+}
+
+/** One meaning of a word, from the UBS semantic dictionaries. */
+data class Sense(
+    val id: Int,
+    val entry: String,
+    val lemma: String,
+    val domain: String?,
+    val definition: String?,
+    val glosses: String?,
+    val comment: String?,
+    val occurrences: Int,
+)
+
+data class Verse(val id: Int, val altRef: String?, val text: String?, val words: List<Word>) {
+    val number get() = Ref.verse(id)
+}
+
+data class LexiconEntry(
+    val strongs: String,
+    val lemma: String,
+    val translit: String?,
+    val morph: String?,
+    val gloss: String,
+    val definition: String?,
+    val relation: String?,
+)
+
+data class Parsing(val code: String, val summary: String, val detail: String, val meaning: String?)
+
+data class WordDetails(
+    val word: Word,
+    val lexicon: LexiconEntry?,
+    val parsing: List<Parsing>,
+    val occurrences: Int,
+    /** The meaning(s) in this verse; empty if the occurrence isn't tagged. */
+    val senses: List<Sense> = emptyList(),
+    /** The word's other meanings (or all of them, when [senses] is empty). */
+    val otherSenses: List<Sense> = emptyList(),
+    /** A note on another word that discusses this one (e.g. ἀγαπάω's note on φιλέω): lemma to text. */
+    val relatedNote: Pair<String, String>? = null,
+)
+
+data class SearchHit(val verseId: Int, val text: String)
+
+data class SourceInfo(val name: String, val license: String, val url: String, val usage: String)
+
+/** A downloadable/bundled language pack (pack-<lang>.db). */
+data class PackInfo(
+    val lang: String,
+    val name: String,
+    val translation: String,
+    val license: String,
+    val copyright: String,
+    val url: String,
+    val hasVerses: Boolean,
+    val hasGlosses: Boolean,
+)
+
+enum class Edition(val bit: Int, val label: String) {
+    NA28(1, "Nestle-Aland 28"),
+    NA27(2, "Nestle-Aland 27"),
+    TYNDALE(4, "Tyndale House GNT"),
+    SBL(8, "SBL GNT"),
+    WH(16, "Westcott-Hort"),
+    TREGELLES(32, "Tregelles"),
+    TR(64, "Textus Receptus"),
+    BYZ(128, "Byzantine"),
+    ;
+
+    companion object {
+        fun from(mask: Int) = entries.filter { mask and it.bit != 0 }
+    }
+}

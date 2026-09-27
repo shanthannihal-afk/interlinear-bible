@@ -1,0 +1,241 @@
+package org.openinterlinear.bible.data
+
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import java.text.Normalizer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.openinterlinear.bible.text.Display
+
+class BibleRepository(private val db: BibleDatabase) {
+
+    @Volatile
+    private var bookCache: List<Book>? = null
+
+    suspend fun install() = withContext(Dispatchers.IO) { db.install() }
+
+    suspend fun books(): List<Book> = bookCache ?: withContext(Dispatchers.IO) {
+        db.core.list("SELECT id, name, testament, chapters FROM book ORDER BY id") {
+            Book(it.getInt(0), it.getString(1), it.getString(2), it.getInt(3))
+        }.also { bookCache = it }
+    }
+
+    suspend fun reference(verseId: Int): String {
+        val book = books().getOrNull(Ref.book(verseId) - 1)?.name ?: "?"
+        return "$book ${Ref.chapter(verseId)}:${Ref.verse(verseId)}"
+    }
+
+    /** All verses of a chapter with their words, filtered and glossed per [settings]. */
+    suspend fun chapter(book: Int, chapter: Int, settings: Settings): List<Verse> = withContext(Dispatchers.IO) {
+        val lo = Ref.id(book, chapter, 0)
+        val hi = lo + 999
+        val words = db.core.list(
+            """SELECT id, verse_id, lang, text, translit, gloss, strongs, morph, editions, type, note, pron, sense, sense2
+               FROM word
+               WHERE verse_id BETWEEN $lo AND $hi AND text <> ''
+                 AND (editions IS NULL OR (editions & ${settings.ntText.mask}) <> 0)
+               ORDER BY verse_id, pos"""
+        ) { c ->
+            c.getInt(1) to Word(
+                id = c.getLong(0),
+                lang = c.getString(2)[0],
+                text = c.getString(3),
+                translit = c.stringOrNull(4),
+                pron = c.stringOrNull(11),
+                gloss = c.getString(5),
+                strongs = c.stringOrNull(6),
+                morph = c.getString(7),
+                editions = if (c.isNull(8)) null else c.getInt(8),
+                type = c.getString(9),
+                note = c.stringOrNull(10),
+                sense = if (c.isNull(12)) null else c.getInt(12),
+                sense2 = if (c.isNull(13)) null else c.getInt(13),
+            )
+        }
+        // Word ids ascend in canonical order, so a chapter is one contiguous id range.
+        val glosses = if (settings.glossLang != "en" && words.isNotEmpty()) {
+            glossOverrides(settings.glossLang, words.first().second.id, words.last().second.id)
+        } else {
+            emptyMap()
+        }
+        val byVerse = words.groupBy({ it.first }, { (_, w) -> glosses[w.id]?.let { g -> w.copy(gloss = g) } ?: w })
+        val texts = verseTexts(settings.verseLang, lo, hi)
+        db.core.list("SELECT id, alt_ref FROM verse WHERE id BETWEEN $lo AND $hi ORDER BY id") { c ->
+            val id = c.getInt(0)
+            Verse(id, c.stringOrNull(1), texts[id], byVerse[id].orEmpty())
+        }
+    }
+
+    suspend fun wordDetails(word: Word): WordDetails = withContext(Dispatchers.IO) {
+        val lexicon = word.strongs?.let { s ->
+            db.core.list(
+                "SELECT strongs, lemma, translit, morph, gloss, definition, relation FROM lexicon WHERE strongs = ?", s,
+            ) { c ->
+                LexiconEntry(c.getString(0), c.getString(1), c.stringOrNull(2), c.stringOrNull(3),
+                    c.getString(4), c.stringOrNull(5), c.stringOrNull(6))
+            }.firstOrNull()
+        }
+        val parsing = Display.morphSegments(word).map { code ->
+            db.core.list("SELECT code, summary, detail, meaning FROM morph WHERE code = ?", code) { c ->
+                Parsing(c.getString(0), c.getString(1), c.getString(2), c.stringOrNull(3))
+            }.firstOrNull() ?: Parsing(code, code, "", null)
+        }
+        val occurrences = word.strongs?.let { s ->
+            db.core.list("SELECT COUNT(*) FROM word WHERE strongs = ?", s) { it.getInt(0) }.first()
+        } ?: 0
+        val here = listOfNotNull(word.sense, word.sense2).mapNotNull { id ->
+            db.core.list("SELECT $SENSE_COLUMNS FROM sense WHERE id = $id", map = ::toSense).firstOrNull()
+        }
+        val others = if (here.isNotEmpty()) {
+            db.core.list(
+                "SELECT $SENSE_COLUMNS FROM sense WHERE entry = ? AND id NOT IN (${here.joinToString { "${it.id}" }}) " +
+                    "ORDER BY occurrences DESC",
+                here.first().entry, map = ::toSense,
+            )
+        } else {
+            // Not tagged here: offer all meanings of the word so the reader can judge.
+            word.strongs?.let { s ->
+                db.core.list("SELECT $SENSE_COLUMNS FROM sense WHERE strongs = ? ORDER BY occurrences DESC", s.take(5), map = ::toSense)
+            }.orEmpty()
+        }
+        // Synonym discussions often sit under only one of the words; find one that mentions this word.
+        val lemma = here.firstOrNull()?.lemma ?: others.firstOrNull()?.lemma
+        // Also when this word's own note is only a pointer ("See the discussion … in the entry for ἀγαπάω").
+        val ownNote = here.firstOrNull()?.comment
+        val related = if (lemma != null && (ownNote == null || ownNote.startsWith("See "))) {
+            db.core.list(
+                "SELECT lemma, comment FROM sense WHERE comment LIKE ? AND lemma <> ? ORDER BY occurrences DESC LIMIT 1",
+                "%$lemma%", lemma,
+            ) { it.getString(0) to it.getString(1) }.firstOrNull()
+        } else {
+            null
+        }
+        WordDetails(word, lexicon, parsing, occurrences, here, others, related)
+    }
+
+    /**
+     * Searches by Strong's number ("H430", "G3056"), by original-language
+     * lemma, or otherwise by words in the current verse-text language.
+     */
+    suspend fun search(query: String, settings: Settings, limit: Int = 500): List<SearchHit> = withContext(Dispatchers.IO) {
+        val q = query.trim()
+        if (q.isEmpty()) return@withContext emptyList()
+        val strongs = STRONGS.matchEntire(q)
+        when {
+            strongs != null -> {
+                val (prefix, digits, letter) = strongs.destructured
+                val base = prefix.uppercase() + digits.toInt().toString().padStart(4, '0')
+                val ids = if (letter.isNotEmpty()) {
+                    verseIdsWhere("strongs = ?", limit, base + letter.uppercase())
+                } else {
+                    verseIdsWhere("strongs >= ? AND strongs < ?", limit, base, nextKey(base))
+                }
+                hitsFor(ids, settings.verseLang)
+            }
+            q.any { it in '֐'..'׿' || it in 'Ͱ'..'Ͽ' || it in 'ἀ'..'῿' } -> {
+                val keys = db.core.list(
+                    "SELECT strongs FROM lexicon WHERE lemma LIKE ? ESCAPE '\\' LIMIT 50",
+                    "%" + escapeLike(Normalizer.normalize(q, Normalizer.Form.NFC)) + "%",
+                ) { it.getString(0) }
+                if (keys.isEmpty()) {
+                    emptyList()
+                } else {
+                    val marks = keys.joinToString(",") { "?" }
+                    hitsFor(verseIdsWhere("strongs IN ($marks)", limit, *keys.toTypedArray()), settings.verseLang)
+                }
+            }
+            else -> {
+                val like = "%" + escapeLike(q) + "%"
+                // Latin-script queries search the English text even when another
+                // verse language is selected; other scripts search that language.
+                val latin = q.all { it.code < 0x250 }
+                val pack = if (!latin && settings.verseLang != "en") db.pack(settings.verseLang) else null
+                if (pack != null) {
+                    pack.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' ORDER BY verse_id LIMIT $limit", like) {
+                        SearchHit(it.getInt(0), it.getString(1))
+                    }
+                } else {
+                    db.core.list("SELECT id, text_en FROM verse WHERE text_en LIKE ? ESCAPE '\\' ORDER BY id LIMIT $limit", like) {
+                        SearchHit(it.getInt(0), it.getString(1))
+                    }
+                }
+            }
+        }
+    }
+
+    suspend fun sources(): List<SourceInfo> = withContext(Dispatchers.IO) {
+        db.core.list("SELECT name, license, url, usage FROM source") {
+            SourceInfo(it.getString(0), it.getString(1), it.getString(2), it.getString(3))
+        }
+    }
+
+    suspend fun packs(): List<PackInfo> = withContext(Dispatchers.IO) {
+        db.packLanguages.mapNotNull { lang ->
+            val pack = db.pack(lang) ?: return@mapNotNull null
+            val meta = pack.list("SELECT key, value FROM meta") { it.getString(0) to it.getString(1) }.toMap()
+            PackInfo(
+                lang = lang,
+                name = meta["name"] ?: lang,
+                translation = meta["translation"].orEmpty(),
+                license = meta["license"].orEmpty(),
+                copyright = meta["copyright"].orEmpty(),
+                url = meta["url"].orEmpty(),
+                hasVerses = pack.list("SELECT EXISTS (SELECT 1 FROM verse_text)") { it.getInt(0) == 1 }.first(),
+                hasGlosses = pack.list("SELECT EXISTS (SELECT 1 FROM word_gloss)") { it.getInt(0) == 1 }.first(),
+            )
+        }
+    }
+
+    private fun glossOverrides(lang: String, fromId: Long, toId: Long): Map<Long, String> =
+        db.pack(lang)?.list("SELECT word_id, gloss FROM word_gloss WHERE word_id BETWEEN $fromId AND $toId") {
+            it.getLong(0) to it.getString(1)
+        }?.toMap().orEmpty()
+
+    private fun verseTexts(lang: String, lo: Int, hi: Int): Map<Int, String> {
+        val pack = if (lang != "en") db.pack(lang) else null
+        val rows = pack?.list("SELECT verse_id, text FROM verse_text WHERE verse_id BETWEEN $lo AND $hi") {
+            it.getInt(0) to it.getString(1)
+        } ?: db.core.list("SELECT id, text_en FROM verse WHERE id BETWEEN $lo AND $hi AND text_en IS NOT NULL") {
+            it.getInt(0) to it.getString(1)
+        }
+        return rows.toMap()
+    }
+
+    private fun verseIdsWhere(condition: String, limit: Int, vararg args: String): List<Int> =
+        db.core.list("SELECT DISTINCT verse_id FROM word WHERE $condition ORDER BY verse_id LIMIT $limit", *args) {
+            it.getInt(0)
+        }
+
+    private fun hitsFor(ids: List<Int>, lang: String): List<SearchHit> {
+        if (ids.isEmpty()) return emptyList()
+        val texts = HashMap<Int, String>()
+        // Verse ids of one search are usually spread out; fetch per chapter range.
+        ids.groupBy { it / 1000 }.forEach { (chapterKey, _) ->
+            texts.putAll(verseTexts(lang, chapterKey * 1000, chapterKey * 1000 + 999))
+        }
+        return ids.map { SearchHit(it, texts[it].orEmpty()) }
+    }
+
+    private companion object {
+        const val SENSE_COLUMNS = "id, entry, lemma, domain, definition, glosses, comment, occurrences"
+
+        fun toSense(c: Cursor) = Sense(
+            id = c.getInt(0), entry = c.getString(1), lemma = c.getString(2), domain = c.stringOrNull(3),
+            definition = c.stringOrNull(4), glosses = c.stringOrNull(5), comment = c.stringOrNull(6),
+            occurrences = c.getInt(7),
+        )
+
+        val STRONGS = Regex("""([HhGg])\s*0*(\d{1,4})([A-Za-z]?)""")
+
+        fun nextKey(base: String) = base.take(1) + (base.drop(1).toInt() + 1).toString().padStart(4, '0')
+
+        fun escapeLike(s: String) = s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    }
+}
+
+private inline fun <T> SQLiteDatabase.list(sql: String, vararg args: String, map: (Cursor) -> T): List<T> =
+    rawQuery(sql, args).use { c ->
+        buildList(c.count) { while (c.moveToNext()) add(map(c)) }
+    }
+
+private fun Cursor.stringOrNull(index: Int): String? = if (isNull(index)) null else getString(index)

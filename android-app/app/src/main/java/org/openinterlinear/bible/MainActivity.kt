@@ -1,0 +1,92 @@
+package org.openinterlinear.bible
+
+import android.graphics.Color
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.openinterlinear.bible.data.ThemeMode
+import org.openinterlinear.bible.ui.AppNavHost
+import org.openinterlinear.bible.ui.theme.BibleTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val container = (application as BibleApp).container
+        setContent {
+            val settings by container.settings.state.collectAsStateWithLifecycle()
+            val dark = when (settings.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            // Status/navigation bar icons follow the app theme, not just the system one.
+            DisposableEffect(dark) {
+                val style = if (dark) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                onDispose {}
+            }
+            BibleTheme(
+                dark = dark,
+                dynamicColor = settings.dynamicColor,
+                highContrast = settings.highContrast,
+                boldText = settings.boldText,
+                readingFont = settings.readingFont,
+            ) {
+                Surface(Modifier.fillMaxSize()) {
+                    InstallGate(container) { AppNavHost(container) }
+                }
+            }
+        }
+    }
+}
+
+/** Copies the bundled databases on first launch, then shows the app. */
+@Composable
+private fun InstallGate(container: AppContainer, content: @Composable () -> Unit) {
+    var result by remember { mutableStateOf<Result<Unit>?>(null) }
+    LaunchedEffect(Unit) { result = runCatching { container.repository.install() } }
+
+    val r = result
+    when {
+        r == null -> Column(
+            Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CircularProgressIndicator()
+            Text("Preparing the Bible text…", Modifier.padding(top = 16.dp))
+        }
+        r.isFailure -> Text(
+            "Could not load the Bible data:\n${r.exceptionOrNull()?.message}",
+            Modifier.padding(24.dp),
+            color = MaterialTheme.colorScheme.error,
+        )
+        else -> content()
+    }
+}

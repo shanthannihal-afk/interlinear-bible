@@ -1,0 +1,215 @@
+package org.openinterlinear.bible.ui.reader
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.openinterlinear.bible.AppContainer
+import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.Settings
+import org.openinterlinear.bible.data.Verse
+import org.openinterlinear.bible.data.Word
+import org.openinterlinear.bible.speech.Pronouncer
+import org.openinterlinear.bible.speech.rememberSpeaker
+import org.openinterlinear.bible.text.Display
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ReaderScreen(
+    container: AppContainer,
+    book: Int,
+    chapter: Int,
+    verse: Int,
+    onBack: () -> Unit,
+    onSearch: (String) -> Unit,
+    onSettings: () -> Unit,
+) {
+    val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse) }
+    val state by vm.state.collectAsStateWithLifecycle()
+    val settings by container.settings.state.collectAsStateWithLifecycle()
+    val selected by vm.selected.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    var scrolledToInitialVerse by rememberSaveable { mutableStateOf(false) }
+    val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
+
+    // Jump to the requested verse once; after chapter changes, start at the top.
+    LaunchedEffect(state.position, state.loading) {
+        if (state.loading) return@LaunchedEffect
+        if (!scrolledToInitialVerse) {
+            scrolledToInitialVerse = true
+            if (state.position == vm.initialPosition && vm.initialVerse > 0) {
+                val index = state.verses.indexOfFirst { it.number == vm.initialVerse }
+                if (index >= 0) listState.scrollToItem(index)
+            }
+        } else {
+            listState.scrollToItem(0)
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(state.title) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                },
+                actions = {
+                    IconButton(onClick = vm::previous) {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous chapter")
+                    }
+                    IconButton(onClick = vm::next) {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next chapter")
+                    }
+                    IconButton(onClick = { onSearch("") }) { Icon(Icons.Default.Search, contentDescription = "Search") }
+                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = "Settings") }
+                },
+            )
+        },
+    ) { padding ->
+        if (state.loading) {
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        } else {
+            LazyColumn(state = listState, contentPadding = padding) {
+                items(state.verses, key = { it.id }) { v ->
+                    VerseItem(v, settings, onWordClick = vm::select, onSpeak = speak)
+                }
+            }
+        }
+    }
+
+    selected?.let { details ->
+        WordSheet(
+            details = details,
+            settings = settings,
+            onSpeak = speak,
+            onDismiss = vm::dismissWord,
+            onFindAll = { strongs ->
+                vm.dismissWord()
+                onSearch(strongs)
+            },
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun VerseItem(
+    verse: Verse,
+    settings: Settings,
+    onWordClick: (Word) -> Unit,
+    onSpeak: (text: String, lang: Char) -> Unit,
+) {
+    val scale = settings.textScale
+    val space = settings.spacing.factor
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp * space)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (verse.number == 0) "Title" else verse.number.toString(),
+                // Screen readers can jump verse to verse via headings.
+                Modifier.semantics {
+                    heading()
+                    contentDescription = if (verse.number == 0) "Psalm title" else "Verse ${verse.number}"
+                },
+                style = MaterialTheme.typography.titleSmall,
+                fontSize = 14.sp * scale,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            verse.altRef?.let {
+                Text("  $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+            }
+            Spacer(Modifier.weight(1f))
+            if (verse.words.isNotEmpty()) {
+                val lang = verse.words.first().lang
+                IconButton(
+                    onClick = { onSpeak(verse.words.joinToString(" ") { Display.speakable(it.text, it.lang) }, lang) },
+                    modifier = Modifier.size(36.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_volume_up),
+                        contentDescription = "Listen to this verse in ${Pronouncer.languageName(lang)}",
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+        }
+        if (settings.showVerseText && verse.text != null) {
+            Text(
+                verse.text,
+                Modifier.padding(top = 4.dp, bottom = 8.dp * space),
+                style = MaterialTheme.typography.bodyLarge,
+                fontSize = 16.sp * scale,
+                lineHeight = 24.sp * scale * (1f + (space - 1f) / 3f),
+            )
+        }
+        if (verse.words.isNotEmpty()) {
+            // Hebrew reads right to left, so its words flow from the right edge.
+            val direction = if (verse.words.first().isHebrew) LayoutDirection.Rtl else LayoutDirection.Ltr
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp * space),
+                    verticalArrangement = Arrangement.spacedBy(6.dp * space),
+                ) {
+                    for (word in verse.words) {
+                        key(word.id) {
+                            // RTL only orders the cards; inside a card the English and
+                            // transliteration must stay LTR or their punctuation mirrors.
+                            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                WordCard(word, settings, onClick = { onWordClick(word) })
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    HorizontalDivider()
+}

@@ -1,0 +1,94 @@
+package org.openinterlinear.bible.ui.reader
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import org.openinterlinear.bible.data.BibleRepository
+import org.openinterlinear.bible.data.Book
+import org.openinterlinear.bible.data.Position
+import org.openinterlinear.bible.data.SettingsStore
+import org.openinterlinear.bible.data.Verse
+import org.openinterlinear.bible.data.Word
+import org.openinterlinear.bible.data.WordDetails
+
+data class ReaderState(
+    val position: Position,
+    val title: String = "",
+    val verses: List<Verse> = emptyList(),
+    val loading: Boolean = true,
+)
+
+class ReaderViewModel(
+    private val repository: BibleRepository,
+    private val settingsStore: SettingsStore,
+    book: Int,
+    chapter: Int,
+    /** Verse to scroll to when the screen first opens; 0 = top. */
+    val initialVerse: Int,
+) : ViewModel() {
+    val initialPosition = Position(book, chapter)
+    private val position = MutableStateFlow(initialPosition)
+    private var books: List<Book> = emptyList()
+
+    // Only settings that change the loaded data trigger a reload; display settings
+    // (text size, theme, rows shown…) are read directly by the UI.
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val state: StateFlow<ReaderState> = combine(
+        position,
+        settingsStore.state.map { it.dataKey }.distinctUntilChanged(),
+        ::Pair,
+    )
+        .mapLatest { (pos, _) ->
+            books = repository.books()
+            val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
+            val verses = repository.chapter(pos.book, pos.chapter, settingsStore.state.value)
+            ReaderState(pos, "$name ${pos.chapter}", verses, loading = false)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReaderState(initialPosition))
+
+    private val _selected = MutableStateFlow<WordDetails?>(null)
+    val selected: StateFlow<WordDetails?> = _selected.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            position.collect { settingsStore.saveLastPosition(it.book, it.chapter) }
+        }
+    }
+
+    fun select(word: Word) {
+        viewModelScope.launch { _selected.value = repository.wordDetails(word) }
+    }
+
+    fun dismissWord() {
+        _selected.value = null
+    }
+
+    fun next() {
+        val (book, chapter) = position.value
+        val chapters = books.getOrNull(book - 1)?.chapters ?: return
+        position.value = when {
+            chapter < chapters -> Position(book, chapter + 1)
+            book < books.size -> Position(book + 1, 1)
+            else -> return
+        }
+    }
+
+    fun previous() {
+        val (book, chapter) = position.value
+        position.value = when {
+            chapter > 1 -> Position(book, chapter - 1)
+            book > 1 -> Position(book - 1, books.getOrNull(book - 2)?.chapters ?: return)
+            else -> return
+        }
+    }
+}
