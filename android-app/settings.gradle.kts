@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OpenInterlinearBible"
+rootProject.name = "HebrewGreekBible"
 include(":app")

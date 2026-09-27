@@ -13,7 +13,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "org.openinterlinear.bible"
+        applicationId = "org.hebrewgreekbible.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

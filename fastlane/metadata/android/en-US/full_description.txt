@@ -1,0 +1,23 @@
+Hebrew Greek Bible lets you read the Bible word by word in its original languages: Hebrew and Aramaic for the Old Testament, Greek for the New Testament.
+
+Every word shows its original form, transliteration and meaning. Tap a word to see:
+• Its meaning in that verse, from the UBS semantic dictionaries (for example, how ἀγαπάω "love based on high regard" differs from φιλέω "love based on association")
+• Notes on synonyms and the word's other meanings
+• The dictionary entry, Strong's number and how often it occurs
+• Grammar explained in plain English ("Verb, Qal, Perfect, 3rd person masculine singular")
+• Pronunciation: hear the word, with a written guide showing the stressed syllable
+
+Read the full verse alongside in English (BSB), Telugu, Hindi or Tamil (IRV). Word meanings are also available in Spanish for the New Testament.
+
+For the New Testament, choose the modern critical text (Nestle-Aland 28), the Textus Receptus behind the King James Version, or the Byzantine text.
+
+Search by English word, Strong's number (H430, G3056) or Hebrew/Greek word.
+
+Built for everyone:
+• Light and dark themes, high contrast, bold text and text up to 200%
+• Adjustable spacing and fonts
+• Works with the TalkBack screen reader
+• Works completely offline
+• No ads, no accounts, no tracking, and no internet permission
+
+Open source (GPL-3.0). All Bible data is public domain or openly licensed (CC BY-SA 4.0): STEPBible (Tyndale House), UBS Dictionaries of Biblical Hebrew and New Testament Greek, Berean Standard Bible, and the Indian Revised Version (Bridge Connectivity Solutions).

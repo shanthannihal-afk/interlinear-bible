@@ -12,8 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.openinterlinear.bible.AppContainer
+import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.PackInfo
 import org.openinterlinear.bible.data.SourceInfo
 import org.openinterlinear.bible.ui.BackTopBar
@@ -32,7 +34,7 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
-            Text("Interlinear Bible", style = type.headlineSmall)
+            Text(stringResource(R.string.app_name), style = type.headlineSmall)
             Text(
                 "Read the Bible word by word in Hebrew, Aramaic and Greek. Free for everyone: " +
                     "no ads, no tracking, works offline.",

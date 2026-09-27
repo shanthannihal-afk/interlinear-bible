@@ -1,8 +1,8 @@
 {
-  "name": "interlinear-bible-data-pipeline",
+  "name": "hebrew-greek-bible-data-pipeline",
   "private": true,
   "type": "module",
-  "description": "Builds the Open Interlinear Bible app databases from openly licensed sources",
+  "description": "Builds the Hebrew Greek Bible app databases from openly licensed sources",
   "license": "GPL-3.0-or-later",
   "engines": { "node": ">=22.13" },
   "scripts": {
