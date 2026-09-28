@@ -321,12 +321,15 @@ def domain_sources(domains, senses):
 
 
 def tidy_heading(lang, text):
-    """Merges repeated items ("speaking, speaking"); in Telugu, turns the purpose
-    form పెంచడానికి ("in order to increase") into the verbal noun పెంచడం."""
+    """Merges repeated items ("speaking, speaking"); turns purpose forms ("in order
+    to increase": Telugu పెంచడానికి, Hindi बढ़ाने के लिए) into verbal nouns
+    (పెంచడం, बढ़ाना)."""
     items = []
     for item in text.split(", "):
         if lang == "te":
             item = re.sub(r"డానికి$", "డం", item)
+        elif lang == "hi":
+            item = re.sub(r"ने के लिए$", "ना", item)
         if item not in items:
             items.append(item)
     return ", ".join(items)
