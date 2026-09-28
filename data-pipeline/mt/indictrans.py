@@ -142,8 +142,10 @@ def segments_of(sense):
     out = {}
     for field in ("definition", "comment"):
         out[field] = split_text((sense.get(field) or "").strip())
-    glosses = (sense.get("glosses") or "").strip()
-    out["glosses"] = [(g.strip(), "; ") for g in glosses.split(";") if g.strip()]
+    # Glosses are translated as one list: "saying; oracle; proverb" gives the model
+    # the sense that a lone "saying" lacks.
+    glosses = "; ".join(g.strip() for g in (sense.get("glosses") or "").split(";") if g.strip())
+    out["glosses"] = [(glosses, "")] if glosses else []
     return out
 
 
@@ -151,9 +153,18 @@ def pieces(segs):
     return [p for parts in segs.values() for p, _ in parts]
 
 
+def drop_stray_stop(english, text):
+    """The model ends even "to live" with a full stop; keep one only if the English has it."""
+    if re.search(r"[.!?][’”\"')]?$", english):
+        return text
+    return re.sub(r"\s*[.।]$", "", text.strip())
+
+
 def assemble(parts, cache):
     # A piece whose Greek/Hebrew words or references the model lost stays in English.
-    return "".join((cache[p] or p) + sep for p, sep in parts).rstrip("; \n").strip() or None
+    return "".join(
+        (drop_stray_stop(p, cache[p]) if cache[p] else p) + sep for p, sep in parts
+    ).rstrip("; \n").strip() or None
 
 
 class Translator:
@@ -203,7 +214,7 @@ class Translator:
         text = self.moses.tokenize(text, escape=False, return_str=True)
         return f"eng_Latn {self.tgt} {text}", found
 
-    def _post(self, text, found):
+    def _post(self, text, found, english):
         """The translation, or None if a protected word or reference was lost."""
         if self.iso != "hi":
             text = self.translit.transliterate(text, "hi", self.iso)
@@ -214,7 +225,8 @@ class Translator:
         text = NUMBER.sub(lambda m: found.get(m.group(0), m.group(0)), text)
         text = fix_quotes(re.sub(r"\s+", " ", text).strip(), self.iso in AGGLUTINATIVE)
         # "ὕβριςయొక్క" -> "ὕβρις యొక్క"
-        return re.sub(rf"(?<={GREEK_HEBREW_CHAR})(?={INDIC})", " ", text)
+        text = re.sub(rf"(?<={GREEK_HEBREW_CHAR})(?={INDIC})", " ", text)
+        return drop_stray_stop(english, text)
 
     def translate(self, texts):
         """Translations in order; None where the model lost a protected word."""
@@ -231,7 +243,7 @@ class Translator:
             self.torch.cuda.empty_cache()
             half = len(texts) // 2
             return self.translate(texts[:half]) + self.translate(texts[half:])
-        return [self._post(d, p[1]) for d, p in zip(decoded, prepared)]
+        return [self._post(d, p[1], t) for d, p, t in zip(decoded, prepared, texts)]
 
     def _generate(self, sources):
         inputs = self.tokenizer(
