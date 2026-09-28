@@ -63,7 +63,7 @@ const covered = (lang) => one(`SELECT ROUND(100.0 * SUM(sense IS NOT NULL) / COU
   WHERE lang ${lang === 'G' ? "= 'G' AND editions & 1" : "IN ('H','A')"} AND text <> ''`).p;
 check('Greek words with a contextual sense ≥ 85%', covered('G') >= 85, `${covered('G')}%`);
 check('Hebrew words with a contextual sense ≥ 75%', covered('H') >= 75, `${covered('H')}%`);
-const markup = one("SELECT COUNT(*) n FROM sense WHERE definition LIKE '%{%' OR comment LIKE '%{%' OR glosses LIKE '%{%'").n;
+const markup = one(`SELECT COUNT(*) n FROM sense WHERE definition GLOB '*[{|]*' OR comment GLOB '*[{|]*' OR glosses GLOB '*[{|]*'`).n;
 check('no UBS markup left in sense text', markup === 0, `${markup} senses`);
 
 // Aramaic sections

@@ -46,7 +46,9 @@ export function cleanUbsText(s, codeLemma = new Map()) {
     .replace(/[►◄]\s*/g, '')
     .replace(/≈\s*/g, '— ')
     .replace(/(^|;\s*|hence:\s*)=\s*/g, '$1') // Hebrew definitions start with "= "
+    .replace(/\|[ig]\*?/g, '') // italic / Greek font: "|iScirpus|i*" -> "Scirpus"
     .replace(/\s+/g, ' ')
+    .replace(/\s*\|\s*/g, '\n\n') // a bare "|" separates paragraphs in UBS comments
     .trim();
   return text || null;
 }

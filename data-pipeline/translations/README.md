@@ -56,11 +56,13 @@ Biblical Hebrew (© United Bible Societies). See `../../DATA_LICENSE.md`.
 
 ## Generating more
 
-Free, on your own computer, with IndicTrans2 (Python 3.12; about 1 GB download):
+Free, on your own computer, with IndicTrans2 (Python 3.12; about 1 GB download).
+An NVIDIA graphics card takes about an hour per language; see
+`mt/requirements.txt` for the exact versions.
 
 ```bash
 python -m venv mt/.venv
-mt/.venv/Scripts/pip install torch transformers sentencepiece sacremoses indic-nlp-library huggingface_hub
+mt/.venv/Scripts/pip install -r mt/requirements.txt
 node src/translate.mjs export                    # English meanings -> translations/.work/
 mt/.venv/Scripts/python mt/indictrans.py download   # needs HF_TOKEN, see below
 mt/.venv/Scripts/python mt/indictrans.py te         # te, hi or ta; can be stopped and resumed
@@ -69,6 +71,12 @@ mt/.venv/Scripts/python mt/indictrans.py te         # te, hi or ta; can be stopp
 The model is gated: accept its conditions at
 huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M and set a Hugging Face
 read token in `HF_TOKEN`. Meanings already in the file are not translated again.
+
+How the text is prepared: notes are split into paragraphs and sentences; Greek
+and Hebrew words, Strong's numbers and references are swapped for numbers the
+model copies unchanged, then put back ("the entry for λόγος" becomes "λόγος అనే
+పదం" / "λόγος என்ற சொல்", "the word λόγος"); NT/OT are written out. A sentence
+whose Greek or Hebrew words the model dropped stays in English.
 
 With Claude (paid, better with long notes):
 

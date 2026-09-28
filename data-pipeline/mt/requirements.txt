@@ -1,0 +1,14 @@
+# Offline machine translation with IndicTrans2 (mt/indictrans.py), Python 3.12.
+#
+# With an NVIDIA graphics card (about an hour per language), install PyTorch
+# from its CUDA index first; without one it runs on the processor (~10 hours):
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0
+# The model's own code needs transformers 4.x (5.x removed transformers.onnx),
+# and 4.51 garbles batched beam search ("…………"); 4.46.3 works.
+transformers==4.46.3
+tokenizers==0.20.3
+sentencepiece==0.2.2
+sacremoses==0.2.0
+indic-nlp-library==0.92
+huggingface_hub==0.36.2

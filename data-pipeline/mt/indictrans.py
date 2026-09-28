@@ -37,14 +37,48 @@ LANGS = {"te": "tel_Telu", "hi": "hin_Deva", "ta": "tam_Taml"}
 GREEK_HEBREW = r"[Ͱ-Ͽἀ-῿֐-׿][Ͱ-Ͽἀ-῿֐-׿̀-ͯ]*"
 REFERENCE = r"(?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:\d+(?:[-–]\d+)?(?:, ?\d+(?::\d+)?(?:[-–]\d+)?)*"
 STRONGS = r"\b[GH]\d{3,5}[A-Z]?\b"
-PROTECT = re.compile(f"(?:{REFERENCE})|(?:{STRONGS})|(?:{GREEK_HEBREW}(?:[ -]{GREEK_HEBREW})*)")
-PLACEHOLDER = re.compile(r"<\s*ID\s*(\d+)\s*>")
+WORDS = f"{GREEK_HEBREW}(?:[ -]{GREEK_HEBREW})*"
+PROTECT = re.compile(f"(?:{REFERENCE})|(?:{STRONGS})|(?:{WORDS})")
+# "the entry for λόγος" comes from our own clean-up of UBS cross-references. In
+# Telugu and Tamil the model renders "entry" as "entrance", so these get a fixed
+# wording, "the word λόγος". (Hindi's "λόγος के लिए प्रविष्टि" is fine.)
+ENTRY_FOR = {"te": "{} అనే పదం", "ta": "{} என்ற சொல்"}
+ENTRY = re.compile(f"the entry for ({WORDS})")
+# Abbreviations the model would only spell out letter by letter.
+EXPAND = [(re.compile(r"\bNT\b"), "New Testament"), (re.compile(r"\bOT\b"), "Old Testament")]
+# Languages that attach case endings to a word (‘…’గా); Hindi writes them apart.
+AGGLUTINATIVE = {"te", "ta"}
+# Protected items are replaced by numbers (9007, 9014, …), which the model copies
+# far more reliably than IndicTransToolkit's "<ID1>" markers (in a test, 97%
+# against 75% of pieces with Greek words kept every word).
+MARKER_BASE, MARKER_STEP = 9000, 7
+NUMBER = re.compile(r"(?<!\d)\d+(?!\d)")
+GREEK_HEBREW_CHAR = r"[Ͱ-Ͽἀ-῿֐-׿̀-ͯ]"
 
-# Sentence boundaries in notes; glosses are separated by "; ".
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\"'‘“])")
+# Sentence boundaries in notes ("… died.’ In some …"); glosses are separated by "; ".
+SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][’”\"']))\s+(?=[A-Z(\"'‘“])")
 
 
 LONG = 60  # words; longer sentences are split at semicolons, then commas
+
+
+def split_outside_brackets(text, sep):
+    """Splits at [sep] except inside (…) and ‘…’."""
+    parts, depth, start, i = [], 0, 0, 0
+    while i < len(text):
+        c = text[i]
+        if c in "(‘":
+            depth += 1
+        elif c in ")’" and depth:
+            depth -= 1
+        elif depth == 0 and text.startswith(sep, i):
+            parts.append(text[start:i])
+            start = i + len(sep)
+            i = start
+            continue
+        i += 1
+    parts.append(text[start:])
+    return parts
 
 
 def split_long(sentence):
@@ -52,12 +86,12 @@ def split_long(sentence):
     if len(sentence.split()) <= LONG:
         return [(sentence, " ")]
     out = []
-    for clause in sentence.split("; "):
+    for clause in split_outside_brackets(sentence, "; "):
         if len(clause.split()) <= LONG:
             out.append((clause, "; "))
             continue
         chunk = []
-        for part in clause.split(", "):
+        for part in split_outside_brackets(clause, ", "):
             if chunk and len(" ".join(chunk + [part]).split()) > LONG:
                 out.append((", ".join(chunk), ", "))
                 chunk = []
@@ -67,12 +101,47 @@ def split_long(sentence):
     return out
 
 
+INDIC = r"[ऀ-෿]"
+
+
+def fix_quotes(text, attach_suffix=True):
+    """The model returns 'quoted words' glued to their neighbours; restore ‘…’ and spacing.
+
+    With [attach_suffix], a short suffix after the closing quote (Telugu ‘…’గా,
+    ‘…’లో) stays attached.
+    """
+    if text.count("'") % 2:
+        return text
+    out, opening = [], True
+    for i, part in enumerate(re.split(r"(')", text)):
+        if part != "'":
+            out.append(part)
+            continue
+        out.append("‘" if opening else "’")
+        opening = not opening
+    text = "".join(out)
+    text = re.sub(r"(?<=[^\s(\[‘])‘", " ‘", text)
+    suffix = rf"(?!{INDIC}{{1,2}}(?:[\s.,;:)]|$))" if attach_suffix else ""
+    text = re.sub(rf"’{suffix}(?=[^\s.,;:!?।)\]’])", "’ ", text)
+    return text
+
+
+def split_text(text):
+    """[(piece, separator after it)]: paragraphs, then sentences, then long sentences."""
+    out = []
+    for para in (p.strip() for p in text.split("\n\n")):
+        if not para:
+            continue
+        out += [p for s in SENTENCE_END.split(para) if s.strip() for p in split_long(s.strip())]
+        out[-1] = (out[-1][0], "\n\n")
+    return out
+
+
 def segments_of(sense):
     """English pieces to translate, per field, as [(piece, separator after it)]."""
     out = {}
     for field in ("definition", "comment"):
-        text = (sense.get(field) or "").strip()
-        out[field] = [p for s in SENTENCE_END.split(text) if s.strip() for p in split_long(s.strip())]
+        out[field] = split_text((sense.get(field) or "").strip())
     glosses = (sense.get("glosses") or "").strip()
     out["glosses"] = [(g.strip(), "; ") for g in glosses.split(";") if g.strip()]
     return out
@@ -83,7 +152,8 @@ def pieces(segs):
 
 
 def assemble(parts, cache):
-    return "".join(cache[p] + sep for p, sep in parts).rstrip("; ").strip() or None
+    # A piece whose Greek/Hebrew words or references the model lost stays in English.
+    return "".join((cache[p] or p) + sep for p, sep in parts).rstrip("; \n").strip() or None
 
 
 class Translator:
@@ -104,43 +174,96 @@ class Translator:
         self.detok = indic_detokenize
         self.translit = UnicodeIndicTransliterator
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, trust_remote_code=True)
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_DIR, trust_remote_code=True).eval()
-        torch.set_num_threads(max(1, os.cpu_count() or 1))
+        # An NVIDIA graphics card is many times faster than the processor.
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        dtype = torch.float16 if self.device == "cuda" else torch.float32
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(
+            MODEL_DIR, trust_remote_code=True, torch_dtype=dtype, attn_implementation="eager",
+        ).to(self.device).eval()
+        if self.device == "cpu":
+            torch.set_num_threads(max(1, (os.cpu_count() or 2) // 2))
 
     def _pre(self, text):
         found = {}
+        base = MARKER_BASE
+        while any(str(base + MARKER_STEP * n) in text for n in range(1, 30)):
+            base += 1000  # the text itself contains a marker number
 
-        def hide(m):
-            key = f"<ID{len(found) + 1}>"
-            found[key] = m.group(0)
+        def hide(m, entry=False):
+            key = str(base + MARKER_STEP * (len(found) + 1))
+            found[key] = ENTRY_FOR[self.iso].format(m.group(1)) if entry else m.group(0)
             return key
 
+        if self.iso in ENTRY_FOR:
+            text = ENTRY.sub(lambda m: hide(m, entry=True), text)
         text = PROTECT.sub(hide, text)
+        for pattern, full in EXPAND:
+            text = pattern.sub(full, text)
         text = self.normalizer.normalize(text)
         text = self.moses.tokenize(text, escape=False, return_str=True)
-        text = PLACEHOLDER.sub(r"<ID\1>", text)  # Moses splits "<ID1>" apart
         return f"eng_Latn {self.tgt} {text}", found
 
     def _post(self, text, found):
+        """The translation, or None if a protected word or reference was lost."""
         if self.iso != "hi":
             text = self.translit.transliterate(text, "hi", self.iso)
         text = self.detok.trivial_detokenize(text, self.iso)
-        text = PLACEHOLDER.sub(lambda m: found.get(f"<ID{m.group(1)}>", ""), text)
-        return re.sub(r"\s+", " ", text).strip()
+        seen = [n for n in NUMBER.findall(text) if n in found]
+        if sorted(seen) != sorted(found):
+            return None
+        text = NUMBER.sub(lambda m: found.get(m.group(0), m.group(0)), text)
+        text = fix_quotes(re.sub(r"\s+", " ", text).strip(), self.iso in AGGLUTINATIVE)
+        # "ὕβριςయొక్క" -> "ὕβρις యొక్క"
+        return re.sub(rf"(?<={GREEK_HEBREW_CHAR})(?={INDIC})", " ", text)
 
     def translate(self, texts):
+        """Translations in order; None where the model lost a protected word."""
+        words = [t for t in texts if re.search(r"[A-Za-z]", t)]
+        if len(words) < len(texts):  # "?", "-": nothing to translate
+            done = dict(zip(words, self.translate(words))) if words else {}
+            return [done.get(t, t) for t in texts]
         prepared = [self._pre(t) for t in texts]
+        try:
+            decoded = self._generate([p[0] for p in prepared])
+        except (self.torch.OutOfMemoryError, getattr(self.torch, "AcceleratorError", RuntimeError)) as e:
+            if len(texts) == 1 or "out of memory" not in str(e):
+                raise
+            self.torch.cuda.empty_cache()
+            half = len(texts) // 2
+            return self.translate(texts[:half]) + self.translate(texts[half:])
+        return [self._post(d, p[1]) for d, p in zip(decoded, prepared)]
+
+    def _generate(self, sources):
         inputs = self.tokenizer(
-            [p[0] for p in prepared], truncation=True, padding="longest",
+            sources, truncation=True, padding="longest",
             return_tensors="pt", return_attention_mask=True,
-        )
+        ).to(self.device)
+        # Telugu, Hindi and Tamil need at most about twice the English tokens; the
+        # cap stops the model rambling on very short input.
+        limit = min(256, 2 * inputs["input_ids"].shape[1] + 16)
         with self.torch.inference_mode():
             out = self.model.generate(
-                **inputs, use_cache=True, min_length=0, max_length=256,
+                **inputs, use_cache=True, min_length=0, max_length=limit,
                 num_beams=self.beams, num_return_sequences=1,
             )
-        decoded = self.tokenizer.batch_decode(out, skip_special_tokens=True, clean_up_tokenization_spaces=True)
-        return [self._post(d, p[1]) for d, p in zip(decoded, prepared)]
+        return self.tokenizer.batch_decode(out.cpu(), skip_special_tokens=True, clean_up_tokenization_spaces=True)
+
+
+WORD_BUDGET = 1600  # words per batch (pieces x longest piece), to fit in graphics memory
+
+
+def batches(texts, size):
+    """Consecutive batches of length-sorted texts: up to [size] short ones, fewer long ones."""
+    batch, longest = [], 0
+    for t in texts:
+        words = len(t.split())
+        if batch and (len(batch) >= size or (len(batch) + 1) * max(longest, words) > WORD_BUDGET):
+            yield batch
+            batch, longest = [], 0
+        batch.append(t)
+        longest = max(longest, words)
+    if batch:
+        yield batch
 
 
 def load_cache(path):
@@ -175,16 +298,17 @@ def run(lang, limit, beams, batch_size):
         tr = Translator(lang, beams, batch_size)
         start, n = time.time(), 0
         with cache_file.open("a", encoding="utf-8") as f:
-            for i in range(0, len(pending), batch_size):
-                batch = pending[i:i + batch_size]
+            for i, batch in enumerate(batches(pending, batch_size)):
                 for en, t in zip(batch, tr.translate(batch)):
                     cache[en] = t
                     f.write(json.dumps({"en": en, "tr": t}, ensure_ascii=False) + "\n")
                 f.flush()
                 n += len(batch)
-                rate = n / (time.time() - start)
-                left = (len(pending) - n) / rate / 60 if rate else 0
-                print(f"  {n}/{len(pending)}  {rate:.1f}/s  ~{left:.0f} min left", flush=True)
+                if i % 20 == 0 or n == len(pending):
+                    rate = n / (time.time() - start)
+                    left = (len(pending) - n) / rate / 60 if rate else 0
+                    lost = sum(cache[p] is None for p in pending[:n])
+                    print(f"  {n}/{len(pending)}  {rate:.1f}/s  ~{left:.0f} min left  ({lost} kept in English)", flush=True)
 
     # Assemble whole meanings from translated pieces.
     today = date.today().isoformat()
@@ -227,8 +351,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["download", *LANGS])
     ap.add_argument("--limit", type=int, default=0, help="only the first N untranslated meanings")
-    ap.add_argument("--beams", type=int, default=4)
-    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--beams", type=int, default=5)  # IndicTrans2's own default
+    ap.add_argument("--batch", type=int, default=64)
     args = ap.parse_args()
     if args.command == "download":
         download()
