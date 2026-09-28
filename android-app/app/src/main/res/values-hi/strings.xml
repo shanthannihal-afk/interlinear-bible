@@ -64,7 +64,7 @@
 
     <string name="app_language">ऐप की भाषा</string>
     <string name="app_language_phone">फ़ोन की भाषा</string>
-    <string name="english_only_note">शब्दकोश की परिभाषाएँ और व्याकरण की व्याख्याएँ अभी अंग्रेज़ी में हैं।</string>
+    <string name="english_only_note">व्याकरण की व्याख्याएँ और पूरी शब्दकोश प्रविष्टियाँ अंग्रेज़ी में हैं। \"मशीन अनुवाद\" चिह्नित अर्थ और टिप्पणियाँ अभी मातृभाषियों द्वारा जाँची नहीं गई हैं।</string>
     <string name="verse_translation">पद का अनुवाद</string>
     <string name="english_bsb">English (BSB)</string>
     <string name="word_meanings">शब्दों के अर्थ</string>
@@ -121,4 +121,10 @@
     <string name="about_text">बाइबिल को इब्रानी, अरामी और यूनानी में शब्द-दर-शब्द पढ़ें। सबके लिए मुफ़्त: कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, ऑफ़लाइन काम करता है।</string>
     <string name="about_licenses">ऐप कोड: GNU GPL v3 या बाद का। बाइबिल डेटा: CC BY-SA 4.0।</string>
     <string name="sources">स्रोत</string>
+    <string name="machine_translated">मशीन अनुवाद · त्रुटियाँ हो सकती हैं</string>
+    <string name="reviewed_translation">मातृभाषी द्वारा जाँचा गया अनुवाद</string>
+    <string name="official_translation">UBS का आधिकारिक अनुवाद</string>
+    <string name="show_english">अंग्रेज़ी में दिखाएँ</string>
+    <string name="show_translation">अनुवाद दिखाएँ</string>
+    <string name="machine_credit">Claude (Anthropic) द्वारा मशीन अनुवाद, अभी जाँचा नहीं गया</string>
 </resources>

@@ -72,7 +72,7 @@ class ReaderViewModel(
     }
 
     fun select(word: Word) {
-        viewModelScope.launch { _selected.value = repository.wordDetails(word) }
+        viewModelScope.launch { _selected.value = repository.wordDetails(word, language.value) }
     }
 
     fun dismissWord() {

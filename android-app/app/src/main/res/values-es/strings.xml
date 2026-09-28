@@ -63,7 +63,7 @@
 
     <string name="app_language">Idioma de la app</string>
     <string name="app_language_phone">Idioma del teléfono</string>
-    <string name="english_only_note">Las definiciones del diccionario y las explicaciones gramaticales están en inglés por ahora.</string>
+    <string name="english_only_note">Las explicaciones gramaticales y las entradas completas del diccionario están en inglés. Los significados y notas son la traducción oficial de UBS al español.</string>
     <string name="verse_translation">Traducción del versículo</string>
     <string name="english_bsb">English (BSB)</string>
     <string name="word_meanings">Significado de las palabras</string>
@@ -120,4 +120,10 @@
     <string name="about_text">Lee la Biblia palabra por palabra en hebreo, arameo y griego. Gratis para todos: sin anuncios, sin rastreo, funciona sin conexión.</string>
     <string name="about_licenses">Código de la app: GNU GPL v3 o posterior. Datos bíblicos: CC BY-SA 4.0.</string>
     <string name="sources">Fuentes</string>
+    <string name="machine_translated">Traducción automática · puede contener errores</string>
+    <string name="reviewed_translation">Traducción revisada por un hablante nativo</string>
+    <string name="official_translation">Traducción oficial de UBS</string>
+    <string name="show_english">Ver en inglés</string>
+    <string name="show_translation">Ver traducción</string>
+    <string name="machine_credit">traducción automática con Claude (Anthropic), sin revisar</string>
 </resources>

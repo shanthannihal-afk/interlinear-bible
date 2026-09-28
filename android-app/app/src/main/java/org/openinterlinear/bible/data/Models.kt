@@ -34,7 +34,7 @@ data class Word(
     val isHebrew get() = lang == 'H' || lang == 'A'
 }
 
-/** One meaning of a word, from the UBS semantic dictionaries. */
+/** One meaning of a word, from the UBS semantic dictionaries (English), plus its translation if any. */
 data class Sense(
     val id: Int,
     val entry: String,
@@ -44,7 +44,20 @@ data class Sense(
     val glosses: String?,
     val comment: String?,
     val occurrences: Int,
+    val translation: SenseTranslation? = null,
 )
+
+/** A sense in the reader's language. */
+data class SenseTranslation(
+    val definition: String?,
+    val glosses: String?,
+    val comment: String?,
+    val domain: String?,
+    /** "ubs" = official UBS edition, "machine" = machine translation not yet reviewed, "reviewed". */
+    val source: String,
+) {
+    val isMachine get() = source == "machine"
+}
 
 data class Verse(val id: Int, val altRef: String?, val text: String?, val words: List<Word>) {
     val number get() = Ref.verse(id)
@@ -71,9 +84,12 @@ data class WordDetails(
     val senses: List<Sense> = emptyList(),
     /** The word's other meanings (or all of them, when [senses] is empty). */
     val otherSenses: List<Sense> = emptyList(),
-    /** A note on another word that discusses this one (e.g. ἀγαπάω's note on φιλέω): lemma to text. */
-    val relatedNote: Pair<String, String>? = null,
-)
+    /** Another word's meaning whose note discusses this word (e.g. ἀγαπάω's note on φιλέω). */
+    val relatedNote: Sense? = null,
+) {
+    /** Every sense shown, for deciding which translation label to display. */
+    val allSenses get() = senses + otherSenses + listOfNotNull(relatedNote)
+}
 
 data class SearchHit(val verseId: Int, val text: String)
 

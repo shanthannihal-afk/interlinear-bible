@@ -64,7 +64,7 @@
 
     <string name="app_language">యాప్ భాష</string>
     <string name="app_language_phone">ఫోన్ భాష</string>
-    <string name="english_only_note">నిఘంటు నిర్వచనాలు, వ్యాకరణ వివరణలు ప్రస్తుతం ఆంగ్లంలో ఉన్నాయి.</string>
+    <string name="english_only_note">వ్యాకరణ వివరణలు, పూర్తి నిఘంటు వివరణలు ఆంగ్లంలో ఉన్నాయి. \"యంత్ర అనువాదం\" అని గుర్తించిన అర్థాలు, గమనికలు ఇంకా మాతృభాషీయులచే సరిచూడబడలేదు.</string>
     <string name="verse_translation">వచన అనువాదం</string>
     <string name="english_bsb">English (BSB)</string>
     <string name="word_meanings">పదాల అర్థాలు</string>
@@ -121,4 +121,10 @@
     <string name="about_text">బైబిల్‌ను హీబ్రూ, అరామిక్, గ్రీకు భాషలలో పదం పదంగా చదవండి. అందరికీ ఉచితం: ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, ఆఫ్‌లైన్‌లో పనిచేస్తుంది.</string>
     <string name="about_licenses">యాప్ కోడ్: GNU GPL v3 లేదా తదుపరి. బైబిల్ డేటా: CC BY-SA 4.0.</string>
     <string name="sources">మూలాలు</string>
+    <string name="machine_translated">యంత్ర అనువాదం · పొరపాట్లు ఉండవచ్చు</string>
+    <string name="reviewed_translation">మాతృభాషీయులు సరిచూసిన అనువాదం</string>
+    <string name="official_translation">UBS అధికారిక అనువాదం</string>
+    <string name="show_english">ఆంగ్లంలో చూపించు</string>
+    <string name="show_translation">అనువాదం చూపించు</string>
+    <string name="machine_credit">Claude (Anthropic) యంత్ర అనువాదం, ఇంకా సరిచూడలేదు</string>
 </resources>

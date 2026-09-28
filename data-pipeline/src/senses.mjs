@@ -66,6 +66,9 @@ export function loadUbs(path, lang) {
         const occurrences = m.LEXReferences ?? [];
         const sense = {
           id: senses.length + 1 + (lang === 'G' ? 0 : 100_000),
+          // Stable across rebuilds and shared by every UBS language edition;
+          // translations are keyed by it.
+          key: `${lang}:${m.LEXID}`,
           lang,
           entry: `${lang}${e.MainId}`,
           lemma,
@@ -99,6 +102,41 @@ export function loadUbs(path, lang) {
     s.comment = cleanUbsText(s.comment, codeLemma);
   }
   return { senses, refs };
+}
+
+/**
+ * Another language edition of a UBS dictionary (e.g. Spanish), as
+ * Map(sense key -> { definition, glosses, comment, domain }).
+ */
+export function loadUbsEdition(path, lang, languageCode) {
+  const entries = JSON.parse(readFileSync(path, 'utf8'));
+  const raw = [];
+  for (const e of entries) {
+    for (const bf of e.BaseForms ?? []) {
+      for (const m of bf.LEXMeanings ?? []) {
+        const s = m.LEXSenses?.find((x) => x.LanguageCode === languageCode);
+        if (!s) continue;
+        raw.push({
+          key: `${lang}:${m.LEXID}`,
+          code: m.LEXEntryCode || null,
+          lemma: e.Lemma.normalize('NFC'),
+          definition: s.DefinitionShort || s.DefinitionLong || null,
+          glosses: s.Glosses ?? [],
+          comment: s.Comments || null,
+          domain: [...(m.LEXSubDomains ?? []), ...(m.LEXDomains ?? [])]
+            .map((d) => d.Domain).find((d) => d && d !== 'undefined') ?? null,
+        });
+      }
+    }
+  }
+  const codeLemma = new Map();
+  for (const r of raw) if (r.code && !codeLemma.has(r.code)) codeLemma.set(r.code, r.lemma);
+  return new Map(raw.map((r) => [r.key, {
+    definition: cleanUbsText(r.definition, codeLemma),
+    glosses: r.glosses.map((g) => cleanUbsText(g, codeLemma)).filter(Boolean).join('; ') || null,
+    comment: cleanUbsText(r.comment, codeLemma),
+    domain: r.domain,
+  }]));
 }
 
 /** UBS position key for each Greek word (NA28 words only, counted in verse order). */

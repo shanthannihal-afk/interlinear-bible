@@ -64,7 +64,7 @@
 
     <string name="app_language">செயலி மொழி</string>
     <string name="app_language_phone">கைபேசி மொழி</string>
-    <string name="english_only_note">அகராதி வரையறைகளும் இலக்கண விளக்கங்களும் தற்போது ஆங்கிலத்தில் உள்ளன.</string>
+    <string name="english_only_note">இலக்கண விளக்கங்களும் முழு அகராதிப் பதிவுகளும் ஆங்கிலத்தில் உள்ளன. \"இயந்திர மொழிபெயர்ப்பு\" எனக் குறிக்கப்பட்ட பொருள்களும் குறிப்புகளும் இன்னும் தாய்மொழியாளர்களால் சரிபார்க்கப்படவில்லை.</string>
     <string name="verse_translation">வசன மொழிபெயர்ப்பு</string>
     <string name="english_bsb">English (BSB)</string>
     <string name="word_meanings">சொற்களின் பொருள்</string>
@@ -121,4 +121,10 @@
     <string name="about_text">பைபிளை எபிரெயம், அரமேயம், கிரேக்கம் ஆகிய மொழிகளில் சொல்லுக்குச் சொல் வாசியுங்கள். அனைவருக்கும் இலவசம்: விளம்பரங்கள் இல்லை, கண்காணிப்பு இல்லை, இணையமின்றி செயல்படும்.</string>
     <string name="about_licenses">செயலி நிரல்: GNU GPL v3 அல்லது பிந்தையது. பைபிள் தரவு: CC BY-SA 4.0.</string>
     <string name="sources">மூலங்கள்</string>
+    <string name="machine_translated">இயந்திர மொழிபெயர்ப்பு · பிழைகள் இருக்கலாம்</string>
+    <string name="reviewed_translation">தாய்மொழியாளர் சரிபார்த்த மொழிபெயர்ப்பு</string>
+    <string name="official_translation">UBS அதிகாரப்பூர்வ மொழிபெயர்ப்பு</string>
+    <string name="show_english">ஆங்கிலத்தில் காட்டு</string>
+    <string name="show_translation">மொழிபெயர்ப்பைக் காட்டு</string>
+    <string name="machine_credit">Claude (Anthropic) இயந்திர மொழிபெயர்ப்பு, இன்னும் சரிபார்க்கப்படவில்லை</string>
 </resources>

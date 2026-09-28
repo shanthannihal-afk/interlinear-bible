@@ -4,11 +4,16 @@
   "type": "module",
   "description": "Builds the Hebrew Greek Bible app databases from openly licensed sources",
   "license": "GPL-3.0-or-later",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "download": "node src/download.mjs",
     "build": "node --disable-warning=ExperimentalWarning src/build.mjs",
     "verify": "node --disable-warning=ExperimentalWarning src/verify.mjs",
     "all": "npm run download && npm run build && npm run verify"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0"
   }
 }

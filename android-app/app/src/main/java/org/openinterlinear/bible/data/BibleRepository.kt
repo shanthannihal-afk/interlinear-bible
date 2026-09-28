@@ -70,7 +70,8 @@ class BibleRepository(private val db: BibleDatabase) {
         }
     }
 
-    suspend fun wordDetails(word: Word): WordDetails = withContext(Dispatchers.IO) {
+    /** Everything shown in the word panel; meanings come with their [lang] translation when a pack has one. */
+    suspend fun wordDetails(word: Word, lang: String = "en"): WordDetails = withContext(Dispatchers.IO) {
         val lexicon = word.strongs?.let { s ->
             db.core.list(
                 "SELECT strongs, lemma, translit, morph, gloss, definition, relation FROM lexicon WHERE strongs = ?", s,
@@ -108,13 +109,30 @@ class BibleRepository(private val db: BibleDatabase) {
         val ownNote = here.firstOrNull()?.comment
         val related = if (lemma != null && (ownNote == null || ownNote.startsWith("See "))) {
             db.core.list(
-                "SELECT lemma, comment FROM sense WHERE comment LIKE ? AND lemma <> ? ORDER BY occurrences DESC LIMIT 1",
-                "%$lemma%", lemma,
-            ) { it.getString(0) to it.getString(1) }.firstOrNull()
+                "SELECT $SENSE_COLUMNS FROM sense WHERE comment LIKE ? AND lemma <> ? ORDER BY occurrences DESC LIMIT 1",
+                "%$lemma%", lemma, map = ::toSense,
+            ).firstOrNull()
         } else {
             null
         }
-        WordDetails(word, lexicon, parsing, occurrences, here, others, related)
+        val translations = senseTranslations(lang, (here + others + listOfNotNull(related)).map { it.id })
+        fun Sense.translated() = copy(translation = translations[id])
+        WordDetails(
+            word, lexicon, parsing, occurrences,
+            here.map { it.translated() }, others.map { it.translated() }, related?.translated(),
+        )
+    }
+
+    private fun senseTranslations(lang: String, ids: List<Int>): Map<Int, SenseTranslation> {
+        val pack = if (lang != "en" && ids.isNotEmpty()) db.pack(lang) else null
+        return pack?.list(
+            "SELECT sense_id, definition, glosses, comment, domain, source FROM sense_text " +
+                "WHERE sense_id IN (${ids.joinToString()})",
+        ) { c ->
+            c.getInt(0) to SenseTranslation(
+                c.stringOrNull(1), c.stringOrNull(2), c.stringOrNull(3), c.stringOrNull(4), c.getString(5),
+            )
+        }?.toMap().orEmpty()
     }
 
     /**

@@ -43,6 +43,12 @@ export const UBS_HEBREW = {
   file: 'ubs/UBSHebrewDic-v0.9.3-en.JSON',
 };
 
+// Official Spanish editions of the same dictionaries (human-made, same sense IDs).
+export const UBS_SPANISH = [
+  { lang: 'G', url: `${UBS}/greek/JSON/UBSGreekNTDic-v1.0-es.JSON`, file: 'ubs/UBSGreekNTDic-v1.0-es.JSON' },
+  { lang: 'H', url: `${UBS}/hebrew/JSON/UBSHebrewDic-v0.9.3-es.JSON`, file: 'ubs/UBSHebrewDic-v0.9.3-es.JSON' },
+];
+
 export const BSB = {
   name: 'Berean Standard Bible',
   license: 'Public Domain',
@@ -93,5 +99,5 @@ export const SPANISH_BOOK_NAMES = [
 export const allDownloads = () => [
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
   STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
-  UBS_GREEK, UBS_HEBREW, BSB, ...PACKS, ...PACKS.map((p) => p.usfm),
+  UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, ...PACKS, ...PACKS.map((p) => p.usfm),
 ];

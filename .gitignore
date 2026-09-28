@@ -23,3 +23,6 @@ Thumbs.db
 
 # Built APKs
 dist/
+
+# Translation work files
+data-pipeline/translations/.batches/

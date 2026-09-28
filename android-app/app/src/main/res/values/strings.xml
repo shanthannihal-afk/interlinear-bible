@@ -72,7 +72,7 @@
     <!-- Settings -->
     <string name="app_language">App language</string>
     <string name="app_language_phone">Phone language</string>
-    <string name="english_only_note">Dictionary definitions and grammar explanations are in English for now.</string>
+    <string name="english_only_note">Grammar explanations and full dictionary entries are in English. Meanings and notes marked \"machine translated\" have not yet been checked by native speakers.</string>
     <string name="verse_translation">Verse translation</string>
     <string name="english_bsb">English (BSB)</string>
     <string name="word_meanings">Word meanings</string>
@@ -131,4 +131,10 @@
     <string name="about_text">Read the Bible word by word in Hebrew, Aramaic and Greek. Free for everyone: no ads, no tracking, works offline.</string>
     <string name="about_licenses">App code: GNU GPL v3 or later. Bible data: CC BY-SA 4.0.</string>
     <string name="sources">Sources</string>
+    <string name="machine_translated">Machine translated · may contain errors</string>
+    <string name="reviewed_translation">Translation checked by a native speaker</string>
+    <string name="official_translation">Official UBS translation</string>
+    <string name="show_english">Show English</string>
+    <string name="show_translation">Show translation</string>
+    <string name="machine_credit">machine translation with Claude (Anthropic), not yet reviewed</string>
 </resources>

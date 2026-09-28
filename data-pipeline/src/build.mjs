@@ -7,8 +7,9 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, SPANISH_BOOK_NAMES } from './sources.mjs';
-import { loadUbs, assignSenses } from './senses.mjs';
+import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES } from './sources.mjs';
+import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
+import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
 import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName } from './parse-texts.mjs';
 
@@ -206,7 +207,7 @@ function buildCore() {
     CREATE INDEX sense_entry ON sense (entry);
   `);
   finish(db, `bible-core.db (${verses.size} verses, ${words.length} words)`);
-  return words;
+  return { words, senses: [...greek.senses, ...hebrew.senses] };
 }
 
 // --------------------------------------------------------------- packs ----
@@ -218,18 +219,41 @@ function createPack(lang, info) {
     CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL);
     CREATE TABLE word_gloss (word_id INTEGER PRIMARY KEY NOT NULL, gloss TEXT NOT NULL);
     CREATE TABLE book_name (book_id INTEGER PRIMARY KEY NOT NULL, name TEXT NOT NULL);
+    -- Meanings and notes in this language, keyed by core sense.id.
+    -- source: "ubs" (official UBS edition), "machine" (machine translation, not yet
+    -- reviewed) or "reviewed" (checked by a native speaker).
+    CREATE TABLE sense_text (
+      sense_id INTEGER PRIMARY KEY NOT NULL, definition TEXT, glosses TEXT, comment TEXT, domain TEXT,
+      source TEXT NOT NULL);
   `);
   putMeta(db, { schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, lang, ...info });
   return db;
 }
 
-function buildTranslationPack(pack) {
+/** Writes translated meanings; [lookup] maps a sense key to its translation. */
+function writeSenseTexts(db, senses, lookup, domainOf) {
+  const st = db.prepare('INSERT INTO sense_text VALUES (?, ?, ?, ?, ?, ?)');
+  let n = 0;
+  for (const s of senses) {
+    const t = lookup(s.key);
+    if (!t) continue;
+    st.run(s.id, t.definition ?? null, t.glosses ?? null, t.comment ?? null,
+      t.domain ?? (s.domain ? domainOf(s.domain) : null), t.source);
+    n++;
+  }
+  return n;
+}
+
+function buildTranslationPack(pack, senses) {
   const db = createPack(pack.lang, {
     name: pack.name, translation: pack.translation, abbr: pack.abbr,
     license: pack.license, copyright: pack.copyright, url: pack.homepage,
   });
-  let n = 0, names = 0;
+  let n = 0, names = 0, meanings = 0;
+  const translations = loadTranslations(pack.lang);
+  const domains = loadDomainTranslations(pack.lang);
   inTransaction(db, () => {
+    meanings = writeSenseTexts(db, senses, (key) => translations.get(key), (d) => domains.get(d) ?? null);
     const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
     for (const v of parseVplZip(src(pack), pack.vplEntry)) { st.run(v.verseId, v.text); n++; }
     const bn = db.prepare('INSERT OR REPLACE INTO book_name VALUES (?, ?)');
@@ -239,12 +263,12 @@ function buildTranslationPack(pack) {
     }
   });
   if (names !== 66) throw new Error(`pack-${pack.lang}: expected 66 book names, got ${names}`);
-  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names)`);
+  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings)`);
 }
 
 // Spanish word glosses ship with TAGNT (from the OpenGNT project, CC BY-SA).
 // Word ids tie the pack to the core build with the same data_version.
-function buildSpanishPack(words) {
+function buildSpanishPack(words, senses) {
   const db = createPack('es', {
     name: 'Español', translation: 'Glosas del NT griego (STEPBible TAGNT / OpenGNT)',
     abbr: 'ES', license: 'CC BY 4.0 (STEPBible) / CC BY-SA 4.0 (OpenGNT)',
@@ -252,16 +276,20 @@ function buildSpanishPack(words) {
       + 'Spanish literal translation mapped and adjusted by E. Barrientos (GALEED Project 2017)',
     url: STEPBIBLE.homepage,
   });
-  let n = 0;
+  let n = 0, meanings = 0;
+  // Official UBS Spanish editions share sense keys with the English ones.
+  const spanish = new Map();
+  for (const e of UBS_SPANISH) for (const [k, v] of loadUbsEdition(src(e), e.lang, 'es')) spanish.set(k, { ...v, source: 'ubs' });
   inTransaction(db, () => {
+    meanings = writeSenseTexts(db, senses, (key) => spanish.get(key), () => null);
     const st = db.prepare('INSERT INTO word_gloss VALUES (?, ?)');
     for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
     const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');
     SPANISH_BOOK_NAMES.forEach((name, i) => bn.run(i + 1, name));
   });
-  finish(db, `pack-es.db (${n} word glosses)`);
+  finish(db, `pack-es.db (${n} word glosses, ${meanings} meanings from the UBS Spanish editions)`);
 }
 
-const words = buildCore();
-for (const pack of PACKS) buildTranslationPack(pack);
-buildSpanishPack(words);
+const { words, senses } = buildCore();
+for (const pack of PACKS) buildTranslationPack(pack, senses);
+buildSpanishPack(words, senses);

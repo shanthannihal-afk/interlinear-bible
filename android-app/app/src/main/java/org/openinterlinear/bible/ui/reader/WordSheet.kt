@@ -68,21 +68,33 @@ fun WordSheet(
             word.pron?.let { Text(stringResource(R.string.say_it, it), style = type.bodyMedium, color = colors.onSurfaceVariant) }
             Text("“${Display.gloss(word.gloss)}”", style = type.titleMedium, color = colors.primary)
 
+            // Meanings may be translated; say how, and let the reader compare with the English.
+            var english by remember(details) { mutableStateOf(false) }
+            val translations = details.allSenses.mapNotNull { it.translation }
+            val translationSource = when {
+                translations.isEmpty() -> null
+                translations.any { it.isMachine } -> "machine"
+                else -> translations.first().source
+            }
+            translationSource?.let { TranslationBanner(it, english, onToggle = { english = !english }) }
+
             details.senses.firstOrNull()?.let { here ->
                 Section(stringResource(R.string.meaning_here))
-                SenseText(here, emphasis = true)
+                SenseText(here.shown(english), here.occurrences, emphasis = true)
                 details.senses.getOrNull(1)?.let { alt ->
                     Text(stringResource(R.string.also_possible), Modifier.padding(top = 8.dp), style = type.labelLarge)
-                    SenseText(alt, emphasis = false)
+                    SenseText(alt.shown(english), alt.occurrences, emphasis = false)
                 }
-                here.comment?.let { note ->
+                here.shown(english).comment?.let { note ->
                     Section(stringResource(R.string.note))
                     Text(note, style = type.bodyMedium)
                 }
             }
-            details.relatedNote?.let { (fromLemma, note) ->
-                Section(stringResource(R.string.note_from, fromLemma))
-                Text(note, style = type.bodyMedium)
+            details.relatedNote?.let { related ->
+                related.shown(english).comment?.let { note ->
+                    Section(stringResource(R.string.note_from, related.lemma))
+                    Text(note, style = type.bodyMedium)
+                }
             }
 
             if (lex != null) {
@@ -105,7 +117,7 @@ fun WordSheet(
                 var showAll by remember(details) { mutableStateOf(false) }
                 val shown = if (showAll) details.otherSenses else details.otherSenses.take(3)
                 for (s in shown) {
-                    Column(Modifier.padding(vertical = 6.dp)) { SenseText(s, emphasis = false) }
+                    Column(Modifier.padding(vertical = 6.dp)) { SenseText(s.shown(english), s.occurrences, emphasis = false) }
                 }
                 if (details.otherSenses.size > 3) {
                     TextButton(onClick = { showAll = !showAll }) {
@@ -115,11 +127,10 @@ fun WordSheet(
             }
 
             if (details.senses.isNotEmpty() || details.otherSenses.isNotEmpty()) {
+                val dictionary = if (word.lang == 'G') "UBS Dictionary of New Testament Greek" else "UBS Dictionary of Biblical Hebrew"
+                val machineNote = if (translationSource == "machine" && !english) " · " + stringResource(R.string.machine_credit) else ""
                 Text(
-                    stringResource(
-                        R.string.meanings_credit,
-                        if (word.lang == 'G') "UBS Dictionary of New Testament Greek" else "UBS Dictionary of Biblical Hebrew",
-                    ),
+                    stringResource(R.string.meanings_credit, dictionary) + machineNote,
                     Modifier.padding(top = 8.dp),
                     style = type.labelSmall,
                     color = colors.onSurfaceVariant,
@@ -162,16 +173,54 @@ fun WordSheet(
     }
 }
 
+/** The text of a meaning as displayed: translated fields where available, else the English. */
+private data class ShownSense(val glosses: String?, val definition: String?, val comment: String?, val domain: String?)
+
+private fun Sense.shown(english: Boolean): ShownSense {
+    val t = translation?.takeUnless { english }
+    return ShownSense(
+        glosses = t?.glosses ?: glosses,
+        definition = t?.definition ?: definition,
+        comment = t?.comment ?: comment,
+        domain = t?.domain ?: domain,
+    )
+}
+
+/** Tells the reader where translated meanings come from, with a switch to the English original. */
+@Composable
+private fun TranslationBanner(source: String, english: Boolean, onToggle: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val label = when (source) {
+        "machine" -> R.string.machine_translated
+        "reviewed" -> R.string.reviewed_translation
+        else -> R.string.official_translation
+    }
+    Row(
+        Modifier.fillMaxWidth().padding(top = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(label),
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.labelMedium,
+            color = if (source == "machine") colors.tertiary else colors.onSurfaceVariant,
+        )
+        TextButton(onClick = onToggle) {
+            Text(stringResource(if (english) R.string.show_translation else R.string.show_english))
+        }
+    }
+}
+
 /** Glosses, definition, topic area and frequency of one meaning. */
 @Composable
-private fun SenseText(sense: Sense, emphasis: Boolean) {
+private fun SenseText(sense: ShownSense, occurrences: Int, emphasis: Boolean) {
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
     sense.glosses?.let {
         Text(it, style = if (emphasis) type.titleMedium else type.titleSmall, color = colors.primary)
     }
     sense.definition?.let { Text(it, style = if (emphasis) type.bodyLarge else type.bodyMedium) }
-    val meta = listOfNotNull(sense.domain, stringResource(R.string.times_with_meaning, sense.occurrences)).joinToString(" · ")
+    val meta = listOfNotNull(sense.domain, stringResource(R.string.times_with_meaning, occurrences)).joinToString(" · ")
     Text(meta, style = type.labelMedium, color = colors.onSurfaceVariant)
 }
 
