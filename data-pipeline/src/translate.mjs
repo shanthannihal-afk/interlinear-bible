@@ -317,7 +317,7 @@ if (command === 'cost') {
   mkdirSync(work, { recursive: true });
   const senses = englishSenses();
   writeFileSync(join(work, 'senses.en.jsonl'), senses.map((s) => JSON.stringify({
-    key: s.key, definition: s.definition, glosses: s.glosses, comment: s.comment,
+    key: s.key, definition: s.definition, glosses: s.glosses, comment: s.comment, domain: s.domain,
   })).join('\n'));
   writeFileSync(join(work, 'domains.en.json'), JSON.stringify([...new Set(senses.map((s) => s.domain).filter(Boolean))]));
   console.log(`exported ${senses.length} meanings to translations/.work/`);

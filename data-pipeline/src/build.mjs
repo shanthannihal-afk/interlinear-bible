@@ -238,7 +238,8 @@ function createPack(lang, info) {
 function referenceLocalizer(localNames) {
   const byEnglish = new Map(BOOKS.map((b) => [b.name, localNames[b.id - 1]]));
   const names = [...byEnglish.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/ /g, '\\s'));
-  const pattern = new RegExp(`\\b(${names.join('|')})(?=\\s\\d+:\\d+)`, 'g');
+  // "John 21:15", and chapter references like "Genesis 1".
+  const pattern = new RegExp(`\\b(${names.join('|')})(?=\\s\\d)`, 'g');
   return (text) => text?.replace(pattern, (m) => byEnglish.get(m.replace(/\s/g, ' ')) ?? m) ?? null;
 }
 

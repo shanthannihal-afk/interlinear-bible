@@ -35,7 +35,18 @@ LANGS = {"te": "tel_Telu", "hi": "hin_Deva", "ta": "tam_Taml"}
 # words, Strong's numbers, and Scripture references (book names in references
 # are localised later, when the app data is built).
 GREEK_HEBREW = r"[Ͱ-Ͽἀ-῿֐-׿][Ͱ-Ͽἀ-῿֐-׿̀-ͯ]*"
-REFERENCE = r"(?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:\d+(?:[-–]\d+)?(?:, ?\d+(?::\d+)?(?:[-–]\d+)?)*"
+BOOK_NAMES = (
+    "Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|"
+    "1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|"
+    "Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|"
+    "Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|"
+    "Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|"
+    "Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation"
+)
+VERSES = r"(?:[-–]\d+)?(?:, ?\d+(?::\d+)?(?:[-–]\d+)?)*"
+# "John 21:15, 16", and chapter references to a book, "Genesis 1".
+REFERENCE = (rf"(?:(?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:\d+{VERSES})"
+             rf"|(?:\b(?:{BOOK_NAMES}) \d+(?![\d:]){VERSES})")
 STRONGS = r"\b[GH]\d{3,5}[A-Z]?\b"
 WORDS = f"{GREEK_HEBREW}(?:[ -]{GREEK_HEBREW})*"
 PROTECT = re.compile(f"(?:{REFERENCE})|(?:{STRONGS})|(?:{WORDS})")
@@ -278,6 +289,49 @@ def batches(texts, size):
         yield batch
 
 
+KEEP_CAPITALS = {"God", "Christ", "Jesus", "Messiah", "Spirit", "Lord", "Israel", "Satan", "Holy"}
+
+
+def domain_sources(domains, senses):
+    """{topic heading: English sent to the model}.
+
+    Headings are title case and many are verbs ("Speak, Talk"), which the model
+    turns into commands ("Speak!"). An item whose first word the glosses use
+    mostly as a verb ("to speak" rather than "speak") is sent as "to speak", which
+    comes back as a noun-like form (Telugu మాట్లాడటం, "speaking").
+    """
+    as_verb, as_other = {}, {}
+    for s in senses:
+        for g in (s.get("glosses") or "").lower().split(";"):
+            g = g.strip().split(" ")
+            if g[0] == "to" and len(g) > 1:
+                as_verb[g[1]] = as_verb.get(g[1], 0) + 1
+            elif g[0]:
+                as_other[g[0]] = as_other.get(g[0], 0) + 1
+    out = {}
+    for d in domains:
+        items = []
+        for item in d.split(", "):
+            words = [w if w in KEEP_CAPITALS or w.isupper() else w.lower() for w in item.split(" ")]
+            first = words[0].strip("[(")
+            verbal = as_verb.get(first, 0) > as_other.get(first, 0)
+            items.append(("to " if verbal else "") + " ".join(words))
+        out[d] = ", ".join(items)
+    return out
+
+
+def tidy_heading(lang, text):
+    """Merges repeated items ("speaking, speaking"); in Telugu, turns the purpose
+    form పెంచడానికి ("in order to increase") into the verbal noun పెంచడం."""
+    items = []
+    for item in text.split(", "):
+        if lang == "te":
+            item = re.sub(r"డానికి$", "డం", item)
+        if item not in items:
+            items.append(item)
+    return ", ".join(items)
+
+
 def load_cache(path):
     cache = {}
     if path.exists():
@@ -298,11 +352,12 @@ def run(lang, limit, beams, batch_size):
     if limit:
         todo = todo[:limit]
     domains = json.loads((WORK / "domains.en.json").read_text(encoding="utf-8"))
+    domain_src = domain_sources(domains, senses)
 
     cache_file = WORK / f"{lang}.segments.jsonl"
     cache = load_cache(cache_file)
     wanted = {p for s in todo for p in pieces(segments_of(s))}
-    wanted |= set(domains)
+    wanted |= set(domain_src.values())
     pending = sorted((s for s in wanted if s not in cache), key=len)
     print(f"{lang}: {len(todo)} meanings, {len(wanted)} distinct pieces, {len(pending)} still to translate")
 
@@ -342,8 +397,7 @@ def run(lang, limit, beams, batch_size):
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             written += 1
     domain_file = ROOT / "translations" / f"{lang}.domains.json"
-    known = json.loads(domain_file.read_text(encoding="utf-8")) if domain_file.exists() else {}
-    known.update({d: cache[d] for d in domains if d in cache and d not in known})
+    known = {d: tidy_heading(lang, drop_stray_stop(src, cache[src])) for d, src in domain_src.items() if cache.get(src)}
     domain_file.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{lang}: wrote {written} meanings to {out_file.name}; {len(known)} topic headings")
 
