@@ -126,5 +126,5 @@
     <string name="official_translation">UBS அதிகாரப்பூர்வ மொழிபெயர்ப்பு</string>
     <string name="show_english">ஆங்கிலத்தில் காட்டு</string>
     <string name="show_translation">மொழிபெயர்ப்பைக் காட்டு</string>
-    <string name="machine_credit">Claude (Anthropic) இயந்திர மொழிபெயர்ப்பு, இன்னும் சரிபார்க்கப்படவில்லை</string>
+    <string name="machine_credit">%1$s இயந்திர மொழிபெயர்ப்பு, இன்னும் சரிபார்க்கப்படவில்லை</string>
 </resources>

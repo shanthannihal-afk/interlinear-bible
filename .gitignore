@@ -26,3 +26,6 @@ dist/
 
 # Translation work files
 data-pipeline/translations/.batches/
+data-pipeline/translations/.work/
+data-pipeline/mt/.venv/
+data-pipeline/mt/model/

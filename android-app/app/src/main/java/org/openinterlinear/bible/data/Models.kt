@@ -55,6 +55,8 @@ data class SenseTranslation(
     val domain: String?,
     /** "ubs" = official UBS edition, "machine" = machine translation not yet reviewed, "reviewed". */
     val source: String,
+    /** The machine translation tool, e.g. "IndicTrans2 (AI4Bharat)". */
+    val translator: String?,
 ) {
     val isMachine get() = source == "machine"
 }

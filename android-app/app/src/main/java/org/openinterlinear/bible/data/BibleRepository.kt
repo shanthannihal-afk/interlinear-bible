@@ -126,11 +126,12 @@ class BibleRepository(private val db: BibleDatabase) {
     private fun senseTranslations(lang: String, ids: List<Int>): Map<Int, SenseTranslation> {
         val pack = if (lang != "en" && ids.isNotEmpty()) db.pack(lang) else null
         return pack?.list(
-            "SELECT sense_id, definition, glosses, comment, domain, source FROM sense_text " +
+            "SELECT sense_id, definition, glosses, comment, domain, source, translator FROM sense_text " +
                 "WHERE sense_id IN (${ids.joinToString()})",
         ) { c ->
             c.getInt(0) to SenseTranslation(
                 c.stringOrNull(1), c.stringOrNull(2), c.stringOrNull(3), c.stringOrNull(4), c.getString(5),
+                c.stringOrNull(6),
             )
         }?.toMap().orEmpty()
     }

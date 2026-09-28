@@ -136,5 +136,5 @@
     <string name="official_translation">Official UBS translation</string>
     <string name="show_english">Show English</string>
     <string name="show_translation">Show translation</string>
-    <string name="machine_credit">machine translation with Claude (Anthropic), not yet reviewed</string>
+    <string name="machine_credit">machine translation with %1$s, not yet reviewed</string>
 </resources>

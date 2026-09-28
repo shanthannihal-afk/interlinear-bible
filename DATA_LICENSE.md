@@ -22,6 +22,8 @@ its own repository).
 | Abbott-Smith, *Manual Greek Lexicon of the NT* (1922), and Brown-Driver-Briggs (inside TBESG/TBESH) | Lexicon definitions | Public domain |
 | UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testament: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989. ([ubs-open-license](https://github.com/ubsicap/ubs-open-license)) | Contextual meaning of each Greek word: senses, definitions, semantic domains, notes | CC BY-SA 4.0 |
 | UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies. ([ubs-open-license](https://github.com/ubsicap/ubs-open-license)) | Contextual meaning of each Hebrew word | CC BY-SA 4.0 |
+| The same UBS dictionaries, official Spanish editions | Spanish meanings and notes | CC BY-SA 4.0 |
+| Telugu, Hindi and Tamil translations of the UBS meanings and notes (`data-pipeline/translations/`), machine-translated and **not yet reviewed** by native speakers: a sample with Claude (Anthropic), the rest with [IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) (AI4Bharat, IIT Madras; model under the MIT licence), run offline | Meanings and notes in those languages, labelled "machine translated" in the app | CC BY-SA 4.0 (derivative of the UBS dictionaries) |
 | Indian Revised Version (IRV) Telugu 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tel2017)) | Telugu verse text | CC BY-SA 4.0 |
 | Indian Revised Version (IRV) Hindi 2019, © 2017, 2018, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=hin2017)) | Hindi verse text | CC BY-SA 4.0 |
 | Indian Revised Version (IRV) Tamil 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tam2017)) | Tamil verse text | CC BY-SA 4.0 |
@@ -54,6 +56,10 @@ STEPBible's license asks users to note any changes. The pipeline
   in that verse. UBS counts Hebrew prefixes as separate words, so positions are
   recomputed from the morphology. A link is kept only when the dictionary form
   agrees, or when both neighbouring words agree.
+- **Translated meanings:** the Spanish UBS editions are cleaned the same way as
+  the English ones. The machine translations keep the Greek and Hebrew words
+  and Scripture references unchanged, and the English book names in
+  references are replaced with each language's book names at build time.
 - **Language packs:** eBible.org verse-per-line files are keyed by verse; books
   outside the 66-book canon are skipped. Verse text is not changed.
 

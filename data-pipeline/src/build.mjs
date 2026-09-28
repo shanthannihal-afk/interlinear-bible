@@ -221,24 +221,45 @@ function createPack(lang, info) {
     CREATE TABLE book_name (book_id INTEGER PRIMARY KEY NOT NULL, name TEXT NOT NULL);
     -- Meanings and notes in this language, keyed by core sense.id.
     -- source: "ubs" (official UBS edition), "machine" (machine translation, not yet
-    -- reviewed) or "reviewed" (checked by a native speaker).
+    -- reviewed) or "reviewed" (checked by a native speaker); translator names the
+    -- machine translation tool.
     CREATE TABLE sense_text (
       sense_id INTEGER PRIMARY KEY NOT NULL, definition TEXT, glosses TEXT, comment TEXT, domain TEXT,
-      source TEXT NOT NULL);
+      source TEXT NOT NULL, translator TEXT);
   `);
   putMeta(db, { schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, lang, ...info });
   return db;
 }
 
+/**
+ * Replaces English book names in Scripture references ("John 21:15") with the
+ * pack language's names; references in notes are written with English names.
+ */
+function referenceLocalizer(localNames) {
+  const byEnglish = new Map(BOOKS.map((b) => [b.name, localNames[b.id - 1]]));
+  const names = [...byEnglish.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/ /g, '\\s'));
+  const pattern = new RegExp(`\\b(${names.join('|')})(?=\\s\\d+:\\d+)`, 'g');
+  return (text) => text?.replace(pattern, (m) => byEnglish.get(m.replace(/\s/g, ' ')) ?? m) ?? null;
+}
+
+/** Credit shown in the app for a machine translation, from translations/*.jsonl "model". */
+function translatorName(model) {
+  if (!model) return null;
+  if (model.startsWith('claude')) return 'Claude (Anthropic)';
+  if (model.startsWith('indictrans2')) return 'IndicTrans2 (AI4Bharat)';
+  throw new Error(`unknown translation model ${model}`);
+}
+
 /** Writes translated meanings; [lookup] maps a sense key to its translation. */
-function writeSenseTexts(db, senses, lookup, domainOf) {
-  const st = db.prepare('INSERT INTO sense_text VALUES (?, ?, ?, ?, ?, ?)');
+function writeSenseTexts(db, senses, lookup, domainOf, localize = (t) => t) {
+  const st = db.prepare('INSERT INTO sense_text VALUES (?, ?, ?, ?, ?, ?, ?)');
   let n = 0;
   for (const s of senses) {
     const t = lookup(s.key);
     if (!t) continue;
-    st.run(s.id, t.definition ?? null, t.glosses ?? null, t.comment ?? null,
-      t.domain ?? (s.domain ? domainOf(s.domain) : null), t.source);
+    st.run(s.id, localize(t.definition ?? null), t.glosses ?? null, localize(t.comment ?? null),
+      t.domain ?? (s.domain ? domainOf(s.domain) : null), t.source,
+      t.source === 'machine' ? translatorName(t.model) : null);
     n++;
   }
   return n;
@@ -252,17 +273,20 @@ function buildTranslationPack(pack, senses) {
   let n = 0, names = 0, meanings = 0;
   const translations = loadTranslations(pack.lang);
   const domains = loadDomainTranslations(pack.lang);
+  const localNames = [];
+  for (const b of parseUsfmBookNames(src(pack.usfm))) {
+    localNames[b.bookId - 1] = pack.lang === 'te' ? shortTeluguBookName(b.name) : b.name;
+    names++;
+  }
+  if (names !== 66) throw new Error(`pack-${pack.lang}: expected 66 book names, got ${names}`);
   inTransaction(db, () => {
-    meanings = writeSenseTexts(db, senses, (key) => translations.get(key), (d) => domains.get(d) ?? null);
+    meanings = writeSenseTexts(db, senses, (key) => translations.get(key), (d) => domains.get(d) ?? null,
+      referenceLocalizer(localNames));
     const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
     for (const v of parseVplZip(src(pack), pack.vplEntry)) { st.run(v.verseId, v.text); n++; }
     const bn = db.prepare('INSERT OR REPLACE INTO book_name VALUES (?, ?)');
-    for (const b of parseUsfmBookNames(src(pack.usfm))) {
-      bn.run(b.bookId, pack.lang === 'te' ? shortTeluguBookName(b.name) : b.name);
-      names++;
-    }
+    localNames.forEach((name, i) => bn.run(i + 1, name));
   });
-  if (names !== 66) throw new Error(`pack-${pack.lang}: expected 66 book names, got ${names}`);
   finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings)`);
 }
 
@@ -281,7 +305,7 @@ function buildSpanishPack(words, senses) {
   const spanish = new Map();
   for (const e of UBS_SPANISH) for (const [k, v] of loadUbsEdition(src(e), e.lang, 'es')) spanish.set(k, { ...v, source: 'ubs' });
   inTransaction(db, () => {
-    meanings = writeSenseTexts(db, senses, (key) => spanish.get(key), () => null);
+    meanings = writeSenseTexts(db, senses, (key) => spanish.get(key), () => null, referenceLocalizer(SPANISH_BOOK_NAMES));
     const st = db.prepare('INSERT INTO word_gloss VALUES (?, ?)');
     for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
     const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');

@@ -128,7 +128,10 @@ fun WordSheet(
 
             if (details.senses.isNotEmpty() || details.otherSenses.isNotEmpty()) {
                 val dictionary = if (word.lang == 'G') "UBS Dictionary of New Testament Greek" else "UBS Dictionary of Biblical Hebrew"
-                val machineNote = if (translationSource == "machine" && !english) " · " + stringResource(R.string.machine_credit) else ""
+                val translators = translations.filter { it.isMachine }.mapNotNull { it.translator }.distinct()
+                val machineNote = if (translators.isNotEmpty() && !english) {
+                    " · " + stringResource(R.string.machine_credit, translators.joinToString(", "))
+                } else ""
                 Text(
                     stringResource(R.string.meanings_credit, dictionary) + machineNote,
                     Modifier.padding(top = 8.dp),

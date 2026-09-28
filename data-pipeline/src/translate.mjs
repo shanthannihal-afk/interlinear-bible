@@ -149,13 +149,13 @@ const costOf = (u) => (u.input_tokens * PRICE.input + u.output_tokens * PRICE.ou
 
 const client = () => new Anthropic();
 
-/** Translates one request directly (not batched), with refusal fallback. */
+/** Translates one request directly (not batched), with refusal fallback. Streamed: long outputs need it. */
 async function translateNow(lang, senses) {
-  const message = await client().beta.messages.create({
+  const message = await client().beta.messages.stream({
     ...requestParams(lang, senses),
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-  });
+  }).finalMessage();
   return { message, result: save(lang, senses, message) };
 }
 
@@ -251,7 +251,7 @@ async function translateDomains(lang) {
   const known = loadDomainTranslations(lang);
   const names = [...new Set(englishSenses().map((s) => s.domain).filter(Boolean))].filter((d) => !known.has(d));
   if (!names.length) return;
-  const message = await client().beta.messages.create({
+  const message = await client().beta.messages.stream({
     model: MODEL,
     max_tokens: 32000,
     betas: ['server-side-fallback-2026-07-01'],
@@ -283,7 +283,7 @@ async function translateDomains(lang) {
         },
       },
     },
-  });
+  }).finalMessage();
   const text = message.content.find((b) => b.type === 'text')?.text;
   if (message.stop_reason === 'end_turn' && text) {
     for (const h of JSON.parse(text).headings) known.set(h.english, h.translation);
@@ -311,6 +311,16 @@ mkdirSync(TRANSLATIONS_DIR, { recursive: true });
 
 if (command === 'cost') {
   cost();
+} else if (command === 'export') {
+  // English meanings and topic headings for the offline translator (mt/indictrans.py).
+  const work = join(TRANSLATIONS_DIR, '.work');
+  mkdirSync(work, { recursive: true });
+  const senses = englishSenses();
+  writeFileSync(join(work, 'senses.en.jsonl'), senses.map((s) => JSON.stringify({
+    key: s.key, definition: s.definition, glosses: s.glosses, comment: s.comment,
+  })).join('\n'));
+  writeFileSync(join(work, 'domains.en.json'), JSON.stringify([...new Set(senses.map((s) => s.domain).filter(Boolean))]));
+  console.log(`exported ${senses.length} meanings to translations/.work/`);
 } else if (command === 'plan' && LANGUAGES[lang]) {
   // Offline: what a full run would send. No API key needed.
   const done = loadTranslations(lang);
@@ -328,10 +338,8 @@ languages: ${Object.keys(LANGUAGES).join(', ')}`);
   process.exit(1);
 } else {
   try {
-    if (command === 'pilot') {
-      await pilot(lang, countArg > 0 ? Number(process.argv[countArg + 1]) : 100);
-      await translateDomains(lang);
-    }
+    // Topic headings are translated with the full run (submit), keeping the pilot cheap.
+    if (command === 'pilot') await pilot(lang, countArg > 0 ? Number(process.argv[countArg + 1]) : 100);
     if (command === 'submit') { await translateDomains(lang); await submit(lang); }
     if (command === 'collect') await collect(lang);
     if (command === 'retry') await retry(lang);
@@ -340,6 +348,7 @@ languages: ${Object.keys(LANGUAGES).join(', ')}`);
     else if (e instanceof Anthropic.RateLimitError) console.error('Rate limited; wait a minute and run the same command again.');
     else if (e instanceof Anthropic.APIError) console.error(`API error ${e.status}: ${e.message}`);
     else throw e;
-    process.exit(1);
+    // Let open network handles close on their own; a hard exit here trips a libuv assertion on Windows.
+    process.exitCode = 1;
   }
 }
