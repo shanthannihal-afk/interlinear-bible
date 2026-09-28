@@ -19,9 +19,24 @@ export function loadTranslations(lang) {
   for (const line of readFileSync(file, 'utf8').split('\n')) {
     if (!line.trim()) continue;
     const t = JSON.parse(line);
-    out.set(t.key, t); // later lines (corrections) win
+    out.set(t.key, t.source === 'machine' ? tidyMachine(t) : t); // later lines (corrections) win
   }
   return out;
+}
+
+/**
+ * Machine translation often renders English synonyms with the same word
+ * ("beloved; dear; loved one" -> ప్రియమైనవాడు three times) and now and then
+ * repeats itself ("లోపల, లోపల, లోపల, …"). Repeated gloss items are merged and
+ * a word said three or more times in a row is said once.
+ */
+export function tidyMachine(t) {
+  const once = (s) => s?.replace(/(\S+)(?:[,;]?\s+\1(?=[\s,;.]|$)){2,}/gu, '$1') ?? null;
+  const glosses = t.glosses == null ? null : [...new Set(t.glosses.split(';').map((g) => {
+    const parts = g.split(',').map((p) => p.trim()).filter(Boolean);
+    return parts.filter((p, i) => p !== parts[i - 1]).join(', ');
+  }).filter((g) => g && !/^\[.*\]$/.test(g)))].join('; '); // translated "[Glosses - en]" placeholders
+  return { ...t, glosses: once(glosses), definition: once(t.definition), comment: once(t.comment) };
 }
 
 export function loadDomainTranslations(lang) {

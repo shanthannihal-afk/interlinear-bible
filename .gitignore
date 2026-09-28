@@ -30,3 +30,5 @@ data-pipeline/translations/.work/
 data-pipeline/mt/.venv/
 data-pipeline/mt/model/
 __pycache__/
+data-pipeline/translations/review/days/*.candidates.json
+data-pipeline/translations/review/days/*.glosses.tsv

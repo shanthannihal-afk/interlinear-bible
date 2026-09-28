@@ -11,6 +11,8 @@ import { BOOKS } from './books.mjs';
 
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').replace(/[^\p{L}]/gu, '').toLowerCase();
 const pad3 = (n) => String(n).padStart(3, '0');
+// Some UBS senses have an unfilled gloss: "[Glosses - en]".
+const PLACEHOLDER = /^\[.*\]$/;
 
 /** "04302101500046 04302101600032" -> "John 21:15, 16" */
 function readableRefs(list) {
@@ -100,7 +102,7 @@ export function loadUbs(path, lang) {
   for (const s of senses) if (s.code && !codeLemma.has(s.code)) codeLemma.set(s.code, s.lemma);
   for (const s of senses) {
     s.definition = cleanUbsText(s.definition, codeLemma);
-    s.glosses = s.glosses.map((g) => cleanUbsText(g, codeLemma)).filter(Boolean).join('; ') || null;
+    s.glosses = s.glosses.map((g) => cleanUbsText(g, codeLemma)).filter((g) => g && !PLACEHOLDER.test(g)).join('; ') || null;
     s.comment = cleanUbsText(s.comment, codeLemma);
   }
   return { senses, refs };
@@ -135,7 +137,7 @@ export function loadUbsEdition(path, lang, languageCode) {
   for (const r of raw) if (r.code && !codeLemma.has(r.code)) codeLemma.set(r.code, r.lemma);
   return new Map(raw.map((r) => [r.key, {
     definition: cleanUbsText(r.definition, codeLemma),
-    glosses: r.glosses.map((g) => cleanUbsText(g, codeLemma)).filter(Boolean).join('; ') || null,
+    glosses: r.glosses.map((g) => cleanUbsText(g, codeLemma)).filter((g) => g && !PLACEHOLDER.test(g)).join('; ') || null,
     comment: cleanUbsText(r.comment, codeLemma),
     domain: r.domain,
   }]));

@@ -1,6 +1,7 @@
 package org.openinterlinear.bible.ui.reader
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -109,6 +111,14 @@ fun WordSheet(
                 val line = listOfNotNull(lex.translit, lex.strongs, stringResource(R.string.times_in_bible, details.occurrences)).joinToString(" · ")
                 Text(line, style = type.bodyMedium, color = colors.onSurfaceVariant)
                 Text(lex.gloss, style = type.titleMedium, modifier = Modifier.padding(top = 4.dp))
+                // Trusted study sites for this word, for readers who want to go deeper.
+                val uriHandler = LocalUriHandler.current
+                Text(stringResource(R.string.learn_more), Modifier.padding(top = 12.dp), style = type.labelLarge)
+                FlowRow {
+                    for ((name, url) in Display.studyLinks(lex.strongs)) {
+                        TextButton(onClick = { runCatching { uriHandler.openUri(url) } }) { Text(name) }
+                    }
+                }
             }
 
             if (details.otherSenses.isNotEmpty()) {

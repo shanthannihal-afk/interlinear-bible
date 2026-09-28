@@ -61,6 +61,18 @@ object Display {
     fun lexiconHtml(html: String): String = REF_TAG.replace(html, "")
 
     /** Where the word comes from, when that is worth telling the reader. */
+    /** Lexicon pages for a Strong's number ("G0025", "H0430G") on well-known study sites. */
+    fun studyLinks(strongs: String): List<Pair<String, String>> {
+        val m = Regex("""^([GH])0*(\d+)""").find(strongs) ?: return emptyList()
+        val (t, n) = m.destructured
+        val greek = t == "G"
+        return listOf(
+            "STEPBible" to "https://www.stepbible.org/?q=strong=$t${n.padStart(4, '0')}",
+            "BibleHub" to "https://biblehub.com/${if (greek) "greek" else "hebrew"}/$n.htm",
+            "Blue Letter Bible" to "https://www.blueletterbible.org/lexicon/${t.lowercase()}$n/kjv/${if (greek) "tr" else "wlc"}/0-1/",
+        )
+    }
+
     fun source(word: Word): WordSource? = when {
         word.editions != null -> WordSource.Editions(Edition.from(word.editions).joinToString(", ") { it.label })
         word.type.startsWith("Q") -> WordSource.Qere

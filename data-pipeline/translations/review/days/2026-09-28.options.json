@@ -1,0 +1,752 @@
+{
+ "items": {
+  "G:001176001003000": {
+   "note": "The definition says \"mark of contradiction\". IRV usually renders δέ as అయితే.",
+   "options": [
+    {
+     "label": "IRV wording",
+     "glosses": "కానీ; అయితే; మరోవైపు",
+     "definition": "భేదాన్ని లేదా వ్యత్యాసాన్ని చూపించే పదం"
+    }
+   ]
+  },
+  "G:002080001002000": {
+   "note": "The definition is a word-for-word rendering that is hard to follow.",
+   "options": [
+    {
+     "label": "Plainer definition",
+     "definition": "కథలో ఉన్న వ్యక్తి లేదా సంఘటన ఉన్న చోటికి కదలడం; రావడం"
+    }
+   ]
+  },
+  "G:003646001001000": {
+   "note": "\"ఎవరు\" is the question \"who?\". Here the word is the relative \"who / which\".",
+   "options": [
+    {
+     "label": "Relative pronoun",
+     "glosses": "ఎవరైతే; ఏదైతే; ఏది; ఎవరు",
+     "definition": "ముందు చెప్పిన లేదా సందర్భం నుండి స్పష్టమయ్యే వ్యక్తిని, వస్తువును, సంఘటనను లేదా స్థితిని మళ్ళీ సూచించే పదం"
+    }
+   ]
+  },
+  "G:003660001001000": {
+   "note": "\"ఆ; వాస్తవం\" means \"that (one); fact\". ὅτι introduces what is said or known, like Telugu అని.",
+   "options": [
+    {
+     "label": "As in IRV",
+     "glosses": "అని; అనే విషయం",
+     "definition": "చెప్పిన మాటను గానీ విషయాన్ని గానీ (నేరుగా లేదా పరోక్షంగా) పరిచయం చేసే పదం"
+    }
+   ]
+  },
+  "G:001576001001000": {
+   "note": "\"ఆ ఒక\" is unfinished, and the definition calls the referent an organisation (సంస్థ).",
+   "options": [
+    {
+     "label": "Clearer",
+     "glosses": "ఆ; అతడు; అది; ఆ వ్యక్తి",
+     "definition": "మాట్లాడుతున్న సందర్భానికి దూరంగా ఉన్నట్టు భావించే వ్యక్తిని లేదా వస్తువును సూచించే పదం"
+    }
+   ]
+  },
+  "G:004237001001000": {
+   "note": "\"వైపు కదలడం\" is a fragment. IRV says దగ్గరికి వచ్చి.",
+   "options": [
+    {
+     "label": "IRV wording",
+     "glosses": "దగ్గరికి రావడం; సమీపించడం; దగ్గరికి వెళ్ళడం"
+    }
+   ]
+  },
+  "G:003615001009000": {
+   "note": "This is ἰδού, the word that calls for attention. IRV renders it ఇదిగో.",
+   "options": [
+    {
+     "label": "IRV wording",
+     "glosses": "ఇదిగో; చూడండి; వినండి; గమనించండి"
+    }
+   ]
+  },
+  "G:004063001002000": {
+   "note": "\"పనితీరు\" means the performance of a machine or employee.",
+   "options": [
+    {
+     "label": "Drop పనితీరు",
+     "glosses": "చేయడం; జరిగించడం; నెరవేర్చడం; సాధించడం"
+    }
+   ]
+  },
+  "G:005495001001000": {
+   "note": "\"వంటిది\" means \"a thing like\"; the gloss should be the comparison word.",
+   "options": [
+    {
+     "label": "Comparison word",
+     "glosses": "లాగా; వలె; లాంటి"
+    }
+   ]
+  },
+  "G:000607001002000": {
+   "note": "The note lost \"to say\" and has \"the word εἶπον\" inside the quotation.",
+   "options": [
+    {
+     "label": "Fixed note",
+     "definition": "కొంతవరకు అధికారికంగా మాట్లాడటం ప్రారంభించడం లేదా కొనసాగించడం (తరచుగా λέγω ‘చెప్పడం’ తో కలిసి వస్తుంది; εἶπον అనే పదం చూడండి)"
+    }
+   ]
+  },
+  "G:002206001001000": {
+   "note": "\"పొడవుగా\" means lengthwise; \"at length\" here means finally.",
+   "options": [
+    {
+     "label": "Fix \"at length\"",
+     "glosses": "వరకు; చివరకు; ఆఖరికి"
+    }
+   ]
+  },
+  "G:000279001001000": {
+   "note": "IRV renders ἀμήν in \"truly I tell you\" as కచ్చితంగా చెబుతున్నాను.",
+   "options": [
+    {
+     "label": "IRV style",
+     "glosses": "నిజంగా; కచ్చితంగా; ఆమేన్"
+    }
+   ]
+  },
+  "G:003654001001000": {
+   "note": "\"ఎవరికైనా\" means \"to anyone\"; the definition also has సంస్థ and రాష్ట్రం.",
+   "options": [
+    {
+     "label": "Indefinite pronoun",
+     "glosses": "ఎవరైనా; ఏదైనా; ఎవరైతే",
+     "definition": "ఒక వ్యక్తిని, వస్తువును, సంఘటనను లేదా స్థితిని నిర్దిష్టంగా చెప్పకుండా సూచించే పదం"
+    }
+   ]
+  },
+  "G:002315001003000": {
+   "note": "\"కోరిక\" is the noun \"desire\"; the word is a verb.",
+   "options": [
+    {
+     "label": "Verb",
+     "glosses": "కోరుకోవడం; ఇష్టపడటం; ఆశించడం"
+    }
+   ]
+  },
+  "G:001430001001000": {
+   "note": "\"చేయగలరు\" means \"they can\". A dictionary form reads better.",
+   "options": [
+    {
+     "label": "Dictionary form",
+     "glosses": "చేయగలగడం; సాధ్యమవడం; సామర్థ్యం ఉండటం"
+    }
+   ]
+  },
+  "G:002979001002000": {
+   "note": "\"మాస్టర్; లార్డ్\" are English words in Telugu letters. IRV: యజమాని, ప్రభువు.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "యజమాని; అధిపతి; ప్రభువు"
+    }
+   ]
+  },
+  "G:002083001001000": {
+   "note": "Purpose forms (\"in order to eat\"); \"use food\" reads oddly.",
+   "options": [
+    {
+     "label": "Plain",
+     "glosses": "తినడం; తాగడం; ఆహారం తీసుకోవడం",
+     "definition": "ఆహారం తీసుకోవడం — సాధారణంగా ఘన పదార్థాలు, అయితే ద్రవ పదార్థాలు కూడా"
+    }
+   ]
+  },
+  "G:003978001001000": {
+   "note": "IRV spells Peter పేతురు, Simon సీమోను, Cephas కేఫా.",
+   "options": [
+    {
+     "label": "IRV names",
+     "glosses": "పేతురు",
+     "definition": "పన్నెండుమంది అపొస్తలుల నాయకుని గ్రీకు పేరు; ఇతనికి కేఫా అనే పేరు కూడా ఉంది; ఇతని అసలు పేరు సీమోను"
+    }
+   ]
+  },
+  "G:001459001003000": {
+   "note": "\"-ever\" was translated as ఎప్పుడైనా (whenever).",
+   "options": [
+    {
+     "label": "Suffix -ఐనా",
+     "glosses": "-ఐనా (ఎక్కడైనా, ఏదైనా, ఎవరైనా, ఎలాగైనా)"
+    }
+   ]
+  },
+  "G:001534001002000": {
+   "note": "The English \"a\" was left untranslated.",
+   "options": [
+    {
+     "label": "ఒక",
+     "glosses": "ఒక; ఒకటి"
+    }
+   ]
+  },
+  "G:002979001004000": {
+   "note": "\"సర్; మిస్టర్\" are English. IRV addresses people as అయ్యా.",
+   "options": [
+    {
+     "label": "IRV address",
+     "glosses": "అయ్యా; ప్రభూ; గారూ"
+    }
+   ]
+  },
+  "G:000033001002000": {
+   "note": "\"ఏంజెల్\" is English. IRV: దేవదూత, దూత.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "దేవదూత; దూత"
+    }
+   ]
+  },
+  "G:003693001001000": {
+   "note": "\"కళ్లు\" is plural, \"eyes\".",
+   "options": [
+    {
+     "label": "Singular",
+     "glosses": "కన్ను"
+    }
+   ]
+  },
+  "G:003717001001000": {
+   "note": "\"పిల్లవాడు\" means a boy. IRV calls the child in Matthew 2 బిడ్డ.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "బిడ్డ; చిన్న పిల్లవాడు; శిశువు"
+    }
+   ]
+  },
+  "G:001926001006000": {
+   "note": "\"ఆన్\" is the English \"on\".",
+   "options": [
+    {
+     "label": "Telugu",
+     "glosses": "మీద; పైన; పైకి"
+    }
+   ]
+  },
+  "G:000068001001000": {
+   "note": "\"క్షేత్రం\" is formal and abstract. IRV: పొలం.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "పొలం; భూమి"
+    }
+   ]
+  },
+  "G:003641001001000": {
+   "note": "IRV usually says కొండ.",
+   "options": [
+    {
+     "label": "Add కొండ",
+     "glosses": "కొండ; పర్వతం"
+    }
+   ]
+  },
+  "G:002328001001000": {
+   "note": "\"చూసుకోవడానికి\" (to look after) is weak. IRV: బాగుచేశాడు, స్వస్థపరచడం.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "బాగుచేయడం; స్వస్థపరచడం; నయం చేయడం; సేవ చేయడం"
+    }
+   ]
+  },
+  "G:002575001002000": {
+   "note": "\"బాగుంది\" is a sentence, \"it is good\".",
+   "options": [
+    {
+     "label": "Adjective",
+     "glosses": "మంచి; చక్కని; మేలైన"
+    }
+   ]
+  },
+  "G:001475001005000": {
+   "note": "\"జీవితాన్ని పెంచడానికి\" means \"to increase life\".",
+   "options": [
+    {
+     "label": "Correct meaning",
+     "glosses": "తిరిగి బతికించడం; మృతులలో నుండి లేపడం"
+    }
+   ]
+  },
+  "G:004912001001000": {
+   "note": "\"ప్రతిభ\" is talent as in skill; here it is a unit of money. IRV: తలాంతు.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "తలాంతు (ధన పరిమాణం)"
+    }
+   ]
+  },
+  "G:003132001001000": {
+   "note": "\"ఆనందంగా ఉంది\" is a sentence. The Beatitudes in IRV: ధన్యులు.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "ధన్యుడు; సంతోషంగా ఉండేవాడు"
+    }
+   ]
+  },
+  "G:001149001001000": {
+   "note": "IRV uses స్త్రీ.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "స్త్రీ; మహిళ"
+    }
+   ]
+  },
+  "G:003664001001000": {
+   "note": "IRV renders οὐαί as \"అయ్యో, మీకు బాధ\" (woe).",
+   "options": [
+    {
+     "label": "IRV style",
+     "glosses": "అయ్యో; బాధ; ఆపద"
+    }
+   ]
+  },
+  "G:004493001001000": {
+   "note": "IRV: సూచన, సూచక క్రియ.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "సూచన; గుర్తు; సూచక క్రియ"
+    }
+   ]
+  },
+  "G:002315001001000": {
+   "note": "\"ఉద్దేశపూర్వకంగా\" is the adverb \"deliberately\".",
+   "options": [
+    {
+     "label": "Verb",
+     "glosses": "ఉద్దేశించడం; సంకల్పించడం"
+    }
+   ]
+  },
+  "G:001201001001000": {
+   "note": "\"బుష్\" is the English \"bush\".",
+   "options": [
+    {
+     "label": "Telugu",
+     "glosses": "చెట్టు; పొద"
+    }
+   ]
+  },
+  "G:005076001001000": {
+   "note": "IRV: గుడ్డివాడు.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "గుడ్డివాడు; చూపు లేనివాడు"
+    }
+   ]
+  },
+  "G:001138001002000": {
+   "note": "IRV: \"అని రాసి ఉంది\", and లేఖనం for Scripture.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "(అని) రాసి ఉంది; లేఖనం"
+    }
+   ]
+  },
+  "G:000513001001000": {
+   "note": "\"విలువైనది\" (valuable) misses \"worthy\". IRV: యోగ్యత.",
+   "options": [
+    {
+     "label": "Worthy",
+     "glosses": "యోగ్యమైన; తగిన; సమాన విలువ గల; యోగ్యంగా"
+    }
+   ]
+  },
+  "G:003389001001000": {
+   "note": "\"అభయారణ్యం\" is a wildlife sanctuary. IRV: దేవాలయం, పరిశుద్ధ స్థలం.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "దేవాలయం; పరిశుద్ధ స్థలం"
+    }
+   ]
+  },
+  "G:001899001001000": {
+   "note": "\"ఓవర్; ఆన్\" are English.",
+   "options": [
+    {
+     "label": "Telugu",
+     "glosses": "పైన; మీద; పై భాగంలో"
+    }
+   ]
+  },
+  "G:004086001003000": {
+   "note": "\"ఒక గొప్ప ఒప్పందం\" means \"a great agreement\".",
+   "options": [
+    {
+     "label": "Fix \"a great deal\"",
+     "glosses": "గొప్ప; ఎంతో; చాలా; అధికంగా"
+    }
+   ]
+  },
+  "G:005325001001000": {
+   "note": "IRV: చెరసాల.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "చెరసాల; జైలు"
+    }
+   ]
+  },
+  "G:002228001001000": {
+   "note": "\"డార్నెల్\" is English. IRV (the weeds among the wheat): గురుగులు.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "గురుగులు; కలుపు మొక్క"
+    }
+   ]
+  },
+  "G:001340001006000": {
+   "note": "\"వేతనం పొందడానికి\" means \"to receive wages\", the opposite.",
+   "options": [
+    {
+     "label": "Fix direction",
+     "glosses": "చెల్లించడం; జీతం ఇవ్వడం; ప్రతిఫలం ఇవ్వడం"
+    }
+   ]
+  },
+  "G:002244001002000": {
+   "note": "\"ప్రిఫెక్ట్\" is English. IRV: అధిపతి, గవర్నరు.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "అధిపతి; గవర్నరు"
+    }
+   ]
+  },
+  "G:002294001001000": {
+   "note": "\"చచ్చిపోవడం\" is colloquial and a verb; this sense is the noun \"death\".",
+   "options": [
+    {
+     "label": "Noun",
+     "glosses": "మరణం; చావు; చనిపోవడం"
+    }
+   ]
+  },
+  "G:001153001001000": {
+   "note": "\"దెయ్యం కలిగి ఉండటానికి\" is \"in order to have a demon\". IRV: దయ్యం పట్టినవాడు.",
+   "options": [
+    {
+     "label": "IRV style",
+     "glosses": "దయ్యం పట్టి ఉండటం; దయ్యాల వశంలో ఉండటం"
+    }
+   ]
+  },
+  "G:002235001001000": {
+   "note": "IRV uses జీవం for life (eternal life: నిత్యజీవం).",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "జీవం; జీవితం"
+    }
+   ]
+  },
+  "G:004720001001000": {
+   "note": "\"ఎంచుకోవడానికి\" means \"to choose\".",
+   "options": [
+    {
+     "label": "Correct meaning",
+     "glosses": "తెంపడం; కోయడం; ఏరడం"
+    }
+   ]
+  },
+  "G:002026001001000": {
+   "note": "\"పడుకోవడం\" means \"to lie down\".",
+   "options": [
+    {
+     "label": "Correct meaning",
+     "glosses": "మీద పెట్టడం; మీద ఉంచడం; (చేతులు) ఉంచడం"
+    }
+   ]
+  },
+  "G:000164001001000": {
+   "note": "\"వయస్సు\" is a person's age in years.",
+   "options": [
+    {
+     "label": "Era",
+     "glosses": "యుగం; కాలం"
+    }
+   ]
+  },
+  "G:002450001001000": {
+   "note": "\"యూదా\" is Judah; the Roman province Judea is యూదయ in IRV.",
+   "options": [
+    {
+     "label": "IRV name",
+     "glosses": "యూదయ"
+    }
+   ]
+  },
+  "G:001800001001000": {
+   "note": "IRV: ఆజ్ఞ.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "ఆజ్ఞ; ఆదేశం"
+    }
+   ]
+  },
+  "G:000018001002000": {
+   "note": "\"బాగుంది\" is a sentence, \"it's fine\".",
+   "options": [
+    {
+     "label": "Adjective",
+     "glosses": "మంచి; మేలైన; ఆహ్లాదకరమైన"
+    }
+   ]
+  },
+  "G:001037001001000": {
+   "note": "\"దంతాలు రుద్దడం\" is \"rubbing teeth\". IRV: పళ్ళు కొరకడం.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "పళ్ళు కొరకడం"
+    }
+   ]
+  },
+  "G:002058001001000": {
+   "note": "IRV: పనివాడు, కూలివాడు.",
+   "options": [
+    {
+     "label": "IRV words",
+     "glosses": "పనివాడు; కూలివాడు"
+    }
+   ]
+  },
+  "G:002601001016000": {
+   "note": "\"ప్రైవేట్‌గా\" is English. IRV: ఏకాంతంగా.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "ఏకాంతంగా; ప్రత్యేకంగా"
+    }
+   ]
+  },
+  "G:002403001005000": {
+   "note": "\"ప్రైవేట్‌గా\" is English. IRV: ఏకాంతంగా.",
+   "options": [
+    {
+     "label": "IRV word",
+     "glosses": "ఏకాంతంగా; ప్రత్యేకంగా"
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "state",
+   "title": "\"state\" (a condition): రాష్ట్రం → స్థితి",
+   "note": "In Telugu రాష్ట్రం is a political state. UBS uses \"state\" for a condition, which is స్థితి.",
+   "when": "(?<!city-)\\bstates?\\b",
+   "words": {
+    "రాష్ట్రం": "స్థితి",
+    "రాష్ట్రంలో": "స్థితిలో",
+    "రాష్ట్రానికి": "స్థితికి",
+    "రాష్ట్రాన్ని": "స్థితిని",
+    "రాష్ట్రాల": "స్థితుల",
+    "రాష్ట్రంగా": "స్థితిగా",
+    "రాష్ట్రంలోనే": "స్థితిలోనే",
+    "రాష్ట్రంతో": "స్థితితో",
+    "రాష్ట్రంలోని": "స్థితిలోని",
+    "రాష్ట్రాలు": "స్థితులు"
+   }
+  },
+  {
+   "id": "god",
+   "title": "God: భగవంతుడు → దేవుడు",
+   "note": "IRV always says దేవుడు (1,457 times) and never భగవంతుడు.",
+   "words": {
+    "భగవంతుడు": "దేవుడు",
+    "భగవంతుడిని": "దేవుణ్ణి",
+    "భగవంతుడి": "దేవుని",
+    "భగవంతుడిలో": "దేవునిలో",
+    "భగవంతుడికి": "దేవునికి"
+   }
+  },
+  {
+   "id": "jerusalem",
+   "title": "Jerusalem: జెరూసలేం → యెరూషలేము",
+   "note": "The IRV spelling (781 times in IRV).",
+   "words": {
+    "జెరూసలేం": "యెరూషలేము",
+    "జెరూసలేంకు": "యెరూషలేముకు",
+    "జెరూసలేంలోని": "యెరూషలేములోని",
+    "జెరూసలేంలో": "యెరూషలేములో",
+    "జెరూసలేంను": "యెరూషలేమును",
+    "జెరూసలేంగా": "యెరూషలేముగా"
+   }
+  },
+  {
+   "id": "david",
+   "title": "David: డేవిడ్ → దావీదు",
+   "note": "The IRV spelling.",
+   "words": {
+    "డేవిడ్": "దావీదు",
+    "డేవిడ్ను": "దావీదును"
+   }
+  },
+  {
+   "id": "israel",
+   "title": "Israel: ఇజ్రాయెల్ → ఇశ్రాయేలు",
+   "note": "The IRV spelling; ఇజ్రాయెల్ is the modern country.",
+   "words": {
+    "ఇజ్రాయెల్": "ఇశ్రాయేలు",
+    "ఇజ్రాయెల్కు": "ఇశ్రాయేలుకు",
+    "ఇజ్రాయెల్ను": "ఇశ్రాయేలును",
+    "ఇజ్రాయెల్లో": "ఇశ్రాయేలులో",
+    "ఇజ్రాయెల్లోని": "ఇశ్రాయేలులోని",
+    "ఇజ్రాయెల్తో": "ఇశ్రాయేలుతో"
+   }
+  },
+  {
+   "id": "heaven",
+   "title": "heaven: స్వర్గం → పరలోకం",
+   "note": "IRV says పరలోకం (పరలోక రాజ్యం); స్వర్గం appears only once. Only where the English says \"heaven\".",
+   "when": "[Hh]eaven",
+   "words": {
+    "స్వర్గం": "పరలోకం",
+    "స్వర్గపు": "పరలోకపు",
+    "స్వర్గంలో": "పరలోకంలో",
+    "స్వర్గానికి": "పరలోకానికి",
+    "స్వర్గ": "పరలోక",
+    "స్వర్గంలోకి": "పరలోకంలోకి",
+    "స్వర్గంలోని": "పరలోకంలోని",
+    "స్వర్గాన్ని": "పరలోకాన్ని"
+   }
+  },
+  {
+   "id": "church",
+   "title": "church: చర్చి → సంఘం",
+   "note": "IRV calls the church సంఘం. Words like చర్చించడం (to discuss) are not touched.",
+   "when": "[Cc]hurch|congregation|assembly",
+   "words": {
+    "చర్చి": "సంఘం",
+    "చర్చిలో": "సంఘంలో",
+    "చర్చిని": "సంఘాన్ని",
+    "చర్చిలోని": "సంఘంలోని",
+    "చర్చిలకు": "సంఘాలకు",
+    "చర్చిలలో": "సంఘాలలో",
+    "చర్చికి": "సంఘానికి",
+    "చర్చిల": "సంఘాల",
+    "చర్చిలోకి": "సంఘంలోకి"
+   }
+  },
+  {
+   "id": "peter",
+   "title": "Simon Peter: సైమన్ → సీమోను, పీటర్ → పేతురు, కేఫాస్ → కేఫా",
+   "note": "The IRV spellings.",
+   "words": {
+    "సైమన్": "సీమోను",
+    "సైమన్ను": "సీమోనును",
+    "సైమన్తో": "సీమోనుతో",
+    "సైమన్కు": "సీమోనుకు",
+    "పీటర్": "పేతురు",
+    "పీటర్ను": "పేతురును",
+    "కేఫాస్": "కేఫా"
+   }
+  },
+  {
+   "id": "names",
+   "title": "Names in Matthew: మోసెస్ → మోషే, అబ్రహం → అబ్రాహాము, హెరోడ్ → హేరోదు, పిలేట్ → పిలాతు, గలిలీ → గలిలయ, జెబెదీ → జెబెదయి",
+   "note": "The IRV spellings, found in the Matthew verses where each name occurs.",
+   "words": {
+    "మోసెస్": "మోషే",
+    "మోసెస్ను": "మోషేను",
+    "మోసెస్గా": "మోషేగా",
+    "అబ్రహం": "అబ్రాహాము",
+    "హెరోడ్": "హేరోదు",
+    "పిలేట్": "పిలాతు",
+    "గలిలీ": "గలిలయ",
+    "గలిలీకి": "గలిలయకు",
+    "జెబెదీ": "జెబెదయి"
+   }
+  },
+  {
+   "id": "lord",
+   "title": "master, lord: మాస్టర్ → యజమాని, లార్డ్ → ప్రభువు",
+   "note": "English words in Telugu letters.",
+   "words": {
+    "మాస్టర్": "యజమాని",
+    "మాస్టర్ను": "యజమానిని",
+    "లార్డ్": "ప్రభువు",
+    "లార్డ్స్": "ప్రభువులు"
+   }
+  },
+  {
+   "id": "angel",
+   "title": "angel: ఏంజెల్ → దేవదూత",
+   "note": "An English word in Telugu letters.",
+   "words": {
+    "ఏంజెల్": "దేవదూత"
+   }
+  },
+  {
+   "id": "sanctuary",
+   "title": "sanctuary: అభయారణ్యం → పరిశుద్ధ స్థలం",
+   "note": "అభయారణ్యం is a wildlife sanctuary.",
+   "when": "sanctuary",
+   "words": {
+    "అభయారణ్యం": "పరిశుద్ధ స్థలం",
+    "అభయారణ్యంగా": "పరిశుద్ధ స్థలంగా",
+    "అభయారణ్యంలో": "పరిశుద్ధ స్థలంలో",
+    "అభయారణ్యాన్ని": "పరిశుద్ధ స్థలాన్ని",
+    "అభయారణ్యంలోకి": "పరిశుద్ధ స్థలంలోకి",
+    "అభయారణ్యంలోని": "పరిశుద్ధ స్థలంలోని"
+   }
+  },
+  {
+   "id": "entity",
+   "title": "\"entity\": సంస్థ → విషయం",
+   "note": "UBS uses \"entity\" for any person or thing; సంస్థ means an organisation. Reject if you prefer another word.",
+   "when": "entit",
+   "words": {
+    "సంస్థ": "విషయం",
+    "సంస్థలో": "విషయంలో",
+    "సంస్థకు": "విషయానికి",
+    "సంస్థగా": "విషయంగా",
+    "సంస్థలను": "విషయాలను",
+    "సంస్థతో": "విషయంతో",
+    "సంస్థపై": "విషయంపై",
+    "సంస్థలు": "విషయాలు",
+    "సంస్థలోకి": "విషయంలోకి",
+    "సంస్థను": "విషయాన్ని",
+    "సంస్థలతో": "విషయాలతో"
+   }
+  },
+  {
+   "id": "verbs",
+   "title": "Verb glosses: పంపడానికి → పంపడం",
+   "note": "Glosses for \"to send\" read \"in order to send\" (-డానికి); a dictionary uses the verbal noun (-డం), as in చూడటం. Glosses only.",
+   "fields": [
+    "glosses"
+   ],
+   "when": "(^|; )to ",
+   "glossEndings": [
+    [
+     "డానికి",
+     "డం"
+    ],
+    [
+     "టానికి",
+     "టం"
+    ]
+   ]
+  }
+ ]
+}
