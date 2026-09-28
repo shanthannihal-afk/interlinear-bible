@@ -11,7 +11,8 @@
     "download": "node src/download.mjs",
     "build": "node --disable-warning=ExperimentalWarning src/build.mjs",
     "verify": "node --disable-warning=ExperimentalWarning src/verify.mjs",
-    "all": "npm run download && npm run build && npm run verify"
+    "package": "node src/package.mjs",
+    "all": "npm run download && npm run build && npm run verify && npm run package"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0"

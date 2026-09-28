@@ -5,8 +5,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Databases produced by ../data-pipeline ("npm run all") are bundled as assets.
-val bibleData: File = rootProject.file("../data-pipeline/out")
+// Databases produced by ../data-pipeline ("npm run all") are bundled as assets,
+// Brotli-compressed (*.db.br).
+val bibleData: File = rootProject.file("../data-pipeline/out/app")
 
 android {
     namespace = "org.openinterlinear.bible"
@@ -38,6 +39,9 @@ android {
     buildFeatures {
         compose = true
     }
+    androidResources {
+        noCompress += "br" // already compressed
+    }
     sourceSets {
         getByName("main") {
             assets.srcDir(bibleData)
@@ -57,7 +61,7 @@ kotlin {
 }
 
 val checkBibleData by tasks.registering {
-    val core = bibleData.resolve("bible-core.db")
+    val core = bibleData.resolve("bible-core.db.br")
     doLast {
         if (!core.exists()) {
             throw GradleException("Missing $core. Build the data first: cd data-pipeline && npm run all")
@@ -79,6 +83,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.brotli.dec)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
 }

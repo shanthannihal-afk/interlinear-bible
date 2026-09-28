@@ -2,12 +2,13 @@ package org.openinterlinear.bible.data
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import org.brotli.dec.BrotliInputStream
 import java.io.File
 
 /**
- * The databases built by data-pipeline ship as APK assets. On first launch, and
- * after every app update, they are copied to the databases directory and then
- * opened read-only.
+ * The databases built by data-pipeline ship as Brotli-compressed APK assets
+ * (name.db.br). On first launch, and after every app update, they are
+ * decompressed into the databases directory and then opened read-only.
  */
 class BibleDatabase(context: Context) {
     private val appContext = context.applicationContext
@@ -30,7 +31,7 @@ class BibleDatabase(context: Context) {
     @Synchronized
     fun install() {
         if (installed) return
-        val names = appContext.assets.list("")?.filter { it.endsWith(".db") }.orEmpty()
+        val names = appContext.assets.list("")?.filter { it.endsWith(".db.br") }?.map { it.removeSuffix(".br") }.orEmpty()
         check(CORE in names) { "$CORE is missing from the APK. Run the data pipeline, then rebuild." }
 
         val prefs = appContext.getSharedPreferences("database", Context.MODE_PRIVATE)
@@ -58,7 +59,7 @@ class BibleDatabase(context: Context) {
 
     private fun copyAsset(name: String, target: File) {
         val tmp = File(dir, "$name.tmp")
-        appContext.assets.open(name).use { input ->
+        BrotliInputStream(appContext.assets.open("$name.br")).use { input ->
             tmp.outputStream().use { output -> input.copyTo(output, 1 shl 16) }
         }
         target.delete()
