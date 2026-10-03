@@ -19,7 +19,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -76,8 +75,11 @@ fun ReaderScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
+    val packs by vm.packs.collectAsStateWithLifecycle()
+    val meaningLang by vm.meaningLang.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     var scrolledToInitialVerse by rememberSaveable { mutableStateOf(false) }
+    var showLanguages by rememberSaveable { mutableStateOf(false) }
     val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
     val lang = uiLanguage()
     LaunchedEffect(lang) { vm.setLanguage(lang) }
@@ -111,7 +113,10 @@ fun ReaderScreen(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.next_chapter))
                     }
                     IconButton(onClick = { onSearch("") }) { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) }
-                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.action_settings)) }
+                    // Languages are changed while reading; the rest of the settings are one tap further.
+                    IconButton(onClick = { showLanguages = true }) {
+                        Icon(painterResource(R.drawable.ic_translate), contentDescription = stringResource(R.string.reading_languages))
+                    }
                 },
             )
         },
@@ -127,10 +132,28 @@ fun ReaderScreen(
         }
     }
 
+    if (showLanguages) {
+        LanguagesSheet(
+            settings = settings,
+            packs = packs,
+            meaningLang = meaningLang,
+            onUpdate = container.settings::update,
+            onMeaningLang = vm::setMeaningLanguage,
+            onAllSettings = {
+                showLanguages = false
+                onSettings()
+            },
+            onDismiss = { showLanguages = false },
+        )
+    }
+
     selected?.let { details ->
         WordSheet(
             details = details,
             settings = settings,
+            meaningLang = meaningLang,
+            meaningLanguages = listOf("en") + packs.filter { it.hasMeanings }.map { it.lang },
+            onMeaningLang = vm::setMeaningLanguage,
             onSpeak = speak,
             onDismiss = vm::dismissWord,
             onFindAll = { strongs ->

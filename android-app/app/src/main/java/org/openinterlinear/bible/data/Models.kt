@@ -107,6 +107,8 @@ data class PackInfo(
     val url: String,
     val hasVerses: Boolean,
     val hasGlosses: Boolean,
+    /** Has translated dictionary meanings (sense_text). */
+    val hasMeanings: Boolean,
 )
 
 enum class Edition(val bit: Int, val label: String) {

@@ -13,8 +13,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.openinterlinear.bible.AppLanguage
 import org.openinterlinear.bible.data.BibleRepository
 import org.openinterlinear.bible.data.Book
+import org.openinterlinear.bible.data.PackInfo
 import org.openinterlinear.bible.data.Position
 import org.openinterlinear.bible.data.SettingsStore
 import org.openinterlinear.bible.data.Verse
@@ -57,12 +59,27 @@ class ReaderViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReaderState(initialPosition))
 
+    private val _packs = MutableStateFlow<List<PackInfo>>(emptyList())
+    /** Bundled language packs, for the languages the reader can switch between. */
+    val packs: StateFlow<List<PackInfo>> = _packs.asStateFlow()
+
+    /** Language the word sheet shows meanings in: the reader's choice, else the app language, else English. */
+    val meaningLang: StateFlow<String> = combine(settingsStore.state, language, _packs) { s, ui, packs ->
+        val wanted = s.meaningLang ?: ui
+        // Until the packs are listed, trust the choice; a language without meanings shows English anyway.
+        if (wanted == "en" || packs.isEmpty() || packs.any { it.lang == wanted && it.hasMeanings }) wanted else "en"
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, "en")
+
     private val _selected = MutableStateFlow<WordDetails?>(null)
     val selected: StateFlow<WordDetails?> = _selected.asStateFlow()
 
     init {
         viewModelScope.launch {
             position.collect { settingsStore.saveLastPosition(it.book, it.chapter) }
+        }
+        // Listed in the app's own language order (తెలుగు, हिन्दी, தமிழ், Español), not by code.
+        viewModelScope.launch {
+            _packs.value = repository.packs().sortedBy { AppLanguage.supported.indexOf(it.lang).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
         }
     }
 
@@ -72,7 +89,14 @@ class ReaderViewModel(
     }
 
     fun select(word: Word) {
-        viewModelScope.launch { _selected.value = repository.wordDetails(word, language.value) }
+        viewModelScope.launch { _selected.value = repository.wordDetails(word, meaningLang.value) }
+    }
+
+    /** Shows meanings in [lang] from now on, including the word that is open. */
+    fun setMeaningLanguage(lang: String) {
+        settingsStore.update { it.copy(meaningLang = lang) }
+        val open = _selected.value ?: return
+        viewModelScope.launch { _selected.value = repository.wordDetails(open.word, lang) }
     }
 
     fun dismissWord() {

@@ -205,6 +205,7 @@ class BibleRepository(private val db: BibleDatabase) {
                 url = meta["url"].orEmpty(),
                 hasVerses = pack.list("SELECT EXISTS (SELECT 1 FROM verse_text)") { it.getInt(0) == 1 }.first(),
                 hasGlosses = pack.list("SELECT EXISTS (SELECT 1 FROM word_gloss)") { it.getInt(0) == 1 }.first(),
+                hasMeanings = pack.list("SELECT EXISTS (SELECT 1 FROM sense_text)") { it.getInt(0) == 1 }.first(),
             )
         }
     }

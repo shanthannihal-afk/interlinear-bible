@@ -38,6 +38,8 @@ data class Settings(
     val verseLang: String = "en",
     /** Language of the word glosses: "en" or a pack language with glosses. */
     val glossLang: String = "en",
+    /** Language of the dictionary meanings in the word sheet; null follows the app language. */
+    val meaningLang: String? = null,
     val ntText: NtText = NtText.CRITICAL,
     val showVerseText: Boolean = true,
     val showTranslit: Boolean = true,
@@ -81,6 +83,7 @@ class SettingsStore(context: Context) {
         prefs.edit()
             .putString("verseLang", s.verseLang)
             .putString("glossLang", s.glossLang)
+            .putString("meaningLang", s.meaningLang)
             .putString("ntText", s.ntText.name)
             .putBoolean("showVerseText", s.showVerseText)
             .putBoolean("showTranslit", s.showTranslit)
@@ -112,6 +115,7 @@ class SettingsStore(context: Context) {
         return Settings(
             verseLang = prefs.getString("verseLang", d.verseLang) ?: d.verseLang,
             glossLang = prefs.getString("glossLang", d.glossLang) ?: d.glossLang,
+            meaningLang = prefs.getString("meaningLang", null),
             ntText = enumPref("ntText", d.ntText),
             showVerseText = prefs.getBoolean("showVerseText", d.showVerseText),
             showTranslit = prefs.getBoolean("showTranslit", d.showTranslit),

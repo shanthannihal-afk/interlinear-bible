@@ -49,6 +49,7 @@ import org.openinterlinear.bible.data.Word
 import org.openinterlinear.bible.speech.openVoiceSettings
 import org.openinterlinear.bible.speech.rememberSpeaker
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.reader.WordCard
 
 @Composable
@@ -69,50 +70,34 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit) {
                 .padding(16.dp),
         ) {
             Heading(stringResource(R.string.app_language))
-            Choices(
+            ChoiceChips(
                 options = listOf("" to stringResource(R.string.app_language_phone)) +
                     AppLanguage.supported.map { it to AppLanguage.nativeName(it) },
                 selected = appLanguage,
                 onSelect = { tag ->
-                    // Someone switching the app to Telugu most likely wants Telugu verses too.
+                    // Someone switching the app to Telugu most likely wants Telugu verses and meanings too.
                     update { s ->
-                        when {
-                            s.verseLang == "en" && packs.any { it.lang == tag && it.hasVerses } -> s.copy(verseLang = tag)
-                            s.glossLang == "en" && packs.any { it.lang == tag && it.hasGlosses } -> s.copy(glossLang = tag)
-                            else -> s
-                        }
+                        s.copy(
+                            verseLang = if (s.verseLang == "en" && packs.any { it.lang == tag && it.hasVerses }) tag else s.verseLang,
+                            glossLang = if (s.glossLang == "en" && packs.any { it.lang == tag && it.hasGlosses }) tag else s.glossLang,
+                            meaningLang = null, // meanings follow the app language again
+                        )
                     }
                     activity?.let { AppLanguage.set(it, tag) }
                 },
             )
-            Note(stringResource(R.string.english_only_note))
-
-            Heading(stringResource(R.string.verse_translation))
-            Choices(
-                options = listOf("en" to stringResource(R.string.english_bsb)) +
-                    packs.filter { it.hasVerses }.map { it.lang to AppLanguage.nativeName(it.lang) },
-                selected = settings.verseLang,
-                onSelect = { lang -> update { it.copy(verseLang = lang) } },
-            )
-
-            Heading(stringResource(R.string.word_meanings))
-            val ntOnly = stringResource(R.string.new_testament_only)
-            Choices(
-                options = listOf("en" to stringResource(R.string.english)) +
-                    packs.filter { it.hasGlosses }.map { it.lang to ntOnly.format(AppLanguage.nativeName(it.lang)) },
-                selected = settings.glossLang,
-                onSelect = { lang -> update { it.copy(glossLang = lang) } },
-            )
+            // The Bible text and meaning languages are switched while reading (the 文A button).
+            Note(stringResource(R.string.languages_hint))
 
             Heading(stringResource(R.string.nt_text))
-            Choices(
+            ChoiceChips(
                 options = NtText.entries.map { it to stringResource(it.label) },
                 selected = settings.ntText,
                 onSelect = { text -> update { it.copy(ntText = text) } },
             )
 
             Heading(stringResource(R.string.appearance))
-            Choices(
+            ChoiceChips(
                 options = ThemeMode.entries.map { it to stringResource(it.label) },
                 selected = settings.themeMode,
                 onSelect = { mode -> update { it.copy(themeMode = mode) } },
@@ -149,19 +134,19 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit) {
             )
             Toggle(stringResource(R.string.bold_text), settings.boldText) { v -> update { it.copy(boldText = v) } }
             Label(stringResource(R.string.spacing))
-            Choices(
+            ChoiceChips(
                 options = Spacing.entries.map { it to stringResource(it.label) },
                 selected = settings.spacing,
                 onSelect = { s -> update { it.copy(spacing = s) } },
             )
             Label(stringResource(R.string.reading_font))
-            Choices(
+            ChoiceChips(
                 options = FontChoice.entries.map { it to stringResource(it.label) },
                 selected = settings.readingFont,
                 onSelect = { f -> update { it.copy(readingFont = f) } },
             )
             Label(stringResource(R.string.original_font))
-            Choices(
+            ChoiceChips(
                 options = FontChoice.entries.map { it to stringResource(it.label) },
                 selected = settings.originalFont,
                 onSelect = { f -> update { it.copy(originalFont = f) } },
@@ -263,15 +248,6 @@ private fun SamplePreview(settings: Settings) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun <T> Choices(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for ((value, label) in options) {
-            FilterChip(selected = value == selected, onClick = { onSelect(value) }, label = { Text(label) })
-        }
-    }
-}
 
 /** A switch row; the whole row is one large touch target and one screen-reader item. */
 @Composable

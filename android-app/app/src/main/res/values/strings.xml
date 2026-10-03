@@ -75,7 +75,6 @@
     <string name="english_only_note">Grammar explanations and full dictionary entries are in English. Meanings and notes marked \"machine translated\" have not yet been checked by native speakers.</string>
     <string name="verse_translation">Verse translation</string>
     <string name="english_bsb">English (BSB)</string>
-    <string name="word_meanings">Word meanings</string>
     <string name="english">English</string>
     <string name="new_testament_only">%1$s (New Testament)</string>
     <string name="nt_text">New Testament Greek text</string>
@@ -134,8 +133,12 @@
     <string name="machine_translated">Machine translated · may contain errors</string>
     <string name="reviewed_translation">Translation checked by a native speaker</string>
     <string name="official_translation">Official UBS translation</string>
-    <string name="show_english">Show English</string>
-    <string name="show_translation">Show translation</string>
     <string name="machine_credit">machine translation with %1$s, not yet reviewed</string>
     <string name="learn_more">Learn more</string>
+    <string name="reading_languages">Languages</string>
+    <string name="word_by_word">Under each word</string>
+    <string name="meanings_language">Meanings</string>
+    <string name="hide_text">Off</string>
+    <string name="all_settings">All settings</string>
+    <string name="languages_hint">Change the Bible text, the words under each word and the meanings while reading, with the 文A button.</string>
 </resources>

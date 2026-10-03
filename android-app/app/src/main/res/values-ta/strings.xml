@@ -67,7 +67,6 @@
     <string name="english_only_note">இலக்கண விளக்கங்களும் முழு அகராதிப் பதிவுகளும் ஆங்கிலத்தில் உள்ளன. \"இயந்திர மொழிபெயர்ப்பு\" எனக் குறிக்கப்பட்ட பொருள்களும் குறிப்புகளும் இன்னும் தாய்மொழியாளர்களால் சரிபார்க்கப்படவில்லை.</string>
     <string name="verse_translation">வசன மொழிபெயர்ப்பு</string>
     <string name="english_bsb">English (BSB)</string>
-    <string name="word_meanings">சொற்களின் பொருள்</string>
     <string name="english">ஆங்கிலம்</string>
     <string name="new_testament_only">%1$s (புதிய ஏற்பாடு)</string>
     <string name="nt_text">புதிய ஏற்பாட்டு கிரேக்கப் பாடம்</string>
@@ -124,8 +123,12 @@
     <string name="machine_translated">இயந்திர மொழிபெயர்ப்பு · பிழைகள் இருக்கலாம்</string>
     <string name="reviewed_translation">தாய்மொழியாளர் சரிபார்த்த மொழிபெயர்ப்பு</string>
     <string name="official_translation">UBS அதிகாரப்பூர்வ மொழிபெயர்ப்பு</string>
-    <string name="show_english">ஆங்கிலத்தில் காட்டு</string>
-    <string name="show_translation">மொழிபெயர்ப்பைக் காட்டு</string>
     <string name="machine_credit">%1$s இயந்திர மொழிபெயர்ப்பு, இன்னும் சரிபார்க்கப்படவில்லை</string>
     <string name="learn_more">மேலும் அறிக</string>
+    <string name="reading_languages">மொழிகள்</string>
+    <string name="word_by_word">ஒவ்வொரு சொல்லின் கீழ்</string>
+    <string name="meanings_language">பொருள்கள்</string>
+    <string name="hide_text">மறை</string>
+    <string name="all_settings">அனைத்து அமைப்புகள்</string>
+    <string name="languages_hint">வாசிக்கும்போதே 文A பொத்தானைக் கொண்டு வேதாகம உரை, ஒவ்வொரு சொல்லின் கீழுள்ள பொருள், பொருள்களின் மொழி ஆகியவற்றை மாற்றலாம்.</string>
 </resources>

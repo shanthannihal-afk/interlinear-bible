@@ -67,7 +67,6 @@
     <string name="english_only_note">व्याकरण की व्याख्याएँ और पूरी शब्दकोश प्रविष्टियाँ अंग्रेज़ी में हैं। \"मशीन अनुवाद\" चिह्नित अर्थ और टिप्पणियाँ अभी मातृभाषियों द्वारा जाँची नहीं गई हैं।</string>
     <string name="verse_translation">पद का अनुवाद</string>
     <string name="english_bsb">English (BSB)</string>
-    <string name="word_meanings">शब्दों के अर्थ</string>
     <string name="english">अंग्रेज़ी</string>
     <string name="new_testament_only">%1$s (नया नियम)</string>
     <string name="nt_text">नए नियम का यूनानी पाठ</string>
@@ -124,8 +123,12 @@
     <string name="machine_translated">मशीन अनुवाद · त्रुटियाँ हो सकती हैं</string>
     <string name="reviewed_translation">मातृभाषी द्वारा जाँचा गया अनुवाद</string>
     <string name="official_translation">UBS का आधिकारिक अनुवाद</string>
-    <string name="show_english">अंग्रेज़ी में दिखाएँ</string>
-    <string name="show_translation">अनुवाद दिखाएँ</string>
     <string name="machine_credit">%1$s द्वारा मशीन अनुवाद, अभी जाँचा नहीं गया</string>
     <string name="learn_more">और जानें</string>
+    <string name="reading_languages">भाषाएँ</string>
+    <string name="word_by_word">हर शब्द के नीचे</string>
+    <string name="meanings_language">अर्थ</string>
+    <string name="hide_text">बंद</string>
+    <string name="all_settings">सभी सेटिंग्स</string>
+    <string name="languages_hint">पढ़ते समय 文A बटन से बाइबल पाठ, हर शब्द के नीचे का अर्थ और अर्थों की भाषा बदलें।</string>
 </resources>

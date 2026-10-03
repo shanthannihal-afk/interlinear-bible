@@ -66,7 +66,6 @@
     <string name="english_only_note">Las explicaciones gramaticales y las entradas completas del diccionario están en inglés. Los significados y notas son la traducción oficial de UBS al español.</string>
     <string name="verse_translation">Traducción del versículo</string>
     <string name="english_bsb">English (BSB)</string>
-    <string name="word_meanings">Significado de las palabras</string>
     <string name="english">Inglés</string>
     <string name="new_testament_only">%1$s (Nuevo Testamento)</string>
     <string name="nt_text">Texto griego del Nuevo Testamento</string>
@@ -123,8 +122,12 @@
     <string name="machine_translated">Traducción automática · puede contener errores</string>
     <string name="reviewed_translation">Traducción revisada por un hablante nativo</string>
     <string name="official_translation">Traducción oficial de UBS</string>
-    <string name="show_english">Ver en inglés</string>
-    <string name="show_translation">Ver traducción</string>
     <string name="machine_credit">traducción automática con %1$s, sin revisar</string>
     <string name="learn_more">Más información</string>
+    <string name="reading_languages">Idiomas</string>
+    <string name="word_by_word">Bajo cada palabra</string>
+    <string name="meanings_language">Significados</string>
+    <string name="hide_text">Ocultar</string>
+    <string name="all_settings">Todos los ajustes</string>
+    <string name="languages_hint">Cambia el texto bíblico, lo que aparece bajo cada palabra y el idioma de los significados mientras lees, con el botón 文A.</string>
 </resources>

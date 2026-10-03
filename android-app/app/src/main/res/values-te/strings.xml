@@ -67,7 +67,6 @@
     <string name="english_only_note">వ్యాకరణ వివరణలు, పూర్తి నిఘంటు వివరణలు ఆంగ్లంలో ఉన్నాయి. \"యంత్ర అనువాదం\" అని గుర్తించిన అర్థాలు, గమనికలు ఇంకా మాతృభాషీయులచే సరిచూడబడలేదు.</string>
     <string name="verse_translation">వచన అనువాదం</string>
     <string name="english_bsb">English (BSB)</string>
-    <string name="word_meanings">పదాల అర్థాలు</string>
     <string name="english">ఆంగ్లం</string>
     <string name="new_testament_only">%1$s (క్రొత్త నిబంధన)</string>
     <string name="nt_text">క్రొత్త నిబంధన గ్రీకు పాఠం</string>
@@ -124,8 +123,12 @@
     <string name="machine_translated">యంత్ర అనువాదం · పొరపాట్లు ఉండవచ్చు</string>
     <string name="reviewed_translation">మాతృభాషీయులు సరిచూసిన అనువాదం</string>
     <string name="official_translation">UBS అధికారిక అనువాదం</string>
-    <string name="show_english">ఆంగ్లంలో చూపించు</string>
-    <string name="show_translation">అనువాదం చూపించు</string>
     <string name="machine_credit">%1$s యంత్ర అనువాదం, ఇంకా సరిచూడలేదు</string>
     <string name="learn_more">మరింత తెలుసుకోండి</string>
+    <string name="reading_languages">భాషలు</string>
+    <string name="word_by_word">ప్రతి పదం కింద</string>
+    <string name="meanings_language">అర్థాలు</string>
+    <string name="hide_text">చూపించవద్దు</string>
+    <string name="all_settings">అన్ని సెట్టింగ్‌లు</string>
+    <string name="languages_hint">చదువుతున్నప్పుడే 文A బటన్‌తో బైబిల్ వచనాన్ని, ప్రతి పదం కింద ఉన్న అర్థాన్ని, పదాల అర్థాల భాషను మార్చుకోవచ్చు.</string>
 </resources>

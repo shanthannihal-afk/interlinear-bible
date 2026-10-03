@@ -32,12 +32,14 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.unit.dp
+import org.openinterlinear.bible.AppLanguage
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Sense
 import org.openinterlinear.bible.data.Settings
 import org.openinterlinear.bible.data.WordDetails
 import org.openinterlinear.bible.text.Display
 import org.openinterlinear.bible.text.WordSource
+import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.theme.family
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,6 +47,10 @@ import org.openinterlinear.bible.ui.theme.family
 fun WordSheet(
     details: WordDetails,
     settings: Settings,
+    /** Language the meanings are shown in, and the ones available to switch to. */
+    meaningLang: String,
+    meaningLanguages: List<String>,
+    onMeaningLang: (String) -> Unit,
     onSpeak: (text: String, lang: Char) -> Unit,
     onDismiss: () -> Unit,
     onFindAll: (strongs: String) -> Unit,
@@ -70,30 +76,35 @@ fun WordSheet(
             word.pron?.let { Text(stringResource(R.string.say_it, it), style = type.bodyMedium, color = colors.onSurfaceVariant) }
             Text("“${Display.gloss(word.gloss)}”", style = type.titleMedium, color = colors.primary)
 
-            // Meanings may be translated; say how, and let the reader compare with the English.
-            var english by remember(details) { mutableStateOf(false) }
+            // Meanings can be read in any bundled language, switched right here; say where a
+            // translation comes from (machine, reviewed, official).
             val translations = details.allSenses.mapNotNull { it.translation }
-            val translationSource = when {
-                translations.isEmpty() -> null
-                translations.any { it.isMachine } -> "machine"
-                else -> translations.first().source
+            val hasMeanings = details.senses.isNotEmpty() || details.otherSenses.isNotEmpty()
+            if (hasMeanings && meaningLanguages.size > 1) {
+                Text(stringResource(R.string.meanings_language), Modifier.padding(top = 16.dp, bottom = 4.dp), style = type.labelLarge)
+                ChoiceChips(meaningLanguages.map { it to languageLabel(it) }, meaningLang, onMeaningLang)
+                val source = when {
+                    translations.isEmpty() -> null
+                    translations.any { it.isMachine } -> "machine"
+                    else -> translations.first().source
+                }
+                source?.let { SourceLabel(it) }
             }
-            translationSource?.let { TranslationBanner(it, english, onToggle = { english = !english }) }
 
             details.senses.firstOrNull()?.let { here ->
                 Section(stringResource(R.string.meaning_here))
-                SenseText(here.shown(english), here.occurrences, emphasis = true)
+                SenseText(here.shown(), here.occurrences, emphasis = true)
                 details.senses.getOrNull(1)?.let { alt ->
                     Text(stringResource(R.string.also_possible), Modifier.padding(top = 8.dp), style = type.labelLarge)
-                    SenseText(alt.shown(english), alt.occurrences, emphasis = false)
+                    SenseText(alt.shown(), alt.occurrences, emphasis = false)
                 }
-                here.shown(english).comment?.let { note ->
+                here.shown().comment?.let { note ->
                     Section(stringResource(R.string.note))
                     Text(note, style = type.bodyMedium)
                 }
             }
             details.relatedNote?.let { related ->
-                related.shown(english).comment?.let { note ->
+                related.shown().comment?.let { note ->
                     Section(stringResource(R.string.note_from, related.lemma))
                     Text(note, style = type.bodyMedium)
                 }
@@ -127,7 +138,7 @@ fun WordSheet(
                 var showAll by remember(details) { mutableStateOf(false) }
                 val shown = if (showAll) details.otherSenses else details.otherSenses.take(3)
                 for (s in shown) {
-                    Column(Modifier.padding(vertical = 6.dp)) { SenseText(s.shown(english), s.occurrences, emphasis = false) }
+                    Column(Modifier.padding(vertical = 6.dp)) { SenseText(s.shown(), s.occurrences, emphasis = false) }
                 }
                 if (details.otherSenses.size > 3) {
                     TextButton(onClick = { showAll = !showAll }) {
@@ -139,7 +150,7 @@ fun WordSheet(
             if (details.senses.isNotEmpty() || details.otherSenses.isNotEmpty()) {
                 val dictionary = if (word.lang == 'G') "UBS Dictionary of New Testament Greek" else "UBS Dictionary of Biblical Hebrew"
                 val translators = translations.filter { it.isMachine }.mapNotNull { it.translator }.distinct()
-                val machineNote = if (translators.isNotEmpty() && !english) {
+                val machineNote = if (translators.isNotEmpty()) {
                     " · " + stringResource(R.string.machine_credit, translators.joinToString(", "))
                 } else ""
                 Text(
@@ -189,8 +200,8 @@ fun WordSheet(
 /** The text of a meaning as displayed: translated fields where available, else the English. */
 private data class ShownSense(val glosses: String?, val definition: String?, val comment: String?, val domain: String?)
 
-private fun Sense.shown(english: Boolean): ShownSense {
-    val t = translation?.takeUnless { english }
+private fun Sense.shown(): ShownSense {
+    val t = translation
     return ShownSense(
         glosses = t?.glosses ?: glosses,
         definition = t?.definition ?: definition,
@@ -199,29 +210,25 @@ private fun Sense.shown(english: Boolean): ShownSense {
     )
 }
 
-/** Tells the reader where translated meanings come from, with a switch to the English original. */
+/** "English", or a language's own name ("తెలుగు"). */
 @Composable
-private fun TranslationBanner(source: String, english: Boolean, onToggle: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
+private fun languageLabel(lang: String): String =
+    if (lang == "en") stringResource(R.string.english) else AppLanguage.nativeName(lang)
+
+/** Where the translated meanings come from: machine translation, a native reviewer, or UBS. */
+@Composable
+private fun SourceLabel(source: String) {
     val label = when (source) {
         "machine" -> R.string.machine_translated
         "reviewed" -> R.string.reviewed_translation
         else -> R.string.official_translation
     }
-    Row(
-        Modifier.fillMaxWidth().padding(top = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(label),
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.labelMedium,
-            color = if (source == "machine") colors.tertiary else colors.onSurfaceVariant,
-        )
-        TextButton(onClick = onToggle) {
-            Text(stringResource(if (english) R.string.show_translation else R.string.show_english))
-        }
-    }
+    Text(
+        stringResource(label),
+        Modifier.padding(top = 6.dp),
+        style = MaterialTheme.typography.labelMedium,
+        color = if (source == "machine") MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** Glosses, definition, topic area and frequency of one meaning. */
