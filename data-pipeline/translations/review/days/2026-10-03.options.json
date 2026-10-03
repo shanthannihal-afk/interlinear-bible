@@ -1,0 +1,440 @@
+{
+ "items": {
+  "G:002911001001000": {
+   "note": "\"తెలివిగా\" means \"cleverly\"; the English says \"thin\". \"ప్యాలెట్\" and \"స్ట్రెచర్\" are English words. IRV: పరుపు.",
+   "options": [
+    {"label": "IRV wording", "glosses": "పరుపు; మంచం; చాప", "definition": "ఒక వ్యక్తి పడుకోవడానికి లేదా ఒరిగి ఉండటానికి వాడే చిన్నదైన, తరచుగా తాత్కాలికమైన పడక; రెల్లుతో లేదా బట్టతో చేసినది; పలుచగా, మోసుకుపోవడానికి తేలికగా ఉంటుంది"}
+   ]
+  },
+  "G:003382001001000": {
+   "note": "\"నజారెన్\" is the English word spelled in Telugu. IRV: నజరేతువాడు, నజరేతు.",
+   "options": [
+    {"label": "IRV spelling", "glosses": "నజరేతువాడు; నజరేతు వాసి", "definition": "(Ναζαρέθ ‘నజరేతు’ నుండి ఉత్పన్నం; Ναζαρά చూడండి) నజరేతులో నివసించే లేదా ఆ ఊరికి చెందిన వ్యక్తి"}
+   ]
+  },
+  "G:003486001002000": {
+   "note": "\"ఎండబెట్టడానికి\" means \"in order to dry (something)\"; here it is \"to become dry\". IRV: మాడిపోయాయి.",
+   "options": [
+    {"label": "Become dry", "glosses": "ఎండిపోవడం; మాడిపోవడం", "definition": "(ξηρός ‘ఎండిన’ నుండి ఉత్పన్నం; ξηρός చూడండి) ఎండిపోవడం"}
+   ]
+  },
+  "G:004584001001000": {
+   "note": "\"ఒక అమరిక\" is \"an arrangement\"; \"fit\" here is a seizure. IRV: గిజగిజలాడించి.",
+   "options": [
+    {"label": "Seizure", "glosses": "గిజగిజలాడించడం; మూర్ఛ వచ్చేలా చేయడం", "definition": "ఒక వ్యక్తి మూర్ఛతో తీవ్రంగా కొట్టుకునేలా చేయడం"}
+   ]
+  },
+  "G:003486001004000": {
+   "note": "\"దృఢంగా ఉండటం\" means \"to be firm/strong\"; here a limb is withered and cannot move. The definition is garbled. IRV: చెయ్యి చచ్చుబడిపోయిన.",
+   "options": [
+    {"label": "Withered", "glosses": "చచ్చుబడిపోవడం; బిగుసుకుపోవడం; పక్షవాతానికి గురికావడం", "definition": "(ξηραίνομαι ‘ఎండిపోవడం’ అనే అర్థానికి అలంకారిక విస్తరణ; ξηραίνω చూడండి) కదలలేనంతగా బిగుసుకుపోవడం"}
+   ]
+  },
+  "G:003878001001000": {
+   "note": "\"చుట్టూ తిరగడానికి\" means \"to rotate\"; the chains go around the ankles. \"లింకులు\" is English. IRV: సంకెళ్ళు.",
+   "options": [
+    {"label": "Ankle chains", "glosses": "సంకెళ్ళు; కాలి సంకెళ్ళు", "definition": "చీలమండల చుట్టూ బిగించడానికి ప్రత్యేకమైన కడియాలతో చేసిన ఇనుప గొలుసులు; ఖైదీ కదలకుండా ఉంచడానికి వాడతారు"}
+   ]
+  },
+  "G:004753001001000": {
+   "note": "The gloss is a sentence (\"a group eats together\"). IRV: గుంపులు గుంపులుగా.",
+   "options": [
+    {"label": "Noun", "glosses": "పంక్తి; కలిసి భోజనం చేసే గుంపు", "definition": "కలిసి భోజనం చేస్తున్న ప్రజల గుంపు"}
+   ]
+  },
+  "G:002206001002000": {
+   "note": "\"అయితే\" means \"however\"; here \"while\" is about time. The definition is word for word.",
+   "options": [
+    {"label": "Time", "glosses": "ఉన్నంత కాలం; అంతవరకు; ఉండగా", "definition": "మరొక కాలానికి సమానమైన పొడవు గల కాలం"}
+   ]
+  },
+  "G:005281001003000": {
+   "note": "\"...ఆపడానికి కారణం\" means \"the reason for stopping\"; it should be \"to make (someone) stop\". IRV: మాట్లాడకు.",
+   "options": [
+    {"label": "Silence", "glosses": "శబ్దం చేయడం ఆపడం; నిశ్శబ్దం కావడం; నోరు మూసుకోవడం", "definition": "శబ్దం చేయడం మానేలా చేయడం"}
+   ]
+  },
+  "G:002772001001000": {
+   "note": "\"సెంచూరియన్\" and \"కెప్టెన్\" are English words. IRV: శతాధిపతి.",
+   "options": [
+    {"label": "IRV term", "glosses": "శతాధిపతి", "definition": "సుమారు వంద మంది సైనికులకు నాయకత్వం వహించే రోమన్ సైన్యాధికారి"}
+   ]
+  },
+  "G:004111001001000": {
+   "note": "The cloth is reddish-purple; IRV: ఊదా రంగు బట్టలు. \"రాయల్టీ\" is English and means royalty payments, not kingship.",
+   "options": [
+    {"label": "Purple", "glosses": "ఊదా రంగు బట్ట; ఎరుపు-ఊదా వస్త్రం", "definition": "మ్యూరెక్స్ అనే సముద్రపు నత్త నుండి తీసిన పదార్థంతో రంగు వేసిన ఎరుపు-ఊదా రంగు వస్త్రం; తయారు చేయడానికి ఖరీదైనది; సంపదకూ రాజరికానికీ సంబంధించినది"}
+   ]
+  },
+  "G:002972001001000": {
+   "note": "\"నిలబడే స్థితిలో\" means \"into a standing position\"; the English says \"stooping\". IRV: వంగి.",
+   "options": [
+    {"label": "Stoop", "glosses": "వంగడం; కిందికి వంగడం", "definition": "ముందుకు, కిందికి వంగడం"}
+   ]
+  },
+  "G:003318001001000": {
+   "note": "\"అద్దె\" is rent (for a house or thing); a hired man is కూలివాడు / జీతగాడు. IRV: పనివారు.",
+   "options": [
+    {"label": "Hired man", "glosses": "కూలివాడు; జీతగాడు; పనివాడు"}
+   ]
+  },
+  "G:001436001001000": {
+   "note": "\"అమర్చడానికి\" means \"to arrange\"; \"set\" here is the sun setting. IRV: సూర్యుడు అస్తమించిన తరువాత.",
+   "options": [
+    {"label": "Sunset", "glosses": "అస్తమించడం; మునగడం; దిగిపోవడం", "definition": "కిందికి దిగడం లేదా మునగడం, ముఖ్యంగా సూర్యుడు అస్తమించడం"}
+   ]
+  },
+  "G:002016001002000": {
+   "note": "\"సేకరించడానికి\" means \"to collect (things)\"; here people gather. IRV: గుమిగూడారు.",
+   "options": [
+    {"label": "Gather", "glosses": "గుమిగూడడం; కూడుకోవడం"}
+   ]
+  },
+  "G:002205001019000": {
+   "note": "\"పొరుగువారు\" means \"neighbours\" (people); here it describes nearby places. \"భాగస్వామ్య రూపం\" means \"partnership form\"; a participle is a కృదంతం.",
+   "options": [
+    {"label": "Nearby", "glosses": "పొరుగున ఉన్న; చుట్టుపక్కల", "definition": "(ἔχω ‘కలిగి ఉండటం’ యొక్క కృదంత రూపం; ἔχω చూడండి) మరొక స్థలానికి ఆనుకుని ఉన్న స్థలం"}
+   ]
+  },
+  "G:000563001002000": {
+   "note": "The definition \"ఉనికి నుండి బయటపడటానికి\" reads \"to escape from existence\". IRV: కుష్టురోగం అతన్ని వదలిపోయింది.",
+   "options": [
+    {"label": "Cease", "glosses": "లేకుండా పోవడం; గతించిపోవడం; వదలిపోవడం", "definition": "ఉనికిలో లేకుండా పోవడం"}
+   ]
+  },
+  "G:005352001001000": {
+   "note": "\"తగ్గించడానికి\" means \"to reduce\"; here the man on the mat is let down through the roof.",
+   "options": [
+    {"label": "Let down", "glosses": "దించడం; కిందికి దింపడం", "definition": "దేనినైనా నెమ్మదిగా కిందికి దిగేలా చేయడం"}
+   ]
+  },
+  "G:004722001001000": {
+   "note": "\"క్షమించమని\" means \"asking for forgiveness\" (English \"sorry\" taken as an apology). Here it is grief. IRV: నొచ్చుకుని.",
+   "options": [
+    {"label": "Grieve", "glosses": "నొచ్చుకోవడం; బాధపడటం; కలిసి దుఃఖపడటం", "definition": "ఎవరితోనైనా కలిసి లేదా అదే సమయంలో విచారం, దుఃఖం అనుభవించడం"}
+   ]
+  },
+  "G:002351001001000": {
+   "note": "\"వ్యతిరేకంగా\" means \"in opposition to\"; English \"against\" here is physical pressing. IRV: తన మీద పడకుండా.",
+   "options": [
+    {"label": "Press on", "glosses": "మీద పడటం; తోసుకోవడం", "definition": "గుంపుగా గట్టిగా మీదికి తోసుకురావడం"}
+   ]
+  },
+  "G:001985001001000": {
+   "note": "\"వ్యతిరేకంగా\" means \"in opposition to\"; here the sick push up against Jesus. IRV: తోసుకొస్తున్నారు.",
+   "options": [
+    {"label": "Push on", "glosses": "మీద పడటం; మీదికి తోసుకురావడం", "definition": "మీదికి నొక్కడం లేదా తోయడం"}
+   ]
+  },
+  "G:003658001003000": {
+   "note": "\"ఎంత తరచుగా\" is the question \"how often?\". The definition is word for word.",
+   "options": [
+    {"label": "Whenever", "glosses": "ఎప్పుడైనా; ...ప్పుడల్లా", "definition": "నిర్దిష్టం కాని, అనేక సమయాలు; ప్రతిసారీ దానికి సంబంధించిన మరో సంఘటన కూడా అదే సమయంలో జరుగుతుంది"}
+   ]
+  },
+  "G:001034001001000": {
+   "note": "\"ఉరుములు మెరుపులు\" is \"thunder and lightning\"; the word is thunder only.",
+   "options": [
+    {"label": "Thunder", "glosses": "ఉరుము"}
+   ]
+  },
+  "G:001853001003000": {
+   "note": "\"ఒకరి మనస్సు నుండి బయటపడటం\" is the English idiom word for word. IRV: ఈయనకు మతి స్థిమితం లేదు.",
+   "options": [
+    {"label": "IRV wording", "glosses": "మతి స్థిమితం లేకపోవడం; పిచ్చి పట్టడం; మతి తప్పడం; పిచ్చి"}
+   ]
+  },
+  "G:002445001002000": {
+   "note": "\"ఆ\" is \"that\" as in \"that thing\"; here \"that\" means \"so that\". \"మార్కర్\" is English.",
+   "options": [
+    {"label": "Result", "glosses": "ఫలితంగా; అందువల్ల; ...అయ్యేలా", "definition": "ఫలితాన్ని సూచించే పదం; కొన్ని సందర్భాల్లో దాని వెనుక పరోక్షమైన ఉద్దేశం కూడా ఉంటుంది"}
+   ]
+  },
+  "G:003288001001000": {
+   "note": "\"పెరగాలి\" means \"must grow\". The definition says \"to increase the length (of something)\".",
+   "options": [
+    {"label": "Grow", "glosses": "పెరగడం; ఎదగడం", "definition": "పొడవు పెరగడం; కొత్త నిబంధనలో మొక్కల ఎదుగుదలకు మాత్రమే వాడతారు"}
+   ]
+  },
+  "G:005412001002000": {
+   "note": "\"బ్లేడ్\" is the English word (a blade of grass). \"యువ పెరుగుదల\" is word for word. IRV: మొలక.",
+   "options": [
+    {"label": "Sprout", "glosses": "మొలక; లేత ఆకు", "definition": "మొలకెత్తుతున్న విత్తనం నుండి వచ్చే మొక్క లేత ఎదుగుదల"}
+   ]
+  },
+  "G:001427001001000": {
+   "note": "\"కుడుములు\" are steamed dumplings; a sickle is కొడవలి (IRV).",
+   "options": [
+    {"label": "Sickle", "glosses": "కొడవలి"}
+   ]
+  },
+  "G:001928001003000": {
+   "note": "\"చొరబడటానికి\" means \"to infiltrate\"; here waves beat into the boat. IRV: అలలు ... పడవను నీళ్ళతో నింపేశాయి.",
+   "options": [
+    {"label": "Waves", "glosses": "లోపలికి కొట్టడం; లోపలికి ఎగిసిపడటం", "definition": "(ముఖ్యంగా అలల విషయంలో) మీద పడి లోపలికి కొట్టుకురావడం"}
+   ]
+  },
+  "G:004306001001000": {
+   "note": "\"కఠినమైన\" is \"stern\" as in strict; here it is the back of a boat. IRV: పడవ వెనుక భాగం.",
+   "options": [
+    {"label": "Back of boat", "glosses": "పడవ వెనుక భాగం; అమరం"}
+   ]
+  },
+  "G:001341001003000": {
+   "note": "\"మేల్కొలపడానికి\" means \"to wake someone up\"; here Jesus himself wakes up. IRV: ఆయన లేచి.",
+   "options": [
+    {"label": "Wake up", "glosses": "మేల్కొనడం; నిద్ర లేవడం", "definition": "నిద్రపోయిన తరువాత మేల్కొనడం"}
+   ]
+  },
+  "G:001097001001000": {
+   "note": "\"జెరాసిన్\" is the English word; IRV: గెరాసేను. \"జోర్డాన్\" → IRV యొర్దాను.",
+   "options": [
+    {"label": "IRV spelling", "glosses": "గెరాసేనువాడు; గెరాసేను వాసి", "definition": "(కొత్త నిబంధనలో రాని Γέρασα ‘గెరాసా’ నుండి ఉత్పన్నం) యొర్దానుకు తూర్పున పెరయలో ఉన్న గెరాసా పట్టణంలో నివసించే లేదా ఆ ఊరికి చెందిన వ్యక్తి"}
+   ]
+  },
+  "G:001164001001000": {
+   "note": "\"తనిఖీలో ఉంచడానికి\" means \"to keep under inspection\"; \"hold in check\" means restrain. IRV: వాణ్ణి అదుపు చేసే శక్తి.",
+   "options": [
+    {"label": "Restrain", "glosses": "అదుపు చేయడం; లొంగదీయడం; అదుపులో ఉంచడం", "definition": "అదుపులోకి తెచ్చి, అలాగే అదుపులో ఉంచడం"}
+   ]
+  },
+  "G:002089001001000": {
+   "note": "The first gloss is broken Telugu and \"చచ్చిపోబోతోంది\" is a sentence (\"she is about to die\"). IRV: చావు బతుకుల్లో ఉంది.",
+   "options": [
+    {"label": "IRV wording", "glosses": "చావుబతుకుల్లో ఉండటం; తీవ్రంగా జబ్బుపడి ఉండటం; చనిపోయే స్థితిలో ఉండటం", "definition": "(జాతీయం, అక్షరాలా: అంచున ఉండటం) తీవ్రంగా జబ్బుపడి ఉండటం, మరణం దగ్గరలో ఉందనే భావంతో"}
+   ]
+  },
+  "G:002205001015000": {
+   "note": "Same meaning as ἐσχάτως above: broken first gloss, and the second is a sentence. IRV: చావు బతుకుల్లో ఉంది.",
+   "options": [
+    {"label": "IRV wording", "glosses": "చావుబతుకుల్లో ఉండటం; తీవ్రంగా జబ్బుపడి ఉండటం; చనిపోయే స్థితిలో ఉండటం", "definition": "(జాతీయం, అక్షరాలా: అంచున ఉండటం) తీవ్రంగా జబ్బుపడి ఉండటం, మరణం దగ్గరలో ఉందనే భావంతో"}
+   ]
+  },
+  "G:003778001002000": {
+   "note": "\"వినడానికి\" is just \"to hear\"; this meaning is overhearing.",
+   "options": [
+    {"label": "Overhear", "glosses": "చాటుగా వినడం; అనుకోకుండా వినడం"}
+   ]
+  },
+  "G:002357001001000": {
+   "note": "\"గొణుగుడు\" means \"grumbling\"; here it is the noisy commotion of mourners.",
+   "options": [
+    {"label": "Commotion", "glosses": "గోల; అల్లరి; కలకలం", "definition": "గందరగోళంతో కూడిన శబ్దం లేదా అరుపులు"}
+   ]
+  },
+  "G:002907001001000": {
+   "note": "\"వంగి ఉన్న\" means \"bent over\"; \"reclining\" here is lying down. IRV: లే!",
+   "options": [
+    {"label": "Get up", "glosses": "లేచి నిలబడటం; లేవడం", "definition": "(అరామిక్ మాట) పడుకున్న స్థితి నుండి లేచి నిలబడటం"}
+   ]
+  },
+  "G:004450001001000": {
+   "note": "\"చెరువు\" means \"pond\"; a sandal is చెప్పు (IRV: చెప్పులు). The definition repeats \"తోలు\", and \"తొడుగులు\" means \"covers\".",
+   "options": [
+    {"label": "Sandal", "glosses": "చెప్పు", "definition": "తోలుతో (లేదా బహుశా చెక్కతో) చేసిన అడుగు భాగం గల పాదరక్ష; వారులతో లేదా పట్టీలతో పాదానికి కట్టుకుంటారు"}
+   ]
+  },
+  "G:000634001001000": {
+   "note": "\"నష్టపోవడం\" means \"to suffer a loss\"; \"at a loss\" means perplexed. \"ప్రభావంతో\" means \"under the influence of\".",
+   "options": [
+    {"label": "Perplexed", "glosses": "దిక్కుతోచకపోవడం; అయోమయంలో ఉండటం; ఆందోళన చెందడం; సందేహంలో ఉండటం; కలవరం", "definition": "తీవ్రమైన ఆందోళనతో కూడిన అయోమయంలో ఉండటం"}
+   ]
+  },
+  "G:005391001001000": {
+   "note": "\"కమాండింగ్ ఆఫీసర్\", \"జనరల్\" and \"చిలియార్చ్\" are English words. IRV: సహస్రాధిపతి, సైన్యాధిపతి.",
+   "options": [
+    {"label": "IRV terms", "glosses": "సహస్రాధిపతి; సైన్యాధిపతి; సేనానాయకుడు"}
+   ]
+  },
+  "G:004590001001000": {
+   "note": "\"కొరియర్\" and \"మెసెంజర్\" are English words. IRV: భటుడు.",
+   "options": [
+    {"label": "Telugu words", "glosses": "వార్తాహరుడు; దూత; భటుడు", "definition": "రహస్య సమాచారాన్ని చేరవేసే వార్తాహరుడిగా పనిచేసే సైనికుడు"}
+   ]
+  },
+  "G:004590001002000": {
+   "note": "\"ఉరితీసిన వ్యక్తి\" reads as \"the person who hanged (someone)\" in the past; an executioner is తలారి. IRV: భటుడు.",
+   "options": [
+    {"label": "Executioner", "glosses": "తలారి; మరణశిక్ష అమలుచేసేవాడు; భటుడు"}
+   ]
+  },
+  "G:004263001001000": {
+   "note": "\"మూర్ చేయడానికి\" is English; \"బీచ్ మీద గీయడం\" means \"drawing on the beach\". IRV: పడవ నిలిపారు.",
+   "options": [
+    {"label": "Moor", "glosses": "లంగరు వేయడం; పడవ నిలపడం; ఒడ్డుకు కట్టడం", "definition": "లంగరు వేసి గానీ, బహుశా ఒడ్డుకు లాగి గానీ పడవను సురక్షితమైన చోట నిలపడం"}
+   ]
+  },
+  "G:005359001001000": {
+   "note": "\"నౌక\" means \"ship\"; a vessel here is a container. \"కంటైనర్\" is English. IRV: ఇత్తడి పాత్రలు.",
+   "options": [
+    {"label": "Container", "glosses": "ఇత్తడి పాత్ర; కంచు పాత్ర", "definition": "రాగి, ఇత్తడి లేదా కంచుతో చేసిన పాత్ర లేదా వస్తువు"}
+   ]
+  },
+  "G:002893001001000": {
+   "note": "\"కార్బన్\" is carbon (the chemical); IRV: కొర్బాన్ (దైవార్పితం). \"తీసుకున్న రుణం\" means \"a loan taken\"; \"a borrowing\" is a loanword.",
+   "options": [
+    {"label": "IRV wording", "glosses": "దైవార్పితం; దేవునికి అర్పణ; కొర్బాన్", "definition": "(హీబ్రూ నుండి వచ్చిన అరువు పదం) తరువాత దేవునికి ఇవ్వడానికి కానుకగా ప్రత్యేకించినది, కానీ ఇంకా యజమాని అధీనంలోనే ఉన్నది"}
+   ]
+  },
+  "G:000762001001000": {
+   "note": "\"లైసెన్షియస్నెస్\" is English; \"అక్రమ\" means \"illegal\". IRV: కామవికారాలు.",
+   "options": [
+    {"label": "IRV wording", "glosses": "కామవికారం; విచ్చలవిడితనం; తీవ్రమైన అనైతికత", "definition": "నైతిక నిగ్రహం పూర్తిగా లేని ప్రవర్తన; సాధారణంగా లైంగిక విచ్చలవిడితనం అనే భావంతో"}
+   ]
+  },
+  "G:003008001001000": {
+   "note": "\"నోటీసు\" is English; the definition \"తనను తాను తెలుసుకోకపోవడానికి\" means \"for not knowing oneself\". IRV: ఆయన వారికి కనిపించకుండా ఉండలేకపోయాడు.",
+   "options": [
+    {"label": "Stay hidden", "glosses": "కంటపడకుండా ఉండటం; దాగి ఉండటం", "definition": "రహస్యంగా దాగి ఉండి, తాను ఎవరికీ తెలియకుండా ఉండటం"}
+   ]
+  },
+  "G:001109001010000": {
+   "note": "\"అక్కడ ఉంది\" means \"it is there\"; \"there was\" here introduces a new event. \"ఎపిసోడ్\" and \"మార్కర్\" are English.",
+   "options": [
+    {"label": "New event", "glosses": "జరిగింది; అప్పుడు; ఇలా జరిగింది", "definition": "కొత్త సమాచారాన్ని పరిచయం చేసే పదం; ఒక సంఘటనలో పాల్గొనేవారి గురించి గానీ, ఆ సంఘటన గురించి గానీ (సాధారణంగా ἐγένετο δέ లేదా καὶ ἐγένετο అనే రూపాల్లో వస్తుంది)"}
+   ]
+  },
+  "G:000266001001000": {
+   "note": "\"పాపము\" is the noun \"sin\"; this meaning is the adjective \"sinful\". IRV: పాపం జరిగించే ఈ తరం.",
+   "options": [
+    {"label": "Adjective", "glosses": "పాపపు; పాపం చేసే", "definition": "(ἁμαρτάνω ‘పాపం చేయడం’ నుండి ఉత్పన్నం; ἁμαρτάνω చూడండి) పాపపు ప్రవర్తనకు సంబంధించినది"}
+   ]
+  },
+  "G:001350001001000": {
+   "note": "\"అనుసంధానించడానికి\" means \"to connect\"; \"relate\" here means to tell in detail.",
+   "options": [
+    {"label": "Tell", "glosses": "తెలియజేయడం; వివరంగా చెప్పడం; పూర్తిగా చెప్పడం"}
+   ]
+  },
+  "G:004275001001000": {
+   "note": "\"ఉనికి లోకి\" means \"into existence\"; \"presence\" here is a person's presence.",
+   "options": [
+    {"label": "Run up to", "glosses": "దగ్గరికి పరుగెత్తడం; ఎదుటికి పరుగెత్తుకు రావడం", "definition": "ఒకరి ఎదుటికి పరుగెత్తుకు రావడం"}
+   ]
+  },
+  "G:005159001002000": {
+   "note": "\"ఆన్\" is the English word \"on\".",
+   "options": [
+    {"label": "Telugu word", "glosses": "కింద; అడుగున"}
+   ]
+  },
+  "G:000873001001000": {
+   "note": "The glosses are fragments (\"foam upward\", \"up to the foam at the mouth\").",
+   "options": [
+    {"label": "Foam", "glosses": "నురుగు కక్కడం; నోట నురుగు రావడం"}
+   ]
+  },
+  "G:004643001001000": {
+   "note": "\"హడావిడి\" means \"hurry\"; \"rush\" here is the plant. \"ట్రంక్\" and \"ప్రొజెక్షన్\" are English.",
+   "options": [
+    {"label": "Branch", "glosses": "ఆకు కొమ్మ; రెల్లు", "definition": "చెట్టు లేదా పొద మొదలు నుండి గానీ కొమ్మ నుండి గానీ వచ్చే, ఆకులతో కూడిన చిన్న కొమ్మ"}
+   ]
+  },
+  "G:000064001001000": {
+   "note": "\"కాపలాదారుని పట్టుకోవడం\" means \"to catch the guard\"; \"catch off guard\" means to catch someone unawares.",
+   "options": [
+    {"label": "Trap", "glosses": "ఉచ్చులో పడేయడం; మాటల్లో పట్టుకోవడం; తప్పు పట్టుకోవడం"}
+   ]
+  },
+  "G:001832001002000": {
+   "note": "\"జన్మించడం\" means \"to be born\"; this is the father's role, \"to beget\".",
+   "options": [
+    {"label": "Beget", "glosses": "సంతానం పుట్టించడం; సంతానం కలిగించడం; తండ్రి కావడం"}
+   ]
+  },
+  "G:002726001003000": {
+   "note": "\"నిజాయితీగా తగినట్లుగా\" means \"honestly, appropriately\", the opposite of the English. The definition is garbled.",
+   "options": [
+    {"label": "Rob", "glosses": "మోసంతో కాజేయడం; దోచుకోవడం; మింగివేయడం", "definition": "(κατεσθίω ‘తినివేయడం, మింగివేయడం’ అనే అర్థానికి అలంకారిక విస్తరణ; κατεσθίω చూడండి) మోసపూరితంగా ఇతరుల ఆస్తిని స్వాధీనం చేసుకోవడం"}
+   ]
+  },
+  "G:004986001014000": {
+   "note": "\"మోకరిల్లి నిలబడటానికి\" means \"to kneel and stand\". IRV: మోకరిల్లి.",
+   "options": [
+    {"label": "Kneel", "glosses": "మోకరిల్లడం; మోకాళ్ళూనడం", "definition": "(జాతీయం, అక్షరాలా: మోకాళ్ళను ఉంచడం; లాటిన్ పద్ధతి) ఎవరి ముందైనా మోకరిల్లడం, గౌరవాన్ని లేదా ప్రార్థనను సూచిస్తూ"}
+   ]
+  },
+  "G:001132001005000": {
+   "note": "Same as τίθημι above: \"మోకరిల్లి నిలబడటానికి\" means \"to kneel and stand\". IRV: మోకరిల్లి.",
+   "options": [
+    {"label": "Kneel", "glosses": "మోకరిల్లడం; మోకాళ్ళూనడం", "definition": "(జాతీయం, అక్షరాలా: మోకాళ్ళను ఉంచడం; లాటిన్ పద్ధతి) ఎవరి ముందైనా మోకరిల్లడం, గౌరవాన్ని లేదా ప్రార్థనను సూచిస్తూ"}
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "names-mark",
+   "title": "Names in Mark: జోర్డాన్ → యొర్దాను, జాన్ → యోహాను, మాథ్యూ → మత్తయి, లెవి → లేవీ, ఎలిజా → ఏలీయా, టైర్ → తూరు, సిడాన్ → సీదోను and more",
+   "note": "English-style spellings replaced with the IRV spellings (each checked in the IRV text): నజరేతు, అబ్యాతారు, ఇదూమియ, సలోమి, గలిలయ, హేరోదియ, బర్తిమయి, గొల్గొతా, బరబ్బ, బేత్సయిదా, దెకపొలి, కపెర్నహూము, యాయీరు, యోసే, అల్ఫయి, సేన (Legion), బోయనేర్గెసు, మహాసభ (Sanhedrin). ట్రాన్స్జోర్డాన్ becomes యొర్దాను అవతలి ప్రాంతం.",
+   "words": {
+    "జోర్డాన్": "యొర్దాను", "జోర్డాన్కు": "యొర్దానుకు",
+    "ట్రాన్స్జోర్డాన్": "యొర్దాను అవతలి ప్రాంతం", "ట్రాన్స్జోర్డాన్లో": "యొర్దాను అవతలి ప్రాంతంలో",
+    "జాన్": "యోహాను", "మాథ్యూ": "మత్తయి", "లెవి": "లేవీ", "ఎలిజా": "ఏలీయా",
+    "టైర్": "తూరు", "టైర్తో": "తూరుతో", "టైర్కు": "తూరుకు", "టైర్లో": "తూరులో", "సిడాన్": "సీదోను",
+    "నజరెత్": "నజరేతు", "నజరెత్లో": "నజరేతులో", "నజారెన్": "నజరేతువాడు",
+    "అబ్యాతర్": "అబ్యాతారు", "ఇడుమియా": "ఇదూమియ", "సాలోమ్": "సలోమి", "గెలీలియన్": "గలిలయ",
+    "హెరోడియాస్": "హేరోదియ", "హెరోడియాస్ను": "హేరోదియను", "బార్టిమేయస్": "బర్తిమయి", "గోల్గోథా": "గొల్గొతా",
+    "బరబ్బాస్": "బరబ్బ", "బరబ్బాకు": "బరబ్బకు", "బెత్సైదా": "బేత్సయిదా", "డెకాపోలిస్": "దెకపొలి", "కపెర్నౌమ్": "కపెర్నహూము",
+    "జైరుస్": "యాయీరు", "జోసెస్": "యోసే", "ఆల్ఫేయస్": "అల్ఫయి", "లెజియన్": "సేన", "బోనేర్గెస్": "బోయనేర్గెసు", "సన్హెడ్రిన్": "మహాసభ"
+   }
+  },
+  {
+   "id": "priest",
+   "title": "priest: పూజారి → యాజకుడు",
+   "note": "The IRV calls priests యాజకుడు / యాజకులు (ప్రధాన యాజకుడు for high priest) throughout; పూజారి is a Hindu temple priest. Only where the English mentions a priest. Before a noun it reads \"యాజకుడు పాత్ర\", which is understandable but not perfect.",
+   "when": "[Pp]riest",
+   "words": {
+    "పూజారి": "యాజకుడు", "పూజారులు": "యాజకులు", "పూజారుల": "యాజకుల", "పూజారిగా": "యాజకుడిగా", "పూజారులకు": "యాజకులకు",
+    "పూజారికి": "యాజకుడికి", "పూజారులను": "యాజకులను", "పూజారిని": "యాజకుడిని", "పూజారిచే": "యాజకుడిచే", "పూజారులలో": "యాజకులలో", "పూజారులుగా": "యాజకులుగా"
+   }
+  },
+  {
+   "id": "idiom",
+   "title": "idiom: సామెత / భాష → జాతీయం",
+   "note": "\"(an idiom, literally: ...)\" was translated \"(ఒక సామెత, ...)\" (a proverb) or \"(ఒక భాష, ...)\" (a language), and \"a Semitic idiom\" as \"సెమిటిక్ భాష\". The Telugu term for an idiom is జాతీయం. Only in definitions and comments whose English says \"idiom\" and does not mention a language or proverb.",
+   "when": "^(?![\\s\\S]*\\b(language|proverb|saying))[\\s\\S]*\\bidiom",
+   "fields": ["definition", "comment"],
+   "words": {
+    "సామెత": "జాతీయం", "సామెతలో": "జాతీయంలో", "సామెతగా": "జాతీయంగా", "సామెతను": "జాతీయాన్ని", "సామెతల": "జాతీయాల",
+    "సామెతకు": "జాతీయానికి", "సామెతలు": "జాతీయాలు", "సామెతలలో": "జాతీయాలలో", "భాష": "జాతీయం", "భాషగా": "జాతీయంగా"
+   }
+  },
+  {
+   "id": "marker",
+   "title": "\"marker\": మార్కర్ → సూచిక",
+   "note": "\"మార్కర్\" is the English word (it also means a marker pen). సూచిక means indicator: \"ఫలితం యొక్క సూచిక\".",
+   "when": "[Mm]arker",
+   "words": {"మార్కర్": "సూచిక", "మార్కర్గా": "సూచికగా", "మార్కర్ల": "సూచికల", "మార్కర్లు": "సూచికలు"}
+  },
+  {
+   "id": "accusative",
+   "title": "accusative: ఆరోపణకర్త → ద్వితీయా విభక్తి",
+   "note": "\"(with the accusative)\" was translated \"(ఆరోపణకర్తతో)\", \"with the accuser\". The grammatical case is ద్వితీయా విభక్తి.",
+   "when": "accusative",
+   "words": {"ఆరోపణకర్తతో": "ద్వితీయా విభక్తితో", "ఆరోపణకర్త": "ద్వితీయా విభక్తి"}
+  },
+  {
+   "id": "borrowing",
+   "title": "loanword: తీసుకున్న రుణం → తీసుకున్న అరువు పదం",
+   "note": "\"(a borrowing from Latin)\" was translated \"(లాటిన్ నుండి తీసుకున్న రుణం)\", \"a loan (of money) taken from Latin\". A borrowed word is an అరువు పదం.",
+   "when": "\\(a borrowing",
+   "fields": ["definition"],
+   "words": {"రుణం": "అరువు పదం"}
+  },
+  {
+   "id": "vessel",
+   "title": "vessel (container): నౌక → పాత్ర",
+   "note": "\"నౌక\" means a ship; in these meanings a vessel is a container (IRV: పాత్ర). Skips any field whose English mentions a ship or boat.",
+   "when": "^(?![\\s\\S]*\\b(ship|boat))[\\s\\S]*\\bvessels?\\b",
+   "words": {"నౌక": "పాత్ర", "నౌకలు": "పాత్రలు", "నౌకల": "పాత్రల", "నౌకలకు": "పాత్రలకు", "నౌకలో": "పాత్రలో"}
+  },
+  {
+   "id": "while",
+   "title": "\"while\" (time): అయితే → ఉండగా",
+   "note": "In glosses \"as long as; while\" the second gloss was \"అయితే\" (however). Here \"while\" is about time.",
+   "when": "(^|; )while$",
+   "fields": ["glosses"],
+   "words": {"అయితే": "ఉండగా"}
+  }
+ ]
+}
