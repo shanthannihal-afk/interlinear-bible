@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH } from './sources.mjs';
+import { introFacts, introTexts, checkIntro } from './intro.mjs';
+import { mapShapes } from './map.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
@@ -200,6 +202,8 @@ function buildCore() {
     }
   });
 
+  writeIntro(db);
+
   db.exec(`
     -- The large word indexes (~13 MB) are not shipped: the app builds them on
     -- first launch (BibleDatabase.install), which keeps the APK small.
@@ -208,6 +212,67 @@ function buildCore() {
   `);
   finish(db, `bible-core.db (${verses.size} verses, ${words.length} words)`);
   return { words, senses: [...greek.senses, ...hebrew.senses] };
+}
+
+/**
+ * Book introductions (English) and the map shapes, in the core database.
+ * intro.facts is language-neutral JSON; intro.text holds the English texts.
+ */
+function writeIntro(db) {
+  const facts = introFacts();
+  const en = introTexts('en');
+  const problems = checkIntro(facts, en, 'en');
+  if (problems.length) throw new Error(`book introductions:\n  ${problems.join('\n  ')}`);
+  db.exec(`
+    CREATE TABLE intro (book_id INTEGER PRIMARY KEY NOT NULL, facts TEXT NOT NULL, text TEXT NOT NULL);
+    CREATE TABLE intro_place (key TEXT PRIMARY KEY NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, name TEXT NOT NULL);
+    CREATE TABLE intro_find (key TEXT PRIMARY KEY NOT NULL, site TEXT NOT NULL,
+      name TEXT NOT NULL, date TEXT NOT NULL, kept TEXT NOT NULL, note TEXT NOT NULL);
+    CREATE TABLE intro_label (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+    -- Land, lakes and rivers for the maps: Int16 pairs of (longitude, latitude) × 100.
+    CREATE TABLE map_shape (id INTEGER PRIMARY KEY NOT NULL, kind TEXT NOT NULL, name TEXT, data BLOB NOT NULL);
+  `);
+  inTransaction(db, () => {
+    const b = db.prepare('INSERT INTO intro VALUES (?, ?, ?)');
+    for (let id = 1; id <= 66; id++) b.run(id, JSON.stringify(facts.books[id]), JSON.stringify(en.books[id]));
+    const p = db.prepare('INSERT INTO intro_place VALUES (?, ?, ?, ?)');
+    for (const [key, [lat, lon]] of Object.entries(facts.places)) p.run(key, lat, lon, en.places[key]);
+    const f = db.prepare('INSERT INTO intro_find VALUES (?, ?, ?, ?, ?, ?)');
+    for (const [key, site] of Object.entries(facts.finds)) {
+      const t = en.finds[key];
+      f.run(key, site, t.name, t.date, t.kept, t.note);
+    }
+    const l = db.prepare('INSERT INTO intro_label VALUES (?, ?)');
+    for (const [key, value] of Object.entries(en.genres)) l.run(`genre.${key}`, value);
+    const m = db.prepare('INSERT INTO map_shape (kind, name, data) VALUES (?, ?, ?)');
+    for (const s of mapShapes()) m.run(s.kind, s.name, s.data);
+    const s = db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)');
+    s.run('naturalearth', NATURAL_EARTH.name, NATURAL_EARTH.license, NATURAL_EARTH.homepage, 'Coastlines, lakes and rivers for the book maps');
+  });
+}
+
+/** A pack's translated introductions, if content/intro/<lang>/ exists (missing parts fall back to English). */
+function writePackIntro(db, lang) {
+  const texts = introTexts(lang);
+  if (!texts) return 0;
+  const problems = checkIntro(introFacts(), texts, lang);
+  if (problems.length) throw new Error(`${lang} book introductions:\n  ${problems.join('\n  ')}`);
+  db.exec(`
+    CREATE TABLE intro (book_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL, source TEXT NOT NULL);
+    CREATE TABLE intro_place (key TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL);
+    CREATE TABLE intro_find (key TEXT PRIMARY KEY NOT NULL, name TEXT, date TEXT, kept TEXT, note TEXT);
+    CREATE TABLE intro_label (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+  `);
+  const source = texts.source ?? 'machine';
+  const b = db.prepare('INSERT INTO intro VALUES (?, ?, ?)');
+  for (const [id, t] of Object.entries(texts.books)) b.run(+id, JSON.stringify(t), t.source ?? source);
+  const p = db.prepare('INSERT INTO intro_place VALUES (?, ?)');
+  for (const [key, name] of Object.entries(texts.places)) p.run(key, name);
+  const f = db.prepare('INSERT INTO intro_find VALUES (?, ?, ?, ?, ?)');
+  for (const [key, t] of Object.entries(texts.finds)) f.run(key, t.name ?? null, t.date ?? null, t.kept ?? null, t.note ?? null);
+  const l = db.prepare('INSERT INTO intro_label VALUES (?, ?)');
+  for (const [key, value] of Object.entries(texts.genres)) l.run(`genre.${key}`, value);
+  return Object.keys(texts.books).length;
 }
 
 // --------------------------------------------------------------- packs ----
@@ -288,7 +353,8 @@ function buildTranslationPack(pack, senses) {
     const bn = db.prepare('INSERT OR REPLACE INTO book_name VALUES (?, ?)');
     localNames.forEach((name, i) => bn.run(i + 1, name));
   });
-  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings)`);
+  const intros = writePackIntro(db, pack.lang);
+  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions)`);
 }
 
 // Spanish word glosses ship with TAGNT (from the OpenGNT project, CC BY-SA).
@@ -312,7 +378,8 @@ function buildSpanishPack(words, senses) {
     const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');
     SPANISH_BOOK_NAMES.forEach((name, i) => bn.run(i + 1, name));
   });
-  finish(db, `pack-es.db (${n} word glosses, ${meanings} meanings from the UBS Spanish editions)`);
+  const intros = writePackIntro(db, 'es');
+  finish(db, `pack-es.db (${n} word glosses, ${meanings} meanings from the UBS Spanish editions, ${intros} introductions)`);
 }
 
 const { words, senses } = buildCore();

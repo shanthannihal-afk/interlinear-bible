@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,6 +46,7 @@ import org.openinterlinear.bible.ui.uiLanguage
 fun BooksScreen(
     container: AppContainer,
     onOpen: (book: Int, chapter: Int) -> Unit,
+    onIntro: (book: Int) -> Unit,
     onAbout: () -> Unit,
 ) {
     val lang = uiLanguage()
@@ -107,6 +109,9 @@ fun BooksScreen(
                         fontWeight = if (expanded == book.id) FontWeight.Bold else null,
                     )
                     if (expanded == book.id) {
+                        TextButton(onClick = { onIntro(book.id) }, Modifier.padding(start = 4.dp)) {
+                            Text(stringResource(R.string.intro_about_book))
+                        }
                         FlowRow(
                             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),

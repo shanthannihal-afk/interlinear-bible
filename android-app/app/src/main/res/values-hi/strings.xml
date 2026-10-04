@@ -208,4 +208,27 @@
     <string name="calendar_sabbath_year_about">हर सातवें वर्ष भूमि को विश्राम मिलना था और ऋण छोड़ दिए जाते थे।</string>
     <string name="calendar_previous_year">पिछला वर्ष</string>
     <string name="calendar_next_year">अगला वर्ष</string>
+    <string name="intro_about_book">इस पुस्तक के बारे में</string>
+    <string name="intro_chapters">अध्याय: %1$d</string>
+    <string name="intro_in_english">यह परिचय अभी अंग्रेज़ी में है; अनुवाद जल्द आएगा।</string>
+    <string name="intro_author">लेखक</string>
+    <string name="intro_date">समय</string>
+    <string name="intro_written">कहाँ लिखी गई</string>
+    <string name="intro_audience">पहले पाठक</string>
+    <string name="intro_summary">यह किस बारे में है</string>
+    <string name="intro_themes">मुख्य विषय</string>
+    <string name="intro_key_verses">मुख्य पद</string>
+    <string name="intro_purpose">क्यों लिखी गई</string>
+    <string name="intro_history">इतिहास और पृष्ठभूमि</string>
+    <string name="intro_map">नक्शा</string>
+    <string name="intro_map_description">%1$s दिखाता नक्शा</string>
+    <string name="intro_map_reset">पूरा नक्शा दिखाएँ</string>
+    <string name="intro_role_written">लिखने का स्थान</string>
+    <string name="intro_role_setting">घटनाओं का स्थान</string>
+    <string name="intro_role_find">खोज का स्थान</string>
+    <string name="intro_finds">पांडुलिपियाँ और पुरातत्व</string>
+    <string name="intro_found_at">मिला: %1$s</string>
+    <string name="intro_kept">अब यहाँ रखा है: %1$s</string>
+    <string name="intro_note">ये परिचय व्यापक रूप से स्वीकृत ऐतिहासिक और पुरातात्विक स्रोतों से इस ऐप के लिए लिखे गए हैं। जहाँ समय या लेखक पर मतभेद है, वहाँ पारंपरिक मत और अधिकांश विद्वानों का मत दोनों दिए गए हैं।</string>
+    <string name="intro_map_hint">नक्शा खिसकाने और बड़ा करने के लिए दो उँगलियों का प्रयोग करें; नाम देखने के लिए किसी स्थान को छुएँ।</string>
 </resources>

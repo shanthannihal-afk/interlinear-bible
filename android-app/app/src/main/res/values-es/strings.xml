@@ -207,4 +207,27 @@
     <string name="calendar_sabbath_year_about">Cada siete años la tierra debía descansar y se perdonaban las deudas.</string>
     <string name="calendar_previous_year">Año anterior</string>
     <string name="calendar_next_year">Año siguiente</string>
+    <string name="intro_about_book">Acerca de este libro</string>
+    <string name="intro_chapters">Capítulos: %1$d</string>
+    <string name="intro_in_english">Esta introducción está en inglés por ahora; pronto habrá traducción.</string>
+    <string name="intro_author">Autor</string>
+    <string name="intro_date">Fecha</string>
+    <string name="intro_written">Dónde se escribió</string>
+    <string name="intro_audience">Primeros lectores</string>
+    <string name="intro_summary">De qué trata</string>
+    <string name="intro_themes">Temas</string>
+    <string name="intro_key_verses">Versículos clave</string>
+    <string name="intro_purpose">Por qué se escribió</string>
+    <string name="intro_history">Historia y contexto</string>
+    <string name="intro_map">Mapa</string>
+    <string name="intro_map_description">Mapa con %1$s</string>
+    <string name="intro_map_reset">Ver todo el mapa</string>
+    <string name="intro_role_written">Lugar de escritura</string>
+    <string name="intro_role_setting">Escenario</string>
+    <string name="intro_role_find">Hallazgo</string>
+    <string name="intro_finds">Manuscritos y arqueología</string>
+    <string name="intro_found_at">Hallado en %1$s</string>
+    <string name="intro_kept">Se conserva en: %1$s</string>
+    <string name="intro_note">Introducciones escritas para esta aplicación a partir de fuentes históricas y arqueológicas ampliamente aceptadas. Cuando la fecha o el autor se discuten, se dan la opinión tradicional y la de la mayoría de los estudiosos.</string>
+    <string name="intro_map_hint">Usa dos dedos para mover y ampliar el mapa; toca un lugar para ver su nombre.</string>
 </resources>

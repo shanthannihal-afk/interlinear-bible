@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.reader
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -70,6 +71,7 @@ fun ReaderScreen(
     onBack: () -> Unit,
     onSearch: (String) -> Unit,
     onSettings: () -> Unit,
+    onIntro: (book: Int) -> Unit,
 ) {
     val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse) }
     val state by vm.state.collectAsStateWithLifecycle()
@@ -101,7 +103,13 @@ fun ReaderScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(state.title) },
+                // The book name opens the book's introduction.
+                title = {
+                    Text(
+                        state.title,
+                        Modifier.clickable(onClickLabel = stringResource(R.string.intro_about_book)) { onIntro(state.position.book) },
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
                 },

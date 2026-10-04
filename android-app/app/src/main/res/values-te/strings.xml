@@ -208,4 +208,27 @@
     <string name="calendar_sabbath_year_about">ప్రతి ఏడో సంవత్సరం భూమికి విశ్రాంతి ఇవ్వాలి, అప్పులు రద్దు చేయాలి.</string>
     <string name="calendar_previous_year">ముందు సంవత్సరం</string>
     <string name="calendar_next_year">తరువాతి సంవత్సరం</string>
+    <string name="intro_about_book">ఈ పుస్తకం గురించి</string>
+    <string name="intro_chapters">అధ్యాయాలు: %1$d</string>
+    <string name="intro_in_english">ఈ పరిచయం ప్రస్తుతానికి ఆంగ్లంలో ఉంది; అనువాదం త్వరలో వస్తుంది.</string>
+    <string name="intro_author">రచయిత</string>
+    <string name="intro_date">కాలం</string>
+    <string name="intro_written">ఎక్కడ రాశారు</string>
+    <string name="intro_audience">మొదటి పాఠకులు</string>
+    <string name="intro_summary">ఇది దేని గురించి</string>
+    <string name="intro_themes">ముఖ్యాంశాలు</string>
+    <string name="intro_key_verses">ముఖ్య వచనాలు</string>
+    <string name="intro_purpose">ఎందుకు రాశారు</string>
+    <string name="intro_history">చరిత్ర, నేపథ్యం</string>
+    <string name="intro_map">పటం</string>
+    <string name="intro_map_description">%1$s చూపించే పటం</string>
+    <string name="intro_map_reset">మొత్తం పటం చూపించు</string>
+    <string name="intro_role_written">రాసిన చోటు</string>
+    <string name="intro_role_setting">సంఘటనల స్థలం</string>
+    <string name="intro_role_find">దొరికిన చోటు</string>
+    <string name="intro_finds">చేతిప్రతులు, పురావస్తు ఆధారాలు</string>
+    <string name="intro_found_at">దొరికిన చోటు: %1$s</string>
+    <string name="intro_kept">ఇప్పుడు ఉన్న చోటు: %1$s</string>
+    <string name="intro_note">ఈ పరిచయాలు విస్తృతంగా అంగీకరించిన చారిత్రక, పురావస్తు ఆధారాల నుండి ఈ యాప్ కోసం రాయబడ్డాయి. కాలం లేదా రచయిత విషయంలో భిన్నాభిప్రాయాలు ఉన్నచోట సంప్రదాయ అభిప్రాయం, చాలామంది పండితుల అభిప్రాయం రెండూ ఇచ్చాం.</string>
+    <string name="intro_map_hint">పటాన్ని జరపడానికి, పెద్దది చేయడానికి రెండు వేళ్లు వాడండి; పేరు చూడడానికి ఒక చోటును తాకండి.</string>
 </resources>

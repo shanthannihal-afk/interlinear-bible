@@ -35,6 +35,7 @@ import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.ui.about.AboutScreen
 import org.openinterlinear.bible.ui.books.BooksScreen
 import org.openinterlinear.bible.ui.calendar.CalendarScreen
+import org.openinterlinear.bible.ui.intro.BookIntroScreen
 import org.openinterlinear.bible.ui.reader.ReaderScreen
 import org.openinterlinear.bible.ui.search.SearchScreen
 import org.openinterlinear.bible.ui.settings.SettingsScreen
@@ -94,7 +95,16 @@ fun AppNavHost(container: AppContainer) {
                 BooksScreen(
                     container = container,
                     onOpen = { book, chapter -> nav.navigate("reader/$book/$chapter") },
+                    onIntro = { book -> nav.navigate("intro/$book") },
                     onAbout = { nav.navigate("about") },
+                )
+            }
+            composable("intro/{book}", arguments = listOf(navArgument("book") { type = NavType.IntType })) { e ->
+                BookIntroScreen(
+                    container = container,
+                    bookId = requireNotNull(e.arguments).getInt("book"),
+                    onBack = { nav.navigateUp() },
+                    onOpenVerse = openVerse,
                 )
             }
             composable(
@@ -114,6 +124,7 @@ fun AppNavHost(container: AppContainer) {
                     onBack = { nav.navigateUp() },
                     onSearch = { q -> nav.navigate("search?q=${Uri.encode(q)}&back=true") },
                     onSettings = { nav.navigate("settings?back=true") },
+                    onIntro = { book -> nav.navigate("intro/$book") },
                 )
             }
             composable(

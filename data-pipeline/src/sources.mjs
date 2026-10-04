@@ -96,7 +96,19 @@ export const SPANISH_BOOK_NAMES = [
   'Santiago', '1 Pedro', '2 Pedro', '1 Juan', '2 Juan', '3 Juan', 'Judas', 'Apocalipsis',
 ];
 
+// Coastlines, lakes and rivers for the book maps. Public domain.
+const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson';
+export const NATURAL_EARTH = {
+  name: 'Natural Earth',
+  license: 'Public Domain',
+  homepage: 'https://www.naturalearthdata.com',
+  land: { url: `${NE}/ne_50m_land.geojson`, file: 'naturalearth/ne_50m_land.geojson' },
+  lakes: { url: `${NE}/ne_10m_lakes.geojson`, file: 'naturalearth/ne_10m_lakes.geojson' },
+  rivers: { url: `${NE}/ne_10m_rivers_lake_centerlines.geojson`, file: 'naturalearth/ne_10m_rivers_lake_centerlines.geojson' },
+};
+
 export const allDownloads = () => [
+  NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
   STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
   UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, ...PACKS, ...PACKS.map((p) => p.usfm),

@@ -1,0 +1,243 @@
+package org.openinterlinear.bible.ui.intro
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
+import org.openinterlinear.bible.AppContainer
+import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.Book
+import org.openinterlinear.bible.data.BookIntro
+import org.openinterlinear.bible.data.IntroFind
+import org.openinterlinear.bible.data.MapShape
+import org.openinterlinear.bible.data.PlaceRole
+import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.theme.family
+import org.openinterlinear.bible.ui.uiLanguage
+
+/** A book's story: what it is about, why and when it was written, and what archaeology has found. */
+@Composable
+fun BookIntroScreen(container: AppContainer, bookId: Int, onBack: () -> Unit, onOpenVerse: (Int) -> Unit) {
+    val lang = uiLanguage()
+    val settings by container.settings.state.collectAsStateWithLifecycle()
+    val book by produceState<Book?>(null, lang) { value = container.repository.books(lang).getOrNull(bookId - 1) }
+    val intro by produceState<BookIntro?>(null, lang) { value = container.repository.intro(bookId, lang) }
+    val shapes by produceState(emptyList<MapShape>()) { value = container.repository.mapShapes() }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
+    Scaffold(topBar = { BackTopBar(book?.name.orEmpty(), onBack) }) { padding ->
+        val i = intro
+        if (i == null) {
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            return@Scaffold
+        }
+        LazyColumn(state = listState, contentPadding = padding) {
+            item {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    Text(i.original, style = MaterialTheme.typography.headlineLarge, fontFamily = settings.originalFont.family)
+                    Text("${i.translit} · ${i.meaning}", style = MaterialTheme.typography.titleMedium, fontStyle = FontStyle.Italic,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SuggestionChip(onClick = {}, label = { Text(i.genre) })
+                        book?.let { SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.intro_chapters, it.chapters)) }) }
+                    }
+                    if (i.inEnglish) {
+                        Text(stringResource(R.string.intro_in_english), Modifier.padding(top = 8.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
+                    } else if (i.translation == "machine") {
+                        Text(stringResource(R.string.machine_translated), Modifier.padding(top = 8.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
+                    }
+                }
+            }
+            item { Facts(i) }
+            item { Section(stringResource(R.string.intro_summary)); Body(i.summary) }
+            item { Themes(i.themes) }
+            if (i.verses.isNotEmpty()) item { KeyVerses(i, book, onOpenVerse) }
+            item { Section(stringResource(R.string.intro_purpose)); Body(i.purpose) }
+            item { Section(stringResource(R.string.intro_history)); Body(i.history) }
+            item {
+                Section(stringResource(R.string.intro_map))
+                BibleMap(
+                    shapes, i.markers, selected, onSelect = { selected = it },
+                    modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(300.dp),
+                )
+                Legend(i)
+                Text(stringResource(R.string.intro_map_hint), Modifier.padding(horizontal = 16.dp),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val roleNames = PlaceRole.entries.associateWith { roleName(it) }
+                selected?.let { key -> i.markers.firstOrNull { it.place.key == key } }?.let { m ->
+                    Text(
+                        m.place.name + " · " + m.roles.sorted().joinToString(", ") { roleNames.getValue(it) },
+                        Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+            if (i.finds.isNotEmpty()) {
+                item { Section(stringResource(R.string.intro_finds)) }
+                items(i.finds, key = { it.key }) { f ->
+                    FindCard(f, selected = f.site.key == selected) {
+                        selected = f.site.key
+                        // Bring the map into view to show where it was found.
+                        scope.launch { listState.animateScrollToItem(mapIndex(i)) }
+                    }
+                }
+            }
+            item {
+                Text(stringResource(R.string.intro_note), Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** Position of the map in the list (header, facts, summary, themes, verses?, purpose, history, map). */
+private fun mapIndex(i: BookIntro) = if (i.verses.isNotEmpty()) 7 else 6
+
+@Composable
+private fun Facts(i: BookIntro) {
+    Card(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Fact(stringResource(R.string.intro_author), i.author)
+            Fact(stringResource(R.string.intro_date), i.date)
+            Fact(stringResource(R.string.intro_written), i.written)
+            Fact(stringResource(R.string.intro_audience), i.audience)
+        }
+    }
+}
+
+@Composable
+private fun Fact(label: String, value: String) {
+    Column {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text(value, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun Section(title: String) {
+    Text(
+        title,
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 6.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+@Composable
+private fun Body(text: String) {
+    Text(text, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyLarge)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Themes(themes: List<String>) {
+    Section(stringResource(R.string.intro_themes))
+    FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (t in themes) SuggestionChip(onClick = {}, label = { Text(t) })
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KeyVerses(i: BookIntro, book: Book?, onOpenVerse: (Int) -> Unit) {
+    Section(stringResource(R.string.intro_key_verses))
+    FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (v in i.verses) {
+            AssistChip(onClick = { onOpenVerse(v.verseId) }, label = { Text("${book?.name.orEmpty()} ${v.label}") })
+        }
+    }
+}
+
+@Composable
+private fun roleName(role: PlaceRole) = stringResource(
+    when (role) {
+        PlaceRole.WRITTEN -> R.string.intro_role_written
+        PlaceRole.SETTING -> R.string.intro_role_setting
+        PlaceRole.FIND -> R.string.intro_role_find
+    },
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Legend(i: BookIntro) {
+    val present = PlaceRole.entries.filter { r -> i.markers.any { r in it.roles } }
+    FlowRow(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        for (r in present) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(10.dp).clip(CircleShape).background(roleColor(setOf(r))))
+                Text(roleName(r), Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelMedium)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FindCard(f: IntroFind, selected: Boolean, onClick: () -> Unit) {
+    OutlinedCard(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clickable(onClick = onClick),
+        colors = if (selected) CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+        else CardDefaults.outlinedCardColors(),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(f.name, style = MaterialTheme.typography.titleSmall)
+            Text(f.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(f.note, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(8.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiary))
+                Text(stringResource(R.string.intro_found_at, f.site.name), Modifier.padding(start = 6.dp),
+                    style = MaterialTheme.typography.labelMedium)
+            }
+            Text(stringResource(R.string.intro_kept, f.kept), Modifier.padding(start = 14.dp),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

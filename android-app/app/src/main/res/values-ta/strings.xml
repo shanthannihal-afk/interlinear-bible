@@ -208,4 +208,27 @@
     <string name="calendar_sabbath_year_about">ஒவ்வொரு ஏழாம் வருடமும் நிலம் ஓய்ந்திருக்க வேண்டும், கடன்கள் விடுவிக்கப்பட வேண்டும்.</string>
     <string name="calendar_previous_year">முந்தைய ஆண்டு</string>
     <string name="calendar_next_year">அடுத்த ஆண்டு</string>
+    <string name="intro_about_book">இந்தப் புத்தகத்தைப் பற்றி</string>
+    <string name="intro_chapters">அதிகாரங்கள்: %1$d</string>
+    <string name="intro_in_english">இந்த அறிமுகம் தற்போது ஆங்கிலத்தில் உள்ளது; மொழிபெயர்ப்பு விரைவில் வரும்.</string>
+    <string name="intro_author">ஆசிரியர்</string>
+    <string name="intro_date">காலம்</string>
+    <string name="intro_written">எங்கே எழுதப்பட்டது</string>
+    <string name="intro_audience">முதல் வாசகர்கள்</string>
+    <string name="intro_summary">இது எதைப் பற்றியது</string>
+    <string name="intro_themes">முக்கிய கருத்துகள்</string>
+    <string name="intro_key_verses">முக்கிய வசனங்கள்</string>
+    <string name="intro_purpose">ஏன் எழுதப்பட்டது</string>
+    <string name="intro_history">வரலாறும் பின்னணியும்</string>
+    <string name="intro_map">வரைபடம்</string>
+    <string name="intro_map_description">%1$s காட்டும் வரைபடம்</string>
+    <string name="intro_map_reset">முழு வரைபடத்தையும் காட்டு</string>
+    <string name="intro_role_written">எழுதப்பட்ட இடம்</string>
+    <string name="intro_role_setting">நிகழ்வுகளின் இடம்</string>
+    <string name="intro_role_find">கண்டெடுக்கப்பட்ட இடம்</string>
+    <string name="intro_finds">கையெழுத்துப் பிரதிகளும் தொல்லியலும்</string>
+    <string name="intro_found_at">கண்டெடுக்கப்பட்ட இடம்: %1$s</string>
+    <string name="intro_kept">இப்போது உள்ள இடம்: %1$s</string>
+    <string name="intro_note">இந்த அறிமுகங்கள் பரவலாக ஏற்றுக்கொள்ளப்பட்ட வரலாற்று, தொல்லியல் ஆதாரங்களிலிருந்து இந்தச் செயலிக்காக எழுதப்பட்டவை. காலம் அல்லது ஆசிரியர் குறித்து கருத்து வேறுபாடு உள்ள இடங்களில் பாரம்பரியக் கருத்தும் பெரும்பாலான அறிஞர்களின் கருத்தும் தரப்பட்டுள்ளன.</string>
+    <string name="intro_map_hint">வரைபடத்தை நகர்த்தவும் பெரிதாக்கவும் இரண்டு விரல்களைப் பயன்படுத்துங்கள்; பெயரைக் காண ஒரு இடத்தைத் தொடுங்கள்.</string>
 </resources>

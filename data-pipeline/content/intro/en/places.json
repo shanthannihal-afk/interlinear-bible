@@ -1,0 +1,27 @@
+{
+  "genres": {
+    "law": "Law (Torah)", "history": "History", "wisdom": "Wisdom", "poetry": "Poetry and songs",
+    "prophecy": "Prophecy", "gospel": "Gospel", "letter": "Letter", "apocalyptic": "Prophecy and vision (apocalypse)"
+  },
+  "places": {
+    "ur": "Ur", "haran": "Haran", "hebron": "Hebron", "beersheba": "Beersheba", "memphis": "Memphis (Egypt)",
+    "piramesses": "Pi-Ramesses (Goshen)", "sinai": "Mount Sinai (traditional)", "kadesh": "Kadesh-barnea", "nebo": "Mount Nebo (plains of Moab)",
+    "jericho": "Jericho", "ai": "Ai", "gibeon": "Gibeon", "shechem": "Shechem", "hazor": "Hazor", "shiloh": "Shiloh",
+    "megiddo": "Megiddo", "gaza": "Gaza", "dan": "Dan", "bethlehem": "Bethlehem", "moab": "Moab", "ramah": "Ramah",
+    "khirbet-qeiyafa": "Khirbet Qeiyafa (Elah valley)", "gath": "Gath", "jerusalem": "Jerusalem", "rabbah": "Rabbah (Amman)",
+    "samaria": "Samaria", "carmel": "Mount Carmel", "lachish": "Lachish", "babylon": "Babylon", "susa": "Susa (Shushan)",
+    "bozrah": "Bozrah (Edom)", "engedi": "En-gedi", "lebanon": "Lebanon", "anathoth": "Anathoth", "tahpanhes": "Tahpanhes (Egypt)",
+    "nippur": "Nippur (Kebar canal)", "bethel": "Bethel", "tekoa": "Tekoa", "gath-hepher": "Gath-hepher", "joppa": "Joppa",
+    "nineveh": "Nineveh", "moresheth": "Moresheth", "antioch": "Antioch (Syria)", "nazareth": "Nazareth", "capernaum": "Capernaum",
+    "rome": "Rome", "ephesus": "Ephesus", "cana": "Cana", "philippi": "Philippi", "athens": "Athens", "corinth": "Corinth",
+    "antioch-pisidia": "Pisidian Antioch", "iconium": "Iconium", "lystra": "Lystra", "colossae": "Colossae", "laodicea": "Laodicea",
+    "thessalonica": "Thessalonica", "nicopolis": "Nicopolis", "crete": "Crete", "galatia": "Galatia", "cappadocia": "Cappadocia",
+    "pontus": "Pontus", "patmos": "Patmos", "smyrna": "Smyrna", "pergamum": "Pergamum", "thyatira": "Thyatira", "sardis": "Sardis",
+    "philadelphia": "Philadelphia", "qumran": "Qumran", "mari": "Mari", "thebes": "Thebes (Luxor)", "arad": "Arad",
+    "deir-alla": "Deir Alla", "fayum": "Egypt (Fayum)", "amarna": "Amarna", "kurkh": "Kurkh", "dibon": "Dibon (Dhiban)",
+    "nimrud": "Nimrud (Calah)", "elephantine": "Elephantine", "ramat-rahel": "Ramat Rahel", "persepolis": "Persepolis",
+    "masada": "Masada", "wadi-murabbaat": "Wadi Murabba'at", "behistun": "Behistun", "nahal-hever": "Nahal Hever",
+    "oxyrhynchus": "Oxyrhynchus", "ginosar": "Ginosar (Sea of Galilee)", "dishna": "Dishna (Upper Egypt)", "caesarea": "Caesarea",
+    "delphi": "Delphi", "atfih": "Atfih (Aphroditopolis)"
+  }
+}

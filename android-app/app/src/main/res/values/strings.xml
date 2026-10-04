@@ -218,4 +218,27 @@
     <string name="calendar_sabbath_year_about">Every seventh year the land was to rest and debts were cancelled.</string>
     <string name="calendar_previous_year">Previous year</string>
     <string name="calendar_next_year">Next year</string>
+    <string name="intro_about_book">About this book</string>
+    <string name="intro_chapters">Chapters: %1$d</string>
+    <string name="intro_in_english">This introduction is in English for now; a translation is coming.</string>
+    <string name="intro_author">Author</string>
+    <string name="intro_date">Date</string>
+    <string name="intro_written">Where it was written</string>
+    <string name="intro_audience">First readers</string>
+    <string name="intro_summary">What it is about</string>
+    <string name="intro_themes">Themes</string>
+    <string name="intro_key_verses">Key verses</string>
+    <string name="intro_purpose">Why it was written</string>
+    <string name="intro_history">History and background</string>
+    <string name="intro_map">Map</string>
+    <string name="intro_map_description">Map showing %1$s</string>
+    <string name="intro_map_reset">Show the whole map</string>
+    <string name="intro_role_written">Written</string>
+    <string name="intro_role_setting">Setting</string>
+    <string name="intro_role_find">Find site</string>
+    <string name="intro_finds">Manuscripts and archaeology</string>
+    <string name="intro_found_at">Found at %1$s</string>
+    <string name="intro_kept">Kept at: %1$s</string>
+    <string name="intro_note">Introductions written for this app from widely accepted historical and archaeological sources. Where dates or authorship are debated, both the traditional view and the range most scholars hold are given.</string>
+    <string name="intro_map_hint">Use two fingers to move and zoom the map; tap a place to name it.</string>
 </resources>

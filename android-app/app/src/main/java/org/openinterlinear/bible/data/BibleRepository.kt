@@ -240,6 +240,100 @@ class BibleRepository(private val db: BibleDatabase) {
         return ids.map { SearchHit(it, texts[it].orEmpty()) }
     }
 
+    /** A book's introduction in [lang], falling back to English field by field. */
+    suspend fun intro(bookId: Int, lang: String): BookIntro? = withContext(Dispatchers.IO) {
+        val row = db.core.list("SELECT facts, text FROM intro WHERE book_id = ?", bookId.toString()) {
+            org.json.JSONObject(it.getString(0)) to org.json.JSONObject(it.getString(1))
+        }.firstOrNull() ?: return@withContext null
+        val (facts, english) = row
+        val pack = if (lang == "en") null else db.pack(lang)
+        // A pack without introductions has no intro tables; treat that like a missing row.
+        fun <T> fromPack(block: (SQLiteDatabase) -> T): T? = pack?.let { p -> runCatching { block(p) }.getOrNull() }
+
+        val translated = fromPack { p ->
+            p.list("SELECT text, source FROM intro WHERE book_id = ?", bookId.toString()) {
+                org.json.JSONObject(it.getString(0)) to it.getString(1)
+            }.firstOrNull()
+        }
+        val text = translated?.first
+        fun field(name: String) = text?.optString(name)?.takeIf { it.isNotBlank() } ?: english.optString(name)
+        fun list(o: org.json.JSONObject?, name: String) = o?.optJSONArray(name)?.let { a -> List(a.length()) { a.getString(it) } }
+
+        val placeNames = fromPack { p -> p.list("SELECT key, name FROM intro_place") { it.getString(0) to it.getString(1) }.toMap() }.orEmpty()
+        val places = db.core.list("SELECT key, lat, lon, name FROM intro_place") {
+            val key = it.getString(0)
+            key to IntroPlace(key, placeNames[key] ?: it.getString(3), it.getDouble(1), it.getDouble(2))
+        }.toMap()
+
+        val findKeys = list(facts, "finds").orEmpty()
+        val findText = fromPack { p ->
+            p.list("SELECT key, name, date, kept, note FROM intro_find") { c ->
+                c.getString(0) to listOf(c.stringOrNull(1), c.stringOrNull(2), c.stringOrNull(3), c.stringOrNull(4))
+            }.toMap()
+        }.orEmpty()
+        val finds = findKeys.mapNotNull { key ->
+            db.core.list("SELECT site, name, date, kept, note FROM intro_find WHERE key = ?", key) { c ->
+                val t = findText[key]
+                IntroFind(
+                    key, t?.get(0) ?: c.getString(1), t?.get(1) ?: c.getString(2), t?.get(2) ?: c.getString(3),
+                    t?.get(3) ?: c.getString(4), places.getValue(c.getString(0)),
+                )
+            }.firstOrNull()
+        }
+
+        // One marker per place, with every reason it is on this map.
+        val roles = LinkedHashMap<String, MutableSet<PlaceRole>>()
+        facts.optJSONArray("places")?.let { a ->
+            for (i in 0 until a.length()) {
+                val entry = a.getJSONArray(i)
+                val role = if (entry.getString(1) == "written") PlaceRole.WRITTEN else PlaceRole.SETTING
+                roles.getOrPut(entry.getString(0)) { mutableSetOf() } += role
+            }
+        }
+        for (f in finds) roles.getOrPut(f.site.key) { mutableSetOf() } += PlaceRole.FIND
+        val markers = roles.mapNotNull { (key, r) -> places[key]?.let { MapMarker(it, r) } }
+
+        val genreKey = "genre." + facts.optString("genre")
+        val genre = fromPack { p -> p.list("SELECT value FROM intro_label WHERE key = ?", genreKey) { it.getString(0) }.firstOrNull() }
+            ?: db.core.list("SELECT value FROM intro_label WHERE key = ?", genreKey) { it.getString(0) }.firstOrNull().orEmpty()
+
+        val verses = list(facts, "verses").orEmpty().map { v ->
+            val (chapter, verse) = v.substringBefore('-').split(':').map(String::toInt)
+            IntroVerse(v, Ref.id(bookId, chapter, verse))
+        }
+
+        BookIntro(
+            bookId = bookId,
+            original = facts.optString("original"),
+            translit = facts.optString("translit"),
+            meaning = field("meaning"),
+            genre = genre,
+            author = field("author"),
+            date = field("date"),
+            written = field("written"),
+            audience = field("audience"),
+            summary = field("summary"),
+            purpose = field("purpose"),
+            history = field("history"),
+            themes = list(text, "themes") ?: list(english, "themes").orEmpty(),
+            verses = verses,
+            markers = markers,
+            finds = finds,
+            inEnglish = lang != "en" && text == null,
+            translation = translated?.second,
+        )
+    }
+
+    @Volatile private var shapes: List<MapShape>? = null
+
+    /** Coastlines, lakes and rivers for the book maps (loaded once). */
+    suspend fun mapShapes(): List<MapShape> = shapes ?: withContext(Dispatchers.IO) {
+        db.core.list("SELECT kind, data FROM map_shape ORDER BY id") { c ->
+            val bytes = java.nio.ByteBuffer.wrap(c.getBlob(1)).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+            MapShape(c.getString(0), FloatArray(bytes.remaining()) { bytes.get(it) / 100f })
+        }.also { shapes = it }
+    }
+
     private companion object {
         const val SENSE_COLUMNS = "id, entry, lemma, domain, definition, glosses, comment, occurrences"
 
