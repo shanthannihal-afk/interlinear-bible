@@ -1,0 +1,425 @@
+{
+ "items": {
+  "G:001680001001000": {
+   "note": "\"ఎలిజబెత్\" is the English spelling; IRV: ఎలీసబెతు. The definition also has \"పూజారి\" and \"బాప్టిస్ట్ జాన్\"; IRV: యాజకుడు, బాప్తిసమిచ్చే యోహాను.",
+   "options": [
+    {"label": "IRV spelling", "glosses": "ఎలీసబెతు", "definition": "యాజకుడైన జెకర్యా భార్య, బాప్తిసమిచ్చే యోహాను తల్లి (Luke 1:5)"}
+   ]
+  },
+  "G:003321001001000": {
+   "note": "\"దినారి\" is not the IRV word for denarius (IRV: దేనారం), and \"డబ్బు పరిమాణం\" reads as \"size of money\". IRV Luke 19 renders the mina as బంగారు నాణెం.",
+   "options": [
+    {"label": "Mina", "glosses": "మినా; వంద దేనారాల విలువ గల నాణెం", "definition": "వంద దేనారాల విలువ గల గ్రీకు ద్రవ్య ప్రమాణం"},
+    {"label": "IRV wording", "glosses": "బంగారు నాణెం; మినా; వంద దేనారాలు", "definition": "వంద దేనారాల విలువ గల గ్రీకు ద్రవ్య ప్రమాణం"}
+   ]
+  },
+  "G:002008001001000": {
+   "note": "\"మాస్టర్\" is the English word. Here it is a respectful address to Jesus; IRV 5:5: స్వామీ.",
+   "options": [
+    {"label": "Leader, master", "glosses": "నాయకుడు; అధిపతి; స్వామి"}
+   ]
+  },
+  "G:003061001001000": {
+   "note": "\"పూల్\" is the English word \"pool\". IRV uses సరస్సు for the lake and కొలను for a pool.",
+   "options": [
+    {"label": "Lake, pool", "glosses": "సరస్సు; కొలను"}
+   ]
+  },
+  "G:001276001002000": {
+   "note": "\"కారణం ఏమిటి\" means \"what is the reason?\"; \"what is reasoned\" is a thought. IRV 2:35: హృదయాలోచనలు.",
+   "options": [
+    {"label": "Thought", "glosses": "ఆలోచన; తర్కం"}
+   ]
+  },
+  "G:005495001002000": {
+   "note": "\"ఆ\" is \"that\" as a pointer (\"that one\"); here \"that\" introduces what is said (\"he said that ...\"). \"వాస్తవం\" alone is just \"fact\".",
+   "options": [
+    {"label": "Saying that", "glosses": "అని; అనే విషయం", "definition": "ప్రత్యక్షంగా గానీ పరోక్షంగా గానీ చెప్పిన విషయాన్ని పరిచయం చేసే సూచిక"}
+   ]
+  },
+  "G:000904001001000": {
+   "note": "\"పర్స్\" is the English word; \"భాండాగారం\" is a storehouse, not a bag. IRV 10:4: సంచి.",
+   "options": [
+    {"label": "Bag", "glosses": "సంచి; డబ్బు సంచి", "definition": "డబ్బు లేదా ఇతర వస్తువులు మోసుకెళ్ళడానికి తోలుతో లేదా బట్టతో చేసిన సంచి"}
+   ]
+  },
+  "G:003527001001000": {
+   "note": "\"మేనేజర్\" and \"స్టీవర్డ్\" are English words. IRV 12:42: నిర్వాహకుడు.",
+   "options": [
+    {"label": "IRV wording", "glosses": "ఇంటి నిర్వాహకుడు; గృహనిర్వాహకుడు"}
+   ]
+  },
+  "G:001340001009000": {
+   "note": "\"కారణం చేయడానికి; అనుభవం చేయడానికి\" is a word-for-word copy of \"to cause; to make experience\" and means nothing in Telugu.",
+   "options": [
+    {"label": "Cause to undergo", "glosses": "కలిగించడం; అనుభవించేలా చేయడం"}
+   ]
+  },
+  "G:005329001001000": {
+   "note": "\"జాగ్రత్తగా చూసుకోవాలి\" means \"must take good care of\"; here it is guarding a prisoner closely. IRV 8:29: కాపలా.",
+   "options": [
+    {"label": "Guard closely", "glosses": "కట్టుదిట్టంగా కాపలా ఉంచడం; కావలి కాయడం"}
+   ]
+  },
+  "G:003406001003000": {
+   "note": "\"యవ్వనంలో\" means \"in youth\"; the gloss should describe a person (IRV 15:12: చిన్నవాడు). The definition says \"the younger of two objects (వస్తువులు)\", but it is about living beings.",
+   "options": [
+    {"label": "Young, younger", "glosses": "చిన్న; యువ; చిన్నవాడు", "definition": "వయసులో చిన్నవాడైన వ్యక్తికి సంబంధించినది; తరచుగా ఇద్దరిలో చిన్నవాడు"}
+   ]
+  },
+  "G:004520001002000": {
+   "note": "\"బహుమతి\" is a gift or award; \"prize\" here means prized, valuable (the fattened calf). IRV 15:23: కొవ్విన దూడ.",
+   "options": [
+    {"label": "Prized, fattened", "glosses": "విలువైన; కొవ్విన", "definition": "బాగా మేపి కొవ్వబెట్టినందువల్ల విలువైనదిగా ఎంచబడేది (దూడ విషయంలో వాడతారు)"}
+   ]
+  },
+  "G:002195001001000": {
+   "note": "\"విభజన\" means splitting; a \"division\" here is a group of priests. IRV 1:5: యాజక శాఖ. The definition also has జెరూసలేం and పూజారుల.",
+   "options": [
+    {"label": "Priestly division", "glosses": "పని బృందం; శాఖ; వంతు", "definition": "కొన్ని రోజువారీ విధులు నిర్వర్తించే వ్యక్తుల వర్గం లేదా శాఖ (క్రొత్త నిబంధనలో ఒక్కసారే వస్తుంది: యెరూషలేము దేవాలయంలో కొన్ని విధులు నిర్వర్తించే యాజకుల బృందం)"}
+   ]
+  },
+  "G:003608001001000": {
+   "note": "\"దృష్టి\" is eyesight or a look; a vision from God is దర్శనం (IRV 1:22).",
+   "options": [
+    {"label": "IRV wording", "glosses": "దర్శనం"}
+   ]
+  },
+  "G:003621001001000": {
+   "note": "\"కొండ దేశం\" is a word-for-word \"hill country\" and \"వర్గీకరించబడిన\" means \"classified\". IRV 1:39: మన్యం.",
+   "options": [
+    {"label": "Hill country", "glosses": "కొండ ప్రాంతం; మన్యం", "definition": "కొండలు, గుట్టలు ఎక్కువగా ఉండే ప్రాంతానికి సంబంధించినది"}
+   ]
+  },
+  "G:001931001002000": {
+   "note": "\"తనను తాను జాగ్రత్తగా చూసుకోవడం\" means \"to look after oneself\"; the English means to concern oneself with someone else. The definition ending \"దాని అర్థం తన గురించి\" is garbled.",
+   "options": [
+    {"label": "Take notice of", "glosses": "గమనించడం; పట్టించుకోవడం; శ్రద్ధ చూపడం; లక్ష్యపెట్టడం", "definition": "ఒక విషయాన్ని ప్రత్యేకంగా గమనించి, దాని గురించి పట్టించుకోవడం"}
+   ]
+  },
+  "G:001085001004000": {
+   "note": "\"వయస్సు\" is a person's age; here \"age\" is an era.",
+   "options": [
+    {"label": "Era", "glosses": "కాలం; యుగం; తరం"}
+   ]
+  },
+  "G:001120001002000": {
+   "note": "\"తెలుసుకోవడానికి\" means \"to come to know\"; the meaning is \"to make known\". IRV 2:15: తెలియజేశాడు.",
+   "options": [
+    {"label": "Make known", "glosses": "తెలియజేయడం", "definition": "ఒక సమాచారం ఎవరికైనా తెలిసేలా చేయడం"}
+   ]
+  },
+  "G:000608001001000": {
+   "note": "\"సమాధానం ఇవ్వండి\" is a command (\"give an answer!\"); the word is a noun. The definition is garbled too. IRV 2:47: ప్రత్యుత్తరాలు.",
+   "options": [
+    {"label": "Answer", "glosses": "జవాబు; ప్రత్యుత్తరం", "definition": "(ἀποκρίνομαι ‘జవాబివ్వడం’ నుండి ఉత్పన్నం; ἀποκρίνομαι చూడండి) ఒక ప్రశ్నకు జవాబుగా చెప్పినది"}
+   ]
+  },
+  "G:002841001001000": {
+   "note": "\"ప్యాలెట్\" and \"స్ట్రెచర్\" are English words; \"తెలివిగా\" means \"cleverly\" (the English says \"thin\"). IRV 5:19: పరుపు.",
+   "options": [
+    {"label": "IRV wording", "glosses": "పరుపు; మంచం; చాప", "definition": "ఒక వ్యక్తి పడుకోవడానికి లేదా ఒరిగి ఉండటానికి వాడే చిన్నదైన, తరచుగా తాత్కాలికమైన పడక; రెల్లుతో లేదా బట్టతో చేసినది; పలుచగా, మోసుకుపోవడానికి తేలికగా ఉంటుంది"}
+   ]
+  },
+  "G:004282001003000": {
+   "note": "\"కాల్ చేయడానికి\" means \"to phone\". IRV 6:13: పిలిచాడు.",
+   "options": [
+    {"label": "Call", "glosses": "పిలవడం", "definition": "పిలవడం; ఇరువైపులా సంబంధం ఉందనే సూచన ఉండవచ్చు"}
+   ]
+  },
+  "G:000523001001000": {
+   "note": "\"తిరిగి అడగండి\" is a command (\"ask back!\"); glosses use the dictionary form. IRV 6:30.",
+   "options": [
+    {"label": "Ask back", "glosses": "తిరిగి అడగడం", "definition": "తిరిగి ఇవ్వమని ఏదైనా అడగడం"}
+   ]
+  },
+  "G:001799001002000": {
+   "note": "\"గౌరవించబడ్డారు\" is a finished verb (\"they were honored\"); the word is an adjective. The definition says \"honor and honor\".",
+   "options": [
+    {"label": "Honored", "glosses": "గౌరవనీయుడు; ఘనుడు; విలువైనవాడు", "definition": "ఘనత, గౌరవం రెండూ కలిగిన ఉన్నత స్థాయికి సంబంధించినది"}
+   ]
+  },
+  "G:001603001001000": {
+   "note": "\"ఎండబెట్టడానికి\" is drying in the sun; here it is wiping dry (IRV 7:38: తుడిచి). The definition says \"to become dry\" instead of \"to make dry\".",
+   "options": [
+    {"label": "Wipe dry", "glosses": "తుడవడం; తుడిచి ఆరబెట్టడం", "definition": "పొడి వస్తువుతో తుడిచి దేనినైనా ఆరేలా చేయడం"}
+   ]
+  },
+  "G:005340001001000": {
+   "note": "\"పెరగాలి\" means \"must grow\". IRV 8:6: మొలిచాయి.",
+   "options": [
+    {"label": "Grow", "glosses": "పెరగడం; మొలవడం", "definition": "పెరగడం (మొక్కల విషయంలో)"}
+   ]
+  },
+  "G:003771001002000": {
+   "note": "\"ఆహ్వానించండి\" is a command (\"invite!\"); glosses use the dictionary form.",
+   "options": [
+    {"label": "Invite", "glosses": "ఆహ్వానించడం"}
+   ]
+  },
+  "G:003863001003000": {
+   "note": "\"కాల్చివేయడం\" means \"to burn up\" and \"బలవంతంగా లొంగిపోవడం\" \"to surrender by force\"; the word is \"to trample\". IRV 10:19: తొక్కడానికి.",
+   "options": [
+    {"label": "Trample", "glosses": "తొక్కడం; బలవంతంగా అణచివేయడం", "definition": "(πατέω ‘తొక్కడం’ యొక్క అలంకారిక అర్థం; πατέω చూడండి) లోబరచుకొని తీవ్రంగా హాని చేయడం"}
+   ]
+  },
+  "G:004555001001000": {
+   "note": "\"తేనెటీగ\" means \"honeybee\"; σκορπίος is a scorpion. IRV 10:19: తేళ్లు.",
+   "options": [
+    {"label": "Scorpion", "glosses": "తేలు"}
+   ]
+  },
+  "G:001930001001000": {
+   "note": "\"మౌంట్ చేయడానికి\" is the English word \"mount\". IRV 10:34: ఎక్కించుకుని.",
+   "options": [
+    {"label": "Set on", "glosses": "ఎక్కించడం", "definition": "ఎక్కేలా చేయడం, ఉదాహరణకు జంతువు మీద"}
+   ]
+  },
+  "G:005153001001000": {
+   "note": "\"అతిథిగా ఉండటం\" means \"to be a guest\"; the meaning is to have someone as a guest. The definition says \"the presence of a person who is friendly\" instead of \"accept with friendliness\". IRV 10:38: ఆహ్వానించింది.",
+   "options": [
+    {"label": "Welcome", "glosses": "స్వాగతించడం; చేర్చుకోవడం; అంగీకరించడం; అతిథిగా ఆహ్వానించడం", "definition": "ఒక వ్యక్తిని స్నేహపూర్వకంగా తన దగ్గర చేర్చుకోవడం"}
+   ]
+  },
+  "G:001578001002000": {
+   "note": "\"ఛార్జ్\" and \"ఛార్జీలు\" are the English word \"charge\" (ఛార్జీలు also means fares). IRV 11:50: విచారణ.",
+   "options": [
+    {"label": "Charge", "glosses": "నేరం మోపడం; లెక్క అడగడం; బాధ్యులను చేయడం", "definition": "ఒకరి మీద నేరం లేదా తప్పు మోపడం"}
+   ]
+  },
+  "G:002551001001000": {
+   "note": "\"మంటలు వేయడం\" means \"to set fires\"; the word means to be burning. IRV 12:35: దీపాలు వెలుగుతూ.",
+   "options": [
+    {"label": "Burn", "glosses": "మండడం; కాలడం; వెలగడం"}
+   ]
+  },
+  "G:000571001010000": {
+   "note": "\"ఆఫ్; ఆన్\" are the English words \"of; on\" spelled in Telugu, and \"(ఆధారంగా)\" lost its sense. The definition has రాష్ట్రం (\"state\" as in a province).",
+   "options": [
+    {"label": "By, from", "glosses": "ద్వారా; చేత; ఆధారంగా; వల్ల", "definition": "ఒక సంఘటనకు లేదా స్థితికి బాధ్యుడైన వ్యక్తిని సూచించే సూచిక"}
+   ]
+  },
+  "G:000376001001000": {
+   "note": "\"అంగవైకల్యం\" is the noun \"disability\"; the word describes a person. \"ముక్కలు చేయబడిన\" means \"cut to pieces\". IRV 14:13: వికలాంగులు.",
+   "options": [
+    {"label": "Crippled", "glosses": "వికలాంగుడు; అంగహీనుడు; కుంటివాడు", "definition": "అవయవం కోల్పోవడం లేదా దెబ్బతినడం వల్ల వికలాంగుడైన స్థితికి సంబంధించినది"}
+   ]
+  },
+  "G:001248001001000": {
+   "note": "\"మొరటుగా మాట్లాడటం\" means \"to speak rudely\"; to grumble is సణుక్కోవడం (IRV 15:2).",
+   "options": [
+    {"label": "Grumble", "glosses": "ఫిర్యాదు చేయడం; సణుక్కోవడం"}
+   ]
+  },
+  "G:005193001001000": {
+   "note": "\"కోరికలో ఉండటం\" means \"to be in desire\"; \"in want\" means in need.",
+   "options": [
+    {"label": "Lack", "glosses": "కొరత ఉండటం; అవసరంలో ఉండటం; లేమిలో ఉండటం", "definition": "అవసరమైనది లేకపోవడం"}
+   ]
+  },
+  "G:003314001001000": {
+   "note": "\"అద్దె కార్మికుడు\" reads as \"rented worker\". IRV 15:17: కూలి వాళ్ళు.",
+   "options": [
+    {"label": "Hired worker", "glosses": "కూలివాడు; జీతగాడు"}
+   ]
+  },
+  "G:002873001001000": {
+   "note": "\"ల్యాప్\" is the English word \"lap\"; Telugu: ఒడి.",
+   "options": [
+    {"label": "Bosom, lap", "glosses": "రొమ్ము; యెద; ఒడి"}
+   ]
+  },
+  "G:000836001001000": {
+   "note": "\"ఖచ్చితత్వం\" is the noun \"precision\"; the word describes a person. IRV 19:21: కఠినుడివి.",
+   "options": [
+    {"label": "Severe", "glosses": "కఠినమైన; కఠినుడు; కచ్చితమైన"}
+   ]
+  },
+  "G:000143001004000": {
+   "note": "\"విత్డ్రా\" is the English word \"withdraw\", and \"ఉపసంహరించుకోడానికి\" is retracting (a statement). IRV 19:21: తీసుకుంటావు.",
+   "options": [
+    {"label": "Take out", "glosses": "తీసుకోవడం; తీయడం", "definition": "బ్యాంకు నుండి డబ్బు తీసుకోవడం"}
+   ]
+  },
+  "G:004986001005000": {
+   "note": "\"డిపాజిట్\" and \"బ్యాంకర్\" are English words.",
+   "options": [
+    {"label": "Deposit", "glosses": "జమ చేయడం; బ్యాంకులో ఉంచడం", "definition": "వడ్డీ సంపాదించాలనే ఉద్దేశంతో డబ్బును వడ్డీ వ్యాపారి దగ్గర జమ చేయడం"}
+   ]
+  },
+  "G:001911001001000": {
+   "note": "\"వంటి\" means \"like, such as\"; \"inasmuch as\" means \"since\". The definition says \"cause or cause\" and \"తాత్కాలిక\" (temporary) for \"temporal\".",
+   "options": [
+    {"label": "Since", "glosses": "ఎందుకంటే; కనుక; కాబట్టి", "definition": "హేతువును లేదా కారణాన్ని సూచించే సూచిక; తరచుగా దానికి సంబంధించిన కాల సూచనతో"}
+   ]
+  },
+  "G:001351001001000": {
+   "note": "\"ఖాతా\" is a bank account; \"account\" here is a narrative (Luke 1:1).",
+   "options": [
+    {"label": "Narrative", "glosses": "వృత్తాంతం; వివరణ; కథనం"}
+   ]
+  },
+  "G:002919001001000": {
+   "note": "\"అత్యంత అద్భుతమైనది\" means \"the most wonderful (thing)\" and \"మీ గౌరవం\" is \"your respect\"; this is a title of address. IRV 1:3: ఘనులైన తియొఫిలా. \"అధికారం మరియు అధికారం\" repeats one word.",
+   "options": [
+    {"label": "Title", "glosses": "ఘనత వహించిన; ఘనులైన; మహా ఘనుడు", "definition": "ఉన్నత హోదా ఉన్నవారికి సంబంధించినది, అధికారాన్ని సూచిస్తుంది; తరచుగా గౌరవ సంబోధనగా వాడతారు"}
+   ]
+  },
+  "G:001361001001000": {
+   "note": "\"నియంత్రణ; అవసరం\" means \"control; need\"; here a regulation is a rule God gave. IRV 1:6: న్యాయవిధులు.",
+   "options": [
+    {"label": "IRV wording", "glosses": "నియమం; విధి; న్యాయవిధి", "definition": "(δικαιόω ‘న్యాయంగా ప్రవర్తించడం’ నుండి ఉత్పన్నం; ఆ అర్థం క్రొత్త నిబంధనలో రాదు) సరైన, న్యాయమైన ప్రవర్తనకు సంబంధించిన నియమం"}
+   ]
+  },
+  "G:002992001003000": {
+   "note": "\"లాట్\" and \"కాస్టింగ్\" are English words (\"lot\", \"casting\"). IRV 1:9: చీట్లు వేస్తే.",
+   "options": [
+    {"label": "Chosen by lot", "glosses": "చీటి ద్వారా ఎంపిక కావడం", "definition": "చీట్లు వేసి తీసుకున్న నిర్ణయం ద్వారా ఎంపిక కావడం; అది దేవుని ఎంపికను సూచిస్తుందనే భావం ఉండవచ్చు"}
+   ]
+  },
+  "G:004508001001000": {
+   "note": "\"బీర్\" is the English word \"beer\". IRV 1:15: సారాయి.",
+   "options": [
+    {"label": "IRV wording", "glosses": "సారాయి; మద్యం"}
+   ]
+  },
+  "G:003109001001000": {
+   "note": "\"లాట్\" is the English spelling; IRV 17:28: లోతు. (Not in the bulk fix, because లాట్ is also used for \"lot\" as in casting lots.)",
+   "options": [
+    {"label": "IRV spelling", "glosses": "లోతు"}
+   ]
+  },
+  "G:004730001003000": {
+   "note": "\"సిమియోన్\" is the English spelling; IRV 2:25: సుమెయోను. (Not in the bulk fix: the same spelling is used for the patriarch and tribe, which IRV spells షిమ్యోను.)",
+   "options": [
+    {"label": "IRV spelling", "glosses": "సుమెయోను", "definition": "యెరూషలేముకు చెందిన ఒక వృద్ధుడు (Luke 2:25)"}
+   ]
+  },
+  "G:001081001001000": {
+   "note": "Spot check: \"నవ్వుతూ\" means \"while laughing\"; glosses use the dictionary form.",
+   "options": [
+    {"label": "Laugh", "glosses": "నవ్వడం"}
+   ]
+  },
+  "G:000095001001000": {
+   "note": "\"నిర్వాహకుడు\" translates the name as \"administrator\"; Admin is a person's name. IRV 3:33: అద్మిను.",
+   "options": [
+    {"label": "IRV spelling", "glosses": "అద్మిను"}
+   ]
+  },
+  "G:000983001001000": {
+   "note": "\"స్క్రోల్ చేయండి; రోల్ చేయండి\" are commands (\"scroll!\", \"roll!\") as on a screen; here a scroll is a book roll.",
+   "options": [
+    {"label": "Scroll, book", "glosses": "గ్రంథపు చుట్ట; చుట్ట; గ్రంథం; పుస్తకం", "definition": "చుట్టగా లేదా పుస్తకంగా ఉన్న రాతప్రతి"}
+   ]
+  },
+  "G:004895001001000": {
+   "note": "\"పంపిణీ చేయడానికి\" is \"to deliver\" as in distributing goods; here deliver means to rescue.",
+   "options": [
+    {"label": "Rescue", "glosses": "విడిపించడం; రక్షించడం; సురక్షితంగా ఉంచడం; విడుదల"}
+   ]
+  },
+  "G:004896001001000": {
+   "note": "\"పొదుపు చేయడం\" means saving money; here \"saving\" means bringing salvation.",
+   "options": [
+    {"label": "Saving", "glosses": "రక్షించే; రక్షణ తెచ్చే"}
+   ]
+  },
+  "G:004896001002000": {
+   "note": "\"పొదుపు చేసే మార్గం\" means \"a way to save money\"; here it is the way of salvation.",
+   "options": [
+    {"label": "Salvation", "glosses": "రక్షణ; రక్షణ మార్గం; రక్షించే విధానం"}
+   ]
+  },
+  "G:004550001001000": {
+   "note": "\"వైండింగ్\" is the English word \"winding\".",
+   "options": [
+    {"label": "Winding", "glosses": "వంకర టింకర; వంకర", "definition": "వంకరగా లేదా మెలికలుగా ఉండటానికి సంబంధించినది"}
+   ]
+  },
+  "G:001893001002000": {
+   "note": "\"తెరిచి ఉంచడానికి నీరు\" means \"water to keep open\": \"open water\" was translated word by word. IRV 5:3.",
+   "options": [
+    {"label": "Put out", "glosses": "లోతు నీటిలోకి తీసుకువెళ్ళడం; తీరం నుండి దూరంగా వెళ్ళడం", "definition": "తీరం విడిచి నీటిలోకి, లోతు నీటి వైపు వెళ్ళడం"}
+   ]
+  },
+  "G:000061001001000": {
+   "note": "\"ఒక క్యాచ్\" is the English word \"catch\". IRV 5:4: చేపలు పట్టడానికి.",
+   "options": [
+    {"label": "Catch", "glosses": "పట్టడం; వేట; పట్టిన చేపలు"}
+   ]
+  },
+  "G:004529001002000": {
+   "note": "\"నేల వరకు\" means \"up to the ground\": \"till\" was read as \"until\".",
+   "options": [
+    {"label": "Till", "glosses": "నేల దున్నడం; తవ్వడం", "definition": "భూమిని తవ్వడం, ముఖ్యంగా వ్యవసాయం లేదా తోటపని కోసం మట్టిని తిరగవేయడం"}
+   ]
+  },
+  "G:005227001001000": {
+   "note": "\"ఫీడ్ బాక్స్\" is the English \"feed box\". IRV 2:7: పశువుల తొట్టి.",
+   "options": [
+    {"label": "Manger", "glosses": "పశువుల తొట్టి; తొట్టె; దాణా తొట్టి"}
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "names-luke",
+   "title": "Names in Luke: ఎలిజబెత్ → ఎలీసబెతు, జక్కేయస్ → జక్కయ్య, మేరీ → మరియ, జెరిఖో → యెరికో, జోసెఫ్ → యోసేపు, ఆరోన్ → అహరోను, ఆదమ్ → ఆదాము and more",
+   "note": "English spellings replaced with the IRV spellings (checked in the IRV text): ఎలీసబెతు, జక్కయ్య, గాబ్రియేలు, మరియ, యెరికో, మార్త, తియొఫిలు, యోసేపు, అహరోను, ఆదాము, షేతు, యెరెదు, పొంతి.",
+   "words": {
+    "ఎలిజబెత్": "ఎలీసబెతు",
+    "జక్కేయస్": "జక్కయ్య",
+    "గాబ్రియేల్": "గాబ్రియేలు",
+    "మేరీ": "మరియ",
+    "మేరీని": "మరియను",
+    "జెరిఖో": "యెరికో",
+    "మార్తా": "మార్త",
+    "థియోఫిలస్": "తియొఫిలు",
+    "థియోఫిలస్కు": "తియొఫిలుకు",
+    "జోసెఫ్": "యోసేపు",
+    "జోసెఫ్ను": "యోసేపును",
+    "ఆరోన్": "అహరోను",
+    "ఆదమ్": "ఆదాము",
+    "సేథ్": "షేతు",
+    "సేథ్ల": "షేతుల",
+    "జారెడ్": "యెరెదు",
+    "పోంటియస్": "పొంతి"
+   }
+  },
+  {
+   "id": "lots",
+   "title": "casting lots: లాట్ → చీటి",
+   "note": "\"లాట్\" is the English word \"lot\" (as in casting lots). IRV: చీట్లు వేశారు. Only where the English says \"lot\" or \"lots\" in lower case, so the name Lot is not touched.",
+   "when": "\\blots?\\b",
+   "words": {
+    "లాట్": "చీటి",
+    "లాట్స్": "చీట్లు",
+    "లాట్లు": "చీట్లు",
+    "లాట్లను": "చీట్లను",
+    "లాట్ల": "చీట్ల",
+    "లాట్ను": "చీటిని"
+   }
+  },
+  {
+   "id": "foundation",
+   "title": "foundation: ఫౌండేషన్ → పునాది",
+   "note": "\"ఫౌండేషన్\" is the English word. IRV: పునాది.",
+   "words": {"ఫౌండేషన్": "పునాది"}
+  },
+  {
+   "id": "denarius",
+   "title": "denarius: దినారి / డెనారియస్ → దేనారం",
+   "note": "\"దినారి\" and \"డెనారియస్\" are not IRV spellings. IRV: దేనారం, దేనారాలు.",
+   "words": {
+    "డెనారియస్": "దేనారం",
+    "డెనారియస్లో": "దేనారంలో",
+    "డెనారియస్ను": "దేనారాన్ని",
+    "దినారి": "దేనారాలు",
+    "దినారికి": "దేనారాలకు",
+    "దినారిలకు": "దేనారాలకు",
+    "దినారియంలో": "దేనారంలో"
+   }
+  }
+ ]
+}
