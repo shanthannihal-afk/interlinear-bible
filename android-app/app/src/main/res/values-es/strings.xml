@@ -194,4 +194,17 @@
         <item quantity="one">%d día</item>
         <item quantity="other">%d días</item>
     </plurals>
+    <string name="calendar_choose_month">Elegir un mes</string>
+    <string name="calendar_year_heading">Año hebreo %1$d</string>
+    <string name="calendar_year_leap">Año bisiesto · 13 meses · %1$d días</string>
+    <string name="calendar_year_common">Año común · 12 meses · %1$d días</string>
+    <string name="calendar_cycle_position">Año %1$d del ciclo de 19 años</string>
+    <string name="calendar_leap_years_legend">Años bisiestos del ciclo: 3, 6, 8, 11, 14, 17, 19</string>
+    <string name="calendar_cycle_about">Los meses siguen a la luna (29 o 30 días), así que doce meses quedan unos 11 días por debajo del año solar. En siete de cada 19 años se añade un segundo Adar, y así la Pascua cae siempre en primavera, en el mes de Abib, cuando madura el grano (Éxodo 13:4).</string>
+    <string name="calendar_sabbath_year_title">Año sabático</string>
+    <string name="calendar_this_sabbath_year">Este es un año sabático.</string>
+    <string name="calendar_sabbath_year_next">Próximo año sabático: %1$d (%2$s)</string>
+    <string name="calendar_sabbath_year_about">Cada siete años la tierra debía descansar y se perdonaban las deudas.</string>
+    <string name="calendar_previous_year">Año anterior</string>
+    <string name="calendar_next_year">Año siguiente</string>
 </resources>

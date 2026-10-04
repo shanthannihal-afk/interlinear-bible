@@ -195,4 +195,17 @@
         <item quantity="one">%d நாள்</item>
         <item quantity="other">%d நாட்கள்</item>
     </plurals>
+    <string name="calendar_choose_month">மாதத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="calendar_year_heading">எபிரெய ஆண்டு %1$d</string>
+    <string name="calendar_year_leap">லீப் ஆண்டு · 13 மாதங்கள் · %1$d நாட்கள்</string>
+    <string name="calendar_year_common">சாதாரண ஆண்டு · 12 மாதங்கள் · %1$d நாட்கள்</string>
+    <string name="calendar_cycle_position">19 ஆண்டுச் சுழற்சியின் %1$d-ஆம் ஆண்டு</string>
+    <string name="calendar_leap_years_legend">சுழற்சியின் லீப் ஆண்டுகள்: 3, 6, 8, 11, 14, 17, 19</string>
+    <string name="calendar_cycle_about">மாதங்கள் சந்திரனைப் பின்பற்றுகின்றன (29 அல்லது 30 நாட்கள்); ஆகவே பன்னிரண்டு மாதங்கள் சூரிய ஆண்டைவிட ஏறக்குறைய 11 நாட்கள் குறைவு. ஒவ்வொரு 19 ஆண்டுகளில் ஏழு ஆண்டுகளுக்கு இரண்டாம் ஆதார் சேர்க்கப்படுகிறது; இதனால் பஸ்கா எப்போதும் வசந்த காலத்தில், தானியம் கதிர்விடும் ஆபீப் மாதத்தில் வருகிறது (யாத்திராகமம் 13:4).</string>
+    <string name="calendar_sabbath_year_title">ஓய்வு வருடம்</string>
+    <string name="calendar_this_sabbath_year">இது ஓய்வு வருடம்.</string>
+    <string name="calendar_sabbath_year_next">அடுத்த ஓய்வு வருடம்: %1$d (%2$s)</string>
+    <string name="calendar_sabbath_year_about">ஒவ்வொரு ஏழாம் வருடமும் நிலம் ஓய்ந்திருக்க வேண்டும், கடன்கள் விடுவிக்கப்பட வேண்டும்.</string>
+    <string name="calendar_previous_year">முந்தைய ஆண்டு</string>
+    <string name="calendar_next_year">அடுத்த ஆண்டு</string>
 </resources>

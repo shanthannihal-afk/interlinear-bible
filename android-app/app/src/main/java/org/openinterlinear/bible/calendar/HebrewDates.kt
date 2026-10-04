@@ -36,6 +36,25 @@ object HebrewDates {
 
     fun isLeapYear(year: Int) = (7 * year + 1) % 19 < 7
 
+    /** Position in the 19-year (Metonic) cycle, 1–19; years 3, 6, 8, 11, 14, 17 and 19 are leap years. */
+    fun cycleYear(year: Int) = (year - 1) % 19 + 1
+
+    val LEAP_CYCLE_YEARS = setOf(3, 6, 8, 11, 14, 17, 19)
+
+    /** Every seventh year is a Sabbath year (Leviticus 25:1–7), counted as kept in Israel today (5782, 5789, …). */
+    fun isSabbathYear(year: Int) = year % 7 == 0
+
+    fun nextSabbathYear(year: Int) = year + (7 - year % 7) % 7
+
+    /** 353–355 days in a common year, 383–385 in a leap year. */
+    fun yearLength(year: Int): Int =
+        (toGregorian(HebrewDate(year + 1, HebrewCalendar.TISHRI, 1)).toEpochDay() -
+            toGregorian(HebrewDate(year, HebrewCalendar.TISHRI, 1)).toEpochDay()).toInt()
+
+    /** The year's months in calendar order, Tishri to Elul (ICU indices; Adar I only in leap years). */
+    fun months(year: Int): List<Int> =
+        (HebrewCalendar.TISHRI..HebrewCalendar.ELUL).filter { it != HebrewCalendar.ADAR_1 || isLeapYear(year) }
+
     fun of(date: LocalDate): HebrewDate {
         val c = calendar()
         c.set(Calendar.JULIAN_DAY, (date.toEpochDay() + EPOCH_JULIAN_DAY).toInt())

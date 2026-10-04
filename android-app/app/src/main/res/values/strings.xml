@@ -205,4 +205,17 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
+    <string name="calendar_choose_month">Choose a month</string>
+    <string name="calendar_year_heading">Hebrew year %1$d</string>
+    <string name="calendar_year_leap">Leap year · 13 months · %1$d days</string>
+    <string name="calendar_year_common">Common year · 12 months · %1$d days</string>
+    <string name="calendar_cycle_position">Year %1$d of the 19-year cycle</string>
+    <string name="calendar_leap_years_legend">Leap years in the cycle: 3, 6, 8, 11, 14, 17, 19</string>
+    <string name="calendar_cycle_about">Months follow the moon (29 or 30 days), so twelve of them fall about 11 days short of the solar year. Seven years in every 19 add a second Adar, which keeps Passover in spring, in the month of Abib, when the grain ripens (Exodus 13:4).</string>
+    <string name="calendar_sabbath_year_title">Sabbath year</string>
+    <string name="calendar_this_sabbath_year">This is a Sabbath year.</string>
+    <string name="calendar_sabbath_year_next">Next Sabbath year: %1$d (%2$s)</string>
+    <string name="calendar_sabbath_year_about">Every seventh year the land was to rest and debts were cancelled.</string>
+    <string name="calendar_previous_year">Previous year</string>
+    <string name="calendar_next_year">Next year</string>
 </resources>

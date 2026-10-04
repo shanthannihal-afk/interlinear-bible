@@ -195,4 +195,17 @@
         <item quantity="one">%d दिन</item>
         <item quantity="other">%d दिन</item>
     </plurals>
+    <string name="calendar_choose_month">महीना चुनें</string>
+    <string name="calendar_year_heading">इब्रानी वर्ष %1$d</string>
+    <string name="calendar_year_leap">अधिवर्ष · 13 महीने · %1$d दिन</string>
+    <string name="calendar_year_common">सामान्य वर्ष · 12 महीने · %1$d दिन</string>
+    <string name="calendar_cycle_position">19 वर्ष के चक्र का %1$dवाँ वर्ष</string>
+    <string name="calendar_leap_years_legend">चक्र के अधिवर्ष: 3, 6, 8, 11, 14, 17, 19</string>
+    <string name="calendar_cycle_about">महीने चाँद के अनुसार (29 या 30 दिन) चलते हैं, इसलिए बारह महीने सौर वर्ष से लगभग 11 दिन छोटे पड़ते हैं। हर 19 वर्षों में से सात वर्षों में दूसरा अदार जोड़ा जाता है, जिससे फसह सदा वसन्त में, अनाज पकने के अबीब महीने में पड़ता है (निर्गमन 13:4)।</string>
+    <string name="calendar_sabbath_year_title">विश्राम का वर्ष</string>
+    <string name="calendar_this_sabbath_year">यह विश्राम का वर्ष है।</string>
+    <string name="calendar_sabbath_year_next">अगला विश्राम का वर्ष: %1$d (%2$s)</string>
+    <string name="calendar_sabbath_year_about">हर सातवें वर्ष भूमि को विश्राम मिलना था और ऋण छोड़ दिए जाते थे।</string>
+    <string name="calendar_previous_year">पिछला वर्ष</string>
+    <string name="calendar_next_year">अगला वर्ष</string>
 </resources>

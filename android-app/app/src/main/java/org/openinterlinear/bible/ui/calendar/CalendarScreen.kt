@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -104,11 +105,11 @@ private val MONTH_PASSAGES = mapOf(
 )
 
 @Composable
-private fun monthName(date: HebrewDate): String = stringResource(
+internal fun monthName(date: HebrewDate): String = stringResource(
     if (date.month == HebrewCalendar.ADAR && date.isLeapYear) R.string.month_adar2 else MONTH_NAMES[date.month],
 )
 
-private fun hebrewMonthName(date: HebrewDate) =
+internal fun hebrewMonthName(date: HebrewDate) =
     if (date.month == HebrewCalendar.ADAR && date.isLeapYear) HEBREW_ADAR_2 else HEBREW_MONTHS[date.month]
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -123,7 +124,19 @@ fun CalendarScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
     var shownYear by rememberSaveable { mutableStateOf(todayHebrew.year) }
     var shownMonth by rememberSaveable { mutableStateOf(todayHebrew.month) }
     var selected by rememberSaveable { mutableStateOf(today.toEpochDay()) }
+    var picking by rememberSaveable { mutableStateOf(false) }
     val feasts = remember(today) { FEASTS.map { it to it.nextOccurrence(today) }.sortedBy { it.second.start } }
+
+    if (picking) {
+        MonthPickerSheet(
+            year = shownYear,
+            month = shownMonth,
+            today = todayHebrew,
+            locale = locale,
+            onPick = { y, m -> shownYear = y; shownMonth = m; picking = false },
+            onDismiss = { picking = false },
+        )
+    }
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.calendar_title)) }) }) { padding ->
         LazyColumn(contentPadding = padding) {
@@ -135,9 +148,11 @@ fun CalendarScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
                     onNext = { HebrewDates.nextMonth(shownYear, shownMonth).let { (y, m) -> shownYear = y; shownMonth = m } },
                     onToday = { shownYear = todayHebrew.year; shownMonth = todayHebrew.month; selected = today.toEpochDay() },
                     onSelect = { selected = it.toEpochDay() },
+                    onPickMonth = { picking = true },
                     onOpenVerse = onOpenVerse,
                 )
             }
+            item { YearCard(shownYear, books, locale, onOpenVerse) }
             item {
                 Text(
                     stringResource(R.string.calendar_feasts),
@@ -200,6 +215,7 @@ private fun MonthView(
     onNext: () -> Unit,
     onToday: () -> Unit,
     onSelect: (LocalDate) -> Unit,
+    onPickMonth: () -> Unit,
     onOpenVerse: (Int) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -215,8 +231,15 @@ private fun MonthView(
             IconButton(onClick = onPrevious) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.calendar_previous_month))
             }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${monthName(first)} ${year}", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+            // Tapping the month opens the month and year picker.
+            Column(
+                Modifier.weight(1f).clip(MaterialTheme.shapes.medium).clickable(onClick = onPickMonth).padding(vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("${monthName(first)} ${year}", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                    Icon(Icons.Default.ArrowDropDown, contentDescription = stringResource(R.string.calendar_choose_month))
+                }
                 Text(hebrewMonthName(first), style = MaterialTheme.typography.titleMedium, color = colors.onSurfaceVariant)
                 Text(
                     stringResource(R.string.calendar_month_number, first.biblicalMonth),
@@ -403,7 +426,7 @@ private fun Hint(text: String) {
 /** Passages as chips in the reader's language ("లేవీయకాండం 23:5"); a tap opens the reader there. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PassageChips(passages: List<Passage>, books: List<Book>, onOpenVerse: (Int) -> Unit) {
+internal fun PassageChips(passages: List<Passage>, books: List<Book>, onOpenVerse: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for (p in passages) {
             val name = books.getOrNull(p.book - 1)?.name ?: continue

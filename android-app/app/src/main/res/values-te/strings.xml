@@ -195,4 +195,17 @@
         <item quantity="one">%d రోజు</item>
         <item quantity="other">%d రోజులు</item>
     </plurals>
+    <string name="calendar_choose_month">నెల ఎంచుకోండి</string>
+    <string name="calendar_year_heading">హీబ్రూ సంవత్సరం %1$d</string>
+    <string name="calendar_year_leap">అధిక సంవత్సరం · 13 నెలలు · %1$d రోజులు</string>
+    <string name="calendar_year_common">సాధారణ సంవత్సరం · 12 నెలలు · %1$d రోజులు</string>
+    <string name="calendar_cycle_position">19 సంవత్సరాల చక్రంలో %1$dవ సంవత్సరం</string>
+    <string name="calendar_leap_years_legend">చక్రంలో అధిక సంవత్సరాలు: 3, 6, 8, 11, 14, 17, 19</string>
+    <string name="calendar_cycle_about">నెలలు చంద్రుని ప్రకారం (29 లేదా 30 రోజులు) ఉంటాయి, కాబట్టి పన్నెండు నెలలు సౌర సంవత్సరం కంటే సుమారు 11 రోజులు తక్కువ. ప్రతి 19 సంవత్సరాల్లో ఏడు సంవత్సరాలకు రెండో అదారు నెల కలుపుతారు; దీంతో పస్కా పండగ ఎప్పుడూ వసంతకాలంలో, ధాన్యం పండే అబీబు నెలలోనే వస్తుంది (నిర్గమకాండం 13:4).</string>
+    <string name="calendar_sabbath_year_title">విశ్రాంతి సంవత్సరం</string>
+    <string name="calendar_this_sabbath_year">ఇది విశ్రాంతి సంవత్సరం.</string>
+    <string name="calendar_sabbath_year_next">తదుపరి విశ్రాంతి సంవత్సరం: %1$d (%2$s)</string>
+    <string name="calendar_sabbath_year_about">ప్రతి ఏడో సంవత్సరం భూమికి విశ్రాంతి ఇవ్వాలి, అప్పులు రద్దు చేయాలి.</string>
+    <string name="calendar_previous_year">ముందు సంవత్సరం</string>
+    <string name="calendar_next_year">తరువాతి సంవత్సరం</string>
 </resources>
