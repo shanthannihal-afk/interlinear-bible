@@ -53,7 +53,7 @@ import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.reader.WordCard
 
 @Composable
-fun SettingsScreen(container: AppContainer, onBack: () -> Unit) {
+fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
     val update = container.settings::update

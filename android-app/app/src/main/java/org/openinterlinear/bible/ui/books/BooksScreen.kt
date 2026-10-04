@@ -12,8 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -47,8 +45,6 @@ import org.openinterlinear.bible.ui.uiLanguage
 fun BooksScreen(
     container: AppContainer,
     onOpen: (book: Int, chapter: Int) -> Unit,
-    onSearch: () -> Unit,
-    onSettings: () -> Unit,
     onAbout: () -> Unit,
 ) {
     val lang = uiLanguage()
@@ -67,8 +63,7 @@ fun BooksScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    IconButton(onClick = onSearch) { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) }
-                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.action_settings)) }
+                    // Search and settings are in the bottom bar.
                     IconButton(onClick = onAbout) { Icon(Icons.Default.Info, contentDescription = stringResource(R.string.action_about)) }
                 },
             )

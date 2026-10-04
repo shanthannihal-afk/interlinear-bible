@@ -44,7 +44,7 @@ private data class ResultRow(val hit: SearchHit, val reference: String)
 fun SearchScreen(
     container: AppContainer,
     initialQuery: String,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpen: (verseId: Int) -> Unit,
 ) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
