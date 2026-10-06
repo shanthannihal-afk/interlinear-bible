@@ -1,0 +1,641 @@
+{
+ "items": {
+  "G:003222001004000": {
+   "note": "Glosses use the purpose form (-డానికి), and \"రాష్ట్రం\" in the definition is a political state, not a condition. IRV 3:36: నిలిచి ఉంటుంది.",
+   "options": [
+    {
+     "label": "Remain, continue",
+     "glosses": "నిలిచి ఉండటం; కొనసాగడం; ఉంటూ ఉండటం",
+     "definition": "ఒక పనిలో గానీ స్థితిలో గానీ కొనసాగడం"
+    }
+   ]
+  },
+  "G:001979001002000": {
+   "note": "Same meaning as μένω: purpose-form glosses, and \"రాష్ట్రం\" means a political state, not a condition.",
+   "options": [
+    {
+     "label": "Keep on",
+     "glosses": "కొనసాగడం; పట్టు విడవకుండా ఉండటం; అలాగే ఉండటం",
+     "definition": "ఒక పనిలో గానీ స్థితిలో గానీ కొనసాగడం"
+    }
+   ]
+  },
+  "G:004986001015000": {
+   "note": "\"ప్రాణాన్ని పణంగా పెట్టడం\" means to risk one's life; the idiom is to lay down (give) one's life. \"సామెత\" is a proverb, not an idiom. IRV 10:11: ప్రాణం ఇస్తాడు.",
+   "options": [
+    {
+     "label": "Lay down life",
+     "definition": "(జాతీయం, అక్షరాలా: తన ప్రాణం పెట్టడం) ఇష్టపూర్వకంగా, స్వచ్ఛందంగా చనిపోవడం"
+    }
+   ]
+  },
+  "G:005475001012000": {
+   "note": "\"ప్రాణాన్ని పణంగా పెట్టడం\" means to risk one's life; the idiom is to lay down (give) one's life. \"సామెత\" is a proverb, not an idiom.",
+   "options": [
+    {
+     "label": "Lay down life",
+     "definition": "(జాతీయం, అక్షరాలా: తన ప్రాణం పెట్టడం) ఇష్టపూర్వకంగా, స్వచ్ఛందంగా చనిపోవడం"
+    }
+   ]
+  },
+  "G:002594001006000": {
+   "note": "\"పండ్లు పండించడం\" is what a farmer does (grow fruit); here the plant itself bears fruit. IRV 12:24: ఫలం ఇస్తుంది.",
+   "options": [
+    {
+     "label": "Bear fruit",
+     "glosses": "ఫలించడం; ఫలం ఇవ్వడం; పండ్లు కాయడం; దిగుబడి ఇవ్వడం",
+     "definition": "(మొక్కలు) పండ్లు కాయడం లేదా విత్తనాలు ఇవ్వడం"
+    }
+   ]
+  },
+  "G:005232001014000": {
+   "note": "\"పండ్లు పండించడం\" is what a farmer does (grow fruit); here the plant itself bears fruit. IRV 12:24: ఫలం ఇస్తుంది.",
+   "options": [
+    {
+     "label": "Bear fruit",
+     "glosses": "ఫలించడం; ఫలం ఇవ్వడం; పండ్లు కాయడం; దిగుబడి ఇవ్వడం",
+     "definition": "(మొక్కలు) పండ్లు కాయడం లేదా విత్తనాలు ఇవ్వడం"
+    }
+   ]
+  },
+  "G:003989001002000": {
+   "note": "\"అరెస్టు\" is the English word \"arrest\", and \"స్వాధీనం చేసుకోవడం\" is used for property. IRV 7:30: పట్టుకోవడానికి.",
+   "options": [
+    {
+     "label": "Seize, arrest",
+     "glosses": "పట్టుకోవడం; బంధించడం",
+     "definition": "చట్టవిరుద్ధమైన పని చేశాడనే ఆరోపణతో ఒక వ్యక్తిని పట్టుకుని నిర్బంధంలోకి తీసుకోవడం"
+    }
+   ]
+  },
+  "G:004069001002000": {
+   "note": "\"పాస్టర్\" is the English word \"pastor\", and \"మంత్రి\" is a government minister. Telugu churches use సంఘ కాపరి.",
+   "options": [
+    {
+     "label": "Church shepherd",
+     "glosses": "సంఘ కాపరి; పరిచారకుడు"
+    }
+   ]
+  },
+  "G:003076001005000": {
+   "note": "The IRV calls Jesus the Word వాక్కు (John 1:1), not వాక్యం.",
+   "options": [
+    {
+     "label": "IRV term",
+     "glosses": "వాక్కు; వాక్యం; సందేశం"
+    }
+   ]
+  },
+  "G:000451001002000": {
+   "note": "\"జీవితాన్ని పెంచడానికి\" means \"to increase life\". The meaning is to raise from the dead. IRV 6:39: లేపడం.",
+   "options": [
+    {
+     "label": "Raise to life",
+     "glosses": "లేపడం; మళ్ళీ బతికించడం; మృతుల్లో నుండి లేపడం"
+    }
+   ]
+  },
+  "G:001685001001000": {
+   "note": "\"గీయడానికి\" is \"draw\" as in drawing a line or picture. The definition says \"pull or pull\" and garbles the inertia clause.",
+   "options": [
+    {
+     "label": "Pull, drag",
+     "glosses": "లాగడం; ఈడ్చడం",
+     "definition": "బలంగా లాగడం లేదా ఈడ్చడం; లాగే వస్తువు కదలకుండా ఉండటం వల్ల బలం అవసరమవుతుంది"
+    }
+   ]
+  },
+  "G:003775001001000": {
+   "note": "The IRV's title for the Holy Spirit is ఆదరణకర్త (14:16). Also \"ప్రోత్సాహకులు\" is plural (\"incentives\").",
+   "options": [
+    {
+     "label": "IRV title",
+     "glosses": "ఆదరణకర్త; సహాయకుడు; ప్రోత్సహించేవాడు; మధ్యవర్తి"
+    }
+   ]
+  },
+  "G:004029001001000": {
+   "note": "\"ట్రంక్\" is the English word \"trunk\". IRV 19:34: డొక్క.",
+   "options": [
+    {
+     "label": "Side, flank",
+     "glosses": "డొక్క; శరీరం పక్క భాగం",
+     "definition": "మొండెం యొక్క రెండు పక్కలలో ఏదో ఒకటి"
+    }
+   ]
+  },
+  "G:005092001001000": {
+   "note": "\"పిచర్\" and \"కంటైనర్\" are English words. IRV 2:6: రాతి బానలు.",
+   "options": [
+    {
+     "label": "Water jar",
+     "glosses": "బాన; నీటి కూజా; కడవ",
+     "definition": "నీరు లేదా ఇతర ద్రవాలను నిల్వ చేయడానికి లేదా మోయడానికి ఉపయోగించే పాత్ర; రాయితో గానీ మట్టితో గానీ చేసినది"
+    }
+   ]
+  },
+  "G:000751001001000": {
+   "note": "\"హెడ్ స్టీవర్డ్\" is English spelled in Telugu. IRV 2:8: విందు ప్రధాన పర్యవేక్షకుడు.",
+   "options": [
+    {
+     "label": "IRV wording",
+     "glosses": "విందు ప్రధాన పర్యవేక్షకుడు; విందు నిర్వాహకుడు"
+    }
+   ]
+  },
+  "G:002875001001000": {
+   "note": "\"పూల్\" is the English word \"pool\". IRV 5:2: కోనేరు.",
+   "options": [
+    {
+     "label": "Pool",
+     "glosses": "కోనేరు; కొలను (ముఖ్యంగా స్నానానికి)"
+    }
+   ]
+  },
+  "G:002240001001000": {
+   "note": "\"జీవించడానికి\" means \"to live\" (oneself); the meaning is to make someone live. IRV 5:21: బతికిస్తాడు.",
+   "options": [
+    {
+     "label": "Give life",
+     "glosses": "ప్రాణం ఇవ్వడం; బతికించడం",
+     "definition": "బతికేలా చేయడం"
+    }
+   ]
+  },
+  "G:003054001001000": {
+   "note": "\"రాయి నుండి మరణం వరకు\" means \"from stone to death\", a word-by-word mistranslation.",
+   "options": [
+    {
+     "label": "Stone to death",
+     "glosses": "రాళ్ళతో కొట్టి చంపడం"
+    }
+   ]
+  },
+  "G:003454001001000": {
+   "note": "\"ఆర్డినెన్స్\" is the English word \"ordinance\", and \"పాలన\" is rule as in governing. IRV 18:31: ధర్మశాస్త్రం.",
+   "options": [
+    {
+     "label": "Law, rule",
+     "glosses": "చట్టం; ధర్మశాస్త్రం; శాసనం; నియమం"
+    }
+   ]
+  },
+  "G:003981001002000": {
+   "note": "\"బాగా\" is the adverb \"well\" (as in \"very well\"); here it is a water well. IRV 4:6: బావి.",
+   "options": [
+    {
+     "label": "Well",
+     "glosses": "బావి"
+    }
+   ]
+  },
+  "G:003981001001000": {
+   "note": "\"వసంతకాలం\" is the season spring; here it is a spring of water. IRV 4:14: ఊట.",
+   "options": [
+    {
+     "label": "Spring of water",
+     "glosses": "ఊట; నీటి బుగ్గ",
+     "definition": "నేల మీదికి గానీ నేల మట్టానికి కొంచెం దిగువన ఉన్న కొలనులోకి గానీ ప్రవహించే నీటి మూలం"
+    }
+   ]
+  },
+  "G:000238001002000": {
+   "note": "\"బబుల్ అప్\" is English, and \"బాగా పైకి\" reads \"very upward\". IRV 4:14: ఊరుతూ ఉండే.",
+   "options": [
+    {
+     "label": "Well up",
+     "glosses": "ఉబికి రావడం; ఊరడం; పొంగడం"
+    }
+   ]
+  },
+  "G:002999001001000": {
+   "note": "\"మాట్లాడండి\" is the command \"speak!\", and \"టు స్పీక్\" is English. The reference 33.70 was also changed to 33.7.",
+   "options": [
+    {
+     "label": "Speech, words",
+     "glosses": "చెప్పిన మాట; మాటలు; పలుకు",
+     "definition": "(λαλέω ‘మాట్లాడటం,’ 33.70 నుండి ఉత్పన్నం) మాట్లాడినది లేదా పలికినది"
+    }
+   ]
+  },
+  "G:004647001001000": {
+   "note": "\"పోర్టికో\" is the English word \"portico\", and \"స్తంభం\" is a single pillar, not a colonnade. IRV 5:2: మంటపాలు.",
+   "options": [
+    {
+     "label": "Colonnade",
+     "glosses": "మంటపం; వసారా",
+     "definition": "సాధారణంగా ఒక వైపు తెరిచి ఉండే, పైకప్పు గల స్తంభాల వరుస; ఇక్కడ ప్రజలు ఎండా వానల నుండి రక్షణ పొందుతూ నిలబడవచ్చు, కూర్చోవచ్చు లేదా నడవవచ్చు"
+    }
+   ]
+  },
+  "G:002044001001000": {
+   "note": "\"ధరించడానికి\" is \"put on\" clothing; here it means to smear on. The definition says \"smear on substances\" instead of \"smear substances on\". IRV 9:6: పూశాడు.",
+   "options": [
+    {
+     "label": "Smear on",
+     "glosses": "పూయడం; రాయడం; రుద్దడం; అభిషేకించడం",
+     "definition": "లేపనం లేదా నూనె వంటి పదార్థాలను పూయడం లేదా రుద్దడం"
+    }
+   ]
+  },
+  "G:002255001002000": {
+   "note": "\"ప్రైమ్\" is the English word \"prime\". IRV 9:21: వయస్సు వచ్చింది.",
+   "options": [
+    {
+     "label": "Of age",
+     "glosses": "యుక్తవయస్సు; ఈడు; పరిణతి"
+    }
+   ]
+  },
+  "G:004254001002000": {
+   "note": "\"పొరపాట్లు చేయడం\" is \"to make mistakes\"; here it is literal stumbling. IRV 11:9: తడబడడు.",
+   "options": [
+    {
+     "label": "Stumble",
+     "glosses": "తడబడటం; తొట్రుపడటం",
+     "definition": "నడుస్తున్నప్పుడు కాలు దేనికైనా తగిలి కొద్దిసేపు పట్టు తప్పడం"
+    }
+   ]
+  },
+  "G:001961001001000": {
+   "note": "\"పడుకోడానికి\" is \"to lie down (to sleep)\"; here a stone lies on the tomb. The definition lost \"on something\".",
+   "options": [
+    {
+     "label": "Lie on",
+     "glosses": "మీద ఉండటం; పైన పెట్టి ఉండటం",
+     "definition": "దేని మీదైనా ఉండటం"
+    }
+   ]
+  },
+  "G:003030001001000": {
+   "note": "\"టవల్\" is the English word \"towel\", and \"లినెన్\" is English \"linen\". IRV 13:4: తువాలు.",
+   "options": [
+    {
+     "label": "Towel",
+     "glosses": "తువాలు; నార గుడ్డ",
+     "definition": "ప్రధానంగా తుడుచుకోవడానికి ఉపయోగించే బట్ట ముక్క (బహుశా నారతో చేసినది)"
+    }
+   ]
+  },
+  "G:005002001001000": {
+   "note": "\"శాసనం\" usually means a law or decree; here it is the notice on the cross. IRV 19:19: పలక మీద రాయించి.",
+   "options": [
+    {
+     "label": "Notice",
+     "glosses": "పై రాత; ఫలకం మీది రాత",
+     "definition": "ప్రధానంగా గుర్తింపు కోసం రాసే చిన్న ప్రకటన"
+    }
+   ]
+  },
+  "G:002258001001000": {
+   "note": "\"గోరు\" is a fingernail, and \"స్పైక్\" is English. The definition also says \"గోళ్ళు\" (fingernails). IRV 20:25: మేకుల.",
+   "options": [
+    {
+     "label": "Nail",
+     "glosses": "మేకు; పెద్ద మేకు",
+     "definition": "ఒక చివర మొనదేలిన సన్నని లోహపు ముక్క (సాధారణంగా ఇనుము) (కొత్త నిబంధనలో సిలువ వేయడానికి వాడిన మేకుల విషయంలో మాత్రమే వాడబడింది)"
+    }
+   ]
+  },
+  "G:002313001003000": {
+   "note": "\"మాంసం యొక్క కోరిక\" is \"desire for meat\": σάρξ here means flesh, the body. \"సామెత\" is a proverb, not an idiom. IRV 1:13: శరీర వాంఛలూ.",
+   "options": [
+    {
+     "label": "Desire of flesh",
+     "glosses": "శరీర వాంఛ; లైంగిక కోరిక",
+     "definition": "(జాతీయం, అక్షరాలా: శరీర కోరిక) లైంగిక సుఖం కోసం కోరిక"
+    }
+   ]
+  },
+  "G:004463001009000": {
+   "note": "\"మాంసం యొక్క కోరిక\" is \"desire for meat\": σάρξ here means flesh, the body. \"సామెత\" is a proverb, not an idiom. IRV 1:13: శరీర వాంఛలూ.",
+   "options": [
+    {
+     "label": "Desire of flesh",
+     "glosses": "శరీర వాంఛ; లైంగిక కోరిక",
+     "definition": "(జాతీయం, అక్షరాలా: శరీర కోరిక) లైంగిక సుఖం కోసం కోరిక"
+    }
+   ]
+  },
+  "G:001848001002000": {
+   "note": "\"తెలుసుకోవడానికి\" is \"to come to know\"; the meaning is to make known. IRV 1:18: వెల్లడి చేశాడు.",
+   "options": [
+    {
+     "label": "Make known",
+     "glosses": "వెల్లడి చేయడం; పూర్తిగా, స్పష్టంగా తెలియజేయడం",
+     "definition": "జాగ్రత్తగా వివరించడం ద్వారా గానీ స్పష్టంగా బయలుపరచడం ద్వారా గానీ ఏదైనా పూర్తిగా తెలియజేయడం"
+    }
+   ]
+  },
+  "G:002128001001000": {
+   "note": "\"నిటారుగా ఉండటానికి\" is \"to be upright\"; the meaning is to make straight. IRV 1:23: దారి తిన్నగా చేయండి.",
+   "options": [
+    {
+     "label": "Make straight",
+     "glosses": "తిన్నగా చేయడం; సరిచేయడం"
+    }
+   ]
+  },
+  "G:000966001002000": {
+   "note": "The definition says John was baptized (\"బాప్తిస్మం తీసుకున్న\"); he was the one baptizing. Names also use English spellings. IRV 1:28: యొర్దాను నదికి అవతల వైపు ఉన్న బేతనీలో.",
+   "options": [
+    {
+     "label": "IRV names",
+     "glosses": "బేతనీ",
+     "definition": "యొర్దాను నదికి తూర్పు వైపున యోహాను బాప్తిసం ఇస్తూ ఉండిన ప్రదేశం"
+    }
+   ]
+  },
+  "G:004883001001000": {
+   "note": "The definition says ropes are made of \"నాణేలు\" (coins); the English says reeds. IRV 2:15: పేనిన తాళ్ళను.",
+   "options": [
+    {
+     "label": "Rope",
+     "glosses": "తాడు; పేనిన తాడు",
+     "definition": "అనేక పోగులను పేని గానీ అల్లి గానీ చేసిన మందపాటి తాడు; తాటి నార, నార, రెల్లు వంటి వివిధ పదార్థాలతో చేసేవారు"
+    }
+   ]
+  },
+  "G:002784001001000": {
+   "note": "\"మార్పు\" is change as in transformation; here it is small change (coins).",
+   "options": [
+    {
+     "label": "Small change",
+     "glosses": "నాణెం; చిల్లర"
+    }
+   ]
+  },
+  "G:000398001001000": {
+   "note": "\"తిరగడం; కలత చెందడం\" means \"to turn around; to be upset (emotionally)\". Here Jesus overturns the tables.",
+   "options": [
+    {
+     "label": "Overturn",
+     "glosses": "తలక్రిందులు చేయడం; పడదోయడం",
+     "definition": "ఏదైనా పూర్తిగా తలక్రిందులయ్యేలా చేయడం"
+    }
+   ]
+  },
+  "G:001726001001000": {
+   "note": "\"మార్కెట్\" is the English word \"market\". IRV 2:16: వ్యాపార స్థలంగా.",
+   "options": [
+    {
+     "label": "Place of trade",
+     "glosses": "వ్యాపార స్థలం; అంగడి; సంత"
+    }
+   ]
+  },
+  "G:002454001001000": {
+   "note": "\"యూదులు\" means \"Jews\" (plural noun); this meaning is the adjective \"of Judea\". IRV 3:22: యూదయ ప్రాంతానికి.",
+   "options": [
+    {
+     "label": "Of Judea",
+     "glosses": "యూదయకు చెందిన; యూదయ ప్రాంతపు"
+    }
+   ]
+  },
+  "G:004702001001000": {
+   "note": "\"సంస్థలో ఉండటం\" is \"to be in an organization\" and \"సంఘంలో పాల్గొనడం\" is \"to take part in a society\": a word-by-word misreading of \"company\" and \"association\". IRV 4:9: సంబంధాలూ పెట్టుకోరు.",
+   "options": [
+    {
+     "label": "Associate",
+     "glosses": "సంబంధం పెట్టుకోవడం; కలిసి మెలిసి ఉండటం; సహవాసం చేయడం; సహవాసం"
+    }
+   ]
+  },
+  "G:000502001001000": {
+   "note": "\"కంటైనర్\" is English, and \"నౌక\" is a ship. \"నీటిని గీయడానికి\" is drawing a line, not drawing water. IRV 4:11: చేద.",
+   "options": [
+    {
+     "label": "Bucket",
+     "glosses": "చేద; నీళ్ళు తోడే పాత్ర",
+     "definition": "ప్రధానంగా ద్రవాలకు లేదా తడి వస్తువులకు వాడే పాత్ర; బహుశా తోలుతో చేసి, నీళ్ళు తోడటానికి ఉపయోగించేది"
+    }
+   ]
+  },
+  "G:004219001001000": {
+   "note": "\"వేడుకోవడం\" is to plead or implore; here it is begging for alms. IRV 9:8: అడుక్కునే వాడు.",
+   "options": [
+    {
+     "label": "Beg",
+     "glosses": "అడుక్కోవడం; భిక్షం ఎత్తడం",
+     "definition": "దానం కోసం అడగడం"
+    }
+   ]
+  },
+  "G:003186001001000": {
+   "note": "\"చేదు\" is a bitter taste, not bitter conflict. IRV 6:52: వాదించుకున్నారు.",
+   "options": [
+    {
+     "label": "Fight, argue",
+     "glosses": "తీవ్రంగా ఘర్షణపడటం; పోరాడటం; వాదించుకోవడం",
+     "definition": "శారీరకమైనదైనా కాకపోయినా, స్పష్టంగా తీవ్రమైన, కటువైన సంఘర్షణ"
+    }
+   ]
+  },
+  "G:001243001002000": {
+   "note": "\"రాక్షసుడు\" is a demon of Hindu mythology (asura). The IRV uses దయ్యం / దురాత్మ.",
+   "options": [
+    {
+     "label": "IRV term",
+     "glosses": "దయ్యం; దురాత్మ"
+    }
+   ]
+  },
+  "G:001125001001000": {
+   "note": "\"మొరటుగా మాట్లాడటం\" means \"to speak rudely\"; the meaning is to grumble. IRV 6:61: సణుక్కుంటున్నారని.",
+   "options": [
+    {
+     "label": "Grumble",
+     "glosses": "సణుక్కోవడం; ఫిర్యాదు చేయడం; సణుగుడు"
+    }
+   ]
+  },
+  "G:001134001005000": {
+   "note": "\"స్కాలర్షిప్\" is English and means a study grant in Telugu usage. IRV 7:15: చదువూ సంధ్యా, పాండిత్యం.",
+   "options": [
+    {
+     "label": "Learning",
+     "glosses": "చదువు; విద్య; పాండిత్యం"
+    }
+   ]
+  },
+  "G:001058001001000": {
+   "note": "\"ట్రెజరీ\" is the English word \"treasury\". IRV 8:20: చందా పెట్టె.",
+   "options": [
+    {
+     "label": "Treasury",
+     "glosses": "ఖజానా; దేవాలయ ఖజానా",
+     "definition": "దేవాలయంలో ఖజానాగా ఉపయోగించిన ఒక గది"
+    },
+    {
+     "label": "IRV wording",
+     "glosses": "చందా పెట్టె; దేవాలయ ఖజానా",
+     "definition": "దేవాలయంలో ఖజానాగా ఉపయోగించిన ఒక గది"
+    }
+   ]
+  },
+  "G:002762001001000": {
+   "note": "\"బ్యాండ్\" and \"స్ట్రిప్\" are English words. IRV 11:44: కట్లు, సమాధి బట్టలతో చుట్టి.",
+   "options": [
+    {
+     "label": "Strip of cloth",
+     "glosses": "బట్ట పట్టీ; కట్టు",
+     "definition": "ఏదైనా చుట్టడానికి ఉపయోగించే చిన్న బట్ట ముక్క"
+    }
+   ]
+  },
+  "G:005228001001000": {
+   "note": "\"అర్థం\" is \"meaning\": the English \"mean\" here is \"bad, base\".",
+   "options": [
+    {
+     "label": "Bad, evil",
+     "glosses": "నీచమైన; చెడ్డ; దుష్ట"
+    }
+   ]
+  },
+  "G:005467001001000": {
+   "note": "\"అబద్ధం\" is \"a lie\"; the word is \"a liar\". IRV 8:44: అబద్ధికుడు.",
+   "options": [
+    {
+     "label": "Liar",
+     "glosses": "అబద్ధికుడు; అబద్ధాలకోరు"
+    }
+   ]
+  },
+  "G:002799001001000": {
+   "note": "\"కేఫాస్\" is the English spelling (IRV: కేఫా), and \"రాక్\" is the English word \"rock\". IRV 1:42 explains కేఫా as \"రాయి\".",
+   "options": [
+    {
+     "label": "IRV wording",
+     "glosses": "కేఫా అంటే రాయి అని అర్థం"
+    }
+   ]
+  },
+  "G:003058001001000": {
+   "note": "\"ది స్టోన్ పేవ్మెంట్\" is English spelled in Telugu.",
+   "options": [
+    {
+     "label": "Stone pavement",
+     "glosses": "రాళ్ళు పరచిన స్థలం"
+    }
+   ]
+  },
+  "G:001809001002000": {
+   "note": "\"రోల్ అప్\" and \"రోల్\" are English words.",
+   "options": [
+    {
+     "label": "Roll up",
+     "glosses": "చుట్టడం; చుట్టగా చుట్టడం"
+    }
+   ]
+  },
+  "G:000227001001000": {
+   "note": "\"చేపల కోసం\" means \"for fish\"; the verb is \"to fish\". IRV 21:3: చేపలు పట్టడానికి.",
+   "options": [
+    {
+     "label": "To fish",
+     "glosses": "చేపలు పట్టడం"
+    }
+   ]
+  },
+  "G:005303001001000": {
+   "note": "\"కొరడా దెబ్బ\" is a lash (a stroke of the whip); the word is the whip itself. IRV 2:15: కొరడాగా.",
+   "options": [
+    {
+     "label": "Whip",
+     "glosses": "కొరడా"
+    }
+   ]
+  },
+  "G:002828001001000": {
+   "note": "\"శాఖలు\" is plural and mostly means departments; \"ద్రాక్షపండ్లు\" are grapes, not vines. IRV 15:2: కొమ్మ.",
+   "options": [
+    {
+     "label": "Branch",
+     "glosses": "కొమ్మ (ముఖ్యంగా ద్రాక్షతీగ కొమ్మ)"
+    }
+   ]
+  },
+  "G:000829001001000": {
+   "note": "\"గొర్రెల మడత\" is a word-for-word \"sheep fold (crease)\". IRV 10:1: గొర్రెల దొడ్డిలోకి.",
+   "options": [
+    {
+     "label": "Sheepfold",
+     "glosses": "ప్రాంగణం; గొర్రెల దొడ్డి"
+    }
+   ]
+  },
+  "G:001339001001000": {
+   "note": "\"డిడిమస్\" is the English spelling. IRV 11:16: దిదుమ.",
+   "options": [
+    {
+     "label": "IRV spelling",
+     "glosses": "దిదుమ అంటే కవల అని అర్థం"
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "names-john",
+   "title": "Names in John: సమారియా → సమరయ, జుడాస్ → యూదా, నికోడెమస్ → నికోదేము, థామస్ → తోమా, ఫిలిప్ → ఫిలిప్పు, ఆండ్రూ → అంద్రెయ, కయాఫా → కయప and more",
+   "note": "English spellings of names, replaced with the IRV spellings (checked in the IRV text): సమరయ, సమరయ (Samaritan), యూదా, ఇస్కరియోతు, నికోదేము, తోమా, దిదుమ, ఫిలిప్పు, అంద్రెయ, కయప, బేతనీ, సిలోయం, బేతెస్ద, మల్కు, తిబెరియ (lake), తిబెరియస్ (Caesar), సుఖారు, సలీము, ఐనోను, హిస్సోపు.",
+   "words": {
+    "సమారియా": "సమరయ",
+    "సమారియాకు": "సమరయకు",
+    "సమారియాలో": "సమరయలో",
+    "సమారియాలోని": "సమరయలోని",
+    "సమారిటన్": "సమరయ",
+    "జుడాస్": "యూదా",
+    "ఇస్కారియట్": "ఇస్కరియోతు",
+    "నికోడెమస్": "నికోదేము",
+    "థామస్": "తోమా",
+    "డిడిమస్": "దిదుమ",
+    "ఫిలిప్": "ఫిలిప్పు",
+    "ఆండ్రూ": "అంద్రెయ",
+    "కైఫా": "కయప",
+    "కయాఫా": "కయప",
+    "కయాఫాకు": "కయపకు",
+    "బెథానీ": "బేతనీ",
+    "సిలోమ్": "సిలోయం",
+    "బెథెస్డా": "బేతెస్ద",
+    "మాల్కస్": "మల్కు",
+    "టిబెరియాస్": "తిబెరియ",
+    "టిబెరియస్": "తిబెరియస్",
+    "సైచార్": "సుఖారు",
+    "సలీం": "సలీము",
+    "ఎనోన్": "ఐనోను",
+    "హిస్సోప్": "హిస్సోపు"
+   }
+  },
+  {
+   "id": "cases",
+   "title": "Grammar cases: జెనిటివ్ → షష్ఠీ విభక్తి, డేటివ్ → చతుర్థీ విభక్తి, ఆరోపణతో → ద్వితీయా విభక్తితో",
+   "note": "\"(with the genitive)\" and \"(with the dative)\" were left as English words spelled in Telugu, and \"(with the accusative)\" became \"ఆరోపణతో\" (\"with an accusation\"). Uses the Telugu case names, matching the accusative fix proposed for Mark. Only meanings whose English mentions the case are changed.",
+   "when": "genitive|dative|accusative",
+   "fields": [
+    "definition",
+    "comment"
+   ],
+   "words": {
+    "జెనిటివ్తో": "షష్ఠీ విభక్తితో",
+    "జెనిటివ్": "షష్ఠీ విభక్తి",
+    "డేటివ్తో": "చతుర్థీ విభక్తితో",
+    "డేటివ్": "చతుర్థీ విభక్తి",
+    "ఆరోపణతో": "ద్వితీయా విభక్తితో"
+   }
+  },
+  {
+   "id": "salvation",
+   "title": "salvation: మోక్షం → రక్షణ",
+   "note": "\"మోక్షం\" is the Hindu idea of release from rebirth. The IRV always says రక్షణ for salvation (e.g. John 4:22). Only meanings whose English mentions saving or salvation are changed.",
+   "when": "salvation|\\bsav(e|ed|es|ing|ior)\\b|rescue",
+   "words": {
+    "మోక్షం": "రక్షణ",
+    "మోక్షాన్ని": "రక్షణను",
+    "మోక్ష": "రక్షణ",
+    "మోక్షానికి": "రక్షణకు"
+   }
+  }
+ ]
+}
