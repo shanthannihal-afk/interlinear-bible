@@ -1,0 +1,27 @@
+{
+  "genres": {
+    "law": "ధర్మశాస్త్రం (తోరా)", "history": "చరిత్ర", "wisdom": "జ్ఞాన సాహిత్యం", "poetry": "కవిత్వం, పాటలు",
+    "prophecy": "ప్రవచనం", "gospel": "సువార్త", "letter": "పత్రిక", "apocalyptic": "ప్రవచనం, దర్శనం (అపోకలిప్స్)"
+  },
+  "places": {
+    "ur": "ఊరు", "haran": "హారాను", "hebron": "హెబ్రోను", "beersheba": "బెయేర్షెబా", "memphis": "మెంఫిస్ (ఐగుప్తు)",
+    "piramesses": "రామెసేసు (గోషెను)", "sinai": "సీనాయి కొండ (సంప్రదాయ స్థలం)", "kadesh": "కాదేషు బర్నేయ", "nebo": "నెబో కొండ (మోయాబు మైదానాలు)",
+    "jericho": "యెరికో", "ai": "హాయి", "gibeon": "గిబియోను", "shechem": "షెకెం", "hazor": "హాసోరు", "shiloh": "షిలోహు",
+    "megiddo": "మెగిద్దో", "gaza": "గాజా", "dan": "దాను", "bethlehem": "బేత్లెహేము", "moab": "మోయాబు", "ramah": "రమా",
+    "khirbet-qeiyafa": "ఖిర్బెత్ కెయాఫా (ఏలా లోయ)", "gath": "గాతు", "jerusalem": "యెరూషలేము", "rabbah": "రబ్బా (అమ్మాన్)",
+    "samaria": "షోమ్రోను (సమరయ)", "carmel": "కర్మెలు పర్వతం", "lachish": "లాకీషు", "babylon": "బబులోను", "susa": "షూషను",
+    "bozrah": "బొస్రా (ఎదోము)", "engedi": "ఏన్గెదీ", "lebanon": "లెబానోను", "anathoth": "అనాతోతు", "tahpanhes": "తహపనేసు (ఐగుప్తు)",
+    "nippur": "నిప్పూరు (కెబారు నది)", "bethel": "బేతేలు", "tekoa": "తెకోవ", "gath-hepher": "గత్హేపెరు", "joppa": "యొప్పే",
+    "nineveh": "నీనెవె", "moresheth": "మోరెషెతు", "antioch": "అంతియొకయ (సిరియా)", "nazareth": "నజరేతు", "capernaum": "కపెర్నహూము",
+    "rome": "రోమ్", "ephesus": "ఎఫెసు", "cana": "కానా", "philippi": "ఫిలిప్పీ", "athens": "ఏతెన్సు", "corinth": "కొరింథు",
+    "antioch-pisidia": "పిసిదియలోని అంతియొకయ", "iconium": "ఈకొనియ", "lystra": "లుస్త్ర", "colossae": "కొలొస్సయి", "laodicea": "లవొదికయ",
+    "thessalonica": "తెస్సలోనిక", "nicopolis": "నికొపొలి", "crete": "క్రేతు", "galatia": "గలతీయ", "cappadocia": "కప్పదొకియ",
+    "pontus": "పొంతు", "patmos": "పత్మసు", "smyrna": "స్ముర్న", "pergamum": "పెర్గము", "thyatira": "తుయతైర", "sardis": "సార్దీస్",
+    "philadelphia": "ఫిలదెల్ఫియ", "qumran": "కుమ్రాన్", "mari": "మారి", "thebes": "తేబేసు (లక్సర్)", "arad": "అరాదు",
+    "deir-alla": "దేర్ అల్లా", "fayum": "ఐగుప్తు (ఫయ్యూమ్)", "amarna": "అమర్నా", "kurkh": "కుర్ఖ్", "dibon": "దీబోను (ధీబాన్)",
+    "nimrud": "నిమ్రూద్ (కాలహు)", "elephantine": "ఎలిఫెంటైన్", "ramat-rahel": "రామత్ రాహెల్", "persepolis": "పెర్సెపొలిస్",
+    "masada": "మసాదా", "wadi-murabbaat": "వాదీ మురబ్బాత్", "behistun": "బెహిస్తూన్", "nahal-hever": "నహల్ హెవెర్",
+    "oxyrhynchus": "ఆక్సిరింకస్", "ginosar": "గినోసార్ (గలిలయ సముద్రం)", "dishna": "దిష్నా (ఎగువ ఐగుప్తు)", "caesarea": "కైసరయ",
+    "delphi": "డెల్ఫీ", "atfih": "అత్ఫీహ్ (అఫ్రొడిటోపొలిస్)"
+  }
+}

@@ -4,7 +4,7 @@
 //   content/intro/books.json   language-neutral facts per book (genre, verses, places, finds)
 //   content/intro/places.json  coordinates of every place
 //   content/intro/finds.json   the site of every find
-//   content/intro/<lang>/*.json  texts: books, finds, place names, genre names
+//   content/intro/<lang>/*.json  texts: books*.json, finds*.json, places.json (place and genre names)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './paths.mjs';
@@ -26,7 +26,7 @@ export function introTexts(lang) {
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     const data = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     if (f.startsWith('books')) Object.assign(out.books, data);
-    else if (f === 'finds.json') Object.assign(out.finds, data);
+    else if (f.startsWith('finds')) Object.assign(out.finds, data);
     else if (f === 'places.json') { Object.assign(out.places, data.places); Object.assign(out.genres, data.genres); }
   }
   return out;

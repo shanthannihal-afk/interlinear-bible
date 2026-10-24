@@ -1,0 +1,27 @@
+{
+  "genres": {
+    "law": "Ley (Torá)", "history": "Historia", "wisdom": "Sabiduría", "poetry": "Poesía y cantos",
+    "prophecy": "Profecía", "gospel": "Evangelio", "letter": "Carta", "apocalyptic": "Profecía y visión (apocalíptica)"
+  },
+  "places": {
+    "ur": "Ur", "haran": "Harán", "hebron": "Hebrón", "beersheba": "Beerseba", "memphis": "Menfis (Egipto)",
+    "piramesses": "Pi-Ramsés (Gosén)", "sinai": "Monte Sinaí (tradicional)", "kadesh": "Cades-barnea", "nebo": "Monte Nebo (llanuras de Moab)",
+    "jericho": "Jericó", "ai": "Hai", "gibeon": "Gabaón", "shechem": "Siquem", "hazor": "Hazor", "shiloh": "Silo",
+    "megiddo": "Meguido", "gaza": "Gaza", "dan": "Dan", "bethlehem": "Belén", "moab": "Moab", "ramah": "Ramá",
+    "khirbet-qeiyafa": "Khirbet Qeiyafa (valle de Ela)", "gath": "Gat", "jerusalem": "Jerusalén", "rabbah": "Rabá (Amán)",
+    "samaria": "Samaria", "carmel": "Monte Carmelo", "lachish": "Laquis", "babylon": "Babilonia", "susa": "Susa",
+    "bozrah": "Bosra (Edom)", "engedi": "En-gadi", "lebanon": "Líbano", "anathoth": "Anatot", "tahpanhes": "Tafnes (Egipto)",
+    "nippur": "Nippur (río Quebar)", "bethel": "Betel", "tekoa": "Tecoa", "gath-hepher": "Gat-hefer", "joppa": "Jope",
+    "nineveh": "Nínive", "moresheth": "Moreset", "antioch": "Antioquía (Siria)", "nazareth": "Nazaret", "capernaum": "Capernaúm",
+    "rome": "Roma", "ephesus": "Éfeso", "cana": "Caná", "philippi": "Filipos", "athens": "Atenas", "corinth": "Corinto",
+    "antioch-pisidia": "Antioquía de Pisidia", "iconium": "Iconio", "lystra": "Listra", "colossae": "Colosas", "laodicea": "Laodicea",
+    "thessalonica": "Tesalónica", "nicopolis": "Nicópolis", "crete": "Creta", "galatia": "Galacia", "cappadocia": "Capadocia",
+    "pontus": "Ponto", "patmos": "Patmos", "smyrna": "Esmirna", "pergamum": "Pérgamo", "thyatira": "Tiatira", "sardis": "Sardis",
+    "philadelphia": "Filadelfia", "qumran": "Qumrán", "mari": "Mari", "thebes": "Tebas (Luxor)", "arad": "Arad",
+    "deir-alla": "Deir Alla", "fayum": "Egipto (El Fayum)", "amarna": "Amarna", "kurkh": "Kurkh", "dibon": "Dibón (Dhiban)",
+    "nimrud": "Nimrud (Cala)", "elephantine": "Elefantina", "ramat-rahel": "Ramat Rajel", "persepolis": "Persépolis",
+    "masada": "Masada", "wadi-murabbaat": "Wadi Murabba'at", "behistun": "Behistún", "nahal-hever": "Nahal Hever",
+    "oxyrhynchus": "Oxirrinco", "ginosar": "Ginosar (mar de Galilea)", "dishna": "Dishna (Alto Egipto)", "caesarea": "Cesarea",
+    "delphi": "Delfos", "atfih": "Atfih (Afroditópolis)"
+  }
+}
