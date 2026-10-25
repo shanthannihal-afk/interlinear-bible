@@ -210,6 +210,41 @@ class BibleRepository(private val db: BibleDatabase) {
         }
     }
 
+    /** Text of the given verses in [lang] (for the Saved list), in the order given. */
+    suspend fun verses(ids: List<Int>, lang: String): List<SearchHit> = withContext(Dispatchers.IO) { hitsFor(ids, lang) }
+
+    /**
+     * Verses linked to [verseId] (OpenBible.info), the most helpful first, with their text in
+     * [lang] and their references in [bookLang] (the app's language, like the reader's title).
+     */
+    suspend fun crossReferences(verseId: Int, lang: String, bookLang: String): List<CrossRef> = withContext(Dispatchers.IO) {
+        val links = db.core.list("SELECT to_start, to_end FROM xref WHERE verse_id = $verseId ORDER BY votes DESC") {
+            it.getInt(0) to it.getInt(1)
+        }
+        if (links.isEmpty()) return@withContext emptyList()
+        val books = books(bookLang)
+        val texts = HashMap<Int, String>()
+        links.flatMap { listOf(it.first / 1000, it.second / 1000) }.distinct().forEach { k ->
+            texts.putAll(verseTexts(lang, k * 1000, k * 1000 + 999))
+        }
+        links.map { (start, end) ->
+            // A range is shown by its first verses; the reader opens at the start.
+            val text = texts.filterKeys { it in start..end }.toSortedMap().values.take(3).joinToString(" ")
+            CrossRef(start, end, rangeLabel(start, end, books), text)
+        }
+    }
+
+    private fun rangeLabel(start: Int, end: Int, books: List<Book>): String {
+        fun name(id: Int) = books.getOrNull(Ref.book(id) - 1)?.name ?: "?"
+        val from = "${name(start)} ${Ref.chapter(start)}:${Ref.verse(start)}"
+        return when {
+            end == start -> from
+            Ref.book(end) != Ref.book(start) -> "$from – ${name(end)} ${Ref.chapter(end)}:${Ref.verse(end)}"
+            Ref.chapter(end) != Ref.chapter(start) -> "$from–${Ref.chapter(end)}:${Ref.verse(end)}"
+            else -> "$from–${Ref.verse(end)}"
+        }
+    }
+
     private fun glossOverrides(lang: String, fromId: Long, toId: Long): Map<Long, String> =
         db.pack(lang)?.list("SELECT word_id, gloss FROM word_gloss WHERE word_id BETWEEN $fromId AND $toId") {
             it.getLong(0) to it.getString(1)

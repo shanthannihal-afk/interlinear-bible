@@ -95,6 +95,9 @@ data class WordDetails(
 
 data class SearchHit(val verseId: Int, val text: String)
 
+/** A related verse or passage: [start]..[end] are verse ids, [label] e.g. "Romans 5:8–10". */
+data class CrossRef(val start: Int, val end: Int, val label: String, val text: String)
+
 data class SourceInfo(val name: String, val license: String, val url: String, val usage: String)
 
 /** A downloadable/bundled language pack (pack-<lang>.db). */

@@ -1,6 +1,7 @@
 package org.openinterlinear.bible
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -29,16 +30,26 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.data.ThemeMode
+import org.openinterlinear.bible.notify.Reminders
 import org.openinterlinear.bible.ui.AppNavHost
 import org.openinterlinear.bible.ui.theme.BibleTheme
 
 class MainActivity : ComponentActivity() {
+    /** A screen to open, from the reading reminder; cleared once shown. */
+    private var openRequest by mutableStateOf<String?>(null)
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openRequest = intent.getStringExtra(Reminders.EXTRA_OPEN)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) openRequest = intent.getStringExtra(Reminders.EXTRA_OPEN)
         val container = (application as BibleApp).container
         setContent {
             val settings by container.settings.state.collectAsStateWithLifecycle()
@@ -65,7 +76,7 @@ class MainActivity : ComponentActivity() {
                 readingFont = settings.readingFont,
             ) {
                 Surface(Modifier.fillMaxSize()) {
-                    InstallGate(container) { AppNavHost(container) }
+                    InstallGate(container) { AppNavHost(container, openRequest, onOpened = { openRequest = null }) }
                 }
             }
         }

@@ -107,8 +107,17 @@ export const NATURAL_EARTH = {
   rivers: { url: `${NE}/ne_10m_rivers_lake_centerlines.geojson`, file: 'naturalearth/ne_10m_rivers_lake_centerlines.geojson' },
 };
 
+// Cross-references between verses, with votes for how helpful each link is. CC BY 4.0.
+export const OPENBIBLE_XREF = {
+  name: 'OpenBible.info Cross References',
+  license: 'CC BY 4.0',
+  homepage: 'https://www.openbible.info/labs/cross-references/',
+  url: 'https://a.openbible.info/data/cross-references.zip',
+  file: 'openbible/cross-references.zip',
+};
+
 export const allDownloads = () => [
-  NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers,
+  NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, OPENBIBLE_XREF,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
   STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
   UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, ...PACKS, ...PACKS.map((p) => p.usfm),

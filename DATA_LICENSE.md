@@ -29,6 +29,7 @@ its own repository).
 | Indian Revised Version (IRV) Tamil 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tam2017)) | Tamil verse text | CC BY-SA 4.0 |
 | Book introductions, manuscript and archaeology notes and place coordinates (`data-pipeline/content/intro/`), written for this project from widely accepted historical and archaeological knowledge. The Telugu, Hindi, Tamil and Spanish versions were translated with Claude (Anthropic), spelling names as the IRV Bibles do, and are **not yet reviewed** by native speakers | "About this book": history, purpose, summary, finds and where they are kept, map places; translations are labelled "machine translated" in the app | CC BY-SA 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, 1:10m lakes and rivers, clipped to the Bible lands and simplified | Offline map in the book introductions | Public domain |
+| [OpenBible.info Cross References](https://www.openbible.info/labs/cross-references/) | Related verses for each verse (links with at least 3 votes, the 30 most helpful per verse) | CC BY 4.0 |
 
 ## Changes made to the source data
 

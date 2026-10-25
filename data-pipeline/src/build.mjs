@@ -7,8 +7,9 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
 import { introFacts, introTexts, checkIntro } from './intro.mjs';
+import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
@@ -203,6 +204,7 @@ function buildCore() {
   });
 
   writeIntro(db);
+  writeCrossReferences(db, new Set(verses.keys()));
 
   db.exec(`
     -- The large word indexes (~13 MB) are not shipped: the app builds them on
@@ -249,6 +251,23 @@ function writeIntro(db) {
     const s = db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)');
     s.run('naturalearth', NATURAL_EARTH.name, NATURAL_EARTH.license, NATURAL_EARTH.homepage, 'Coastlines, lakes and rivers for the book maps');
   });
+}
+
+/** Related verses for each verse (OpenBible.info), the most helpful first. */
+function writeCrossReferences(db, known) {
+  const { rows, skipped } = crossReferences(src(OPENBIBLE_XREF), known);
+  db.exec(`
+    -- to_start..to_end is the linked verse or range; votes rank how helpful the link is.
+    CREATE TABLE xref (verse_id INTEGER NOT NULL, to_start INTEGER NOT NULL, to_end INTEGER NOT NULL, votes INTEGER NOT NULL,
+      PRIMARY KEY (verse_id, to_start)) WITHOUT ROWID;
+  `);
+  inTransaction(db, () => {
+    const x = db.prepare('INSERT INTO xref VALUES (?, ?, ?, ?)');
+    for (const r of rows) x.run(r.verseId, r.toStart, r.toEnd, r.votes);
+    db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)')
+      .run('openbible', OPENBIBLE_XREF.name, OPENBIBLE_XREF.license, OPENBIBLE_XREF.homepage, 'Cross-references between verses');
+  });
+  console.log(`  cross-references: ${rows.length} links (${skipped} outside the verse list skipped)`);
 }
 
 /** A pack's translated introductions, if content/intro/<lang>/ exists (missing parts fall back to English). */

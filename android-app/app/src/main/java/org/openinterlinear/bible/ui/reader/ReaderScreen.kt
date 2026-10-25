@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.reader
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,10 +37,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,6 +58,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.CrossRef
+import org.openinterlinear.bible.data.Mark
+import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.data.Settings
 import org.openinterlinear.bible.data.Verse
 import org.openinterlinear.bible.data.Word
@@ -72,6 +80,7 @@ fun ReaderScreen(
     onSearch: (String) -> Unit,
     onSettings: () -> Unit,
     onIntro: (book: Int) -> Unit,
+    onOpenVerse: (verseId: Int) -> Unit,
 ) {
     val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse) }
     val state by vm.state.collectAsStateWithLifecycle()
@@ -79,9 +88,12 @@ fun ReaderScreen(
     val selected by vm.selected.collectAsStateWithLifecycle()
     val packs by vm.packs.collectAsStateWithLifecycle()
     val meaningLang by vm.meaningLang.collectAsStateWithLifecycle()
+    val marks by container.user.marks.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     var scrolledToInitialVerse by rememberSaveable { mutableStateOf(false) }
     var showLanguages by rememberSaveable { mutableStateOf(false) }
+    // The verse whose actions sheet (bookmark, highlight, note, cross-references) is open.
+    var actionsFor by rememberSaveable { mutableStateOf<Int?>(null) }
     val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
     val lang = uiLanguage()
     LaunchedEffect(lang) { vm.setLanguage(lang) }
@@ -134,10 +146,29 @@ fun ReaderScreen(
         } else {
             LazyColumn(state = listState, contentPadding = padding) {
                 items(state.verses, key = { it.id }) { v ->
-                    VerseItem(v, settings, onWordClick = vm::select, onSpeak = speak)
+                    VerseItem(v, settings, marks[v.id], onWordClick = vm::select, onSpeak = speak, onActions = { actionsFor = v.id })
                 }
             }
         }
+    }
+
+    actionsFor?.let { verseId ->
+        val crossRefs by produceState<List<CrossRef>?>(null, verseId, settings.verseLang, lang) {
+            value = container.repository.crossReferences(verseId, settings.verseLang, lang)
+        }
+        VerseActionsSheet(
+            reference = "${state.title}:${Ref.verse(verseId)}",
+            mark = marks[verseId],
+            crossRefs = crossRefs,
+            onToggleBookmark = { container.user.toggleBookmark(verseId) },
+            onHighlight = { container.user.setHighlight(verseId, it) },
+            onSaveNote = { container.user.setNote(verseId, it) },
+            onOpenRef = { target ->
+                actionsFor = null
+                onOpenVerse(target)
+            },
+            onDismiss = { actionsFor = null },
+        )
     }
 
     if (showLanguages) {
@@ -177,27 +208,56 @@ fun ReaderScreen(
 private fun VerseItem(
     verse: Verse,
     settings: Settings,
+    mark: Mark?,
     onWordClick: (Word) -> Unit,
     onSpeak: (text: String, lang: Char) -> Unit,
+    onActions: () -> Unit,
 ) {
     val scale = settings.textScale
     val space = settings.spacing.factor
     val verseLabel = if (verse.number == 0) stringResource(R.string.psalm_title_description)
     else stringResource(R.string.verse_description, verse.number)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp * space)) {
+    val actionsLabel = stringResource(R.string.verse_actions)
+    val background = mark?.highlight?.color() ?: Color.Transparent
+    Column(Modifier.fillMaxWidth().background(background).padding(horizontal = 16.dp, vertical = 12.dp * space)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                if (verse.number == 0) stringResource(R.string.psalm_title) else verse.number.toString(),
-                // Screen readers can jump verse to verse via headings.
-                Modifier.semantics {
-                    heading()
-                    contentDescription = verseLabel
-                },
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 14.sp * scale,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            // Tapping the verse number opens bookmark, highlight, note and cross-references.
+            Row(
+                Modifier
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable(onClickLabel = actionsLabel, onClick = onActions)
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    if (verse.number == 0) stringResource(R.string.psalm_title) else verse.number.toString(),
+                    // Screen readers can jump verse to verse via headings.
+                    Modifier.semantics {
+                        heading()
+                        contentDescription = verseLabel
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                    fontSize = 14.sp * scale,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                if (mark?.bookmarked == true) {
+                    Icon(
+                        painterResource(R.drawable.ic_bookmark),
+                        contentDescription = stringResource(R.string.bookmarked),
+                        modifier = Modifier.padding(start = 4.dp).size(16.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                if (!mark?.note.isNullOrEmpty()) {
+                    Icon(
+                        Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.has_note),
+                        modifier = Modifier.padding(start = 4.dp).size(16.dp),
+                        tint = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
+            }
             verse.altRef?.let {
                 Text("  $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
             }
@@ -216,6 +276,20 @@ private fun VerseItem(
                     )
                 }
             }
+        }
+        mark?.note?.takeIf { it.isNotEmpty() }?.let { note ->
+            Text(
+                note,
+                Modifier
+                    .padding(top = 4.dp)
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable(onClickLabel = actionsLabel, onClick = onActions)
+                    .background(MaterialTheme.colorScheme.tertiaryContainer)
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                fontSize = 14.sp * scale,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+            )
         }
         if (settings.showVerseText && verse.text != null) {
             Text(
