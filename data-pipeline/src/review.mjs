@@ -9,7 +9,8 @@
 //       Keeps the candidates Claude wrote options for and writes
 //       <date>.json, the day's review sheet (the document the review page shows).
 //   node src/review.mjs apply te <date> <decisions.json>
-//       Appends the approved choices to translations/<lang>.jsonl as "reviewed".
+//       Appends the approved choices to translations/<lang>.jsonl as "reviewed"
+//       (choices marked by: "claude" stay "machine", with checked: "claude").
 //   node src/review.mjs status te
 //   node src/review.mjs list te <date>          compact candidate list for triage
 //   node src/review.mjs forms te <regex>        word forms in the machine translations, for bulk fixes
@@ -377,7 +378,10 @@ function publish() {
 /**
  * decisions.json: the review page's document for the day, { choices: { "<docKey>": {
  *   choice: "keep" | "o1" | "custom" | "later" (meanings), "approve" | "reject" (bulk fixes),
- *   custom?: { definition, glosses, comment } } } }
+ *   custom?: { definition, glosses, comment }, by?: "claude" } } }
+ * A choice with by: "claude" was made by Claude when the owner asked it to decide: the
+ * corrected text stays labelled machine-translated (checked: "claude"), later bulk fixes
+ * still reach it, and the owner's own decision on the page replaces it.
  */
 function apply() {
   const [date, decisionsFile] = args;
@@ -385,12 +389,17 @@ function apply() {
   const decisions = JSON.parse(readFileSync(decisionsFile, 'utf8')).choices ?? {};
   const state = loadState();
   state.rules ??= {};
+  state.claude ??= {};
   const translations = loadTranslations(lang);
   const lines = [];
+  let byClaude = 0;
   for (const item of sheet.items) {
     const d = decisions[item.docKey];
+    const claude = d?.by === 'claude';
+    const done = claude ? state.claude[item.key] : state.reviewed[item.key];
     // A decision changed after it was applied is applied again (later lines win).
-    if (!d || !d.choice || d.choice === 'later' || state.reviewed[item.key]?.at === (d.at ?? date)) continue;
+    if (!d || !d.choice || d.choice === 'later' || done?.at === (d.at ?? date)) continue;
+    if (claude && state.reviewed[item.key]) continue; // the owner has already decided
     const current = translations.get(item.key);
     let fields = { definition: current.definition ?? null, glosses: current.glosses ?? null, comment: current.comment ?? null };
     if (d.choice === 'custom') fields = { ...fields, ...pick(d.custom) };
@@ -399,8 +408,16 @@ function apply() {
       if (!o) { console.error(`${item.key}: unknown choice ${d.choice}`); continue; }
       fields = { ...fields, ...pick(o) };
     }
-    lines.push(JSON.stringify({ key: item.key, ...fields, source: 'reviewed', date: today() }));
-    state.reviewed[item.key] = { day: date, at: d.at ?? date };
+    if (claude) {
+      const line = { key: item.key, ...fields, source: 'machine', model: current.model ?? null, checked: 'claude', date: today() };
+      lines.push(JSON.stringify(line));
+      translations.set(item.key, line); // bulk fixes below build on the chosen text
+      state.claude[item.key] = { day: date, at: d.at ?? date };
+      byClaude++;
+    } else {
+      lines.push(JSON.stringify({ key: item.key, ...fields, source: 'reviewed', date: today() }));
+      state.reviewed[item.key] = { day: date, at: d.at ?? date };
+    }
   }
   // Approved bulk fixes change every machine translation they match (reviewed ones are left alone).
   let fixed = 0;
@@ -416,17 +433,20 @@ function apply() {
       if (!changed) continue;
       Object.assign(te, changed); // later rules see earlier fixes
       lines.push(JSON.stringify({ key, definition: te.definition ?? null, glosses: te.glosses ?? null,
-        comment: te.comment ?? null, source: 'machine', model: te.model ?? null, fix: ruleId, date: today() }));
+        comment: te.comment ?? null, source: 'machine', model: te.model ?? null, ...(te.checked ? { checked: te.checked } : {}),
+        fix: ruleId, date: today() }));
       n++;
     }
     state.rules[ruleId] = n;
     fixed += n;
   }
   if (lines.length) appendFileSync(join(TRANSLATIONS_DIR, `${lang}.jsonl`), `${lines.join('\n')}\n`);
-  const reviewed = lines.length - fixed;
-  state.days[date] = { ...state.days[date], applied: (state.days[date]?.applied ?? 0) + reviewed, fixed: (state.days[date]?.fixed ?? 0) + fixed };
+  const reviewed = lines.length - fixed - byClaude;
+  const day = state.days[date] ?? {};
+  state.days[date] = { ...day, applied: (day.applied ?? 0) + reviewed, fixed: (day.fixed ?? 0) + fixed,
+    ...(byClaude || day.claude ? { claude: (day.claude ?? 0) + byClaude } : {}) };
   saveState(state);
-  console.log(`${date}: applied ${reviewed} reviewed meanings and ${fixed} bulk fixes to ${lang}.jsonl`);
+  console.log(`${date}: applied ${reviewed} reviewed meanings, ${byClaude} decided by Claude and ${fixed} bulk fixes to ${lang}.jsonl`);
 }
 
 const pick = (o = {}) => Object.fromEntries(['definition', 'glosses', 'comment']

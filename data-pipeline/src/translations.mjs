@@ -4,6 +4,7 @@
 // Each line: { key, definition, glosses, comment, source, model?, date }
 //   key     UBS sense key ("G:000025001001000"), stable across rebuilds
 //   source  "machine" (not yet reviewed) or "reviewed" (checked by a native speaker)
+//   checked "claude" when Claude chose a correction for the owner (still "machine")
 // Domain (topic) names are in <lang>.domains.json: { "<English>": "<translation>" }.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
