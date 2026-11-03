@@ -1,0 +1,3841 @@
+{
+ "date": "2026-11-03",
+ "lang": "te",
+ "book": {
+  "id": 45,
+  "name": "Romans",
+  "local": "రోమీయులకు"
+ },
+ "items": [
+  {
+   "key": "G:001359001002000",
+   "lang": "G",
+   "lemma": "δικαιοσύνη",
+   "strongs": "G1343",
+   "translit": "dikaiosunē",
+   "count": 23,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:17",
+     "form": "δικαιοσύνη",
+     "text": "నీతిమంతుడు విశ్వాసమూలంగా జీవిస్తాడు, అని రాసి ఉన్న ప్రకారం విశ్వాసమూలంగా మరింత విశ్వాసం కలిగేలా దేవుని నీతి దానిలో వెల్లడి అవుతున్నది."
+    },
+    {
+     "ref": "రోమీయులకు 3:22",
+     "form": "δικαιοσύνη",
+     "text": "అది యేసు క్రీస్తులో విశ్వాసమూలంగా నమ్మే వారందరికీ కలిగే దేవుని నీతి."
+    }
+   ],
+   "english": {
+    "definition": "causing someone to be in a proper or right relation with someone else",
+    "glosses": "putting right with; causing to be in a right relationship with",
+    "comment": "Some scholars, however, interpret δικαιόω, δικαίωσις, and δικαιοσύνη in the following contexts as meaning forensic righteousness, that is to say, the act of being declared righteous on the basis of Christ’s atoning ministry; but it would seem more probable that Paul uses these expressions in the context of the covenant relation rather than in the context of legal procedures.\n\nIt may be difficult in some languages to find a succinct expression equivalent to ‘to be put right with.’ Sometimes the closest equivalent may be ‘to be related to as one should be.’ In some instances the implication of a right relationship may be expressed by phrases involving ‘acceptance.’ For example, Romans 3:24 may…",
+    "domain": "Establish or Confirm a Relation"
+   },
+   "telugu": {
+    "definition": "మరొకరితో సరైన లేదా సరైన సంబంధంలో ఉండేలా చేయడం",
+    "glosses": "సరిగ్గా ఉంచడం; సరైన సంబంధంలో ఉండటానికి కారణమవుతుంది",
+    "comment": "అయితే కొంతమంది పండితులు ఈ క్రింది సందర్భాలలో δικαιόω,δικαίωσις,δικαιοσύνη లను ఫోరెన్సిక్ నీతి అని అర్థం, అంటే క్రీస్తు ప్రాయశ్చిత్త పరిచర్య ఆధారంగా నీతిమంతుడిగా ప్రకటించబడే చర్య అని అర్థం; కానీ పౌలు ఈ వ్యక్తీకరణలను చట్టపరమైన విధానాల సందర్భంలో కాకుండా ఒడంబడిక సంబంధం సందర్భంలో ఉపయోగించే అవకాశం ఎక్కువగా కనిపిస్తుంది.\n\nకొన్ని భాషలలో ‘సరిగ్గా చెప్పడానికి’ సమానమైన సంక్షిప్త వ్యక్తీకరణను కనుగొనడం కష్టం కావచ్చు. కొన్నిసార్లు దగ్గరి సమానమైనది ‘ఒకటి ఎలా ఉండాలో దానికి సంబంధించినది’ కావచ్చు. కొన్ని సందర్భాల్లో సరైన సంబంధం యొక్క ప్రభావాన్ని ‘అంగీకారం’తో కూడిన పదబంధాల ద్వారా వ్యక్తీకరించవచ్చు. ఉదాహరణకు, Romans 3:24 ను ‘దేవుని కృప యొక్క ఉచిత బహుమతి ద్వారా వారిని విడిపించిన క్రీస్తు యేసు ద్వారా వారు అంగీకరించబడతారు’ అని వ్యక్తీకరించవచ్చు. అదేవిధంగా, Romans 4:25 కొన్నిసార్లు ‘దేవుడు మనల్ని అంగీకరించేలా చేయడానికి ఆయన జీవం పోశాడు’ అని వ్యక్తీకరించబడింది. అయితే, ‘అంగీకారం’ను సూచించే కొన్ని ప్రమాదాలు ఉన్నాయి…"
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1343"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1343.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1343/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001359001002000",
+   "note": "\"సరిగ్గా ఉంచడం\" means placing something correctly; the sense is putting someone right with God. IRV 1:17: దేవుని నీతి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Put right",
+     "glosses": "నీతిమంతులుగా తీర్చడం; సరైన సంబంధంలోకి తేవడం; నీతి",
+     "definition": "ఒకరిని మరొకరితో సరైన సంబంధంలోకి తీసుకురావడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001360001001000",
+   "lang": "G",
+   "lemma": "δικαιόω",
+   "strongs": "G1344",
+   "translit": "dikaioō",
+   "count": 12,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:13",
+     "form": "δικαιωθήσονται.",
+     "text": "ధర్మశాస్త్రం వినే వారిని కాదు, దాన్ని అనుసరించి ప్రవర్తించే వారినే దేవుడు నీతిమంతులుగా ఎంచుతాడు."
+    },
+    {
+     "ref": "రోమీయులకు 3:20",
+     "form": "δικαιωθήσεται",
+     "text": "ఎందుకంటే ధర్మశాస్త్రాన్ని పాటించడం ద్వారా ఏ మనిషీ దేవుని దృష్టికి నీతిమంతుడు కాలేడు. ధర్మశాస్త్రం వలన పాపమంటే ఏమిటో తెలుస్తున్నది."
+    }
+   ],
+   "english": {
+    "definition": "to cause someone to be in a proper or right relation with someone else",
+    "glosses": "to put right with; to cause to be in a right relationship with",
+    "comment": "Some scholars, however, interpret δικαιόω, δικαίωσις, and δικαιοσύνη in the following contexts as meaning forensic righteousness, that is to say, the act of being declared righteous on the basis of Christ’s atoning ministry; but it would seem more probable that Paul uses these expressions in the context of the covenant relation rather than in the context of legal procedures.\n\nIt may be difficult in some languages to find a succinct expression equivalent to ‘to be put right with.’ Sometimes the closest equivalent may be ‘to be related to as one should be.’ In some instances the implication of a right relationship may be expressed by phrases involving ‘acceptance.’ For example, Romans 3:24 may…",
+    "domain": "Establish or Confirm a Relation"
+   },
+   "telugu": {
+    "definition": "మరొకరితో సరైన లేదా సరైన సంబంధంలో ఉండేలా చేయడం",
+    "glosses": "సరిగ్గా ఉంచడం; సరైన సంబంధంలో ఉండటానికి కారణం",
+    "comment": "అయితే కొంతమంది పండితులు ఈ క్రింది సందర్భాలలో δικαιόω,δικαίωσις,δικαιοσύνη లను ఫోరెన్సిక్ నీతి అని అర్థం, అంటే క్రీస్తు ప్రాయశ్చిత్త పరిచర్య ఆధారంగా నీతిమంతుడిగా ప్రకటించబడే చర్య అని అర్థం; కానీ పౌలు ఈ వ్యక్తీకరణలను చట్టపరమైన విధానాల సందర్భంలో కాకుండా ఒడంబడిక సంబంధం సందర్భంలో ఉపయోగించే అవకాశం ఎక్కువగా కనిపిస్తుంది.\n\nకొన్ని భాషలలో ‘సరిగ్గా చెప్పడానికి’ సమానమైన సంక్షిప్త వ్యక్తీకరణను కనుగొనడం కష్టం కావచ్చు. కొన్నిసార్లు దగ్గరి సమానమైనది ‘ఒకటి ఎలా ఉండాలో దానికి సంబంధించినది’ కావచ్చు. కొన్ని సందర్భాల్లో సరైన సంబంధం యొక్క ప్రభావాన్ని ‘అంగీకారం’తో కూడిన పదబంధాల ద్వారా వ్యక్తీకరించవచ్చు. ఉదాహరణకు, Romans 3:24 ను ‘దేవుని కృప యొక్క ఉచిత బహుమతి ద్వారా వారిని విడిపించిన క్రీస్తు యేసు ద్వారా వారు అంగీకరించబడతారు’ అని వ్యక్తీకరించవచ్చు. అదేవిధంగా, Romans 4:25 కొన్నిసార్లు ‘దేవుడు మనల్ని అంగీకరించేలా చేయడానికి ఆయన జీవం పోశాడు’ అని వ్యక్తీకరించబడింది. అయితే, ‘అంగీకారం’ను సూచించే కొన్ని ప్రమాదాలు ఉన్నాయి…"
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1344"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1344.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1344/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001360001001000",
+   "note": "\"సరిగ్గా ఉంచడం\" means placing something correctly. IRV 2:13: నీతిమంతులుగా ఎంచుతాడు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Justify",
+     "glosses": "నీతిమంతులుగా తీర్చడం; సరైన సంబంధంలోకి తేవడం",
+     "definition": "ఒకరిని మరొకరితో సరైన సంబంధంలోకి తీసుకురావడం"
+    }
+   ]
+  },
+  {
+   "key": "G:003069001004000",
+   "lang": "G",
+   "lemma": "λογίζομαι",
+   "strongs": "G3049",
+   "translit": "logizomai",
+   "count": 12,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:26",
+     "form": "λογισθήσεται;",
+     "text": "కాబట్టి సున్నతి లేనివాడు ధర్మశాస్త్ర నియమాలను పాటిస్తే సున్నతి లేకపోయినా సున్నతి పొందినవాడుగా ఎంచబడతాడు గదా?"
+    },
+    {
+     "ref": "రోమీయులకు 4:3",
+     "form": "ἐλογίσθη",
+     "text": "లేఖనం చెబుతున్నదేమిటి? “అబ్రాహాము దేవునిలో నమ్మకముంచాడు. దాని ద్వారానే అతడు నీతిమంతుడని తీర్పు పొందాడు.”"
+    }
+   ],
+   "english": {
+    "definition": "to keep records of commercial accounts, involving both debits and credits",
+    "glosses": "to put into one’s account; to charge one’s account; to regard as an account",
+    "comment": null,
+    "domain": "Keep Records"
+   },
+   "telugu": {
+    "definition": "డెబిట్స్ మరియు క్రెడిట్స్ రెండింటినీ కలిగి ఉన్న వాణిజ్య ఖాతాల రికార్డులను ఉంచడం",
+    "glosses": "ఒకరి ఖాతాలో పెట్టడం; ఒకరి ఖాతాను వసూలు చేయడం; ఒక ఖాతాగా పరిగణించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3049"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3049.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3049/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003069001004000",
+   "note": "\"ఖాతాను వసూలు చేయడం\" means collecting an account, and \"డెబిట్స్/క్రెడిట్స్\" are English words. IRV 2:26: ఎంచబడతాడు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Credit to",
+     "glosses": "ఒకరి లెక్కలో వేయడం; ఆపాదించడం; ఎంచడం",
+     "definition": "జమలూ ఖర్చులూ రెండూ ఉండే వ్యాపార లెక్కలు రాయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:005336001001000",
+   "lang": "G",
+   "lemma": "φύσις",
+   "strongs": "G5449",
+   "translit": "phusis",
+   "count": 7,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:26",
+     "form": "φύσιν,",
+     "text": "ఈ కారణంగా దేవుడు వారిని నీచమైన కోరికలకు అప్పగించాడు. వారి స్త్రీలు సైతం సహజ సంపర్కాలను వదిలివేసి అసహజమైన సంపర్కాలకు అలవాటు పడిపోయారు."
+    },
+    {
+     "ref": "రోమీయులకు 2:14",
+     "form": "φύσει",
+     "text": "ధర్మశాస్త్రం లేని యూదేతరులు స్వాభావికంగా ధర్మశాస్త్రం చెప్పినట్టు నడుచుకుంటే వారికి ధర్మశాస్త్రం లేకపోయినా, తమకు తామే ధర్మశాస్త్రంలాగా ఉంటారు."
+    }
+   ],
+   "english": {
+    "definition": "the nature of something as the result of its natural development or condition",
+    "glosses": "nature",
+    "comment": "For languages in which there is no ready equivalent to the lexical term ‘nature,’ it may be possible to render the expression in Galatians 4:8 as ‘beings who are really not gods,’ and in 2 Peter 1:4 one may translate ‘to share in what God is like’ or ‘to be like God in certain ways.’",
+    "domain": "Nature, Character"
+   },
+   "telugu": {
+    "definition": "దాని సహజ అభివృద్ధి లేదా పరిస్థితి ఫలితంగా ఏదైనా యొక్క స్వభావం",
+    "glosses": "ప్రకృతి",
+    "comment": "‘ప్రకృతి’ అనే లెక్సికల్ పదానికి సమానం లేని భాషలకు, Galatians 4:8లో ‘నిజంగా దేవతలు కాని జీవులు’ అనే వ్యక్తీకరణను అనువదించడం సాధ్యమవుతుంది, మరియు 2 Peter 1:4లో ‘దేవుడు ఎలా ఉన్నాడో పంచుకోవడానికి’ లేదా ‘కొన్ని మార్గాల్లో దేవుని లాగా ఉండటం’ అని అనువదించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G5449"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/5449.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g5449/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_005336001001000",
+   "note": "\"ప్రకృతి\" is nature as the natural world; here it is the nature of something. IRV 1:26: సహజ.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Nature",
+     "glosses": "స్వభావం; సహజ స్థితి",
+     "definition": "ఏదైనా సహజంగా ఎదిగిన లేదా ఉన్న స్థితి వల్ల దానికి కలిగిన స్వభావం"
+    }
+   ]
+  },
+  {
+   "key": "G:005373001001000",
+   "lang": "G",
+   "lemma": "χάρισμα",
+   "strongs": "G5486",
+   "translit": "charisma",
+   "count": 6,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:11",
+     "form": "χάρισμα",
+     "text": "మీరు స్థిరపడాలనీ, మీరూ నేనూ ఒకరి విశ్వాసం చేత ఒకరం ఆదరణ పొందడం కోసం మిమ్మల్ని చూడాలనీ కోరుకుంటున్నాను. ఎందుకంటే ఆత్మ సంబంధమైన ఏదైనా కృపావరాన్ని మీకు అందించాలని నా ఆశ."
+    },
+    {
+     "ref": "రోమీయులకు 5:15",
+     "form": "χάρισμα.",
+     "text": "కాని దేవుడు ఇచ్చిన వరానికి, ఆదాము చేసిన పాపానికి పోలిక లేదు. ఎలాగంటే ఒకడి అపరాధం వలన చాలా మంది చనిపోయారు. అయితే దేవుని అనుగ్రహం, యేసు క్రీస్తు అనే ఒక మనిషి కృప వలన కలిగిన ఉచిత కృపాదానం మరి నిశ్చయంగా అనేకమందికి సమృద్ధిగా కలిగింది."
+    }
+   ],
+   "english": {
+    "definition": "(derivative of χαρίζομαι ‘to give graciously and generously,’ the entry for χαρίζομαι) that which is given freely and generously",
+    "glosses": "gift; gracious gift",
+    "comment": null,
+    "domain": "Give"
+   },
+   "telugu": {
+    "definition": "(χαρίζομαι నుండి ఉద్భవించినది ‘దయతో మరియు ఉదారంగా ఇవ్వడానికి,’ χαρίζομαι అనే పదం) ఇది స్వేచ్ఛగా మరియు ఉదారంగా ఇవ్వబడుతుంది",
+    "glosses": "బహుమతి; దయగల బహుమతి",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G5486"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/5486.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g5486/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_005373001001000",
+   "note": "The IRV word is కృపావరం; the definition is word-by-word and ungrammatical.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Gracious gift",
+     "glosses": "కృపావరం; వరం; ఉచితంగా ఇచ్చినది",
+     "definition": "(χαρίζομαι ‘దయతో, ధారాళంగా ఇవ్వడం’ నుండి ఉత్పన్నం; χαρίζομαι చూడండి) ఉచితంగా, ధారాళంగా ఇచ్చినది"
+    }
+   ]
+  },
+  {
+   "key": "G:000933001002000",
+   "lang": "G",
+   "lemma": "βασιλεύω",
+   "strongs": "G0936",
+   "translit": "basileuō",
+   "count": 6,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 5:14",
+     "form": "ἐβασίλευσεν",
+     "text": "అయినా, ఆదాము కాలం నుండి మోషే కాలం వరకూ మానవులపై మరణం రాజ్యం చేసింది. ఆదాము దేవుని ఆజ్ఞను అతిక్రమించాడు. కాని అతని వలే పాపం చెయ్యని వాళ్ళపై కూడా మరణం రాజ్యం చేసింది. ఆదాము రాబోయే వాడికి ఒక సూచనగా ఉన్నాడు."
+    },
+    {
+     "ref": "రోమీయులకు 5:17",
+     "form": "ἐβασίλευσεν",
+     "text": "మరణం ఒక్కడి అపరాధం మూలంగా వచ్చి ఆ ఒక్కడి ద్వారానే ఏలితే విస్తారమైన కృప, నీతి అనే కానుక పొందేవారు జీవం కలిగి మరింత నిశ్చయంగా యేసు క్రీస్తు అనే ఒకడి ద్వారానే ఏలుతారు."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of βασιλεύω ‘to rule, to reign as a king,’ the entry for βασιλεία) to be in control in an absolute manner",
+    "glosses": "to reign; to control completely",
+    "comment": "In a number of languages, however, it may be impossible to personify death as being capable of ‘reigning’ or ‘ruling.’ Sometimes the equivalent meaning may be expressed as ‘from the time of Adam to that of Moses there was no way for people to escape death’ or ‘… to die was certain’ (Romans 5:14).",
+    "domain": "Control, Restrain"
+   },
+   "telugu": {
+    "definition": "(βασιλεύω ‘పాలన, రాజుగా పాలన,’ βασιλεία అనే పదం) సంపూర్ణ పద్ధతిలో నియంత్రణలో ఉండటం అనే పదానికి అలంకారిక పొడిగింపు",
+    "glosses": "పరిపాలించడం; పూర్తిగా నియంత్రించడం",
+    "comment": "అయితే, అనేక భాషలలో, మరణాన్ని ‘పాలించే’ లేదా ‘పాలించే’ సామర్థ్యం ఉన్న వ్యక్తిగా వ్యక్తీకరించడం అసాధ్యం కావచ్చు. కొన్నిసార్లు సమానమైన అర్ధాన్ని ‘ఆదాము కాలం నుండి మోషే కాలం వరకు ప్రజలు మరణం నుండి తప్పించుకోవడానికి మార్గం లేదు’ లేదా ‘... చనిపోవడం ఖచ్చితంగా ఉంది’ (Romans 5:14) అని వ్యక్తీకరించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0936"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/936.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g936/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000933001002000",
+   "note": "The definition is scrambled (the explanation comes after the gloss). IRV 5:14: రాజ్యం చేసింది.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Reign",
+     "glosses": "ఏలడం; రాజ్యం చేయడం; పూర్తిగా అదుపులో ఉంచడం",
+     "definition": "(βασιλεύω ‘పరిపాలించడం, రాజుగా ఏలడం’ యొక్క అలంకారిక అర్థం; βασιλεία చూడండి) సంపూర్ణంగా అధికారం చెలాయించడం"
+    }
+   ]
+  },
+  {
+   "key": "G:004887001002000",
+   "lang": "G",
+   "lemma": "σῶμα",
+   "strongs": "G4983",
+   "translit": "sōma",
+   "count": 6,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:6",
+     "form": "σῶμα",
+     "text": "ఎందుకంటే, మనకు తెలుసు, మనం ఇకమీదట పాపానికి దాసులుగా ఉండకుండాా పాపశరీరం నాశనం అయ్యేలా, మన పాత స్వభావం క్రీస్తుతో కలిసి సిలువ మరణం పాలైంది."
+    },
+    {
+     "ref": "రోమీయులకు 6:12",
+     "form": "σώματι",
+     "text": "కాబట్టి శరీర దురాశలకు లోబడేలా చావుకు లోనైన మీ శరీరాల్లో పాపాన్ని ఏలనియ్యకండి."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of σῶμα ‘body,’ the entry for σῶμα) a person as a physical being, including natural desires",
+    "glosses": "self; physical being",
+    "comment": null,
+    "domain": "Human Beings"
+   },
+   "telugu": {
+    "definition": "(σῶμα ‘శరీరం,’ σῶμα అనే పదం యొక్క అర్ధం యొక్క అలంకారిక పొడిగింపు) సహజ కోరికలతో సహా భౌతిక జీవిగా ఒక వ్యక్తి",
+    "glosses": "స్వీయ; శారీరక ఉనికి",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4983"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4983.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4983/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004887001002000",
+   "note": "\"స్వీయ\" is only a prefix (self-), not a word on its own.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Self",
+     "glosses": "తాను; శరీరం; శారీరక వ్యక్తి",
+     "definition": "(σῶμα ‘శరీరం’ యొక్క అలంకారిక అర్థం; σῶμα చూడండి) సహజమైన కోరికలతో సహా, శరీరం కలిగిన వ్యక్తిగా మనిషి"
+    }
+   ]
+  },
+  {
+   "key": "G:001485001001000",
+   "lang": "G",
+   "lemma": "ἐγκεντρίζω",
+   "strongs": "G1461",
+   "translit": "egkentrizō",
+   "count": 6,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:17",
+     "form": "ἐνεκεντρίσθης",
+     "text": "అయితే కొమ్మల్లో కొన్నిటిని విరిచి వేసి, అడవి ఒలీవ కొమ్మలాంటి నిన్ను వాటి మధ్య అంటు కట్టి, ఒలీవ చెట్టు సారవంతమైన వేరులో నీకు భాగం ఇస్తే,"
+    },
+    {
+     "ref": "రోమీయులకు 11:19",
+     "form": "ἐγκεντρισθῶ.",
+     "text": "అందుకు, “ఆ కొమ్మలను విరిచింది నన్ను అంటు కట్టడానికే” అని నీవు చెప్పవచ్చు."
+    }
+   ],
+   "english": {
+    "definition": "to insert a shoot or bud into a growing plant",
+    "glosses": "to graft; to bud",
+    "comment": "Since grafting is not known in some cultures, it may be important to employ a descriptive phrase, for example, ‘to cause a small twig of one tree to grow in another,’ but such a descriptive phrase must almost always be accompanied by a descriptive marginal note, for example, ‘to take a bud or twig from one tree and insert it under the bark of another tree so that it will grow.’",
+    "domain": "Agriculture"
+   },
+   "telugu": {
+    "definition": "పెరుగుతున్న మొక్కలో ఒక రెమ్మ లేదా మొగ్గను చొప్పించడానికి",
+    "glosses": "కత్తిరించడం; మొలకెత్తడం",
+    "comment": "కొన్ని సంస్కృతులలో గ్రాఫ్టింగ్ తెలియదు కాబట్టి, ఒక వివరణాత్మక పదబంధాన్ని ఉపయోగించడం ముఖ్యం కావచ్చు, ఉదాహరణకు, ‘ఒక చెట్టు యొక్క చిన్న కొమ్మ మరొక చెట్టులో పెరగడానికి కారణమవుతుంది’, కానీ అటువంటి వివరణాత్మక పదబంధం దాదాపు ఎల్లప్పుడూ వివరణాత్మక ఉపాంత గమనికతో ఉండాలి, ఉదాహరణకు, \"\" \"ఒక చెట్టు నుండి ఒక మొగ్గ లేదా కొమ్మను తీసుకొని మరొక చెట్టు బెరడు కింద చొప్పించండి, తద్వారా అది పెరుగుతుంది\"."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1461"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1461.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1461/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001485001001000",
+   "note": "\"కత్తిరించడం\" means to cut; the word means to graft. IRV 11:17: అంటు కట్టి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Graft",
+     "glosses": "అంటు కట్టడం",
+     "definition": "పెరుగుతున్న మొక్కలో ఒక రెమ్మను గానీ మొగ్గను గానీ చొప్పించి అతికించడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002755001001000",
+   "lang": "G",
+   "lemma": "καυχάομαι",
+   "strongs": "G2744",
+   "translit": "kauchaomai",
+   "count": 5,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:17",
+     "form": "καυχᾶσαι",
+     "text": "నీవు యూదుడవని పేరు పెట్టుకుని ధర్మశాస్త్రం మీద ఆధారపడుతూ దేవుని విషయంలో అతిశయిస్తున్నావు కదా?"
+    },
+    {
+     "ref": "రోమీయులకు 2:23",
+     "form": "καυχᾶσαι,",
+     "text": "ధర్మశాస్త్రంలో గొప్పలు చెప్పుకునే నీవు ధర్మశాస్త్రం మీరి, దేవునికి అవమానం తెస్తావా?"
+    }
+   ],
+   "english": {
+    "definition": "to express an unusually high degree of confidence in someone or something being exceptionally noteworthy",
+    "glosses": "to boast",
+    "comment": "Whether in any particular context the boasting is legitimate or not depends upon what is boasted about. In a number of languages, however, quite different terms are employed, depending upon the differing degrees of justification for such boasting.",
+    "domain": "Boast"
+   },
+   "telugu": {
+    "definition": "ఎవరైనా లేదా అసాధారణంగా గుర్తించదగిన వాటిపై అసాధారణమైన అధిక స్థాయి విశ్వాసాన్ని వ్యక్తం చేయడం",
+    "glosses": "గర్వపడటం",
+    "comment": "ఏదైనా నిర్దిష్ట సందర్భంలో ప్రగల్భాలు చెప్పడం చట్టబద్ధమైనదా కాదా అనేది గర్వించబడే దానిపై ఆధారపడి ఉంటుంది. అయితే, అనేక భాషలలో, అటువంటి ప్రగల్భాలకు వివిధ స్థాయిల సమర్థనను బట్టి, చాలా భిన్నమైన పదాలు ఉపయోగించబడతాయి."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2744"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2744.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2744/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002755001001000",
+   "note": "The definition is garbled. IRV 2:17: అతిశయిస్తున్నావు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Boast",
+     "glosses": "అతిశయించడం; గొప్పలు చెప్పుకోవడం",
+     "definition": "ఎవరినైనా గానీ దేనినైనా గానీ ఎంతో గొప్పదిగా భావించి, దాని మీద అసాధారణమైన నమ్మకాన్ని వెలిబుచ్చడం"
+    }
+   ]
+  },
+  {
+   "key": "G:000595001003000",
+   "lang": "G",
+   "lemma": "ἀποθνῄσκω",
+   "strongs": "G0599",
+   "translit": "apothnēskō",
+   "count": 5,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:2",
+     "form": "ἀπεθάνομεν",
+     "text": "అలా ఎన్నటికీ జరగకూడదు. పాపపు జీవితం విషయంలో చనిపోయిన మనం దానిలో ఎలా కొనసాగుతాం?"
+    },
+    {
+     "ref": "రోమీయులకు 6:7",
+     "form": "ἀποθανὼν",
+     "text": "చనిపోయిన వ్యక్తి పాపం విషయంలో నీతిమంతుడని తీర్పు పొందాడు."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of ἀποθνῄσκω ‘to die,’ the entry for ἀποθνῄσκω) to be unable to respond or react to any impulse or desire",
+    "glosses": "to be dead to; to not respond to; to have no part in",
+    "comment": "In a number of languages it is extremely difficult to speak of ‘dying to sin.’ In some instances one can preserve the figurative meaning by an expression such as ‘to be like dead as far as desiring to sin’ or ‘to be like a corpse as far as temptations to sin are concerned.’",
+    "domain": "Able, Capable"
+   },
+   "telugu": {
+    "definition": "(ἀποθνῄσκω ‘చనిపోవడం,’ ἀποθνῄσκω అనే పదం అనే పదానికి అలంకారిక పొడిగింపు) ఏ ప్రేరణ లేదా కోరికకు ప్రతిస్పందించలేకపోవడం లేదా ప్రతిస్పందించలేకపోవడం",
+    "glosses": "చచ్చిపోవడం; ప్రతిస్పందించకపోవడం; ఇందులో ఎటువంటి పాత్ర ఉండకపోవడం",
+    "comment": "అనేక భాషలలో ‘పాపానికి మరణించడం’ గురించి మాట్లాడటం చాలా కష్టం. కొన్ని సందర్భాల్లో ‘పాపం చేయాలనుకున్నంత వరకు చనిపోయినట్లుగా ఉండటం’ లేదా ‘పాపం చేసే ప్రలోభాలకు సంబంధించినంత వరకు శవంలా ఉండటం’ వంటి వ్యక్తీకరణ ద్వారా అలంకారిక అర్ధాన్ని కాపాడుకోవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0599"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/599.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g599/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000595001003000",
+   "note": "\"చచ్చిపోవడం\" loses \"dead to\"; the definition repeats \"అనే పదం\". IRV 6:2: పాపపు జీవితం విషయంలో చనిపోయిన.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Dead to",
+     "glosses": "...విషయంలో చనిపోవడం; స్పందించకపోవడం; పాలు లేకపోవడం",
+     "definition": "(ἀποθνῄσκω ‘చనిపోవడం’ యొక్క అలంకారిక అర్థం; ἀποθνῄσκω చూడండి) ఏ ప్రేరణకు గానీ కోరికకు గానీ స్పందించలేకపోవడం"
+    }
+   ]
+  },
+  {
+   "key": "G:003838001002000",
+   "lang": "G",
+   "lemma": "παρίστημι",
+   "strongs": "G3936",
+   "translit": "paristēmi",
+   "count": 5,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:13",
+     "form": "παριστάνετε",
+     "text": "మీ అవయవాలను దుర్నీతి సాధనాలుగా పాపానికి అప్పగించవద్దు. అయితే చనిపోయిన వారిలో నుండి బతికి లేచినవారుగా, మీ అవయవాలను నీతి సాధనాలుగా దేవునికి అప్పగించుకోండి."
+    },
+    {
+     "ref": "రోమీయులకు 6:16",
+     "form": "παριστάνετε",
+     "text": "మీరు దేనికి లోబడి మిమ్మల్ని మీరు దాసులుగా అప్పగించుకొంటారో, అది చావు కోసం పాపానికైనా, నీతి కోసం విధేయతకైనా, దేనికి లోబడతారో దానికే దాసులౌతారని మీకు తెలియదా?"
+    }
+   ],
+   "english": {
+    "definition": "to cause something to be or to serve as",
+    "glosses": "to cause to be; to cause to serve as; to make something be",
+    "comment": null,
+    "domain": "State"
+   },
+   "telugu": {
+    "definition": "ఏదైనా ఉండేలా చేయడం లేదా పనిచేయడం",
+    "glosses": "ఉండేలా చేయడం; పనిచేయేలా చేయడం; ఏదైనా ఉండేలా చేయడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3936"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3936.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3936/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003838001002000",
+   "note": "\"పనిచేయేలా\" (make work) is wrong for \"serve as\". IRV 6:13: అప్పగించవద్దు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Make be",
+     "glosses": "ఉండేలా చేయడం; ...గా అప్పగించడం; ...గా ఉపయోగపడేలా చేయడం",
+     "definition": "ఏదైనా ఒకలా ఉండేలా గానీ దేనికైనా సాధనంగా ఉపయోగపడేలా గానీ చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:005428001002000",
+   "lang": "G",
+   "lemma": "χρηστότης",
+   "strongs": "G5544",
+   "translit": "chrēstotēs",
+   "count": 4,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:4",
+     "form": "χρηστότητος",
+     "text": "దేవుని కటాక్షం నిన్ను పశ్చాత్తాప పడేందుకు ప్రేరేపిస్తున్నదని తెలియక ఆయన మంచితనం అనే ఐశ్వర్యాన్నీ సహనాన్నీ దీర్ఘశాంతాన్నీ తోసిపుచ్చుతావా?"
+    },
+    {
+     "ref": "రోమీయులకు 11:22",
+     "form": "χρηστότητα",
+     "text": "కాబట్టి దేవుని అనుగ్రహాన్ని, ఆయన కాఠిన్యాన్ని చూడు. అంటే ఆయన ఒక వైపు పడిపోయిన యూదుల మీద కాఠిన్యం చూపించాడు. మరొకవైపు నీవు ఆయన దయలో నిలిచి ఉంటే నీ మీద తన అనుగ్రహాన్ని చూపించాడు. నీవు అలా నిలిచి ఉండకపోతే నిన్ను కూడా నరికివేస్తాడు."
+    }
+   ],
+   "english": {
+    "definition": "to provide something beneficial for someone as an act of kindness",
+    "glosses": "to act kindly; to be kind; kindness",
+    "comment": null,
+    "domain": "Kindness, Harshness"
+   },
+   "telugu": {
+    "definition": "దయగల చర్యగా ఎవరికైనా ప్రయోజనకరమైనదాన్ని అందించడం",
+    "glosses": "దయతో వ్యవహరించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G5544"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/5544.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g5544/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_005428001002000",
+   "note": "Only the verb is given; the word is mostly the noun kindness. IRV 2:4: మంచితనం.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Kindness",
+     "glosses": "దయ చూపడం; దయ; మంచితనం"
+    }
+   ]
+  },
+  {
+   "key": "G:001395001004000",
+   "lang": "G",
+   "lemma": "διώκω",
+   "strongs": "G1377",
+   "translit": "diōkō",
+   "count": 4,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 9:30",
+     "form": "διώκοντα",
+     "text": "అలా అయితే మనం ఏమనగలం? న్యాయాన్ని వెదకని యూదేతరులు నీతిని, అంటే విశ్వాసమూలమైన నీతిని పొందారు."
+    },
+    {
+     "ref": "రోమీయులకు 9:31",
+     "form": "διώκων",
+     "text": "అయితే ఇశ్రాయేలు నీతికారణమైన నియమాన్ని వెంటాడినా దాన్ని చేరుకోలేకపోయారు."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of διώκω ‘to pursue,’ the entry for διώκω) to do something with intense effort and with definite purpose or goal",
+    "glosses": "to do with effort; to strive toward",
+    "comment": null,
+    "domain": "Do Intensely or Extensively"
+   },
+   "telugu": {
+    "definition": "(διώκω యొక్క అర్థానికి అలంకారిక పొడిగింపు ‘కొనసాగించడానికి,’ διώκω అనే పదం) తీవ్రమైన ప్రయత్నంతో మరియు ఖచ్చితమైన ప్రయోజనం లేదా లక్ష్యంతో ఏదైనా చేయడం",
+    "glosses": "ప్రయత్నంతో చేయడం; దిశగా ప్రయత్నించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1377"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1377.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1377/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001395001004000",
+   "note": "\"కొనసాగించడానికి\" is wrong for \"to pursue\", and the definition is scrambled.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Strive",
+     "glosses": "శ్రమించి చేయడం; ...కోసం ప్రయాసపడటం",
+     "definition": "(διώκω ‘వెంటాడడం’ యొక్క అలంకారిక అర్థం; διώκω చూడండి) ఒక స్పష్టమైన ఉద్దేశంతో, లక్ష్యంతో ఎంతో ప్రయాసపడి ఏదైనా చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001547001001000",
+   "lang": "G",
+   "lemma": "εἴτε",
+   "strongs": "G1535",
+   "translit": "eite",
+   "count": 4,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 12:6",
+     "form": "εἴτε",
+     "text": "దేవుడు మనకనుగ్రహించిన కృప ప్రకారం వివిధ రకాల కృపావరాలు కలిగి ఉన్నాము. కాబట్టి, ప్రవచన వరమైతే విశ్వాస పరిమాణం ప్రకారం ప్రవచించాలి."
+    },
+    {
+     "ref": "రోమీయులకు 12:7",
+     "form": "εἴτε",
+     "text": "పరిచర్య వరం ఉన్న వాడు పరిచర్య చేయాలి. బోధించే వరం ఉన్నవాడు బోధించాలి. ప్రోత్సహించేవాడు ప్రోత్సహించడంలో తన వరం ఉపయోగించాలి. పంచిపెట్టేవాడు ధారాళంగా పంచిపెట్టాలి."
+    }
+   ],
+   "english": {
+    "definition": "(normally a doublet, but in 1 Corinthians 14:27 occurring singly) a double or multiple marker of condition (equivalent in meaning to εἰ ‘if,’ the entry for εἰ)",
+    "glosses": "if … if; whether … or",
+    "comment": null,
+    "domain": "Condition"
+   },
+   "telugu": {
+    "definition": "(సాధారణంగా డబుల్, కానీ 1 Corinthians 14:27 లో ఒంటరిగా సంభవిస్తుంది) పరిస్థితి యొక్క డబుల్ లేదా బహుళ సూచిక (εἰ ‘ఉంటే,’ εἰ అనే పదం కు సమానం)",
+    "glosses": "ఒకవేళ... ఉంటే; లేదా... లేదా",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1535"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1535.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1535/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001547001001000",
+   "note": "\"డబుల్\" is the English word \"double\", and \"పరిస్థితి\" (situation) is wrong for \"condition\".",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Whether…or",
+     "definition": "(సాధారణంగా జంటగా వస్తుంది, కానీ 1 Corinthians 14:27 లో ఒక్కసారే వస్తుంది) రెండు లేదా అంతకంటే ఎక్కువ షరతులను చూపే గుర్తు (εἰ ‘ఒకవేళ’ కు సమానమైన అర్థం; εἰ చూడండి)"
+    }
+   ]
+  },
+  {
+   "key": "G:003686001002000",
+   "lang": "G",
+   "lemma": "ὀφειλέτης",
+   "strongs": "G3781",
+   "translit": "opheiletēs",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:14",
+     "form": "ὀφειλέτης",
+     "text": "గ్రీకులకూ, ఇతరులకూ, తెలివైన వారికీ, బుద్ధిహీనులకూ నేను రుణపడి ఉన్నాను."
+    },
+    {
+     "ref": "రోమీయులకు 8:12",
+     "form": "ὀφειλέται",
+     "text": "కాబట్టి సోదరులారా, శరీరానుసారంగా ప్రవర్తించడానికి మనం దానికేమీ రుణపడి లేము."
+    }
+   ],
+   "english": {
+    "definition": "(derivative of ὀφείλω ‘to be under obligation,’ the entry for ὀφείλω) one who is obligated to do something",
+    "glosses": "one who is obliged to; one who is obligated to; one who must",
+    "comment": null,
+    "domain": "Should, Ought"
+   },
+   "telugu": {
+    "definition": "(ὀφείλω యొక్క ఉత్పన్నం ‘బాధ్యతలో ఉండాలి,’ ὀφείλω అనే పదం) ఏదైనా చేయవలసిన బాధ్యత కలిగిన వ్యక్తి",
+    "glosses": "బాధ్యుడైన వ్యక్తి",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3781"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3781.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3781/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003686001002000",
+   "note": "\"బాధ్యతలో ఉండాలి\" is a garbled gloss in the definition. IRV 1:14: రుణపడి ఉన్నాను.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Obligated",
+     "glosses": "బాధ్యుడు; రుణపడి ఉన్నవాడు; తప్పక చేయవలసినవాడు",
+     "definition": "(ὀφείλω ‘బాధ్యత కలిగి ఉండడం’ నుండి ఉత్పన్నం; ὀφείλω చూడండి) ఏదైనా చేయవలసిన బాధ్యత ఉన్న వ్యక్తి"
+    }
+   ]
+  },
+  {
+   "key": "G:003749001001000",
+   "lang": "G",
+   "lemma": "παράβασις",
+   "strongs": "G3847",
+   "translit": "parabasis",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:23",
+     "form": "παραβάσεως",
+     "text": "ధర్మశాస్త్రంలో గొప్పలు చెప్పుకునే నీవు ధర్మశాస్త్రం మీరి, దేవునికి అవమానం తెస్తావా?"
+    },
+    {
+     "ref": "రోమీయులకు 4:15",
+     "form": "παράβασις.",
+     "text": "ఎందుకంటే ధర్మశాస్త్రం ఉగ్రతను పుట్టిస్తుంది. ధర్మశాస్త్రం లేని చోట దాన్ని అతిక్రమించడం కూడా ఉండదు."
+    }
+   ],
+   "english": {
+    "definition": "to act contrary to established custom or law, with the implication of intent",
+    "glosses": "to disobey; to break the law; to transgress; disobedience; transgression",
+    "comment": "Languages differ appreciably in the way in which they speak of disobeying or transgressing a law. It is rarely possible to speak of ‘breaking a law,’ since nothing is actually done to the law in the process of transgression, but languages do employ such expressions as ‘to tramp on a law,’ ‘to ridicule a law,’ and ‘to laugh at a law.’ See also discussion at the entry for παραβάτης.",
+    "domain": "Obey, Disobey"
+   },
+   "telugu": {
+    "definition": "స్థాపించబడిన ఆచారం లేదా చట్టానికి విరుద్ధంగా, ఉద్దేశం యొక్క సూచనతో వ్యవహరించడం",
+    "glosses": "అవిధేయత; చట్టాన్ని ఉల్లంఘించడం; ఉల్లంఘించడం; ఉల్లంఘన",
+    "comment": "ఒక చట్టానికి అవిధేయత చూపడం లేదా ఉల్లంఘించడం గురించి మాట్లాడే విధానంలో భాషలు గణనీయంగా భిన్నంగా ఉంటాయి. ‘చట్టాన్ని ఉల్లంఘించడం’ గురించి మాట్లాడటం చాలా అరుదు, ఎందుకంటే ఉల్లంఘన ప్రక్రియలో వాస్తవానికి చట్టానికి ఏమీ చేయబడదు, కానీ భాషలు ‘చట్టాన్ని అణచివేయడం’, ‘చట్టాన్ని ఎగతాళి చేయడం’ మరియు ‘చట్టాన్ని చూసి నవ్వడం’ వంటి వ్యక్తీకరణలను ఉపయోగిస్తాయి. παραβάτης అనే పదం లో చర్చను కూడా చూడండి."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3847"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3847.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3847/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003749001001000",
+   "note": "\"చట్టం\" is civil law; the IRV says ధర్మశాస్త్రం మీరి (2:23) and uses అతిక్రమం.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Transgression",
+     "glosses": "అతిక్రమం; ఉల్లంఘన; అవిధేయత; ధర్మశాస్త్రాన్ని మీరడం"
+    }
+   ]
+  },
+  {
+   "key": "G:004025001001000",
+   "lang": "G",
+   "lemma": "πλεονάζω",
+   "strongs": "G4121",
+   "translit": "pleonazō",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 5:20",
+     "form": "πλεονάσῃ",
+     "text": "ధర్మశాస్త్రం ప్రవేశించడం వలన అపరాధం విస్తరించింది. అయినా పాపం మరణాన్ని ఆధారం చేసుకుని ఏవిధంగా ఏలిందో,"
+    },
+    {
+     "ref": "రోమీయులకు 6:1",
+     "form": "πλεονάσῃ;",
+     "text": "కాబట్టి ఏమందాం? కృప విస్తరించడం కోసం పాపంలోనే కొనసాగుదామా?"
+    }
+   ],
+   "english": {
+    "definition": "to increase considerably the extent of an activity or state, with the implication of the result being an abundance",
+    "glosses": "to increase considerably; to become more and more; to multiply",
+    "comment": "It may be difficult in some languages to speak of ‘sin increasing,’ but in Romans 5:20 one can say ‘where people sinned more and more.’\n\nIn 2 Corinthians 4:15 the increase would be in the instances of God’s grace extending to more and more people.",
+    "domain": "Increase, Decrease"
+   },
+   "telugu": {
+    "definition": "ఒక కార్యకలాపం లేదా స్థితి యొక్క పరిధిని గణనీయంగా పెంచడం, ఫలితంగా సమృద్ధిగా ఉండటం",
+    "glosses": "గణనీయంగా పెరగడం; మరింతగా మారడం; గుణించడం",
+    "comment": "కొన్ని భాషలలో ‘పెరుగుతున్న పాపం’ గురించి మాట్లాడటం కష్టంగా ఉండవచ్చు, కానీ Romans 5:20లో ‘ప్రజలు ఎక్కడ ఎక్కువ పాపాలు చేశారు’ అని చెప్పవచ్చు.\n\n2 Corinthians 4:15లో దేవుని కృప మరింత ఎక్కువ మందికి విస్తరించిన సందర్భాలలో పెరుగుదల ఉంటుంది."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4121"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4121.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4121/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004025001001000",
+   "note": "\"గుణించడం\" is arithmetic multiplication. IRV 5:20: విస్తరించింది.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Increase",
+     "glosses": "ఎంతో పెరగడం; ఇంకా ఇంకా ఎక్కువవడం; విస్తరించడం",
+     "definition": "ఒక పని గానీ స్థితి గానీ ఎంతో పెరిగి, సమృద్ధిగా అయ్యేలా చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001419001002000",
+   "lang": "G",
+   "lemma": "δουλεύω",
+   "strongs": "G1398",
+   "translit": "douleuō",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:6",
+     "form": "δουλεύειν",
+     "text": "ఎందుకంటే, మనకు తెలుసు, మనం ఇకమీదట పాపానికి దాసులుగా ఉండకుండాా పాపశరీరం నాశనం అయ్యేలా, మన పాత స్వభావం క్రీస్తుతో కలిసి సిలువ మరణం పాలైంది."
+    },
+    {
+     "ref": "రోమీయులకు 9:12",
+     "form": "δουλεύσει",
+     "text": "పిల్లలు ఇంకా పుట్టి మంచీ చెడూ ఏమీ చేయక ముందే, “పెద్దవాడు చిన్నవాడికి సేవకుడు అవుతాడు” అని ఆమెతో చెప్పాడు."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of δουλεύω ‘to be a slave,’ the entry for δουλεύω) to be under the control of some influence and to serve the interests of such",
+    "glosses": "to be a slave to; to be controlled by",
+    "comment": "In a number of languages it may be difficult to translate more or less literally ‘but they serve their own appetites.’ One can, however, often translate this expression in Romans 16:18 as ‘but they do just what their own desires told them to do’ or ‘they do whatever they desired to do.’",
+    "domain": "Control, Restrain"
+   },
+   "telugu": {
+    "definition": "(δουλεύω ‘బానిస’ అని అర్ధం యొక్క అలంకారిక పొడిగింపు, δουλεύω అనే పదం) కొంత ప్రభావ నియంత్రణలో ఉండటం మరియు అటువంటి వారి ప్రయోజనాలకు సేవ చేయడం",
+    "glosses": "బానిసగా ఉండటం; ద్వారా నియంత్రించబడటం",
+    "comment": "అనేక భాషలలో ఎక్కువ లేదా తక్కువ అక్షరాలా అనువదించడం కష్టం కావచ్చు ‘కానీ అవి తమ సొంత ఆకలిని తీర్చుకుంటాయి’. అయితే, ఒకరు తరచుగా Romans 16:18లో ఈ వ్యక్తీకరణను ‘కానీ వారు తమ సొంత కోరికలు చెప్పినట్లే చేస్తారు’ లేదా ‘వారు చేయాలనుకున్నది చేస్తారు’ అని అనువదించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1398"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1398.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1398/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001419001002000",
+   "note": "\"ద్వారా నియంత్రించబడటం\" is a word-by-word rendering of \"controlled by\". IRV 6:6: పాపానికి దాసులుగా.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Slave to",
+     "glosses": "...కి దాసులుగా ఉండటం; ...కి లోబడి ఉండటం; ...అదుపులో ఉండటం",
+     "definition": "(δουλεύω ‘దాసుడుగా ఉండడం’ యొక్క అలంకారిక అర్థం; δουλεύω చూడండి) ఏదో ఒక ప్రభావం అదుపులో ఉండి దాని ప్రయోజనాలకు సేవ చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:003885001005000",
+   "lang": "G",
+   "lemma": "πείθω",
+   "strongs": "G3982",
+   "translit": "peithō",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 8:38",
+     "form": "πέπεισμαι",
+     "text": "నేను నిశ్చయంగా నమ్మేదేమంటే, చావైనా, బతుకైనా, దేవదూతలైనా, ప్రభుత్వాలైనా, ఇప్పుడున్నవైనా, రాబోయేవైనా, శక్తులైనా, ఎత్తయినా, లోతైనా, సృష్టిలోని మరేదైనా సరే, మన ప్రభు క్రీస్తు యేసులోని దేవుని ప్రేమ నుండి మనలను వేరు చేయలేవు."
+    },
+    {
+     "ref": "రోమీయులకు 14:14",
+     "form": "πέπεισμαι",
+     "text": "సహజంగా ఏదీ అపవిత్రం కాదని నేను ప్రభు యేసులో గ్రహించి గట్టిగా నమ్ముతున్నాను. అయితే దేనినైనా అపవిత్రం అని నమ్మే వారికి అది అపవిత్రమే అవుతుంది."
+    }
+   ],
+   "english": {
+    "definition": "to come to believe the certainty of something on the basis of being convinced",
+    "glosses": "to be certain; to be sure; to be convinced",
+    "comment": null,
+    "domain": "Believe To Be True"
+   },
+   "telugu": {
+    "definition": "ఒప్పించడం ఆధారంగా ఏదైనా ఖచ్చితత్వాన్ని నమ్మడానికి రావడం",
+    "glosses": "ఖచ్చితంగా ఉండటం; ఒప్పించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3982"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3982.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3982/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003885001005000",
+   "note": "\"ఒప్పించడం\" is to convince someone; the sense is being convinced. IRV 8:38: నిశ్చయంగా నమ్మేదేమంటే.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Be convinced",
+     "glosses": "నిశ్చయంగా నమ్మడం; రూఢిగా ఉండటం; నమ్మకం కుదరడం",
+     "definition": "ఒప్పించబడిన కారణంగా ఏదైనా నిజమని రూఢిగా నమ్మడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001587001001000",
+   "lang": "G",
+   "lemma": "ἐκκλάω",
+   "strongs": "G1575",
+   "translit": "ekklaō",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:17",
+     "form": "ἐξεκλάσθησαν,",
+     "text": "అయితే కొమ్మల్లో కొన్నిటిని విరిచి వేసి, అడవి ఒలీవ కొమ్మలాంటి నిన్ను వాటి మధ్య అంటు కట్టి, ఒలీవ చెట్టు సారవంతమైన వేరులో నీకు భాగం ఇస్తే,"
+    },
+    {
+     "ref": "రోమీయులకు 11:19",
+     "form": "ἐξεκλάσθησαν",
+     "text": "అందుకు, “ఆ కొమ్మలను విరిచింది నన్ను అంటు కట్టడానికే” అని నీవు చెప్పవచ్చు."
+    }
+   ],
+   "english": {
+    "definition": "to break off a part",
+    "glosses": "to break off",
+    "comment": null,
+    "domain": "Break, Break Through"
+   },
+   "telugu": {
+    "definition": "ఒక భాగాన్ని విచ్ఛిన్నం చేయడానికి",
+    "glosses": "విడిపోవడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1575"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1575.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1575/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001587001001000",
+   "note": "\"విడిపోవడం\" is to separate (by itself). IRV 11:17: విరిచి వేసి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Break off",
+     "glosses": "విరిచివేయడం; తుంచివేయడం",
+     "definition": "ఒక భాగాన్ని విరిచి వేరు చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002111001001000",
+   "lang": "G",
+   "lemma": "εὐάρεστος",
+   "strongs": "G2101",
+   "translit": "euarestos",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 12:1",
+     "form": "εὐάρεστον",
+     "text": "కాబట్టి సోదరులారా, దేవుని ప్రేమతో మిమ్మల్ని బతిమాలుతున్నాను, పవిత్రమూ, దేవునికి ఇష్టమైన సజీవయజ్ఞంగా మీ శరీరాలను ఆయనకు సమర్పించుకోండి. ఇది మీరు చేసే ఆత్మ సంబంధమైన సేవ."
+    },
+    {
+     "ref": "రోమీయులకు 12:2",
+     "form": "εὐάρεστον",
+     "text": "మీరు ఈ లోక విధానాలను అనుసరించవద్దు. మీ మనసు మారి నూతనమై, రూపాంతరం పొందడం ద్వారా మంచిదీ, తగినదీ, పరిపూర్ణమైనదీ అయిన దేవుని చిత్తాన్ని పరీక్షించి తెలుసుకోండి."
+    }
+   ],
+   "english": {
+    "definition": "pertaining to that which causes someone to be pleased",
+    "glosses": "pleasing to; pleasingly",
+    "comment": null,
+    "domain": "Acceptable To, To Be Pleased With"
+   },
+   "telugu": {
+    "definition": "ఎవరినైనా సంతోషపెట్టడానికి కారణమయ్యే దానికి సంబంధించినది",
+    "glosses": "ఆహ్లాదకరంగా",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2101"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2101.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2101/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002111001001000",
+   "note": "\"ఆహ్లాదకరంగా\" is pleasant (like weather). IRV 12:1: దేవునికి ఇష్టమైన.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Pleasing",
+     "glosses": "ఇష్టమైన; సంతోషపెట్టే; ఇష్టమయ్యేలా"
+    }
+   ]
+  },
+  {
+   "key": "G:004807001001000",
+   "lang": "G",
+   "lemma": "συνεργός",
+   "strongs": "G4904",
+   "translit": "sunergos",
+   "count": 3,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 16:3",
+     "form": "συνεργούς",
+     "text": "క్రీస్తు యేసులో నా సహ పనివారు ప్రిస్కిల్లకు, అకులకు నా అభివందనాలు చెప్పండి."
+    },
+    {
+     "ref": "రోమీయులకు 16:9",
+     "form": "συνεργὸν",
+     "text": "క్రీస్తులో మన జత పనివాడైన ఊర్బానుకు, నాకు ఇష్టుడైన స్టాకుకు అభివందనాలు."
+    }
+   ],
+   "english": {
+    "definition": "one who works together with someone else",
+    "glosses": "fellow worker",
+    "comment": null,
+    "domain": "Work, Toil"
+   },
+   "telugu": {
+    "definition": "మరొకరితో కలిసి పనిచేసే వ్యక్తి",
+    "glosses": "తోటి కార్మికుడు",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4904"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4904.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4904/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004807001001000",
+   "note": "\"తోటి కార్మికుడు\" is a factory co-worker. IRV 16:3: సహ పనివారు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Co-worker",
+     "glosses": "జత పనివాడు; సహ పనివాడు"
+    }
+   ]
+  },
+  {
+   "key": "G:004558001002000",
+   "lang": "G",
+   "lemma": "σκοτίζω",
+   "strongs": "G4654",
+   "translit": "skotizō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:21",
+     "form": "ἐσκοτίσθη",
+     "text": "వారు దేవుణ్ణి ఎరిగి ఉండి కూడా ఆయనను దేవునిగా మహిమ పరచ లేదు, కృతజ్ఞతలు చెప్పలేదు గానీ తమ ఆలోచనల్లో బుద్ధిహీనులయ్యారు. వారి అవివేక హృదయం చీకటిమయం అయింది."
+    },
+    {
+     "ref": "రోమీయులకు 11:10",
+     "form": "σκοτισθήτωσαν",
+     "text": "వారు చూడలేకుండేలా వారి కళ్ళకు చీకటి కమ్ము గాక. వారి వీపులు ఎప్పుడూ వంగిపోయి ఉండు గాక.”"
+    }
+   ],
+   "english": {
+    "definition": "(figurative extension of meaning of σκοτίζω ‘to become dark,’ the entry for σκοτίζω) to become unable to perceive and thus unable to understand",
+    "glosses": "to be incapable of perceiving; to not be able to understand",
+    "comment": "It is rare that one can combine the concept of ‘becoming dark’ with incapacity to understand or comprehend. Sometimes a parallel figure of speech may be employed by using an expression such as ‘to not be able to see.’ For example, in Romans 1:21 it is sometimes possible to translate ‘their foolish minds became unable to see the truth,’ and in Ephesians 4:18 it is sometimes possible to translate ‘they were not able to see with their minds.’",
+    "domain": "Lack of Capacity for Understanding"
+   },
+   "telugu": {
+    "definition": "(σκοτίζω'యొక్క అర్థము యొక్క అలంకారిక పొడిగింపు'చీకటిగా మారడానికి,'σκοτίζω అనే పదం) గ్రహించలేకపోవడం మరియు తద్వారా అర్థం చేసుకోలేకపోవడం",
+    "glosses": "గ్రహించలేకపోవడం; అర్థం చేసుకోలేకపోవడం",
+    "comment": "‘చీకటిగా మారడం’ అనే భావనను అర్థం చేసుకోలేని లేదా అర్థం చేసుకోలేని అసమర్థతతో కలపడం చాలా అరుదు. కొన్నిసార్లు ‘చూడలేకపోవడం’ వంటి వ్యక్తీకరణను ఉపయోగించడం ద్వారా ప్రసంగం యొక్క సమాంతర వ్యక్తిని ఉపయోగించవచ్చు. ఉదాహరణకు, Romans 1:21లో కొన్నిసార్లు ‘వారి మూర్ఖ మనస్సులు సత్యాన్ని చూడలేకపోయాయి’ అని అనువదించడం సాధ్యమవుతుంది, మరియు Ephesians 4:18లో కొన్నిసార్లు ‘వారు తమ మనస్సులతో చూడలేకపోయారు’ అని అనువదించడం సాధ్యమవుతుంది."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4654"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4654.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4654/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004558001002000",
+   "note": "The definition is garbled (quote marks run into the words).",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Darkened",
+     "definition": "(σκοτίζω ‘చీకటి కావడం’ యొక్క అలంకారిక అర్థం; σκοτίζω చూడండి) గ్రహించలేని స్థితికి రావడం, అందువల్ల అర్థం చేసుకోలేకపోవడం"
+    }
+   ]
+  },
+  {
+   "key": "G:000166001001000",
+   "lang": "G",
+   "lemma": "ἀκαθαρσία",
+   "strongs": "G0167",
+   "translit": "akatharsia",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:24",
+     "form": "ἀκαθαρσίαν",
+     "text": "ఇందువలన వారు తమ హృదయాల దురాశల ప్రకారం, తమ శరీరాలను తమలో తాము అవమాన పరచుకొనేలా దేవుడు వారిని లైంగిక అపవిత్రతకు అప్పగించాడు."
+    },
+    {
+     "ref": "రోమీయులకు 6:19",
+     "form": "ἀκαθαρσίᾳ",
+     "text": "మీ శరీర బలహీనతను బట్టి మానవరీతిగా మాట్లాడుతున్నాను. ఇంతకు ముందు అక్రమం జరిగించడానికి ఏ విధంగా అపవిత్రతకు, దుర్మార్గానికి మీ అవయవాలను దాసులుగా అప్పగించారో, ఆలాగే పవిత్రత కలగడానికి వాటిని ఇప్పుడు నీతికి దాసులుగా అప్పగించండి."
+    }
+   ],
+   "english": {
+    "definition": "the state of moral impurity, especially in relationship to sexual sin",
+    "glosses": "impurity; immorality; filthiness",
+    "comment": null,
+    "domain": "Impurity"
+   },
+   "telugu": {
+    "definition": "నైతిక అపరిశుభ్రత యొక్క స్థితి, ముఖ్యంగా లైంగిక పాపానికి సంబంధించి",
+    "glosses": "అపరిశుభ్రత; అనైతికత; మురికి",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0167"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/167.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g167/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000166001001000",
+   "note": "\"అపరిశుభ్రత\" is physical uncleanliness (hygiene). IRV 1:24: అపవిత్రతకు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Impurity",
+     "glosses": "అపవిత్రత; అనైతికత; అశుద్ధత",
+     "definition": "నైతికంగా అపవిత్రంగా ఉన్న స్థితి, ముఖ్యంగా లైంగిక పాపానికి సంబంధించి"
+    }
+   ]
+  },
+  {
+   "key": "G:000816001001000",
+   "lang": "G",
+   "lemma": "ἀτιμία",
+   "strongs": "G0819",
+   "translit": "atimia",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:26",
+     "form": "ἀτιμίας·",
+     "text": "ఈ కారణంగా దేవుడు వారిని నీచమైన కోరికలకు అప్పగించాడు. వారి స్త్రీలు సైతం సహజ సంపర్కాలను వదిలివేసి అసహజమైన సంపర్కాలకు అలవాటు పడిపోయారు."
+    },
+    {
+     "ref": "రోమీయులకు 9:21",
+     "form": "ἀτιμίαν;¶",
+     "text": "ఒకే మట్టి ముద్దలో నుండి ఒక పాత్రను ప్రత్యేకమైన వాడకం కోసం, ఇంకొకటి రోజువారీ వాడకం కోసం చేయడానికి కుమ్మరికి అధికారం లేదా?"
+    }
+   ],
+   "english": {
+    "definition": "a state of dishonor or disrespect as a negative of τιμή ‘honor, respect’",
+    "glosses": "dishonor; disrespect",
+    "comment": null,
+    "domain": "Low Status or Rank [including persons of low status]"
+   },
+   "telugu": {
+    "definition": "τιμή ‘గౌరవం, గౌరవం’ యొక్క ప్రతికూలంగా అవమానకరమైన లేదా అగౌరవ స్థితి",
+    "glosses": "అగౌరవము",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0819"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/819.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g819/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000816001001000",
+   "note": "The definition repeats \"గౌరవం, గౌరవం\" and is word-by-word.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Dishonor",
+     "glosses": "అవమానం; అగౌరవం",
+     "definition": "τιμή ‘ఘనత, గౌరవం’ కు వ్యతిరేకంగా, అవమానకరమైన లేదా అగౌరవమైన స్థితి"
+    }
+   ]
+  },
+  {
+   "key": "G:000464001001000",
+   "lang": "G",
+   "lemma": "ἀνοχή",
+   "strongs": "G0463",
+   "translit": "anochē",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:4",
+     "form": "ἀνοχῆς",
+     "text": "దేవుని కటాక్షం నిన్ను పశ్చాత్తాప పడేందుకు ప్రేరేపిస్తున్నదని తెలియక ఆయన మంచితనం అనే ఐశ్వర్యాన్నీ సహనాన్నీ దీర్ఘశాంతాన్నీ తోసిపుచ్చుతావా?"
+    },
+    {
+     "ref": "రోమీయులకు 3:26",
+     "form": "ἔνδειξιν",
+     "text": "ప్రస్తుత కాలంలో తన న్యాయాన్ని కనబరిచే నిమిత్తం తాను న్యాయవంతుడుగా, యేసులో విశ్వాసంగల వాణ్ణి న్యాయవంతుని తీర్చే వాడుగా ఉండడానికి దేవుడు ఇలా చేశాడు."
+    }
+   ],
+   "english": {
+    "definition": "to be patient with, in the sense of enduring possible difficulty",
+    "glosses": "to be patient with; to have patience; patience",
+    "comment": null,
+    "domain": "Patience, Endurance, Perseverance"
+   },
+   "telugu": {
+    "definition": "సాధ్యమైన కష్టాలను భరించే అర్థంలో ఓపికగా ఉండటానికి",
+    "glosses": "సహనం కలిగి ఉండటం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0463"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/463.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g463/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000464001001000",
+   "note": "The noun patience is missing (IRV 2:4: సహనాన్నీ), and the definition uses -డానికి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Patience",
+     "glosses": "ఓపిక పట్టడం; సహనం",
+     "definition": "కలగబోయే కష్టాన్ని భరిస్తూ ఓపికగా ఉండటం"
+    }
+   ]
+  },
+  {
+   "key": "G:003750001001000",
+   "lang": "G",
+   "lemma": "παραβάτης",
+   "strongs": "G3848",
+   "translit": "parabatēs",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:25",
+     "form": "παραβάτης",
+     "text": "నీవు ధర్మశాస్త్రాన్ని అనుసరించేవాడివైతే నీకు సున్నతి ప్రయోజనం వర్తిస్తుంది గాని ధర్మశాస్త్రాన్ని అతిక్రమించేవాడివైతే, నీ సున్నతి సున్నతి కానట్టే."
+    },
+    {
+     "ref": "రోమీయులకు 2:27",
+     "form": "παραβάτην",
+     "text": "సున్నతి పొందకపోయినా ధర్మశాస్త్రాన్ని అనుసరించి జీవించేవాడు, లేఖనాలూ, సున్నతి కలిగి ధర్మశాస్త్రాన్ని అతిక్రమించే నీకు తీర్పు తీరుస్తాడు కదా?"
+    }
+   ],
+   "english": {
+    "definition": "(derivative of παραβαίνω ‘to disobey, to break the law,’ the entry for παραβαίνω) a person who customarily breaks or disobeys the law",
+    "glosses": "transgressor",
+    "comment": "For terms involving ‘disobedience’ or ‘transgression,’ there are often a number of subtle distinctions reflecting several different types of contrasts. For example, there may be important distinctions between disobeying a person and disobeying a law or custom. A number of languages also make a clear distinction between intentional and unintentional disobedience or transgression. Another distinction may involve repeated activity or consistency of attitude, so that the choice of terms may specify whether a person has consistently disobeyed or has only disobeyed once or twice. A further distinction is sometimes made between disobedience of children or those who are mentally incapacitated and th…",
+    "domain": "Obey, Disobey"
+   },
+   "telugu": {
+    "definition": "(παραβαίνω నుండి ఉద్భవించిన ‘అవిధేయత, చట్టాన్ని ఉల్లంఘించడం,’ παραβαίνω అనే పదం) ఆచారబద్ధంగా చట్టాన్ని ఉల్లంఘించే లేదా అవిధేయత చూపించే వ్యక్తి",
+    "glosses": "ఉల్లంఘించేవాడు",
+    "comment": "‘అవిధేయత’ లేదా ‘ఉల్లంఘన’కు సంబంధించిన పదాల కోసం, అనేక రకాల వైరుధ్యాలను ప్రతిబింబించే అనేక సూక్ష్మ భేదాలు తరచుగా ఉంటాయి. ఉదాహరణకు, ఒక వ్యక్తికి అవిధేయత చూపడం మరియు చట్టం లేదా ఆచారానికి అవిధేయత చూపడం మధ్య ముఖ్యమైన తేడాలు ఉండవచ్చు. అనేక భాషలు ఉద్దేశపూర్వక మరియు అనుకోకుండా అవిధేయత లేదా ఉల్లంఘన మధ్య స్పష్టమైన వ్యత్యాసాన్ని కూడా చూపుతాయి. మరొక వ్యత్యాసంలో పునరావృత కార్యకలాపాలు లేదా వైఖరి యొక్క స్థిరత్వం ఉండవచ్చు, తద్వారా పదాల ఎంపిక ఒక వ్యక్తి స్థిరంగా అవిధేయత చూపించాడా లేదా ఒకటి లేదా రెండుసార్లు మాత్రమే అవిధేయత చూపించాడా అని పేర్కొనవచ్చు. కొన్నిసార్లు పిల్లల అవిధేయత లేదా మానసికంగా అసమర్థులైన వారి అవిధేయత మరియు బాగా తెలుసుకోవలసిన వారి అవిధేయత మధ్య మరింత వ్యత్యాసం చూపబడుతుంది. తదనుగుణంగా, లేఖనంలోని వివిధ భాగాలకు పదాల ఎంపికలో అర్థం యొక్క విలక్షణమైన లక్షణాలను గమనించడం చాలా ముఖ్యం; లేకపోతే, లేఖనాలలో పేర్కొన్న విధంగా అవిధేయత మరియు ఉల్లంఘనకు ఎక్కువ ప్రాధాన్యత ఇవ్వడం తీవ్రంగా వక్రీకరించబడవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3848"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3848.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3848/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003750001001000",
+   "note": "\"ఆచారబద్ధంగా\" means ritually; \"customarily\" here means habitually. IRV 2:25: అతిక్రమించేవాడివైతే.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Transgressor",
+     "glosses": "అతిక్రమించేవాడు; ఉల్లంఘించేవాడు",
+     "definition": "(παραβαίνω ‘అవిధేయత చూపడం, ధర్మశాస్త్రాన్ని మీరడం’ నుండి ఉత్పన్నం; παραβαίνω చూడండి) అలవాటుగా ధర్మశాస్త్రాన్ని మీరే లేదా అవిధేయత చూపే వ్యక్తి"
+    }
+   ]
+  },
+  {
+   "key": "G:005209001003000",
+   "lang": "G",
+   "lemma": "φανερός",
+   "strongs": "G5318",
+   "translit": "phaneros",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:28",
+     "form": "φανερῷ",
+     "text": "పైకి యూదుడుగా కనిపించేవాడు యూదుడు కాదు, శరీరంలో పైకి కనిపించే సున్నతి సున్నతి కాదు."
+    }
+   ],
+   "english": {
+    "definition": "(derivative of the stem φαν- ‘to appear,’ the entry for φαίνω, the entry for ἐμφανίζω) pertaining to that which appears clear or evident",
+    "glosses": "clear; evident; clearly",
+    "comment": "In view of the contrast which exists in Romans 2:28 between ἐν τῷ φανερῷ and ἐν τῷ κρυπτῷ, it is, of course, possible to translate ἐν τῷ φανερῷ as ‘that which is external’ and ἐν τῷ κρυπτῷ as ‘that which is internal,’ but it would seem better to preserve the contrast as ‘that which can be seen’ and ‘that which cannot be seen.’ See the entry for κρύπτω.",
+    "domain": "See"
+   },
+   "telugu": {
+    "definition": "(కాండం యొక్క ఉత్పన్నం φαν - ‘కనిపించడానికి,’ φαίνω అనే పదం,ἐμφανίζω అనే పదం) స్పష్టంగా లేదా స్పష్టంగా కనిపించే దానికి సంబంధించినది",
+    "glosses": "స్పష్టమైనది; స్పష్టంగా",
+    "comment": "ἐν τῷ φανερῷ మరియు ἐν τῷ κρυπτῷ మధ్య Romans 2:28 లో ఉన్న వైరుధ్యాన్ని దృష్టిలో ఉంచుకుని, ఇది, వాస్తవానికి,, ἐν τῷ φανερῷ ను ‘బాహ్యమైనది’గా మరియు ἐν τῷ κρυπτῷ ను ‘అంతర్గతమైనది’గా అనువదించడం సాధ్యమే, కానీ ‘చూడగలిగేది’ మరియు ‘చూడలేనిది’గా విరుద్ధంగా ఉంచడం మంచిది. κρύπτω అనే పదం చూడండి."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G5318"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/5318.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g5318/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_005209001003000",
+   "note": "\"కాండం\" is a plant stem; here \"stem\" is the root of a word.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Word root",
+     "definition": "(φαν- ‘కనిపించడం’ అనే ధాతువు నుండి ఉత్పన్నం; φαίνω, ἐμφανίζω చూడండి) స్పష్టంగా లేదా తేటగా కనిపించే దానికి సంబంధించినది"
+    }
+   ]
+  },
+  {
+   "key": "G:001884001001000",
+   "lang": "G",
+   "lemma": "ἔπαινος",
+   "strongs": "G1868",
+   "translit": "epainos",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 2:29",
+     "form": "ἔπαινος",
+     "text": "అంతరంగంలో యూదుడైన వాడే యూదుడు. సున్నతి హృదయానికి చెందింది. అది ఆత్మలో జరిగేదే గాని అక్షరార్ధమైనది కాదు. అలాటి వాణ్ణి మనుషులు కాదు, దేవుడే మెచ్చుకుంటాడు."
+    },
+    {
+     "ref": "రోమీయులకు 13:3",
+     "form": "ἔπαινον",
+     "text": "పాలనాధికారులు చెడు పనులకే భయకారకులు గానీ మంచి పనులకు కాదు. వారికి భయపడకుండా ఉండాలంటే, మంచి పనులు చెయ్యి. అప్పుడు వారు నిన్ను మెచ్చుకుంటారు."
+    }
+   ],
+   "english": {
+    "definition": "to speak of the excellence of a person, object, or event",
+    "glosses": "to praise; praise",
+    "comment": "In a number of languages praise can only be expressed by direct discourse, and this requires some content which provides the basis for praise. For example, in Luke 2:13 instead of a literal rendering of ‘praising God,’ it may be necessary to have ‘they said, God is wonderful,’ and in Luke 16:8 it may be necessary to translate ‘the master of this dishonest manager said, You are remarkable for having done such a clever thing.’",
+    "domain": "Praise"
+   },
+   "telugu": {
+    "definition": "ఒక వ్యక్తి, వస్తువు లేదా సంఘటన యొక్క శ్రేష్ఠత గురించి మాట్లాడటానికి",
+    "glosses": "ప్రశంసించడం",
+    "comment": "అనేక భాషలలో ప్రశంసలను ప్రత్యక్ష ఉపన్యాసం ద్వారా మాత్రమే వ్యక్తీకరించవచ్చు, దీనికి ప్రశంసలకు ఆధారాన్ని అందించే కొంత కంటెంట్ అవసరం. ఉదాహరణకు, Luke 2:13లో'దేవుణ్ణి స్తుతించడం'అనే అక్షరార్థ అనువాదానికి బదులుగా,'దేవుడు అద్భుతమైనవాడు'అని వారు చెప్పడం అవసరం కావచ్చు, మరియు Luke 16:8లో'ఈ నిజాయితీ లేని నిర్వాహకుడి యజమాని ఇలా అన్నాడు,'మీరు ఇంత తెలివైన పని చేసినందుకు గొప్పవారు'అని అనువదించడం అవసరం కావచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1868"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1868.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1868/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001884001001000",
+   "note": "Only the verb is given; here it is the noun praise. IRV 2:29: దేవుడే మెచ్చుకుంటాడు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Praise",
+     "glosses": "మెప్పు; పొగడ్త; ప్రశంసించడం",
+     "definition": "ఒక వ్యక్తి, వస్తువు లేదా సంఘటన గొప్పతనం గురించి మాట్లాడటం"
+    }
+   ]
+  },
+  {
+   "key": "G:004824001002000",
+   "lang": "G",
+   "lemma": "συνίστημι",
+   "strongs": "G4921",
+   "translit": "sunistēmi, sunistaō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 3:5",
+     "form": "συνίστησιν,",
+     "text": "మన దుర్నీతి దేవుని న్యాయాన్ని వెల్లడి చేస్తున్నప్పటికీ కోపం చూపే దేవుడు అన్యాయం చేసేవాడని చెప్పాలా? నేను మానవ వ్యవహార రీతిలో మాట్లాడుతున్నాను."
+    },
+    {
+     "ref": "రోమీయులకు 5:8",
+     "form": "συνίστησιν",
+     "text": "అయితే దేవుడు మన మీద తన ప్రేమను వ్యక్తపరిచాడు. ఎలాగంటే మనమింకా పాపులుగా ఉండగానే క్రీస్తు మన కోసం చనిపోయాడు."
+    }
+   ],
+   "english": {
+    "definition": "to cause something to be known by action",
+    "glosses": "to make known by action; to demonstrate; to show",
+    "comment": "In a number of languages the expression ‘to show oneself to be’ may best be rendered as ‘to cause people to know that one is,’ and therefore this expression in 2 Corinthians 6:4 may be rendered as ‘in everything causing people to know by what we do that we are servants of God.’",
+    "domain": "Well Known, Clearly Shown, Revealed"
+   },
+   "telugu": {
+    "definition": "చర్య ద్వారా ఏదైనా తెలుసుకోవడానికి",
+    "glosses": "చర్య ద్వారా తెలియజేయడం; ప్రదర్శించడం; చూపించడం",
+    "comment": "అనేక భాషలలో ‘తనను తాను చూపించుకోవడం’ అనే పదబంధాన్ని ‘ఒకటి అని ప్రజలకు తెలియజేయడానికి’ ఉత్తమంగా అనువదించవచ్చు, అందువల్ల 2 Corinthians 6:4లో ఈ పదబంధాన్ని ‘మనం దేవుని సేవకులమని మనం చేసే పని ద్వారా ప్రజలకు తెలియజేసే ప్రతిదానిలో’గా అనువదించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4921"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4921.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4921/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004824001002000",
+   "note": "The definition says \"to come to know\" instead of \"to make known\". IRV 3:5: వెల్లడి చేస్తున్నప్పటికీ.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Demonstrate",
+     "glosses": "చేతల ద్వారా తెలియజేయడం; రుజువు చేయడం; కనుపరచడం",
+     "definition": "ఒక పని ద్వారా ఏదైనా తెలిసేలా చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002757001001000",
+   "lang": "G",
+   "lemma": "καύχησις",
+   "strongs": "G2746",
+   "translit": "kauchēsis",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 3:27",
+     "form": "καύχησις;",
+     "text": "కాబట్టి మనం గొప్పలు చెప్పుకోడానికి కారణమేది? దాన్ని కొట్టివేయడం అయిపోయింది. ఏ నియమాన్ని బట్టి? క్రియలను బట్టా? కాదు, విశ్వాస నియమాన్ని బట్టే."
+    },
+    {
+     "ref": "రోమీయులకు 15:17",
+     "form": "καύχησιν",
+     "text": "కాగా, క్రీస్తు యేసును బట్టి దేవుని సేవ విషయాల్లో నాకు అతిశయ కారణం ఉంది."
+    }
+   ],
+   "english": {
+    "definition": "to express an unusually high degree of confidence in someone or something being exceptionally noteworthy",
+    "glosses": "to boast",
+    "comment": "Whether in any particular context the boasting is legitimate or not depends upon what is boasted about. In a number of languages, however, quite different terms are employed, depending upon the differing degrees of justification for such boasting.",
+    "domain": "Boast"
+   },
+   "telugu": {
+    "definition": "ఎవరైనా లేదా అసాధారణంగా గుర్తించదగిన వాటిపై అసాధారణమైన అధిక స్థాయి విశ్వాసాన్ని వ్యక్తం చేయడం",
+    "glosses": "గర్వపడటం",
+    "comment": "ఏదైనా నిర్దిష్ట సందర్భంలో ప్రగల్భాలు చెప్పడం చట్టబద్ధమైనదా కాదా అనేది గర్వించబడే దానిపై ఆధారపడి ఉంటుంది. అయితే, అనేక భాషలలో, అటువంటి ప్రగల్భాలకు వివిధ స్థాయిల సమర్థనను బట్టి, చాలా భిన్నమైన పదాలు ఉపయోగించబడతాయి."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2746"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2746.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2746/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002757001001000",
+   "note": "Same garbled definition as καυχάομαι; this is the noun (boasting). IRV 3:27: గొప్పలు చెప్పుకోడానికి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Boasting",
+     "glosses": "అతిశయం; గొప్పలు చెప్పుకోవడం",
+     "definition": "ఎవరినైనా గానీ దేనినైనా గానీ ఎంతో గొప్పదిగా భావించి, దాని మీద అసాధారణమైన నమ్మకాన్ని వెలిబుచ్చడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002515001001000",
+   "lang": "G",
+   "lemma": "καθάπερ",
+   "strongs": "G2509",
+   "translit": "kathaper",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 4:6",
+     "form": "καθάπερ",
+     "text": "అదే విధంగా క్రియలు లేకుండా దేవుడు నీతిమంతుడుగా ప్రకటించిన మనిషి ధన్యుడని దావీదు కూడా చెబుతున్నాడు."
+    },
+    {
+     "ref": "రోమీయులకు 12:4",
+     "form": "καθάπερ",
+     "text": "ఎలాగంటే ఒక్క శరీరంలో మనకు అనేక అవయవాలున్నప్పటికీ, వాటన్నిటికీ ఒక్కటే పని ఉండదు."
+    }
+   ],
+   "english": {
+    "definition": "an emphatic marker of comparison between events and states",
+    "glosses": "just as; precisely as",
+    "comment": null,
+    "domain": "Comparison"
+   },
+   "telugu": {
+    "definition": "సంఘటనలు మరియు స్థితుల మధ్య పోలిక యొక్క దృఢమైన గుర్తు",
+    "glosses": "సరిగ్గా",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2509"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2509.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2509/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002515001001000",
+   "note": "\"సరిగ్గా\" alone means correctly; the word means \"just as\". IRV 4:6: అదే విధంగా.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Just as",
+     "glosses": "అదే విధంగా; సరిగ్గా అలాగే",
+     "definition": "సంఘటనలను గానీ స్థితులను గానీ పోల్చడాన్ని నొక్కి చెప్పే గుర్తు"
+    }
+   ]
+  },
+  {
+   "key": "G:003133001001000",
+   "lang": "G",
+   "lemma": "μακαρισμός",
+   "strongs": "G3108",
+   "translit": "makarismos",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 4:6",
+     "form": "μακαρισμὸν",
+     "text": "అదే విధంగా క్రియలు లేకుండా దేవుడు నీతిమంతుడుగా ప్రకటించిన మనిషి ధన్యుడని దావీదు కూడా చెబుతున్నాడు."
+    },
+    {
+     "ref": "రోమీయులకు 4:9",
+     "form": "μακαρισμὸς",
+     "text": "ఈ దీవెన సున్నతి ఆచరించే వారి గురించి చెప్పాడా, ఆచరించని వారి గురించి కూడా చెప్పాడా? అబ్రాహాము విశ్వాసం అతణ్ణి నీతిమంతుడుగా తీర్చింది అన్నాం కదా?"
+    }
+   ],
+   "english": {
+    "definition": "a state of happiness, implying favorable circumstances",
+    "glosses": "happiness",
+    "comment": "In Galatians 4:15 μακαρισμός clearly refers to a state of happiness which occurred in the past but which was no longer evident. It may therefore be necessary to indicate that the happiness in question is past, and accordingly, one may translate ‘you were so happy! What has happened?’ or ‘then you were so happy! What has happened to you now?’",
+    "domain": "Happy, Glad, Joyful"
+   },
+   "telugu": {
+    "definition": "సంతోషకరమైన స్థితి, అనుకూలమైన పరిస్థితులను సూచిస్తుంది",
+    "glosses": "ఆనందం",
+    "comment": "Galatians 4:15 μακαρισμός లో గతంలో సంభవించిన కానీ స్పష్టంగా కనిపించని సంతోష స్థితిని స్పష్టంగా సూచిస్తుంది. అందువల్ల సందేహాస్పదమైన ఆనందం గడిచిపోయిందని సూచించడం అవసరం కావచ్చు, తదనుగుణంగా, ‘మీరు చాలా సంతోషంగా ఉన్నారు!’ అని అనువదించవచ్చు. ఏమి జరిగింది? ‘లేదా’ అప్పుడు మీరు చాలా సంతోషంగా ఉన్నారు! ఇప్పుడు మీకు ఏమైంది?'అని అడిగాడు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3108"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3108.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3108/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003133001001000",
+   "note": "The IRV word in 4:6 is ధన్యుడు (blessedness).",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Blessedness",
+     "glosses": "ధన్యత; ఆనందం"
+    }
+   ]
+  },
+  {
+   "key": "G:004465001001000",
+   "lang": "G",
+   "lemma": "Σάρρα",
+   "strongs": "G4564",
+   "translit": "Sarra",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 4:19",
+     "form": "Σάρρας,",
+     "text": "అతడు విశ్వాసంలో బలహీనుడు కాలేదు, సుమారు నూరు సంవత్సరాల వయస్సు గలవాడు కాబట్టి, తన శరీరాన్ని మృతతుల్యంగా, శారా గర్భం మృతతుల్యంగా భావించాడు."
+    },
+    {
+     "ref": "రోమీయులకు 9:9",
+     "form": "Σάρρᾳ",
+     "text": "ఆ వాగ్దానం గురించిన వాక్యమిదే, “తిరిగి ఇదే కాలంలో వస్తాను. అప్పుడు శారాకు కొడుకు పుడతాడు.”"
+    }
+   ],
+   "english": {
+    "definition": "the wife of Abraham",
+    "glosses": "Sarah",
+    "comment": null,
+    "domain": "Persons"
+   },
+   "telugu": {
+    "definition": "అబ్రాహాము భార్య",
+    "glosses": "సారా",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4564"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4564.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4564/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "name-spelling",
+     "detail": "సారా ≠ IRV సుమారు"
+    }
+   ],
+   "docKey": "G_004465001001000",
+   "note": "The IRV spells Sarah శారా (Romans 4:19, Genesis). The \"సుమారు\" flag was a false match.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "IRV name",
+     "glosses": "శారా"
+    }
+   ]
+  },
+  {
+   "key": "G:002655001001000",
+   "lang": "G",
+   "lemma": "καταλλάσσω",
+   "strongs": "G2644",
+   "translit": "katallassō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 5:10",
+     "form": "κατηλλάγημεν",
+     "text": "ఎందుకంటే మనం శత్రువులుగా ఉండి, ఆయన కుమారుని మరణం ద్వారా దేవునితో సమాధానపడితే, ఆయన జీవం చేత ఇంకా నిశ్చయంగా రక్షణ పొందుతాము."
+    }
+   ],
+   "english": {
+    "definition": "to reestablish proper friendly interpersonal relations after these have been disrupted or broken (the componential features of this series of meanings involve (1) disruption of friendly relations because of (2) presumed or real provocation (3) overt behavior designed to remove hostility, and (4) restoration of original friendly relations)",
+    "glosses": "to reconcile; to make things right with one another; reconciliation",
+    "comment": "Because of the variety and complexity of the components involved in reconciliation, it is often necessary to use an entire phrase in order to communicate satisfactorily the meanings of the terms in this subdomain. In some languages, however, reconciliation is often spoken of in idiomatic terms, for example, ‘to cause to become friends again,’ ‘to cause to snap fingers again’ (a symbol of friendly interpersonal relations in many parts of Africa), ‘to cause to be one again,’ or ‘to take away the separation.’ A particularly crucial element in terms for reconciliation is the assigning of responsibility for original guilt in causing the estrangement. Some terms, for example, imply that the indivi…",
+    "domain": "Reconciliation"
+   },
+   "telugu": {
+    "definition": "ఇవి అంతరాయం కలిగించిన లేదా విచ్ఛిన్నమైన తర్వాత సరైన స్నేహపూర్వక వ్యక్తుల మధ్య సంబంధాలను పునరుద్ధరించడం (ఈ అర్థాల శ్రేణి యొక్క అనుకూల లక్షణాలు (1) (2) ఊహించిన లేదా నిజమైన రెచ్చగొట్టే (3) శత్రుత్వాన్ని తొలగించడానికి రూపొందించిన బహిరంగ ప్రవర్తన, మరియు (4) అసలు స్నేహపూర్వక సంబంధాల పునరుద్ధరణ కారణంగా స్నేహపూర్వక సంబంధాలకు అంతరాయం కలిగించడం)",
+    "glosses": "రాజీపడటం; ఒకదానితో ఒకటి విషయాలను సరిచేయడం; సయోధ్య",
+    "comment": "సయోధ్యలో పాల్గొనే భాగాల వైవిధ్యం మరియు సంక్లిష్టత కారణంగా, ఈ ఉప డొమైన్లోని పదాల అర్థాలను సంతృప్తికరంగా తెలియజేయడానికి మొత్తం పదబంధాన్ని ఉపయోగించడం తరచుగా అవసరం. అయితే, కొన్ని భాషలలో, సయోధ్య గురించి తరచుగా భాషాపరమైన పదాలలో మాట్లాడతారు, ఉదాహరణకు, ‘మళ్ళీ స్నేహితులుగా మారడం’, ‘మళ్ళీ వేళ్లు తీయడం’ (ఆఫ్రికాలోని అనేక ప్రాంతాలలో స్నేహపూర్వక వ్యక్తుల మధ్య సంబంధాలకు చిహ్నంగా), ‘మళ్లీ ఒకటిగా మారడం’ లేదా ‘విభజనను తొలగించడం’. సయోధ్య పరంగా ప్రత్యేకించి కీలకమైన అంశం ఏమిటంటే, విభజనకు కారణమయ్యే అసలు నేరానికి బాధ్యతను కేటాయించడం. ఉదాహరణకు, కొన్ని పదాలు, సయోధ్యను ప్రారంభించే వ్యక్తి విడిపోవడానికి కారణమైన తన అపరాధాన్ని అంగీకరించడం ద్వారా అని సూచిస్తాయి. ఇది, వాస్తవానికి, దేవుడు క్రీస్తు ద్వారా ప్రజలను తనతో రాజీపడటం గురించి మాట్లాడటంలో సయోధ్యకు పూర్తిగా ఆమోదయోగ్యం కాని అర్ధాన్ని అందిస్తుంది.\n\nఅనేక భాషలలో సయోధ్య కోసం వ్యక్తీకరణకు సందర్భోచిత ఆధారం తరచుగా భార్యాభర్తల సయోధ్యకు సంబంధించిన పరంగా కనిపిస్తుంది. ఇటువ…"
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2644"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2644.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2644/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002655001001000",
+   "note": "\"రాజీపడటం\" is to compromise. IRV 5:10: దేవునితో సమాధానపడితే.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Reconcile",
+     "glosses": "సమాధానపరచడం; సమాధానపడటం; సఖ్యపరచడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002654001001000",
+   "lang": "G",
+   "lemma": "καταλλαγή",
+   "strongs": "G2643",
+   "translit": "katallagē",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 5:11",
+     "form": "καταλλαγὴν",
+     "text": "అంతేకాదు, మన ప్రభువైన యేసు క్రీస్తు ద్వారా ఇప్పుడు సమాధాన స్థితి పొందాము కాబట్టి ఆయన ద్వారా మనం దేవునిలో ఆనందిస్తున్నాం."
+    },
+    {
+     "ref": "రోమీయులకు 11:15",
+     "form": "καταλλαγὴ",
+     "text": "వారు తిరస్కారం పొందడం లోకాన్ని దేవునితో సమాధానపరచడం అయితే, వారిని స్వీకరించడం చనిపోయిన వారు సజీవులుగా లేచినట్టే అవుతుంది గదా?"
+    }
+   ],
+   "english": {
+    "definition": "to reestablish proper friendly interpersonal relations after these have been disrupted or broken (the componential features of this series of meanings involve (1) disruption of friendly relations because of (2) presumed or real provocation (3) overt behavior designed to remove hostility, and (4) restoration of original friendly relations)",
+    "glosses": "to reconcile; to make things right with one another; reconciliation",
+    "comment": "Because of the variety and complexity of the components involved in reconciliation, it is often necessary to use an entire phrase in order to communicate satisfactorily the meanings of the terms in this subdomain. In some languages, however, reconciliation is often spoken of in idiomatic terms, for example, ‘to cause to become friends again,’ ‘to cause to snap fingers again’ (a symbol of friendly interpersonal relations in many parts of Africa), ‘to cause to be one again,’ or ‘to take away the separation.’ A particularly crucial element in terms for reconciliation is the assigning of responsibility for original guilt in causing the estrangement. Some terms, for example, imply that the indivi…",
+    "domain": "Reconciliation"
+   },
+   "telugu": {
+    "definition": "ఇవి అంతరాయం కలిగించిన లేదా విచ్ఛిన్నమైన తర్వాత సరైన స్నేహపూర్వక వ్యక్తుల మధ్య సంబంధాలను పునరుద్ధరించడం (ఈ అర్థాల శ్రేణి యొక్క అనుకూల లక్షణాలు (1) (2) ఊహించిన లేదా నిజమైన రెచ్చగొట్టే (3) శత్రుత్వాన్ని తొలగించడానికి రూపొందించిన బహిరంగ ప్రవర్తన, మరియు (4) అసలు స్నేహపూర్వక సంబంధాల పునరుద్ధరణ కారణంగా స్నేహపూర్వక సంబంధాలకు అంతరాయం కలిగించడం)",
+    "glosses": "రాజీపడటం; ఒకదానితో ఒకటి విషయాలను సరిచేయడం; సయోధ్య",
+    "comment": "సయోధ్యలో పాల్గొనే భాగాల వైవిధ్యం మరియు సంక్లిష్టత కారణంగా, ఈ ఉప డొమైన్లోని పదాల అర్థాలను సంతృప్తికరంగా తెలియజేయడానికి మొత్తం పదబంధాన్ని ఉపయోగించడం తరచుగా అవసరం. అయితే, కొన్ని భాషలలో, సయోధ్య గురించి తరచుగా భాషాపరమైన పదాలలో మాట్లాడతారు, ఉదాహరణకు, ‘మళ్ళీ స్నేహితులుగా మారడం’, ‘మళ్ళీ వేళ్లు తీయడం’ (ఆఫ్రికాలోని అనేక ప్రాంతాలలో స్నేహపూర్వక వ్యక్తుల మధ్య సంబంధాలకు చిహ్నంగా), ‘మళ్లీ ఒకటిగా మారడం’ లేదా ‘విభజనను తొలగించడం’. సయోధ్య పరంగా ప్రత్యేకించి కీలకమైన అంశం ఏమిటంటే, విభజనకు కారణమయ్యే అసలు నేరానికి బాధ్యతను కేటాయించడం. ఉదాహరణకు, కొన్ని పదాలు, సయోధ్యను ప్రారంభించే వ్యక్తి విడిపోవడానికి కారణమైన తన అపరాధాన్ని అంగీకరించడం ద్వారా అని సూచిస్తాయి. ఇది, వాస్తవానికి, దేవుడు క్రీస్తు ద్వారా ప్రజలను తనతో రాజీపడటం గురించి మాట్లాడటంలో సయోధ్యకు పూర్తిగా ఆమోదయోగ్యం కాని అర్ధాన్ని అందిస్తుంది.\n\nఅనేక భాషలలో సయోధ్య కోసం వ్యక్తీకరణకు సందర్భోచిత ఆధారం తరచుగా భార్యాభర్తల సయోధ్యకు సంబంధించిన పరంగా కనిపిస్తుంది. ఇటువ…"
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2643"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2643.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2643/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002654001001000",
+   "note": "\"రాజీపడటం\" is to compromise. IRV 5:11: సమాధాన స్థితి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Reconciliation",
+     "glosses": "సమాధానం; సమాధానపరచడం; సఖ్యత"
+    }
+   ]
+  },
+  {
+   "key": "G:001539001002000",
+   "lang": "G",
+   "lemma": "εἰσέρχομαι",
+   "strongs": "G1525",
+   "translit": "eiserchomai",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 5:12",
+     "form": "εἰσῆλθεν",
+     "text": "ఇదిలా ఉండగా, ఒక మనిషి ద్వారా పాపం ఎలా ఈ లోకంలోకి ప్రవేశించిందో, అలాగే పాపం ద్వారా మరణం ప్రవేశించింది. మనుషులంతా పాపం చేయడం వలన చావు అందరికీ దాపురించింది."
+    },
+    {
+     "ref": "రోమీయులకు 11:25",
+     "form": "εἰσέλθῃ,",
+     "text": "సోదరులారా, మీకు మీరే తెలివైన వారని తలంచకుండా ఉండాలని ఈ రహస్య సత్యాన్ని మీరు తెలుసుకోవాలని నేను కోరుతున్నాను. అదేమంటే, యూదేతరుల ప్రవేశం సంపూర్ణం అయ్యే వరకూ ఇశ్రాయేలు ప్రజల్లో కొందరి హృదయాలు కఠినమయ్యాయి."
+    }
+   ],
+   "english": {
+    "definition": "to happen, with the focus upon the initial aspect",
+    "glosses": "to happen; to come into",
+    "comment": "In some languages it may be impossible to speak of ‘sin coming’ (Romans 5:12), and therefore one may have to restructure the relationships, for example, ‘people began to sin.’",
+    "domain": "Happen"
+   },
+   "telugu": {
+    "definition": "ప్రారంభ అంశంపై దృష్టి సారించి జరగాలి",
+    "glosses": "జరగాలి; లోపలికి రావాలి",
+    "comment": "కొన్ని భాషలలో ‘పాపం రావడం’ (Romans 5:12) గురించి మాట్లాడటం అసాధ్యం కావచ్చు, అందువల్ల ఎవరైనా సంబంధాలను పునర్నిర్మించాల్సి రావచ్చు, ఉదాహరణకు, ‘ప్రజలు పాపం చేయడం ప్రారంభించారు’."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1525"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1525.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1525/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001539001002000",
+   "note": "\"జరగాలి\" is \"must happen\" (a wish form), not the dictionary form.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Come into",
+     "glosses": "జరగడం; ప్రవేశించడం; లోపలికి రావడం",
+     "definition": "ఏదైనా జరగడం, ముఖ్యంగా దాని ఆరంభాన్ని దృష్టిలో ఉంచుకుని"
+    }
+   ]
+  },
+  {
+   "key": "G:002354001001000",
+   "lang": "G",
+   "lemma": "θνητός",
+   "strongs": "G2349",
+   "translit": "thnētos",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:12",
+     "form": "θνητῷ",
+     "text": "కాబట్టి శరీర దురాశలకు లోబడేలా చావుకు లోనైన మీ శరీరాల్లో పాపాన్ని ఏలనియ్యకండి."
+    },
+    {
+     "ref": "రోమీయులకు 8:11",
+     "form": "θνητὰ",
+     "text": "చనిపోయిన వారిలో నుండి యేసును లేపిన వాడి ఆత్మ మీలో నివసిస్తూ ఉంటే, ఆయన చావుకు లోనైన మీ శరీరాలను కూడా మీలో నివసించే తన ఆత్మ ద్వారా జీవింపజేస్తాడు."
+    }
+   ],
+   "english": {
+    "definition": "pertaining to being liable to death (that which will eventually die)",
+    "glosses": "mortal",
+    "comment": "The phrase ‘mortal bodies’ (Romans 6:12) may be rendered as ‘bodies which will die.’",
+    "domain": "Live, Die"
+   },
+   "telugu": {
+    "definition": "మరణానికి గురికావడానికి సంబంధించినది (చివరికి మరణించేది)",
+    "glosses": "నశ్వరమైనది",
+    "comment": "‘మర్త్య శరీరాలు’ (Romans 6:12) అనే పదబంధాన్ని ‘చనిపోయే శరీరాలు’గా అనువదించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2349"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2349.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2349/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002354001001000",
+   "note": "IRV 6:12 says చావుకు లోనైన; మర్త్యమైన is the standard word.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Mortal",
+     "glosses": "మర్త్యమైన; చావుకు లోనైన"
+    }
+   ]
+  },
+  {
+   "key": "G:001421001001000",
+   "lang": "G",
+   "lemma": "δοῦλος",
+   "strongs": "G1400",
+   "translit": "doulon",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:19",
+     "form": "δοῦλα",
+     "text": "మీ శరీర బలహీనతను బట్టి మానవరీతిగా మాట్లాడుతున్నాను. ఇంతకు ముందు అక్రమం జరిగించడానికి ఏ విధంగా అపవిత్రతకు, దుర్మార్గానికి మీ అవయవాలను దాసులుగా అప్పగించారో, ఆలాగే పవిత్రత కలగడానికి వాటిని ఇప్పుడు నీతికి దాసులుగా అప్పగించండి."
+    }
+   ],
+   "english": {
+    "definition": "pertaining to a state of being completely controlled by someone or something",
+    "glosses": "subservient to; controlled by",
+    "comment": "In some languages it may be useful to render δοῦλος in the context of Romans 6:19 as a simile, ‘like slaves,’ for example, ‘for as you surrendered the parts of your body to be like slaves to obey impurity and wickedness’ or ‘… to be ordered about by impurity and wickedness.’",
+    "domain": "Control, Restrain"
+   },
+   "telugu": {
+    "definition": "ఎవరైనా లేదా ఏదైనా పూర్తిగా నియంత్రించబడే స్థితికి సంబంధించినది",
+    "glosses": "అధీనంలో; ద్వారా నియంత్రించబడుతుంది",
+    "comment": "కొన్ని భాషలలో Romans 6:19 సందర్భంలో δοῦλος ను ‘బానిసలలా’ అనే ఉపమానంగా అనువదించడం ఉపయోగకరంగా ఉండవచ్చు, ఉదాహరణకు, ‘మీరు మీ శరీర భాగాలను అపవిత్రత మరియు దుష్టత్వానికి విధేయత చూపడానికి బానిసలలా ఉండటానికి లొంగదీసుకున్నప్పుడు’ లేదా ‘... అపవిత్రత మరియు దుష్టత్వం ద్వారా ఆదేశించబడాలి’."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1400"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1400.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1400/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001421001001000",
+   "note": "\"ద్వారా నియంత్రించబడుతుంది\" is a word-by-word rendering (\"is controlled by\"). IRV 6:19: దాసులుగా.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Subservient",
+     "glosses": "లోబడి ఉన్న; ...అదుపులో ఉన్న; దాసులుగా"
+    }
+   ]
+  },
+  {
+   "key": "G:000039001001000",
+   "lang": "G",
+   "lemma": "ἁγιασμός",
+   "strongs": "G0038",
+   "translit": "hagiasmos",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 6:19",
+     "form": "ἁγιασμόν.",
+     "text": "మీ శరీర బలహీనతను బట్టి మానవరీతిగా మాట్లాడుతున్నాను. ఇంతకు ముందు అక్రమం జరిగించడానికి ఏ విధంగా అపవిత్రతకు, దుర్మార్గానికి మీ అవయవాలను దాసులుగా అప్పగించారో, ఆలాగే పవిత్రత కలగడానికి వాటిని ఇప్పుడు నీతికి దాసులుగా అప్పగించండి."
+    },
+    {
+     "ref": "రోమీయులకు 6:22",
+     "form": "ἁγιασμόν,",
+     "text": "అయితే మీరు ఇప్పుడు పాపవిమోచన పొంది దేవునికి దాసులయ్యారు. పవిత్రతే దాని ఫలితం. దాని అంతిమ ఫలం శాశ్వత జీవం."
+    }
+   ],
+   "english": {
+    "definition": "action of being dedicated to the service of and loyalty to deity",
+    "glosses": "consecration; dedication",
+    "comment": "Though in certain contexts ἁγιάζω and ἁγιασμός suggest resulting moral behavior, the emphasis is not upon a manner of life but upon religious activity and observances which reflect one’s dedication or consecration to God. Accordingly, in 1 Corinthians 1:2 one may translate ἁγιάζω as ‘who have given themselves to God’ or ‘who serve God with a whole heart.’",
+    "domain": "Dedicate, Consecrate"
+   },
+   "telugu": {
+    "definition": "దేవత సేవకు మరియు విధేయతకు అంకితం చేయబడిన చర్య",
+    "glosses": "ప్రతిష్ఠ; సమర్పణ",
+    "comment": "కొన్ని సందర్భాల్లో ἁγιάζω మరియు ἁγιασμός ఫలిత నైతిక ప్రవర్తనను సూచించినప్పటికీ, ప్రాధాన్యత ఒక జీవన విధానంపై కాదు, కానీ ఒకరి అంకితభావం లేదా దేవునికి ప్రతిష్ఠను ప్రతిబింబించే మతపరమైన కార్యకలాపాలు మరియు ఆచారాలపై ఉంటుంది. తదనుగుణంగా, 1 Corinthians 1:2లో ἁγιάζω ని ‘దేవునికి తమను తాము సమర్పించుకున్న వారు’ లేదా ‘పూర్ణహృదయంతో దేవునికి సేవ చేసేవారు’ అని అనువదించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0038"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/38.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g38/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000039001001000",
+   "note": "\"దేవత\" is a goddess or minor deity; here it is God. IRV 6:19: పరిశుద్ధత.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Consecration",
+     "glosses": "ప్రతిష్ఠ; సమర్పణ; పరిశుద్ధత",
+     "definition": "దేవుని సేవకూ ఆయన పట్ల విశ్వాస్యతకూ అంకితం కావడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002682001004000",
+   "lang": "G",
+   "lemma": "καταργέω",
+   "strongs": "G2673",
+   "translit": "katargeō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 7:2",
+     "form": "κατήργηται",
+     "text": "వివాహిత అయిన స్త్రీ, తన భర్త జీవించి ఉన్నంత వరకే ధర్మశాస్త్రం వలన అతనికి బద్ధురాలు గాని, భర్త చనిపోతే వివాహ సంబంధమైన ధర్మశాస్త్ర నియమం నుండి ఆమె స్వేచ్ఛ పొందుతుంది."
+    },
+    {
+     "ref": "రోమీయులకు 7:6",
+     "form": "κατηργήθημεν",
+     "text": "ఇప్పుడైతే ఏది మనలను బంధించి ఉంచిందో దాని విషయంలో చనిపోయి, ధర్మశాస్త్రం నుండి స్వేచ్ఛ పొందాము. కాబట్టి మనం దాని అక్షరార్ధమైన పాత విధానంలో కాక దేవుని ఆత్మానుసారమైన కొత్త విధానంలో సేవ చేస్తున్నాము."
+    }
+   ],
+   "english": {
+    "definition": "to cause the release from an association with a person or an institution on the basis that the earlier obligation or restriction is no longer relevant or in force",
+    "glosses": "to be freed; to be released",
+    "comment": "In a number of languages it may be difficult to speak of being freed from a law which stipulates the relationship a woman has to her husband. Accordingly, it may be appropriate to translate this statement in Romans 7:2 as ‘if a woman’s husband dies, the law no longer ties her to her husband’ or even ‘… the law says she is free to marry someone else.’",
+    "domain": "Release, Set Free"
+   },
+   "telugu": {
+    "definition": "మునుపటి బాధ్యత లేదా పరిమితి ఇకపై సంబంధితంగా లేదా అమలులో లేదని ఆధారంగా ఒక వ్యక్తి లేదా సంస్థతో అనుబంధం నుండి విముక్తి కలిగించడం",
+    "glosses": "విడుదల చేయబడాలి",
+    "comment": "ఒక మహిళ తన భర్తతో కలిగి ఉన్న సంబంధాన్ని నిర్దేశించే చట్టం నుండి విముక్తి పొందడం గురించి అనేక భాషలలో మాట్లాడటం కష్టం కావచ్చు. తదనుగుణంగా, Romans 7:2లో ఈ ప్రకటనను ‘ఒక మహిళ భర్త మరణించినట్లయితే, చట్టం ఆమెను ఇకపై ఆమె భర్తతో ముడిపెట్టదు’ లేదా ‘... చట్టం ఆమెకు వేరొకరిని వివాహం చేసుకోవడానికి స్వేచ్ఛ ఉందని చెబుతుంది’ అని అనువదించడం సముచితం కావచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2673"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2673.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2673/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002682001004000",
+   "note": "\"విడుదల చేయబడాలి\" is \"must be released\", not the dictionary form. IRV 7:2: స్వేచ్ఛ పొందుతుంది.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Be freed",
+     "glosses": "విడుదల పొందడం; విముక్తి పొందడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002295001002000",
+   "lang": "G",
+   "lemma": "θανατόω",
+   "strongs": "G2289",
+   "translit": "thanatoō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 7:4",
+     "form": "ἐθανατώθητε",
+     "text": "కాబట్టి నా సోదరులారా, మనం దేవుని కోసం ఫలించ గలిగేలా చనిపోయి తిరిగి లేచిన క్రీస్తును చేరుకోడానికి మీరు కూడా ఆయన శరీరం ద్వారా ధర్మశాస్త్ర విషయంలో చనిపోయారు."
+    },
+    {
+     "ref": "రోమీయులకు 8:13",
+     "form": "θανατοῦτε,",
+     "text": "మీరు శరీరానుసారంగా నడిస్తే చావుకు సిద్ధంగా ఉన్నారు గానీ ఆత్మ చేత శరీర కార్యాలను చంపివేస్తే మీరు జీవిస్తారు."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of θανατόω ‘to put to death,’ the entry for αἴρω) to cease completely from activity, with the implication of extreme measures taken to guarantee such a cessation",
+    "glosses": "to stop completely; to cease completely",
+    "comment": "It is possible that in rendering this expression in Romans 8:13 one may desire to retain the figure of speech and therefore translate ‘if by the Spirit you put to death the works of the body.’",
+    "domain": "Cease, Stop"
+   },
+   "telugu": {
+    "definition": "('θανατόω'అనే పదానికి అలంకారిక పొడిగింపు,'αἴρω అనే పదం) కార్యకలాపాల నుండి పూర్తిగా నిలిపివేయడం, అటువంటి విరమణకు హామీ ఇవ్వడానికి తీసుకున్న తీవ్రమైన చర్యల ప్రభావంతో",
+    "glosses": "పూర్తిగా ఆపడం",
+    "comment": "Romans 8:13 లో ఈ వ్యక్తీకరణను అందించడంలో ఒకరు ప్రసంగం యొక్క బొమ్మను నిలుపుకోవాలని కోరుకోవచ్చు, అందువల్ల ‘ఆత్మ ద్వారా మీరు శరీర క్రియలను చంపితే’ అని అనువదించవచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2289"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2289.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2289/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002295001002000",
+   "note": "The definition is garbled (quote marks and word order).",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Cease",
+     "glosses": "పూర్తిగా మానివేయడం; పూర్తిగా ఆగిపోవడం",
+     "definition": "(θανατόω ‘చంపడం’ యొక్క అలంకారిక అర్థం; αἴρω చూడండి) ఏదైనా పనిని పూర్తిగా మానివేయడం, ఆ విరమణ నిశ్చయం కావడానికి తీవ్రమైన చర్యలు తీసుకున్నారనే భావంతో"
+    }
+   ]
+  },
+  {
+   "key": "G:001418001001000",
+   "lang": "G",
+   "lemma": "δουλεία",
+   "strongs": "G1397",
+   "translit": "douleia",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 8:15",
+     "form": "δουλείας",
+     "text": "ఎందుకంటే, మళ్లీ భయపడడానికి మీరు పొందింది దాస్యపు ఆత్మ కాదు, దత్తపుత్రాత్మ. ఆ ఆత్మ ద్వారానే మనం, “అబ్బా! తండ్రీ!” అని దేవుణ్ణి పిలుస్తున్నాం."
+    },
+    {
+     "ref": "రోమీయులకు 8:21",
+     "form": "δουλείας",
+     "text": "నాశనానికి లోనైన దాస్యం నుండి విడుదల పొంది, దేవుని పిల్లలు పొందబోయే మహిమగల స్వేచ్ఛ పొందుతాననే నిరీక్షణతో ఉంది."
+    }
+   ],
+   "english": {
+    "definition": "(a figurative extension of meaning of δουλεία ‘slavery,’ not occurring in the NT) a state or condition of subservience",
+    "glosses": "slavery; subservience",
+    "comment": null,
+    "domain": "Control, Restrain"
+   },
+   "telugu": {
+    "definition": "(కొత్త నిబంధనలో సంభవించని δουλεία ‘బానిసత్వం’ యొక్క అర్థానికి అలంకారిక పొడిగింపు) లొంగుబాటు యొక్క స్థితి లేదా షరతు",
+    "glosses": "బానిసత్వం; విధేయత",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1397"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1397.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1397/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001418001001000",
+   "note": "\"విధేయత\" is obedience, not subservience; \"షరతు\" is a stipulation. IRV 8:15: దాస్యపు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Bondage",
+     "glosses": "దాస్యం; బానిసత్వం; లోబడి ఉండటం",
+     "definition": "(క్రొత్త నిబంధనలో రాని δουλεία ‘బానిసత్వం’ యొక్క అలంకారిక అర్థం) లోబడి ఉండే స్థితి"
+    }
+   ]
+  },
+  {
+   "key": "G:004254001003000",
+   "lang": "G",
+   "lemma": "προσκόπτω",
+   "strongs": "G4350",
+   "translit": "proskoptō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 9:32",
+     "form": "προσέκοψαν",
+     "text": "ఎందుకు? ఎందుకంటే వారు దాన్ని విశ్వాసంతో కాక తమ క్రియల ద్వారా అందుకోవాలని చూశారు."
+    },
+    {
+     "ref": "రోమీయులకు 14:21",
+     "form": "προσκόπτει",
+     "text": "మాంసం తినడం, ద్రాక్షారసం తాగటం, ఇంకా మరేదైనా సరే, నీ సోదరుడు ఆటంకంగా భావిస్తే, దాన్ని మానివేయడం మంచిది."
+    }
+   ],
+   "english": {
+    "definition": "to take offense, with the implication of a feeling of repugnance or rejection",
+    "glosses": "to take offense; to be offended",
+    "comment": "This expression in Romans 14:21 may, however, be restructured and translated as ‘which will cause your brother to become offended’ or ‘which will cause your brother to feel repugnance (because of what you have done).’ In some instances the closest equivalent of προσκόπτω may be ‘to feel bad against.’",
+    "domain": "Offend, Be Offended"
+   },
+   "telugu": {
+    "definition": "ద్వేషం లేదా తిరస్కరణ భావన యొక్క సూచనతో కోపం తెచ్చుకోవడం",
+    "glosses": "బాధపడటం",
+    "comment": "అయితే, Romans 14:21లో ఈ వ్యక్తీకరణను పునర్నిర్మించి, ‘ఇది మీ సోదరుడిని బాధపెడుతుంది’ లేదా ‘ఇది మీ సోదరుడికి అసహ్యాన్ని కలిగిస్తుంది (మీరు చేసిన దాని కారణంగా)’ అని అనువదించవచ్చు. కొన్ని సందర్భాల్లో προσκόπτω కి దగ్గరగా సమానమైనది ‘వ్యతిరేకంగా చెడుగా భావించడం’ కావచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4350"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4350.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4350/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004254001003000",
+   "note": "\"బాధపడటం\" is to feel sad; the sense is taking offense.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Take offense",
+     "glosses": "అభ్యంతరపడటం; నొచ్చుకోవడం",
+     "definition": "ఏవగింపుతో లేదా తిరస్కార భావంతో అభ్యంతరపడటం"
+    }
+   ]
+  },
+  {
+   "key": "G:002583001001000",
+   "lang": "G",
+   "lemma": "κάμπτω",
+   "strongs": "G2578",
+   "translit": "kamptō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:4",
+     "form": "ἔκαμψαν",
+     "text": "అయితే అతనికి దేవుడిచ్చిన జవాబు వినండి, “బయలుకు మోకరించని 7,000 మంది పురుషులు నాకున్నారు.”"
+    },
+    {
+     "ref": "రోమీయులకు 14:11",
+     "form": "κάμψει",
+     "text": "“నిశ్చయంగా జీవిస్తున్న నేను చెప్పే దేమిటంటే, ప్రతి మోకాలు నా ఎదుట వంగుతుంది. ప్రతి నాలుకా దేవుని స్తుతిస్తుంది అని ప్రభువు చెబుతున్నాడు” అని రాసి ఉంది."
+    }
+   ],
+   "english": {
+    "definition": "(a Semitic idiom, literally: the knee bends, or: the knee bows) to bend or bow the knee as a symbol of religious devotion",
+    "glosses": "to worship; to bow before",
+    "comment": null,
+    "domain": "Worship, Reverence"
+   },
+   "telugu": {
+    "definition": "మతపరమైన భక్తికి చిహ్నంగా మోకాలిని వంచడం లేదా వంచడం (ఒక సెమిటిక్ జాతీయం, అక్షరాలాః మోకాలి వంగి ఉంటుంది, లేదాః మోకాలి వంగి ఉంటుంది)",
+    "glosses": "ఆరాధించడం; ముందు నమస్కరించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2578"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2578.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2578/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002583001001000",
+   "note": "\"ముందు నమస్కరించడం\" is awkward and the definition repeats itself. IRV 11:4: మోకరించని.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Bow the knee",
+     "glosses": "ఆరాధించడం; మోకరించడం; ఎదుట మోకాళ్ళూనడం",
+     "definition": "(ఒక సెమిటిక్ జాతీయం, వాచ్యంగా: మోకాలు వంగుతుంది) భక్తికి గుర్తుగా మోకాలు వంచడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001132001003000",
+   "lang": "G",
+   "lemma": "γόνυ",
+   "strongs": "G1119",
+   "translit": "gonu",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:4",
+     "form": "γόνυ",
+     "text": "అయితే అతనికి దేవుడిచ్చిన జవాబు వినండి, “బయలుకు మోకరించని 7,000 మంది పురుషులు నాకున్నారు.”"
+    },
+    {
+     "ref": "రోమీయులకు 14:11",
+     "form": "γόνυ,",
+     "text": "“నిశ్చయంగా జీవిస్తున్న నేను చెప్పే దేమిటంటే, ప్రతి మోకాలు నా ఎదుట వంగుతుంది. ప్రతి నాలుకా దేవుని స్తుతిస్తుంది అని ప్రభువు చెబుతున్నాడు” అని రాసి ఉంది."
+    }
+   ],
+   "english": {
+    "definition": "(a Semitic idiom, literally: the knee bends, or: the knee bows) to bend or bow the knee as a symbol of religious devotion",
+    "glosses": "to worship; to bow before",
+    "comment": null,
+    "domain": "Worship, Reverence"
+   },
+   "telugu": {
+    "definition": "మతపరమైన భక్తికి చిహ్నంగా మోకాలిని వంచడం లేదా వంచడం (ఒక సెమిటిక్ జాతీయం, అక్షరాలాః మోకాలి వంగి ఉంటుంది, లేదాః మోకాలి వంగి ఉంటుంది)",
+    "glosses": "ఆరాధించడం; ముందు నమస్కరించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1119"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1119.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1119/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001132001003000",
+   "note": "Same as κάμπτω: awkward gloss and a repeated definition. IRV 11:4: మోకరించని.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Bow the knee",
+     "glosses": "ఆరాధించడం; మోకరించడం; ఎదుట మోకాళ్ళూనడం",
+     "definition": "(ఒక సెమిటిక్ జాతీయం, వాచ్యంగా: మోకాలు వంగుతుంది) భక్తికి గుర్తుగా మోకాలు వంచడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002631001001000",
+   "lang": "G",
+   "lemma": "κατακαυχάομαι",
+   "strongs": "G2620",
+   "translit": "katakauchaomai",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:18",
+     "form": "κατακαυχῶ",
+     "text": "నీవు ఆ కొమ్మల పైన విర్రవీగ వద్దు. ఎందుకంటే వేరే నిన్ను భరిస్తున్నది గాని నీవు వేరును భరించడం లేదు."
+    }
+   ],
+   "english": {
+    "definition": "to boast about something by downgrading something else",
+    "glosses": "to boast against; to degrade",
+    "comment": "In many languages it may not be possible to use an expression such as ‘to boast against.’ Therefore, in rendering μὴ κατακαυχῶ τῶν κλάδων in Romans 11:18 one may use ‘you must not say that you are so much better than the branches.’ For another interpretation of κατακαυχάομαι in Romans 11:18, see the entry for κατακαυχάομαι.",
+    "domain": "Boast"
+   },
+   "telugu": {
+    "definition": "వేరేదాన్ని తగ్గించడం ద్వారా ఏదైనా గురించి ప్రగల్భాలు పలుకడం",
+    "glosses": "దానికి వ్యతిరేకంగా ప్రగల్భాలు పలుకుటకు; దిగజారుటకు",
+    "comment": "అనేక భాషలలో ‘వ్యతిరేకంగా ప్రగల్భాలు పలుకడం’ వంటి వ్యక్తీకరణను ఉపయోగించడం సాధ్యం కాకపోవచ్చు. అందువల్ల, Romans 11:18లో μὴ κατακαυχῶ τῶν κλάδων ని అందించడంలో ‘మీరు శాఖల కంటే చాలా మంచివారని చెప్పకూడదు’ అని ఉపయోగించవచ్చు. Romans 11:18లో κατακαυχάομαι యొక్క మరొక వివరణ కోసం, κατακαυχάομαι అనే పదం చూడండి."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2620"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2620.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2620/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002631001001000",
+   "note": "Old -ుటకు forms (\"in order to\"), not dictionary forms. IRV 11:18: విర్రవీగ వద్దు.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Boast against",
+     "glosses": "...కి వ్యతిరేకంగా అతిశయించడం; విర్రవీగడం; తక్కువ చేయడం",
+     "definition": "వేరొకదాన్ని తక్కువ చేసి ఏదైనా గురించి గొప్పలు చెప్పుకోవడం"
+    }
+   ]
+  },
+  {
+   "key": "G:005199001005000",
+   "lang": "G",
+   "lemma": "ὑψηλός",
+   "strongs": "G5308",
+   "translit": "hupsēlos",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:20",
+     "form": "ὑψηλὰ",
+     "text": "నిజమే. వారి అవిశ్వాసాన్ని బట్టి విరిచివేయడం జరిగింది. నీవైతే విశ్వాసాన్ని బట్టి నిలిచి ఉన్నావు. నిన్ను నీవు హెచ్చించుకోక, భయం కలిగి ఉండు."
+    },
+    {
+     "ref": "రోమీయులకు 12:16",
+     "form": "ὑψηλὰ",
+     "text": "ఒకరిపట్ల ఒకరు ఏక మనసు కలిగి ఉండండి. గొప్పవాటి గురించి ఆలోచించవద్దు. దీనులతో సహవాసం చెయ్యండి. మిమ్మల్ని మీరు తెలివైన వారని అనుకోవద్దు."
+    }
+   ],
+   "english": {
+    "definition": "to have an arrogant, haughty attitude",
+    "glosses": "to be haughty; to be arrogant",
+    "comment": null,
+    "domain": "Arrogance, Haughtiness, Pride"
+   },
+   "telugu": {
+    "definition": "అహంకారపూరిత, అహంకారపూరిత వైఖరిని కలిగి ఉండటం",
+    "glosses": "అహంకారంగా ఉండటం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G5308"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/5308.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g5308/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_005199001005000",
+   "note": "The definition repeats \"అహంకారపూరిత\". IRV 11:20: హెచ్చించుకోక.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Be haughty",
+     "glosses": "గర్వించడం; అహంకారంగా ఉండటం; హెచ్చించుకోవడం",
+     "definition": "అహంకారంతో, గర్వంతో ప్రవర్తించడం"
+    }
+   ]
+  },
+  {
+   "key": "G:005313001005000",
+   "lang": "G",
+   "lemma": "φρονέω",
+   "strongs": "G5426",
+   "translit": "phroneō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 11:20",
+     "form": "φρόνει",
+     "text": "నిజమే. వారి అవిశ్వాసాన్ని బట్టి విరిచివేయడం జరిగింది. నీవైతే విశ్వాసాన్ని బట్టి నిలిచి ఉన్నావు. నిన్ను నీవు హెచ్చించుకోక, భయం కలిగి ఉండు."
+    },
+    {
+     "ref": "రోమీయులకు 12:16",
+     "form": "φρονοῦντες,",
+     "text": "ఒకరిపట్ల ఒకరు ఏక మనసు కలిగి ఉండండి. గొప్పవాటి గురించి ఆలోచించవద్దు. దీనులతో సహవాసం చెయ్యండి. మిమ్మల్ని మీరు తెలివైన వారని అనుకోవద్దు."
+    }
+   ],
+   "english": {
+    "definition": "to have an arrogant, haughty attitude",
+    "glosses": "to be haughty; to be arrogant",
+    "comment": null,
+    "domain": "Arrogance, Haughtiness, Pride"
+   },
+   "telugu": {
+    "definition": "అహంకారపూరిత, అహంకారపూరిత వైఖరిని కలిగి ఉండటం",
+    "glosses": "అహంకారంగా ఉండటం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G5426"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/5426.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g5426/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_005313001005000",
+   "note": "The definition repeats \"అహంకారపూరిత\". IRV 11:20: హెచ్చించుకోక.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Be haughty",
+     "glosses": "గర్వించడం; అహంకారంగా ఉండటం; హెచ్చించుకోవడం",
+     "definition": "అహంకారంతో, గర్వంతో ప్రవర్తించడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001263001001000",
+   "lang": "G",
+   "lemma": "διακονία",
+   "strongs": "G1248",
+   "translit": "diakonia",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 12:7",
+     "form": "διακονίᾳ,",
+     "text": "పరిచర్య వరం ఉన్న వాడు పరిచర్య చేయాలి. బోధించే వరం ఉన్నవాడు బోధించాలి. ప్రోత్సహించేవాడు ప్రోత్సహించడంలో తన వరం ఉపయోగించాలి. పంచిపెట్టేవాడు ధారాళంగా పంచిపెట్టాలి."
+    },
+    {
+     "ref": "రోమీయులకు 15:31",
+     "form": "διακονία",
+     "text": "ఎందుకంటే నేను యూదయలోని అవిధేయుల చేతుల్లో నుండి తప్పించుకోగలిగేలా, యెరూషలేములో చేయవలసిన నా పరిచర్య పరిశుద్ధులకు ప్రీతికరమయ్యేలా,"
+    }
+   ],
+   "english": {
+    "definition": "to render assistance or help by performing certain duties, often of a humble or menial nature",
+    "glosses": "to serve; to render service; to help; service; help",
+    "comment": "In some languages it is essential in communicating the concept of ‘service’ to introduce a specific reference to ‘a servant,’ for example, ‘to help as a servant’ or ‘to assist as one who must,’ and in some contexts it may be useful to employ a phrase such as ‘to help in small things’ or ‘to do the low tasks.’\n\nIn rendering ‘your service’ in Revelation 2:19, it may be necessary to say ‘how you help others’ or ‘how you serve others.’",
+    "domain": "Serve"
+   },
+   "telugu": {
+    "definition": "కొన్ని విధులను నిర్వర్తించడం ద్వారా సహాయం లేదా సహాయం అందించడం, తరచుగా వినయపూర్వకమైన లేదా చిన్న స్వభావం",
+    "glosses": "సేవ చేయడం; సహాయం చేయడం",
+    "comment": "కొన్ని భాషలలో ‘సేవ’ అనే భావనను తెలియజేయడంలో ‘సేవకుడు’ అనే నిర్దిష్ట సూచనను పరిచయం చేయడం చాలా అవసరం, ఉదాహరణకు, ‘సేవకుడిగా సహాయం చేయడం’ లేదా ‘తప్పక సహాయం చేయాల్సిన వ్యక్తిగా సహాయం చేయడం’ మరియు కొన్ని సందర్భాల్లో ‘చిన్న విషయాలలో సహాయం చేయడం’ లేదా ‘తక్కువ పనులను చేయడం’ వంటి పదబంధాన్ని ఉపయోగించడం ఉపయోగకరంగా ఉండవచ్చు.\n\nRevelation 2:19లో ‘మీ సేవ’ అందించడంలో, ‘మీరు ఇతరులకు ఎలా సహాయం చేస్తారు’ లేదా ‘మీరు ఇతరులకు ఎలా సేవ చేస్తారు’ అని చెప్పడం అవసరం కావచ్చు."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1248"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1248.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1248/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001263001001000",
+   "note": "The IRV word is పరిచర్య (12:7); \"సహాయం లేదా సహాయం\" repeats itself.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Service",
+     "glosses": "పరిచర్య; సేవ చేయడం; సహాయం చేయడం; సేవ",
+     "definition": "కొన్ని పనులు చేసి సహాయపడటం, తరచుగా అవి చిన్నవి, తక్కువ స్థాయివి"
+    }
+   ]
+  },
+  {
+   "key": "G:002856001001000",
+   "lang": "G",
+   "lemma": "κοινωνέω",
+   "strongs": "G2841",
+   "translit": "koinōneō",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 12:13",
+     "form": "κοινωνοῦντες,",
+     "text": "పవిత్రుల అవసరాల్లో సహాయం చేస్తూ, అతిథులను శ్రద్ధగా ఆదరించండి."
+    },
+    {
+     "ref": "రోమీయులకు 15:27",
+     "form": "ἐκοινώνησαν",
+     "text": "అవును, వీరు చాలా ఇష్టంగా ఆ పని చేశారు. నిజానికి వీరు వారికి రుణపడి ఉన్నారు. ఎలాగంటే యూదేతరులు వారి ఆధ్యాత్మిక విషయాల్లో భాగం పంచుకున్నారు కాబట్టి శరీర సంబంధమైన విషయాల్లో వారికి సహాయం చేయడం సబబే."
+    }
+   ],
+   "english": {
+    "definition": "to share one’s possessions, with the implication of some kind of joint participation and mutual interest",
+    "glosses": "to share",
+    "comment": null,
+    "domain": "Give"
+   },
+   "telugu": {
+    "definition": "ఒక రకమైన ఉమ్మడి భాగస్వామ్యం మరియు పరస్పర ఆసక్తితో ఒకరి ఆస్తులను పంచుకోవడం",
+    "glosses": "పంచుకోండి",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2841"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2841.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2841/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "command-form",
+     "detail": "పంచుకోండి"
+    }
+   ],
+   "docKey": "G_002856001001000",
+   "note": "\"పంచుకోండి\" is a command (\"share!\"), not the dictionary form.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Share",
+     "glosses": "పంచుకోవడం; పాలుపంచుకోవడం"
+    }
+   ]
+  },
+  {
+   "key": "G:003523001003000",
+   "lang": "G",
+   "lemma": "οἰκοδομή",
+   "strongs": "G3619",
+   "translit": "oikodomē",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 14:19",
+     "form": "οἰκοδομῆς",
+     "text": "కాబట్టి సమాధానం, పరస్పర క్షేమాభివృద్ధిని కలిగించే వాటిని ఆసక్తితో అనుసరించుదాం."
+    },
+    {
+     "ref": "రోమీయులకు 15:2",
+     "form": "οἰκοδομήν.",
+     "text": "మన సాటిమనిషికి క్షేమాభివృద్ధి కలిగేలా మనలో ప్రతివాడూ మంచి విషయాల్లో అతణ్ణి సంతోషపరచాలి."
+    }
+   ],
+   "english": {
+    "definition": "to increase the potential of someone or something, with focus upon the process involved",
+    "glosses": "to strengthen; to make more able; to build up",
+    "comment": null,
+    "domain": "Able, Capable"
+   },
+   "telugu": {
+    "definition": "పాల్గొన్న ప్రక్రియపై దృష్టి సారించి, ఎవరైనా లేదా ఏదైనా సామర్థ్యాన్ని పెంచడం",
+    "glosses": "బలోపేతం చేయడం; మరింత సమర్థవంతంగా చేయడం; నిర్మించడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3619"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3619.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3619/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003523001003000",
+   "note": "\"నిర్మించడం\" alone is building a house; IRV 14:19: క్షేమాభివృద్ధి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Build up",
+     "glosses": "బలపరచడం; క్షేమాభివృద్ధి కలిగించడం; కట్టడం"
+    }
+   ]
+  },
+  {
+   "key": "G:002158001001000",
+   "lang": "G",
+   "lemma": "εὐπρόσδεκτος",
+   "strongs": "G2144",
+   "translit": "euprosdektos",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 15:16",
+     "form": "εὐπρόσδεκτος",
+     "text": "ఎందుకంటే యూదేతరులు అనే అర్పణ పరిశుద్ధాత్మ వలన పవిత్రమై, దేవునికి ఇష్టమయ్యేలా, నేను సువార్త విషయం యాజక ధర్మం జరిగిస్తూ, దేవుడు నాకు అనుగ్రహించిన కృపను బట్టి యూదేతరులకు యేసుక్రీస్తు సేవకుడినయ్యాను."
+    },
+    {
+     "ref": "రోమీయులకు 15:31",
+     "form": "εὐπρόσδεκτος",
+     "text": "ఎందుకంటే నేను యూదయలోని అవిధేయుల చేతుల్లో నుండి తప్పించుకోగలిగేలా, యెరూషలేములో చేయవలసిన నా పరిచర్య పరిశుద్ధులకు ప్రీతికరమయ్యేలా,"
+    }
+   ],
+   "english": {
+    "definition": "pertaining to that which is particularly acceptable, and hence quite pleasing",
+    "glosses": "very acceptable; quite pleasing",
+    "comment": "In some languages the statement ‘an offering very acceptable to God’ (Romans 15:16) must be rendered as ‘an offering with which God is very pleased’ or ‘an offering which pleases God very much.’",
+    "domain": "Acceptable To, To Be Pleased With"
+   },
+   "telugu": {
+    "definition": "ముఖ్యంగా ఆమోదయోగ్యమైనది, అందువల్ల చాలా ఆహ్లాదకరంగా ఉన్నదానికి సంబంధించినది",
+    "glosses": "చాలా ఆమోదయోగ్యమైనది; చాలా ఆహ్లాదకరమైనది",
+    "comment": "కొన్ని భాషలలో ‘దేవునికి చాలా ఆమోదయోగ్యమైన నైవేద్యం’ (Romans 15:16) అనే ప్రకటనను ‘దేవుడు చాలా సంతోషించే నైవేద్యం’ లేదా ‘దేవుణ్ణి చాలా సంతోషపరిచే నైవేద్యం’గా అనువదించాలి."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2144"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2144.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2144/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002158001001000",
+   "note": "\"ఆహ్లాదకరమైనది\" is pleasant (like weather). IRV 15:16: దేవునికి ఇష్టమయ్యేలా.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Acceptable",
+     "glosses": "ఎంతో అంగీకారమైన; ఎంతో ఇష్టమైన",
+     "definition": "ప్రత్యేకంగా అంగీకారమైనది, అందువల్ల ఎంతో ఇష్టమైన దానికి సంబంధించినది"
+    }
+   ]
+  },
+  {
+   "key": "G:004583001001000",
+   "lang": "G",
+   "lemma": "Σπανία",
+   "strongs": "G4681",
+   "translit": "Spania",
+   "count": 2,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 15:24",
+     "form": "Σπανίαν",
+     "text": "కాబట్టి నేను స్పెయిను దేశానికి ప్రయాణించినప్పుడు దారిలో ముందు మిమ్మల్ని చూసి, మీ సహవాసంలో కొద్ది సమయం ఆనందించిన తరువాత, మీరు నన్ను అక్కడికి సాగనంపుతారని ఎదురు చూస్తున్నాను."
+    },
+    {
+     "ref": "రోమీయులకు 15:28",
+     "form": "Σπανίαν.",
+     "text": "నేను ఈ ఫలాన్ని వారికప్పగించి నా పని ముగించిన తరువాత, మీ పట్టణం మీదుగా స్పెయినుకు ప్రయాణం చేస్తాను."
+    }
+   ],
+   "english": {
+    "definition": "a country at the western end of the Mediterranean Sea",
+    "glosses": "Spain",
+    "comment": null,
+    "domain": "Places"
+   },
+   "telugu": {
+    "definition": "మధ్యధరా సముద్రం యొక్క పశ్చిమ చివరలో ఉన్న ఒక దేశం",
+    "glosses": "స్పెయిన్",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4681"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4681.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4681/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "name-spelling",
+     "detail": "స్పెయిన్ ≠ IRV స్పెయిను, స్పెయినుకు"
+    }
+   ],
+   "docKey": "G_004583001001000",
+   "note": "\"స్పెయిన్\" is the English spelling; IRV 15:24: స్పెయిను.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "IRV name",
+     "glosses": "స్పెయిను"
+    }
+   ]
+  },
+  {
+   "key": "G:004177001001000",
+   "lang": "G",
+   "lemma": "προεπαγγέλλω",
+   "strongs": "G4279",
+   "translit": "proepangellō",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:2",
+     "form": "προεπηγγείλατο",
+     "text": "పౌలు, రోమాలో ఉన్న దేవుని ప్రియులందరికీ అంటే పవిత్రులుగా ఉండడానికి పిలుపు పొందిన వారికి శుభాలు చెబుతూ రాస్తున్నది."
+    }
+   ],
+   "english": {
+    "definition": "to announce with certainty in advance as to what one will do",
+    "glosses": "to promise beforehand",
+    "comment": null,
+    "domain": "Promise"
+   },
+   "telugu": {
+    "definition": "ఒకరు ఏమి చేస్తారనే దాని గురించి ముందుగానే నిశ్చయంగా ప్రకటించడం",
+    "glosses": "ముందుగానే వాగ్దానం చేయండి",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4279"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4279.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4279/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "command-form",
+     "detail": "ముందుగానే వాగ్దానం చేయండి"
+    },
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004177001001000",
+   "note": "\"చేయండి\" is a command, not the dictionary form.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Promise before",
+     "glosses": "ముందుగానే వాగ్దానం చేయడం"
+    }
+   ]
+  },
+  {
+   "key": "G:000089001001000",
+   "lang": "G",
+   "lemma": "ἀδιαλείπτως",
+   "strongs": "G0089",
+   "translit": "adialeiptōs",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:9",
+     "form": "ἀδιαλείπτως",
+     "text": "ఏదో ఒక విధంగా చివరికి మీ దగ్గరికి రావడానికి దేవుని చిత్తం వలన నాకు వీలవుతుందేమో అని నా ప్రార్థనల్లో ఎప్పుడూ ఆయనను బతిమాలుకుంటున్నాను. మిమ్మల్ని ఎడతెగక ప్రస్తావిస్తున్నాను. ఆయన కుమారుడి సువార్త కోసం నేను నా ఆత్మలో సేవిస్తున్న దేవుడే ఇందుకు స…"
+    }
+   ],
+   "english": {
+    "definition": "pertaining to not ceasing from some continuous activity",
+    "glosses": "not ceasing; not stopping; unceasingly; continuously",
+    "comment": null,
+    "domain": "Cease, Stop"
+   },
+   "telugu": {
+    "definition": "కొన్ని నిరంతర కార్యకలాపాల నుండి ఆగిపోకుండా ఉండటానికి సంబంధించినది",
+    "glosses": "ఆగడం లేదు; నిరంతరం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0089"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/89.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g89/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000089001001000",
+   "note": "\"ఆగడం లేదు\" is a sentence (\"is not stopping\"). IRV 1:9: ఎడతెగక.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Unceasingly",
+     "glosses": "ఎడతెగక; మానక; నిరంతరం"
+    }
+   ]
+  },
+  {
+   "key": "G:004064001001000",
+   "lang": "G",
+   "lemma": "ποίημα",
+   "strongs": "G4161",
+   "translit": "poiēma",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:20",
+     "form": "ποιήμασιν",
+     "text": "ఈ లోకం పుట్టినప్పటి నుండి, అనంతమైన శక్తి, దైవత్వం అనే ఆయన అదృశ్య లక్షణాలు స్పష్టించబడిన వాటిని తేటగా పరిశీలించడం ద్వారా తేటతెల్లం అవుతున్నాయి. కాబట్టి వారు తమను తాము సమర్ధించుకోడానికి ఏ అవకాశమూ లేదు."
+    }
+   ],
+   "english": {
+    "definition": "(derivative of ποιέω ‘to make,’ the entry for ποιέω) that which is made",
+    "glosses": "product; what is made",
+    "comment": null,
+    "domain": "Make, Create"
+   },
+   "telugu": {
+    "definition": "(ποιέω యొక్క ఉత్పన్నం ‘తయారు చేయడానికి,’ ποιέω అనే పదం) తయారు చేయబడినది",
+    "glosses": "ఉత్పత్తి; ఏమి తయారు చేయబడింది",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G4161"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/4161.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g4161/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_004064001001000",
+   "note": "\"ఏమి తయారు చేయబడింది\" is a question (\"what was made?\").",
+   "options": [
+    {
+     "id": "o1",
+     "label": "What is made",
+     "glosses": "చేసినది; సృష్టించబడినది",
+     "definition": "(ποιέω ‘చేయడం’ నుండి ఉత్పన్నం; ποιέω చూడండి) చేయబడినది"
+    }
+   ]
+  },
+  {
+   "key": "G:002311001001000",
+   "lang": "G",
+   "lemma": "θειότης",
+   "strongs": "G2305",
+   "translit": "theiotēs",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:20",
+     "form": "θειότης,",
+     "text": "ఈ లోకం పుట్టినప్పటి నుండి, అనంతమైన శక్తి, దైవత్వం అనే ఆయన అదృశ్య లక్షణాలు స్పష్టించబడిన వాటిని తేటగా పరిశీలించడం ద్వారా తేటతెల్లం అవుతున్నాయి. కాబట్టి వారు తమను తాము సమర్ధించుకోడానికి ఏ అవకాశమూ లేదు."
+    }
+   ],
+   "english": {
+    "definition": "(derivative of θεός ‘God,’ the entry for θεός) the nature or state of being God",
+    "glosses": "deity; divine nature; divine being",
+    "comment": "The expression ‘divine nature’ may be rendered in a number of languages as ‘just what God is like’ or ‘how God is’ or ‘what God is.’ In Romans 1:20 ‘deity’ may sometimes be expressed as ‘the fact that he is God’ or ‘… is truly God.’\n\nIn 2 Peter 1:4 ‘to share in the very being of God,’ one may speak of ‘to share in what God is like’ or ‘to become in a measure like God.’ It is important, of course, to avoid the implication that people can become completely God.",
+    "domain": "Supernatural Beings"
+   },
+   "telugu": {
+    "definition": "(θεός ‘దేవుడు’, θεός అనే పదం నుండి ఉత్పన్నం) దేవుడు యొక్క స్వభావం లేదా స్థితి",
+    "glosses": "దేవత; దైవిక స్వభావం; దైవిక జీవి",
+    "comment": "‘దైవిక స్వభావం’ అనే వ్యక్తీకరణను అనేక భాషలలో ‘దేవుడు ఎలా ఉన్నాడు’ లేదా ‘దేవుడు ఎలా ఉన్నాడు’ లేదా ‘దేవుడు ఎలా ఉన్నాడు’ అని అనువదించవచ్చు. Romans 1:20లో ‘దేవత’ను కొన్నిసార్లు ‘అతను దేవుడు’ లేదా ‘... నిజమైన దేవుడు’ అని వ్యక్తీకరించవచ్చు.\n\n2 Peter 1:4 లో ‘దేవుని ఉనికిలో భాగస్వామ్యం చేయడానికి’, ‘దేవుడు ఎలా ఉన్నాడో పంచుకోవడం’ లేదా ‘దేవుని వంటి కొలతలో మారడం’ గురించి మాట్లాడవచ్చు. ప్రజలు పూర్తిగా దేవుడవుతారనే భావనను నివారించడం చాలా ముఖ్యం."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G2305"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/2305.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g2305/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_002311001001000",
+   "note": "\"దేవత\" is a goddess or minor deity. IRV 1:20: దైవత్వం.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Deity",
+     "glosses": "దైవత్వం; దైవ స్వభావం",
+     "definition": "(θεός ‘దేవుడు’ నుండి ఉత్పన్నం; θεός చూడండి) దేవుని స్వభావం లేదా దేవుడుగా ఉన్న స్థితి"
+    }
+   ]
+  },
+  {
+   "key": "G:003179001001000",
+   "lang": "G",
+   "lemma": "ματαιόω",
+   "strongs": "G3154",
+   "translit": "mataioō",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:21",
+     "form": "ἐματαιώθησαν",
+     "text": "వారు దేవుణ్ణి ఎరిగి ఉండి కూడా ఆయనను దేవునిగా మహిమ పరచ లేదు, కృతజ్ఞతలు చెప్పలేదు గానీ తమ ఆలోచనల్లో బుద్ధిహీనులయ్యారు. వారి అవివేక హృదయం చీకటిమయం అయింది."
+    }
+   ],
+   "english": {
+    "definition": "to become useless and hence worthless",
+    "glosses": "to become futile; to become worthless; to become nonsense",
+    "comment": null,
+    "domain": "Useful, Useless"
+   },
+   "telugu": {
+    "definition": "పనికిరానిదిగా మరియు అందువల్ల పనికిరానిదిగా మారడం",
+    "glosses": "పనికిరానిదిగా మారడం; అర్ధంలేనిదిగా మారడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3154"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3154.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3154/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003179001001000",
+   "note": "The definition repeats \"పనికిరానిదిగా\".",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Become futile",
+     "glosses": "వ్యర్థం కావడం; పనికిరానిదిగా మారడం; అర్థరహితం కావడం",
+     "definition": "నిష్ప్రయోజనంగా, అందువల్ల విలువ లేనిదిగా మారడం"
+    }
+   ]
+  },
+  {
+   "key": "G:000231001002000",
+   "lang": "G",
+   "lemma": "ἀλλάσσω",
+   "strongs": "G0236",
+   "translit": "allassō",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:23",
+     "form": "ἤλλαξαν",
+     "text": "వారు ఎన్నటికీ క్షయం కాని వాడైన దేవుని మహిమను, నాశనమైపోయే మనుషులు, పక్షులు, నాలుగు కాళ్ళ జంతువులు, పురుగులు అనే వాటి రూపాలకు ఆపాదించారు."
+    }
+   ],
+   "english": {
+    "definition": "to exchange one thing for another",
+    "glosses": "to exchange; to substitute",
+    "comment": null,
+    "domain": "Exchange"
+   },
+   "telugu": {
+    "definition": "ఒకదానికొకటి మార్పిడి చేసుకోవడం",
+    "glosses": "మార్పిడి చేయడం; ప్రత్యామ్నాయంగా",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G0236"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/236.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g236/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_000231001002000",
+   "note": "\"ప్రత్యామ్నాయంగా\" is an adverb (\"alternatively\").",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Exchange",
+     "glosses": "మార్చుకోవడం; బదులుగా పెట్టడం"
+    }
+   ]
+  },
+  {
+   "key": "G:003253001002000",
+   "lang": "G",
+   "lemma": "μεταλλάσσω",
+   "strongs": "G3337",
+   "translit": "metallassō",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:26",
+     "form": "μετήλλαξαν",
+     "text": "ఈ కారణంగా దేవుడు వారిని నీచమైన కోరికలకు అప్పగించాడు. వారి స్త్రీలు సైతం సహజ సంపర్కాలను వదిలివేసి అసహజమైన సంపర్కాలకు అలవాటు పడిపోయారు."
+    }
+   ],
+   "english": {
+    "definition": "to cease one activity and to start something else in exchange",
+    "glosses": "to cease and to start; to exchange",
+    "comment": null,
+    "domain": "Cease, Stop"
+   },
+   "telugu": {
+    "definition": "ఒక కార్యాచరణను నిలిపివేయడం మరియు దానికి బదులుగా మరొకదాన్ని ప్రారంభించడం",
+    "glosses": "ఆపడానికి మరియు ప్రారంభించడం; మార్పిడి చేయడం",
+    "comment": null
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3337"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3337.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3337/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003253001002000",
+   "note": "\"ఆపడానికి మరియు ప్రారంభించడం\" mixes forms and is word-by-word. IRV 1:26: వదిలివేసి.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Exchange",
+     "glosses": "విడిచి మరొకదాన్ని చేపట్టడం; మార్చుకోవడం"
+    }
+   ]
+  },
+  {
+   "key": "G:001585001001000",
+   "lang": "G",
+   "lemma": "ἐκκαίω",
+   "strongs": "G1572",
+   "translit": "ekkaiō",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:27",
+     "form": "ἐξεκαύθησαν",
+     "text": "అదే విధంగా పురుషులు కూడా తాము సహజంగా స్త్రీలతో జరిగించవలసిన ధర్మాన్ని విడిచిపెట్టి పురుషులతో పురుషులు చేయదగని విధంగా ప్రవర్తించారు. ఆ విధంగా వారు తమ కామాగ్నిలో మాడిపోయి తమ తప్పుకు తగిన ప్రతిఫలాన్ని పొందారు."
+    }
+   ],
+   "english": {
+    "definition": "(an idiom, literally: to burn with intense desire) to have a strong, intense desire for something",
+    "glosses": "to be inflamed with passion; to have a strong lust for; to be inflamed with lust",
+    "comment": "In some languages the equivalent idiom is ‘to boil with desire,’ ‘to feel hot in the genitals,’ or ‘to prefer to die rather than to do.’",
+    "domain": "Desire Strongly"
+   },
+   "telugu": {
+    "definition": "(ఒక జాతీయం, వాచ్యంగాః తీవ్రమైన కోరికతో మండడం) ఏదైనా కోసం బలమైన, తీవ్రమైన కోరిక కలిగి ఉండటం",
+    "glosses": "ఉద్వేగంతో ఎర్రబడటం; బలమైన కామము కలిగి ఉండటం; కామంతో ఎర్రబడటం",
+    "comment": "కొన్ని భాషలలో సమానమైన సామెత ‘కోరికతో ఉడకబెట్టడం’, ‘జననేంద్రియాలలో వేడిగా అనిపించడం’ లేదా ‘చేయడం కంటే చనిపోవడానికి ఇష్టపడటం’."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G1572"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/1572.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g1572/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_001585001001000",
+   "note": "\"ఎర్రబడటం\" is turning red; the idiom is burning with desire.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Inflamed",
+     "glosses": "కామంతో రగిలిపోవడం; తీవ్రమైన కామవాంఛ కలిగి ఉండటం",
+     "definition": "(ఒక జాతీయం, వాచ్యంగా: తీవ్రమైన కోరికతో మండడం) దేనికోసమైనా బలమైన, తీవ్రమైన కోరిక కలిగి ఉండటం"
+    }
+   ]
+  },
+  {
+   "key": "G:003622001001000",
+   "lang": "G",
+   "lemma": "ὄρεξις",
+   "strongs": "G3715",
+   "translit": "orexis",
+   "count": 1,
+   "verses": [
+    {
+     "ref": "రోమీయులకు 1:27",
+     "form": "ὀρέξει",
+     "text": "అదే విధంగా పురుషులు కూడా తాము సహజంగా స్త్రీలతో జరిగించవలసిన ధర్మాన్ని విడిచిపెట్టి పురుషులతో పురుషులు చేయదగని విధంగా ప్రవర్తించారు. ఆ విధంగా వారు తమ కామాగ్నిలో మాడిపోయి తమ తప్పుకు తగిన ప్రతిఫలాన్ని పొందారు."
+    }
+   ],
+   "english": {
+    "definition": "(an idiom, literally: to burn with intense desire) to have a strong, intense desire for something",
+    "glosses": "to be inflamed with passion; to have a strong lust for; to be inflamed with lust",
+    "comment": "In some languages the equivalent idiom is ‘to boil with desire,’ ‘to feel hot in the genitals,’ or ‘to prefer to die rather than to do.’",
+    "domain": "Desire Strongly"
+   },
+   "telugu": {
+    "definition": "(ఒక జాతీయం, వాచ్యంగాః తీవ్రమైన కోరికతో మండడం) ఏదైనా కోసం బలమైన, తీవ్రమైన కోరిక కలిగి ఉండటం",
+    "glosses": "ఉద్వేగంతో ఎర్రబడటం; బలమైన కామము కలిగి ఉండటం; కామంతో ఎర్రబడటం",
+    "comment": "కొన్ని భాషలలో సమానమైన సామెత ‘కోరికతో ఉడకబెట్టడం’, ‘జననేంద్రియాలలో వేడిగా అనిపించడం’ లేదా ‘చేయడం కంటే చనిపోవడానికి ఇష్టపడటం’."
+   },
+   "links": [
+    {
+     "name": "STEPBible",
+     "url": "https://www.stepbible.org/?q=strong=G3715"
+    },
+    {
+     "name": "BibleHub",
+     "url": "https://biblehub.com/greek/3715.htm"
+    },
+    {
+     "name": "Blue Letter Bible",
+     "url": "https://www.blueletterbible.org/lexicon/g3715/kjv/tr/0-1/"
+    }
+   ],
+   "flags": [
+    {
+     "code": "not-in-irv",
+     "detail": "none of the Telugu words appears in these IRV verses"
+    }
+   ],
+   "docKey": "G_003622001001000",
+   "note": "\"ఎర్రబడటం\" is turning red; the idiom is burning with desire.",
+   "options": [
+    {
+     "id": "o1",
+     "label": "Inflamed",
+     "glosses": "కామంతో రగిలిపోవడం; తీవ్రమైన కామవాంఛ కలిగి ఉండటం",
+     "definition": "(ఒక జాతీయం, వాచ్యంగా: తీవ్రమైన కోరికతో మండడం) దేనికోసమైనా బలమైన, తీవ్రమైన కోరిక కలిగి ఉండటం"
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "names-romans",
+   "title": "Names in Romans: సారా → శారా, స్పెయిన్ → స్పెయిను",
+   "note": "English spellings replaced with the IRV spellings (Romans 4:19 and Genesis: శారా; Romans 15:24, 28: స్పెయిను). Only exact word forms change, so సారాంశం (summary) and సారాయి (strong drink) are untouched.",
+   "words": {
+    "సారా": "శారా",
+    "సారాను": "శారాను",
+    "స్పెయిన్": "స్పెయిను",
+    "స్పెయిన్లో": "స్పెయినులో"
+   },
+   "docKey": "rule_names-romans",
+   "count": 11,
+   "examples": [
+    {
+     "lemma": "Ἁγάρ",
+     "field": "definition",
+     "before": "సారా యొక్క దాసి మరియు అబ్రాహాము యొక్క ఉంపుడుగత్తె మరియు ఇష్మాయేలు తల్లి (Galatians 4:24, 25)",
+     "after": "శారా యొక్క దాసి మరియు అబ్రాహాము యొక్క ఉంపుడుగత్తె మరియు ఇష్మాయేలు తల్లి (Galatians 4:24, 25)"
+    },
+    {
+     "lemma": "καταβολή",
+     "field": "comment",
+     "before": "…ఉన్నాయి, మరియు చాలా మంది పండితులు ఈ ప్రస్తావన సారా గర్భం దాల్చడం గురించి కాదని, అబ్రాహాము తండ్రి కాగలడని నిర్ధారించారు (టుడేస్ ఇం…",
+     "after": "…ఉన్నాయి, మరియు చాలా మంది పండితులు ఈ ప్రస్తావన శారా గర్భం దాల్చడం గురించి కాదని, అబ్రాహాము తండ్రి కాగలడని నిర్ధారించారు (టుడేస్ ఇం…"
+    },
+    {
+     "lemma": "Σάρρα",
+     "field": "glosses",
+     "before": "సారా",
+     "after": "శారా"
+    }
+   ]
+  },
+  {
+   "id": "reconcile",
+   "title": "reconcile: రాజీపడటం → సమాధానపడటం",
+   "note": "\"రాజీపడటం\" means to compromise. The IRV says సమాధానపడటం for being reconciled with God (Romans 5:10, 2 Corinthians 5:18-20). Only meanings whose English mentions reconciling change.",
+   "when": "[Rr]econcil",
+   "words": {
+    "రాజీపడటం": "సమాధానపడటం",
+    "రాజీపడటానికి": "సమాధానపడటానికి",
+    "రాజీపడేవాడు": "సమాధానపరిచేవాడు",
+    "రాజీపడలేనిది": "సమాధానపడనిది"
+   },
+   "docKey": "rule_reconcile",
+   "count": 7,
+   "examples": [
+    {
+     "lemma": "ἀποκαταλλάσσω",
+     "field": "glosses",
+     "before": "రాజీపడటం; ఒకదానితో ఒకటి విషయాలను సరిచేయడం; సయోధ్య",
+     "after": "సమాధానపడటం; ఒకదానితో ఒకటి విషయాలను సరిచేయడం; సయోధ్య"
+    },
+    {
+     "lemma": "ἄσπονδος",
+     "field": "definition",
+     "before": "ఇతరులతో రాజీపడటానికి ఇష్టపడనందుకు సంబంధించినది",
+     "after": "ఇతరులతో సమాధానపడటానికి ఇష్టపడనందుకు సంబంధించినది"
+    },
+    {
+     "lemma": "διαλλάσσω",
+     "field": "definition",
+     "before": "ఎవరితోనైనా రాజీపడటానికి",
+     "after": "ఎవరితోనైనా సమాధానపడటానికి"
+    }
+   ]
+  }
+ ]
+}
