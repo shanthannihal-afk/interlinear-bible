@@ -1,0 +1,987 @@
+{
+ "items": {
+  "G:000567002002000": {
+   "note": "\"క్రైస్తవేతర\" is an adjective fragment; the IRV says అవిశ్వాసి (7:12-15).",
+   "options": [
+    {
+     "label": "Unbeliever",
+     "glosses": "అవిశ్వాసి; క్రీస్తును నమ్మనివాడు"
+    }
+   ]
+  },
+  "G:003375001001000": {
+   "note": "Adds the IRV word వెర్రితనం (1:18); \"విషయం\" for content is unclear.",
+   "options": [
+    {
+     "label": "Foolishness",
+     "glosses": "మూర్ఖత్వం; వెర్రితనం; అర్థంలేనిది; మూర్ఖంగా ఎంచబడేది",
+     "definition": "మూర్ఖమైన ఆలోచనలోని సారాంశం"
+    }
+   ]
+  },
+  "G:000460001002000": {
+   "note": "\"చట్టం\" is civil law; the Law of Moses is ధర్మశాస్త్రం in the IRV (9:21).",
+   "options": [
+    {
+     "label": "The Law",
+     "glosses": "ధర్మశాస్త్రం లేనివాడు; ధర్మశాస్త్రం లేకుండా",
+     "definition": "ధర్మశాస్త్రం (ముఖ్యంగా పాత నిబంధనలోని మొదటి ఐదు పుస్తకాలు) లేకుండా ఉండటానికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:004124001002000": {
+   "note": "\"నీటి కోసం\" means \"for water\"; the verb is to water plants (IRV 3:6 నీరు పోశాడు).",
+   "options": [
+    {
+     "label": "Water",
+     "glosses": "నీరు పోయడం; నీరు పెట్టడం",
+     "definition": "మొక్కలకు నీరు అందించడం"
+    }
+   ]
+  },
+  "G:005241001001000": {
+   "note": "The definition repeats \"destroy\" and uses అవినీతి (bribery sense) for corrupt.",
+   "options": [
+    {
+     "label": "Ruin",
+     "glosses": "నాశనం చేయడం; పాడు చేయడం",
+     "definition": "దేనినైనా పాడుచేయడం లేదా నాశనం చేయడం; అది చెడిపోయి ఇక ఉనికిలో లేకుండా పోయేలా చేయడం అనే సూచనతో"
+    }
+   ]
+  },
+  "G:000351001003000": {
+   "note": "Definition ends in -డానికి; fuller glosses.",
+   "options": [
+    {
+     "label": "Criticize",
+     "glosses": "విమర్శించడం; తప్పుపట్టడం",
+     "definition": "ఒకరు చేసినదాన్ని తప్పుపట్టడం లేదా దానిపై అసమ్మతి వ్యక్తం చేయడం"
+    }
+   ]
+  },
+  "G:004027001001000": {
+   "note": "Adds the IRV word దురాశపరుడు (5:10) and removes the repeated \"అత్యాశ\".",
+   "options": [
+    {
+     "label": "Greedy",
+     "glosses": "దురాశపరుడు; అత్యాశగల వ్యక్తి",
+     "definition": "(πλεονεξία ‘దురాశ’ అనే పదం నుండి ఉత్పన్నం) దురాశ లేదా పేరాశ కలిగిన వ్యక్తి"
+    }
+   ]
+  },
+  "G:005236001002000": {
+   "note": "\"అర్థం\" is the noun \"meaning\"; the sense is the verb \"to mean\".",
+   "options": [
+    {
+     "label": "Mean",
+     "glosses": "ఉద్దేశించడం; అర్థం చెప్పడం; సూచించడం",
+     "definition": "ఇంతకు ముందు చెప్పిన దాని భావాన్ని లేదా ఉద్దేశాన్ని మరింత పూర్తిగా వివరించడానికి ఏదైనా చెప్పడం"
+    }
+   ]
+  },
+  "G:002787001002000": {
+   "note": "Adds the IRV word శిరస్సు (11:3); the definition repeats \"ఆదేశం\".",
+   "options": [
+    {
+     "label": "Head",
+     "glosses": "శిరస్సు; అధిపతి; పైఅధికారి",
+     "definition": "(κεφαλή ‘తల’ అనే అర్థానికి అలంకారిక పొడిగింపు) ఆజ్ఞాపించే అధికారం ఉన్నందువల్ల అత్యున్నత లేదా ప్రముఖ స్థానంలో ఉన్న వ్యక్తి"
+    }
+   ]
+  },
+  "G:005067001002000": {
+   "note": "The definition garbles \"neuter participle\" and \"not occurring in the NT\".",
+   "options": [
+    {
+     "label": "Perhaps",
+     "glosses": "బహుశా; ఒకవేళ",
+     "definition": "(τυγχάνω ‘జరగడం’ యొక్క నపుంసకలింగ కృదంతం; క్రొత్త నిబంధనలో ఈ రూపం కనిపించదు) ఒక సంఘటన లేదా స్థితి జరిగే అవకాశానికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:005476001001000": {
+   "note": "The definition says \"physical or physical\"; the IRV says ప్రకృతి సంబంధమైన (15:44).",
+   "options": [
+    {
+     "label": "Natural",
+     "glosses": "ప్రకృతి సంబంధమైన; భౌతికమైన; సహజమైన",
+     "definition": "పదార్థ సంబంధమైన లేదా భౌతికమైనదిగా ఉండటానికి సంబంధించినది, ముఖ్యంగా జీవ ప్రక్రియలకు సంబంధించి"
+    }
+   ]
+  },
+  "G:003377001002000": {
+   "note": "The glosses are nouns; this is an adjective (IRV 1:25 బుద్ధిహీనత).",
+   "options": [
+    {
+     "label": "Foolish",
+     "glosses": "మూర్ఖమైన; వెర్రి; అర్థంలేని",
+     "definition": "(μωρία ‘మూర్ఖత్వం’ అనే పదం నుండి ఉత్పన్నం) అవగాహన లేని, అందువల్ల మూర్ఖమైన ఆలోచనలకు సంబంధించినది"
+    }
+   ]
+  },
+  "G:000999001004000": {
+   "note": "\"ప్రాసెస్\" is an English word.",
+   "options": [
+    {
+     "label": "Consider",
+     "glosses": "ఆలోచించడం; పరిశీలించడం; గమనించడం",
+     "definition": "వివిధ అంశాలను పరిగణనలోకి తీసుకుంటూ ఒక విషయం గురించి ఆలోచించడం"
+    }
+   ]
+  },
+  "G:000833001002000": {
+   "note": "\"పెరగడానికి కారణం\" is a noun phrase; the verb is \"to make grow\".",
+   "options": [
+    {
+     "label": "Make grow",
+     "glosses": "పెరిగేలా చేయడం; వృద్ధి చేయడం",
+     "definition": "దేనినైనా పెరిగేలా చేయడం"
+    }
+   ]
+  },
+  "G:005335001002000": {
+   "note": "The definition repeats \"ఉబ్బడం\" and ends in a finite verb.",
+   "options": [
+    {
+     "label": "Puffed up",
+     "glosses": "గర్వపడటం; గర్వంతో మిడిసిపడటం",
+     "definition": "(φυσιόω ‘ఉబ్బించడం, పొంగజేయడం’ అనే అర్థానికి అలంకారిక పొడిగింపు; ఆ అర్థం క్రొత్త నిబంధనలో కనిపించదు) గర్వంతో ఉబ్బిపోవడం"
+    }
+   ]
+  },
+  "G:003309001001000": {
+   "note": "The gloss is joined with a dash and the definition's quotes are broken.",
+   "options": [
+    {
+     "label": "Imitator",
+     "glosses": "అనుకరించేవాడు; ఇతరులు చేసేది చేసేవాడు",
+     "definition": "(μιμέομαι ‘అనుకరించడం’ అనే పదం నుండి ఉత్పన్నం) మరొకరిని అనుకరించే వ్యక్తి"
+    }
+   ]
+  },
+  "G:004780001001000": {
+   "note": "\"సంస్థలో ఉండటం\" (be in an organisation) and \"సంఘంలో\" (church) are wrong; the IRV says సహవాసం చేయడం (5:9).",
+   "options": [
+    {
+     "label": "Associate",
+     "glosses": "సహవాసం చేయడం; కలిసి మెలిసి ఉండటం; సంబంధం పెట్టుకోవడం",
+     "definition": "ఒకరితో ఒకరు సహవాసం చేయడం; సాధారణంగా దగ్గరగా ఉండటం, కలిసి పనిచేయడం, పరస్పర సంబంధం లేదా ప్రమేయం ఉండటం అనే సూచనతో"
+    }
+   ]
+  },
+  "G:003080001001000": {
+   "note": "\"అపవాదు\" is the act (slander), not the person; the IRV says దూషించేవాడు (5:11).",
+   "options": [
+    {
+     "label": "Slanderer",
+     "glosses": "దూషించేవాడు; నిందలు వేసేవాడు",
+     "definition": "(λοιδορέω ‘దూషించడం’ అనే పదం నుండి ఉత్పన్నం) ఇతరులను దూషించే వ్యక్తి"
+    }
+   ]
+  },
+  "G:000093002001000": {
+   "note": "\"క్రీస్తు అనుచరుడు కాదు\" is a sentence; the IRV says అవిశ్వాసి (6:1).",
+   "options": [
+    {
+     "label": "Unbeliever",
+     "glosses": "అవిశ్వాసి; క్రీస్తును అనుసరించనివాడు"
+    }
+   ]
+  },
+  "G:002937001002000": {
+   "note": "\"కేసు\" is an English loanword; వ్యాజ్యం is the standard word.",
+   "options": [
+    {
+     "label": "Lawsuit",
+     "glosses": "వ్యాజ్యం; దావా; న్యాయపరమైన చర్య",
+     "definition": "ఒకరిపై న్యాయస్థానంలో తీసుకునే చట్టపరమైన చర్య"
+    }
+   ]
+  },
+  "G:000059001002000": {
+   "note": "\"విముక్తి పొందడం\" is passive and the definition is garbled.",
+   "options": [
+    {
+     "label": "Redeem",
+     "glosses": "విమోచించడం; విడిపించడం",
+     "definition": "(ἀγοράζω ‘కొనడం’ అనే అర్థానికి అలంకారిక పొడిగింపు) ఎక్కువ వెల చెల్లించి ఒకరికి విడుదల లేదా స్వేచ్ఛ కలిగించడం"
+    }
+   ]
+  },
+  "G:001071001001000": {
+   "note": "\"వివాహం\" is only the noun; the verb is to marry.",
+   "options": [
+    {
+     "label": "Marry",
+     "glosses": "పెళ్ళి చేసుకోవడం; వివాహం"
+    }
+   ]
+  },
+  "G:000245001001000": {
+   "note": "\"త్రెష్ చేయడం\" is English and \"బయటకు నడవడం\" means to walk out; the IRV says కళ్ళం తొక్కే (9:9).",
+   "options": [
+    {
+     "label": "Thresh",
+     "glosses": "నూర్చడం; కళ్ళం తొక్కడం",
+     "definition": "కొట్టడం ద్వారా గాని, పశువులతో తొక్కించడం ద్వారా గాని పంట నుండి ధాన్యాన్ని పొట్టు నుండి వేరు చేయడం"
+    }
+   ]
+  },
+  "G:000175001001000": {
+   "note": "\"వెలికితీసినది\" means excavated; the sense is uncovered (IRV 11:5 తల కప్పుకోకుండా).",
+   "options": [
+    {
+     "label": "Uncovered",
+     "glosses": "కప్పుకోని; కప్పు లేని",
+     "definition": "కప్పబడకుండా ఉండటానికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:002877001001000": {
+   "note": "Hair is not \"worn\" in Telugu; the IRV says వెంట్రుకలు పెంచుకోవడం (11:14).",
+   "options": [
+    {
+     "label": "Long hair",
+     "glosses": "పొడవాటి జుట్టు పెంచుకోవడం; పొడవాటి వెంట్రుకలతో కనిపించడం",
+     "definition": "ఒకరి వేషధారణలో భాగంగా పొడవాటి జుట్టు పెంచుకోవడం"
+    }
+   ]
+  },
+  "G:003780001006000": {
+   "note": "The glosses are fragments (\"నుండి బోధనను...\") and the definition ends in -డానికి.",
+   "options": [
+    {
+     "label": "Be taught",
+     "glosses": "బోధన పొందడం; నేర్చుకోవడం",
+     "definition": "సంప్రదాయంగా వచ్చిన బోధనను పొందడం"
+    }
+   ]
+  },
+  "G:003647001001000": {
+   "note": "\"ఎంత తరచుగా\" reads as a question; the IRV says ప్రతిసారీ (11:25).",
+   "options": [
+    {
+     "label": "Whenever",
+     "glosses": "ఎప్పుడైనా; ప్రతిసారీ; ఎన్నిసార్లు ... అన్నిసార్లు"
+    }
+   ]
+  },
+  "G:001771001001000": {
+   "note": "The definition is garbled (\"పనిచేయడానికి, పనిచేయడానికి\").",
+   "options": [
+    {
+     "label": "Deed",
+     "glosses": "చర్య; పని; కార్యం",
+     "definition": "(ἐνεργέω ‘పనిచేయడం’ అనే పదం నుండి ఉత్పన్నం; ἐνέργεια పదం చూడండి) చేయబడినది; దానిలోని శక్తి లేదా ప్రయాసపై దృష్టి ఉండవచ్చు"
+    }
+   ]
+  },
+  "G:001770001002000": {
+   "note": "\"పని చేయడానికి కారణం\" is a noun phrase, not the verb.",
+   "options": [
+    {
+     "label": "Make work",
+     "glosses": "పనిచేసేలా చేయడం; జరిగించడం; చేయగల శక్తి ఇవ్వడం",
+     "definition": "ఒక నిర్దిష్ట పని జరిగేలా చేయడం లేదా దాన్ని సాధ్యపరచడం"
+    }
+   ]
+  },
+  "G:002074001001000": {
+   "note": "The definition repeats \"సామర్థ్యం\".",
+   "options": [
+    {
+     "label": "Interpret",
+     "glosses": "అర్థం చెప్పడం; అనువాదం; వివరణ",
+     "definition": "అర్థం చెప్పగల లేదా అనువదించగల సామర్థ్యం"
+    }
+   ]
+  },
+  "G:000186001002000": {
+   "note": "\"వినికిడి అధ్యాపకులు\" means \"hearing teachers\" (faculty mistranslated).",
+   "options": [
+    {
+     "label": "Hearing",
+     "glosses": "వినికిడి; వినగల సామర్థ్యం",
+     "definition": "వినే శక్తి"
+    }
+   ]
+  },
+  "G:002220001001000": {
+   "note": "\"ఒకరి హృదయాన్ని స్థిరపరచడం\" and \"ఉద్దేశపూర్వకంగా ఉండటం\" miss the sense; the IRV says ఆసక్తితో కోరుకోండి (12:31).",
+   "options": [
+    {
+     "label": "Earnestly desire",
+     "glosses": "ఆసక్తితో కోరుకోవడం; మనసు పెట్టడం; పూర్తిగా లీనమవడం",
+     "definition": "ఏదైనా ఒకదానికి లోతుగా అంకితమవ్వడం, దానితో పాటు దాన్ని కోరుకోవడం అనే సూచనతో"
+    }
+   ]
+  },
+  "G:002682001002000": {
+   "note": "Definition ends in -డానికి; adds the IRV sense మానేయడం (13:11).",
+   "options": [
+    {
+     "label": "Stop",
+     "glosses": "ఆపడం; మానేయడం; అంతం చేయడం",
+     "definition": "జరగకుండా ఆపివేయడం"
+    }
+   ]
+  },
+  "G:002050001004000": {
+   "note": "A \"heavenly body\" here is a sun, moon or star, not a body in heaven (IRV 15:40 ఆకాశ వస్తువులు).",
+   "options": [
+    {
+     "label": "Sky object",
+     "glosses": "ఆకాశ వస్తువు; ఖగోళ వస్తువు",
+     "definition": "(ఒక జాతీయం, వాచ్యంగా: పరలోక సంబంధమైన శరీరం; క్రొత్త నిబంధనలో బహువచనంలో మాత్రమే కనిపిస్తుంది) ఆకాశంలో ప్రకాశించే వస్తువులు: సూర్యుడు, చంద్రుడు, ఇతర గ్రహాలు, నక్షత్రాలు"
+    }
+   ]
+  },
+  "G:005246001001000": {
+   "note": "The definition repeats \"విధ్వంసం\"; adds the IRV sense నశించిపోవడం (15:42).",
+   "options": [
+    {
+     "label": "Decay",
+     "glosses": "నాశనం; క్షయం; నశించిపోవడం",
+     "definition": "శిథిలమైపోవడం అనే సూచనతో, నాశనమైన లేదా పాడైపోయిన స్థితి"
+    }
+   ]
+  },
+  "G:002771001003000": {
+   "note": "\"స్టింగ్\" is English; the IRV says ముల్లు (15:55).",
+   "options": [
+    {
+     "label": "Sting",
+     "glosses": "చంపే శక్తి; నాశనం చేసే శక్తి",
+     "definition": "(κέντρον ‘ముల్లు, కొండి’ అనే అర్థానికి అలంకారిక పొడిగింపు) చంపగల లేదా నాశనం చేయగల శక్తి లేదా సామర్థ్యం"
+    }
+   ]
+  },
+  "G:002771001004000": {
+   "note": "\"బాధ కలిగించడం అంటే\" means \"causing pain means\"; \"స్టింగ్\" is English.",
+   "options": [
+    {
+     "label": "Means to hurt",
+     "glosses": "బాధపెట్టే సాధనం; బాధ కలిగించే శక్తి",
+     "definition": "(κέντρον ‘ముల్లు, కొండి’ అనే అర్థానికి అలంకారిక పొడిగింపు) తీవ్రమైన బాధ కలిగించగల సాధనం లేదా సామర్థ్యం"
+    }
+   ]
+  },
+  "G:003068001001000": {
+   "note": "Adds the IRV word చందా (16:1).",
+   "options": [
+    {
+     "label": "Collection",
+     "glosses": "చందా; విరాళాల సేకరణ",
+     "definition": "విరాళాలను సేకరించడం, ముఖ్యంగా స్వచ్ఛందంగా ఇచ్చే విరాళాలను"
+    }
+   ]
+  },
+  "G:004892001002000": {
+   "note": "Name spelling: the IRV says సొస్తెనేసు in 1 Corinthians 1:1 (Acts 18:17 has సోస్తెనేసు, a different person).",
+   "options": [
+    {
+     "label": "IRV spelling",
+     "glosses": "సొస్తెనేసు",
+     "definition": "కొరింథుకు చెందిన ఒక క్రైస్తవుడు"
+    }
+   ]
+  },
+  "G:005400001001000": {
+   "note": "Name spelling: the IRV says క్లోయె (1:11).",
+   "options": [
+    {
+     "label": "IRV spelling",
+     "glosses": "క్లోయె",
+     "definition": "కొరింథులోని సంఘంలోని విభేదాల గురించి ఈమె ఇంటివారు పౌలుకు తెలియజేశారు"
+    }
+   ]
+  },
+  "G:003511001004000": {
+   "note": "Definition ends in -డానికి.",
+   "options": [
+    {
+     "label": "Remember",
+     "glosses": "గుర్తుచేసుకోవడం; జ్ఞాపకం చేసుకోవడం",
+     "definition": "జ్ఞాపకం నుండి గుర్తుచేసుకోగలగడం"
+    }
+   ]
+  },
+  "G:003374001001000": {
+   "note": "The verb is causative (\"make foolish\"), and \"కంటెంట్\" is English; the IRV says వెర్రితనంగా చేశాడు (1:20).",
+   "options": [
+    {
+     "label": "Make foolish",
+     "glosses": "వెర్రితనంగా చేయడం; అర్థంలేనిదిగా చేయడం",
+     "definition": "(μωρία ‘మూర్ఖత్వం’ అనే పదం నుండి కారకార్థంలో ఉత్పన్నం) కొన్ని ఆలోచనలు అర్థం లేనివిగా అయ్యేలా చేయడం"
+    }
+   ]
+  },
+  "G:000037001001000": {
+   "note": "\"తక్కువ; చిన్నది\" misses the sense of lowly people; the IRV says నీచులు (1:28).",
+   "options": [
+    {
+     "label": "Lowly",
+     "glosses": "హీనమైన; అల్పమైన; తక్కువ స్థాయి",
+     "definition": "గుర్తింపు లేని లేదా అల్పమైన స్థితికి సంబంధించినది; గొప్ప వంశం లేకపోవడం అనే సూచన ఉండవచ్చు"
+    }
+   ]
+  },
+  "G:005136001001000": {
+   "note": "\"అధిక సౌండింగ్\" is English.",
+   "options": [
+    {
+     "label": "High status",
+     "glosses": "ఉన్నత హోదా; గొప్పలు చెప్పే; ఆడంబరం",
+     "definition": "ఉన్నత స్థాయి లేదా స్థానం; కొన్ని సందర్భాల్లో అది మరీ ఎక్కువ లేదా మితిమీరినది అనే సూచనతో"
+    }
+   ]
+  },
+  "G:000765001003000": {
+   "note": "\"భీభత్సంగా ఉండటం\" means \"being horrific\"; the sense is timidity.",
+   "options": [
+    {
+     "label": "Timidity",
+     "glosses": "పిరికితనం; భయంగా ఉండటం",
+     "definition": "(ἀσθένεια ‘బలహీనత’ అనే అర్థానికి అలంకారిక పొడిగింపు) ఆత్మవిశ్వాసం లేకపోవడం వల్ల కలిగే పిరికి స్థితి"
+    }
+   ]
+  },
+  "G:003883001001000": {
+   "note": "The definition is garbled (\"ఒప్పించగల లేదా ఒప్పించగలగడానికి\").",
+   "options": [
+    {
+     "label": "Persuasive",
+     "glosses": "ఒప్పించే; నమ్మించే",
+     "definition": "(πείθω ‘ఒప్పించడం’ అనే పదం నుండి ఉత్పన్నం) ఒప్పించగల లేదా నమ్మించగల శక్తికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:000581001001000": {
+   "note": "The definition's parenthesis is garbled.",
+   "options": [
+    {
+     "label": "Proof",
+     "glosses": "రుజువు; నిదర్శనం; ధృవీకరణ; సూచన",
+     "definition": "(ἀποδείκνυμι ‘రుజువు చేయడం, చూపించడం’ అనే పదం నుండి ఉత్పన్నం) ఒక విషయం వాస్తవమని తెలుసుకునే సాధనం"
+    }
+   ]
+  },
+  "G:005476001002000": {
+   "note": "\"మానవుడు\" is a noun and \"అధిక విరాళాలు\" means \"high donations\" (endowments mistranslated).",
+   "options": [
+    {
+     "label": "Natural",
+     "glosses": "సహజమైన; మానవ సంబంధమైన",
+     "definition": "మానవ స్వభావానికి సంబంధించినది (σάρκινος, σαρκικός ‘సహజమైన, మానవ సంబంధమైన’ అనే పదాలతో పోలిస్తే, వ్యక్తిత్వంలోని ఉన్నత లక్షణాలు అనబడే వాటిపై కొంత ఎక్కువ దృష్టి పెట్టవచ్చు)"
+    }
+   ]
+  },
+  "G:004462001004000": {
+   "note": "\"పునాది\" means foundation; \"base\" here means low, base (IRV 3:1 శరీర స్వభావం గలవారు).",
+   "options": [
+    {
+     "label": "Worldly",
+     "glosses": "శరీర స్వభావం గల; ప్రాపంచికమైన; నీచమైన",
+     "definition": "(σάρξ ‘మానవ స్వభావం’ అనే పదం నుండి ఉత్పన్నం) మానవ స్వభావానికి సాధారణమైన ప్రవర్తనకు సంబంధించినది, అయితే మరింత నీచమైన శారీరక కోరికలపై ప్రత్యేక దృష్టితో"
+    }
+   ]
+  },
+  "G:003606001003000": {
+   "note": "\"అప్పటి నుండి\" is \"since\" in the time sense; this is \"since\" meaning because.",
+   "options": [
+    {
+     "label": "Since",
+     "glosses": "ఎందుకంటే; కాబట్టి; అలాంటప్పుడు",
+     "definition": "సంబంధిత పరిస్థితులను ప్రత్యేకంగా సూచిస్తూ కారణాన్ని తెలిపే సూచిక"
+    }
+   ]
+  },
+  "G:001104001001000": {
+   "note": "\"ఫీల్డ్\" is English; the IRV says పొలం (3:9).",
+   "options": [
+    {
+     "label": "Field",
+     "glosses": "పొలం; సాగుభూమి",
+     "definition": "పచ్చిక భూమికి భిన్నంగా సాగు చేసిన భూమి, సాధారణంగా దున్నిన పొలాలు లేదా తోటలు (క్రొత్త నిబంధనలో γεώργιον దేవుడు శ్రద్ధ తీసుకుని పోషించే ప్రజలకు అలంకారికంగా మాత్రమే వాడబడింది)"
+    }
+   ]
+  },
+  "G:000749001001000": {
+   "note": "\"బిల్డర్\", \"మాస్టర్\" are English; the IRV says నైపుణ్యం గల నిర్మాణకుడు (3:10).",
+   "options": [
+    {
+     "label": "Master builder",
+     "glosses": "నైపుణ్యం గల నిర్మాణకుడు; ప్రధాన నిర్మాణకుడు",
+     "definition": "నైపుణ్యం గల లేదా ప్రధాన నిర్మాణకుడైన వ్యక్తి"
+    }
+   ]
+  },
+  "G:002568001001000": {
+   "note": "\"నాణేలు\" means coins (reeds mistranslated).",
+   "options": [
+    {
+     "label": "Straw",
+     "glosses": "గడ్డి; ఎండు కాడలు; చెత్త పరకలు",
+     "definition": "ధాన్యపు మొక్కల లేదా రెల్లు (κάλαμος) యొక్క ఎండిన కాడలు"
+    }
+   ]
+  },
+  "G:002223001002000": {
+   "note": "The definition is garbled; adds the IRV sense నష్టం (3:15).",
+   "options": [
+    {
+     "label": "Suffer loss",
+     "glosses": "శిక్షించబడటం; శిక్ష అనుభవించడం; నష్టపోవడం",
+     "definition": "నష్టం కలిగేలా శిక్షించబడటం"
+    }
+   ]
+  },
+  "G:003261001002000": {
+   "note": "\"కరస్పాండెన్స్ల\" is English.",
+   "options": [
+    {
+     "label": "Apply to",
+     "glosses": "వర్తింపజేయడం; ఆపాదించడం; వర్తించేదిగా ఎంచడం",
+     "definition": "కొన్ని పోలికల ఆధారంగా ఒకదానిని మరొకదానికి అన్వయించడం"
+    }
+   ]
+  },
+  "G:002308001002000": {
+   "note": "\"అద్భుతం\" means miracle; the sense is a spectacle, and the definition is garbled.",
+   "options": [
+    {
+     "label": "Spectacle",
+     "glosses": "ప్రదర్శన; వింత దృశ్యం",
+     "definition": "(θεωρέω ‘చూడడం’ అనే పదం నుండి ఉత్పన్నం; θεάομαι పదం చూడండి) జనం చూసే అసాధారణ వస్తువు లేదా సంఘటన"
+    }
+   ]
+  },
+  "G:001755001002000": {
+   "note": "\"గౌరవించబడ్డారు\" is a finite verb; the IRV says ఘనత పొందినవారు (4:10). The definition repeats \"గౌరవం\".",
+   "options": [
+    {
+     "label": "Honored",
+     "glosses": "ఘనత పొందిన; గౌరవనీయమైన",
+     "definition": "ఘనత, గౌరవం రెండూ కలిగిన ఉన్నత హోదాకు సంబంధించినది"
+    }
+   ]
+  },
+  "G:001144001001000": {
+   "note": "\"మురికి\" means dirty and \"అలసిపోయిన, పొడిగా\" means tired, dry (worn-out, ragged mistranslated); the IRV says సరైన బట్టలు లేవు (4:11).",
+   "options": [
+    {
+     "label": "Rags",
+     "glosses": "చిరిగిన బట్టలు వేసుకోవడం; సరైన బట్టలు లేకపోవడం",
+     "definition": "పాతబడిన, చిరిగిన బట్టలు వేసుకోవడం"
+    }
+   ]
+  },
+  "G:000787001001000": {
+   "note": "The definition ends with \"నిమగ్నమై ఉండాలి\" (must be engaged).",
+   "options": [
+    {
+     "label": "Homeless",
+     "glosses": "నిలువ నీడ లేకుండా ఉండటం; ఊరూరా తిరగడం; ఎప్పుడూ ఒక చోటి నుండి మరో చోటికి వెళ్తూ ఉండటం",
+     "definition": "శాశ్వత నివాసం లేక ఒక చోటి నుండి మరో చోటికి ప్రయాణిస్తూ ఉండటం"
+    }
+   ]
+  },
+  "G:000787001002000": {
+   "note": "The definition says \"ఉండకూడదు\" (must not have).",
+   "options": [
+    {
+     "label": "Homeless",
+     "glosses": "నిలువ నీడ లేకుండా ఉండటం; నివాసం లేకుండా ఉండటం",
+     "definition": "నివసించడానికి స్థలం లేకపోవడం"
+    }
+   ]
+  },
+  "G:001446001001000": {
+   "note": "\"పరువు నష్టం\" is a noun; the definition repeats \"చెడు పేరు\" and ends in -డానికి.",
+   "options": [
+    {
+     "label": "Defame",
+     "glosses": "పరువు తీయడం; దూషించడం; అపవాదు వేయడం",
+     "definition": "ఒకరికి చెడ్డపేరు ఆపాదించడం"
+    }
+   ]
+  },
+  "G:003931001001000": {
+   "note": "\"ఆఫ్స్కోరింగ్స్\" is English; the IRV says మురికి, కసువు (4:13).",
+   "options": [
+    {
+     "label": "Scum",
+     "glosses": "మురికి; కసువు; చెత్త",
+     "definition": "శుభ్రం చేసేటప్పుడు ఊడ్చి పారవేసే చెత్త"
+    }
+   ]
+  },
+  "G:003971001001000": {
+   "note": "\"ఆఫ్స్కోరింగ్స్\" is English; the IRV says మురికి, కసువు (4:13).",
+   "options": [
+    {
+     "label": "Scum",
+     "glosses": "మురికి; కసువు; చెత్త",
+     "definition": "శుభ్రం చేసేటప్పుడు ఊడ్చి పారవేసే చెత్త"
+    }
+   ]
+  },
+  "G:003366001002000": {
+   "note": "\"చాలా చాలా\" is incomplete (\"very very\" without \"many\").",
+   "options": [
+    {
+     "label": "Countless",
+     "glosses": "అసంఖ్యాకమైన; లెక్కలేనన్ని; అతి ఎక్కువ",
+     "definition": "అత్యధిక సంఖ్యలో ఉన్నదానికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:002090001002000": {
+   "note": "\"లోపలి భాగం\" means the interior; \"ఇన్-గ్రూప్\", \"అవుట్-గ్రూప్\" are English. The IRV says లోపలి వారు (5:12).",
+   "options": [
+    {
+     "label": "Insider",
+     "glosses": "లోపలి వారు; సంఘంలోని వ్యక్తి",
+     "definition": "(ἔσω ‘లోపల’ అనే అర్థానికి అలంకారిక పొడిగింపు; εἰς పదం చూడండి) ఒక సమూహానికి లోపలి వ్యక్తిగా చెందినవాడు (అంటే, బయటి వారిలో ఒకడు కానివాడు)"
+    }
+   ]
+  },
+  "G:001823001001000": {
+   "note": "\"అసోసియేషన్\" is English.",
+   "options": [
+    {
+     "label": "Remove",
+     "glosses": "తొలగించడం; వెలివేయడం; వేరు చేయడం",
+     "definition": "ఒకరిని ఒక సమూహం నుండి వెలివేయడం లేదా తొలగించడం"
+    }
+   ]
+  },
+  "G:004131001003000": {
+   "note": "\"కేసు\" is an English loanword; వ్యాజ్యం is the standard word.",
+   "options": [
+    {
+     "label": "Lawsuit",
+     "glosses": "వ్యాజ్యం; దావా; న్యాయపరమైన చర్య",
+     "definition": "ఒకరిపై న్యాయస్థానంలో తీసుకునే చట్టపరమైన చర్య"
+    }
+   ]
+  },
+  "G:003297001002000": {
+   "note": "\"ఇంకా ఎంత\" is incomplete (\"how much more\").",
+   "options": [
+    {
+     "label": "How much more",
+     "glosses": "ఇంకెంత ఎక్కువగా; మరి ఇంకెంత",
+     "definition": "కొంత వైరుధ్యం లేదా పోలిక ఉన్న ప్రాధాన్యతను తెలిపే సూచిక"
+    }
+   ]
+  },
+  "G:002529001004000": {
+   "note": "\"బాధ్యత వహించడం\" means to take responsibility oneself; the sense is to put someone in charge.",
+   "options": [
+    {
+     "label": "Appoint",
+     "glosses": "అధికారిగా నియమించడం; నియమించడం; నిర్ణయించడం",
+     "definition": "ఇతరులపై అధికార స్థానాన్ని ఒకరికి అప్పగించడం"
+    }
+   ]
+  },
+  "G:002932001005000": {
+   "note": "\"కేసు\" is an English loanword; వ్యాజ్యం is the standard word.",
+   "options": [
+    {
+     "label": "Lawsuit",
+     "glosses": "వ్యాజ్యం; దావా; న్యాయపరమైన చర్య",
+     "definition": "ఒకరిపై న్యాయస్థానంలో తీసుకునే చట్టపరమైన చర్య"
+    }
+   ]
+  },
+  "G:001840001001000": {
+   "note": "\"జీవితాన్ని పెంచడం\" means \"to raise a life\" (bring up); the IRV says సజీవంగా లేపాడు (6:14).",
+   "options": [
+    {
+     "label": "Raise to life",
+     "glosses": "మృతులలో నుండి లేపడం; తిరిగి బ్రతికించడం",
+     "definition": "చనిపోయిన వ్యక్తిని తిరిగి బ్రతికేలా చేయడం"
+    }
+   ]
+  },
+  "G:005233001004000": {
+   "note": "The definition's quotes are garbled.",
+   "options": [
+    {
+     "label": "Avoid",
+     "glosses": "దూరంగా ఉండటం; తప్పించుకోవడం; నివారించడం",
+     "definition": "(φεύγω ‘పారిపోవడం’ అనే అర్థానికి అలంకారిక పొడిగింపు) ప్రమాదం నుండి తప్పించుకోవాలనే స్పష్టమైన ఉద్దేశంతో ఏదైనా చేయకుండా దూరంగా ఉండటం"
+    }
+   ]
+  },
+  "G:001635001004000": {
+   "note": "\"నుండి ఉచితం\" means \"free of charge\"; \"విభజన\" means division.",
+   "options": [
+    {
+     "label": "Apart from",
+     "glosses": "...తో సంబంధం లేకుండా; ...కు బయట; ...నుండి విడిగా",
+     "definition": "ఒకరి నుండి గాని దేని నుండి గాని స్వతంత్రంగా ఉండటం అనే అర్థంలో వేర్పాటును తెలిపే సూచిక"
+    }
+   ]
+  },
+  "G:003687001002000": {
+   "note": "\"ఒకరు ఏమి చేయాలి\" reads as a question; the IRV says వివాహ ధర్మం (7:3).",
+   "options": [
+    {
+     "label": "Duty",
+     "glosses": "చేయవలసినది; కర్తవ్యం; ధర్మం",
+     "definition": "కర్తవ్యంగా లేదా సామాజిక బాధ్యతగా చేయవలసినది"
+    }
+   ]
+  },
+  "G:004678001001000": {
+   "note": "\"రాయితీ\" means a discount and \"అనుమతించబడాలి\" means \"must be allowed\".",
+   "options": [
+    {
+     "label": "Concession",
+     "glosses": "అనుమతి; సడలింపు; అనుమతి పొందడం",
+     "definition": "ఏదైనా చేయడానికి అనుమతి (ఒక రకమైన సడలింపును సూచిస్తుంది)"
+    }
+   ]
+  },
+  "G:002835001003000": {
+   "note": "\"స్టేషన్\" is English (railway station); the IRV says స్థితి (7:20).",
+   "options": [
+    {
+     "label": "Station",
+     "glosses": "స్థితి; స్థానం; పాత్ర",
+     "definition": "జీవితంలో ఒకరికి ఉన్న స్థితి లేదా సామాజిక పాత్ర"
+    }
+   ]
+  },
+  "G:000556001001000": {
+   "note": "\"ఫ్రీడ్మ్యాన్; ఫ్రీ పర్సన్\" are English; the IRV says స్వతంత్రుడు (7:22).",
+   "options": [
+    {
+     "label": "Freedman",
+     "glosses": "విడుదల పొందిన బానిస; స్వతంత్రుడు"
+    }
+   ]
+  },
+  "G:004862001001000": {
+   "note": "\"దగ్గరగా వెళ్ళడం\" means to go near, and the definition says \"to extend time\"; the IRV says సమయం కొద్దిగానే ఉంది (7:29).",
+   "options": [
+    {
+     "label": "Draw to close",
+     "glosses": "ముగింపుకు చేరడం; కుదించబడటం; కొద్దిగా మిగలడం",
+     "definition": "సమయం ముగింపు వైపు సాగడం, ముగింపుపై దృష్టితో"
+    }
+   ]
+  },
+  "G:004880001001000": {
+   "note": "\"ప్రకృతి\" means the natural world, not \"nature\" of a thing.",
+   "options": [
+    {
+     "label": "Form",
+     "glosses": "రూపం; స్వభావం; ఆకారం; వ్యవస్థ",
+     "definition": "ఏదైనా ఒకదాని రూపం లేదా స్వభావం, ముఖ్యంగా దాని బాహ్య రూపం లేదా ఆకారాన్ని సూచిస్తూ"
+    }
+   ]
+  },
+  "G:001488001001000": {
+   "note": "The definition starts \"ఇది\" (it) instead of \"that which\".",
+   "options": [
+    {
+     "label": "Hindrance",
+     "glosses": "అడ్డంకి; ఆటంకం",
+     "definition": "(ἐγκόπτω ‘అడ్డుకోవడం’ అనే పదం నుండి ఉత్పన్నం) ఒక సంఘటన జరగకుండా నిరోధించేది లేదా అడ్డుకునేది"
+    }
+   ]
+  },
+  "G:003526001001000": {
+   "note": "\"కమిషన్\" is English (also means a fee); the IRV says బాధ్యత (9:17).",
+   "options": [
+    {
+     "label": "Task",
+     "glosses": "అప్పగించిన పని; బాధ్యత",
+     "definition": "నిర్వహణ, ఏర్పాటుతో కూడిన పని"
+    }
+   ]
+  },
+  "G:002718001001000": {
+   "note": "\"నియమించడం\" means to appoint (employ mistranslated) and \"తో\" is a stray word.",
+   "options": [
+    {
+     "label": "Use",
+     "glosses": "ఉపయోగించడం; వాడుకోవడం",
+     "definition": "సాధనాలను ఉపయోగించడం"
+    }
+   ]
+  },
+  "G:001786001002000": {
+   "note": "\"చట్టం\" is civil law; the IRV speaks of ధర్మశాస్త్రం (9:21).",
+   "options": [
+    {
+     "label": "Under law",
+     "glosses": "ధర్మశాస్త్రానికి లోబడిన; నియమానికి లోబడి",
+     "definition": "నియమం లేదా ధర్మశాస్త్రం విధించిన బాధ్యత కింద ఉండటానికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:004611001001000": {
+   "note": "\"అరేనా; స్టేడియం\" are English, and the definition turns \"spectacles\" into eyeglasses (కళ్ళజోళ్ళు).",
+   "options": [
+    {
+     "label": "Race ground",
+     "glosses": "క్రీడాస్థలం; పందెపు మైదానం",
+     "definition": "చుట్టూ ప్రేక్షకుల కోసం వరుసలుగా కట్టిన ఆసనాలు ఉన్న బహిరంగ అండాకార మైదానం (తరచుగా పరుగు పందెపు బాట కూడా ఉంటుంది)"
+    }
+   ]
+  },
+  "G:000075001002000": {
+   "note": "\"అథ్లెటిక్\" is English.",
+   "options": [
+    {
+     "label": "Compete",
+     "glosses": "పోటీ చేయడం; పోరాడటం",
+     "definition": "ప్రయాసపై ప్రాధాన్యతతో క్రీడా పోటీలో పాల్గొనడం"
+    }
+   ]
+  },
+  "G:004341001001000": {
+   "note": "\"పెట్టెకు\" means \"to a box\" (container); \"బాక్సింగ్\" is English.",
+   "options": [
+    {
+     "label": "Box",
+     "glosses": "ముష్టియుద్ధం చేయడం; పిడికిళ్ళతో పోట్లాడటం",
+     "definition": "పిడికిళ్ళతో పోరాడటం, తరచుగా ముష్టియుద్ధం గురించి"
+    }
+   ]
+  },
+  "G:005189001002000": {
+   "note": "The definition is scrambled and says the same thing twice.",
+   "options": [
+    {
+     "label": "Discipline",
+     "glosses": "అదుపులో ఉంచుకోవడం; నలగగొట్టడం; ఆత్మనిగ్రహం పాటించడం",
+     "definition": "(ὑπωπιάζω ‘కంటి మీద కొట్టడం’ అనే అర్థానికి అలంకారిక పొడిగింపు; ఆ అర్థం క్రొత్త నిబంధనలో కనిపించదు) శరీరాన్ని పూర్తిగా అదుపులో ఉంచుకోవడం; బహుశా క్రమశిక్షణలో భాగంగా శరీరాన్ని కఠినంగా చూసుకోవడం అనే సూచనతో (ఈ అర్థం ముష్టియుద్ధం భాష నుండి తీసుకున్నట్టు కనిపిస్తుంది)"
+    }
+   ]
+  },
+  "G:001417001001000": {
+   "note": "The gloss is a command (\"be ready for service\").",
+   "options": [
+    {
+     "label": "Make serve",
+     "glosses": "సేవకు సిద్ధం చేయడం; లోబరచుకోవడం",
+     "definition": "సేవ కోసం దేనినైనా సిద్ధం చేయడం లేదా అందుబాటులో ఉంచడం"
+    }
+   ]
+  },
+  "G:003550001001000": {
+   "note": "\"డిస్ట్రాయర్\" is English; the IRV says సంహార దూత (10:10).",
+   "options": [
+    {
+     "label": "Destroyer",
+     "glosses": "నాశనం చేసేవాడు; సంహారకుడు",
+     "definition": "(ὀλοθρεύω ‘నాశనం చేయడం’ అనే పదం నుండి ఉత్పన్నం; ὄλεθρος పదం చూడండి) నాశనం కలిగించేవాడు"
+    }
+   ]
+  },
+  "G:002666001003000": {
+   "note": "\"రావడం\" (to come) is too weak; the sense is to happen to someone, finally.",
+   "options": [
+    {
+     "label": "Come upon",
+     "glosses": "సంభవించడం; వచ్చిపడటం",
+     "definition": "ఖచ్చితమైన, అంతిమమైన విధంగా ఒకరికి జరగడం"
+    }
+   ]
+  },
+  "G:003265001004000": {
+   "note": "\"పట్టికలో\" means \"in a chart\"; the table is a బల్ల (IRV 10:21).",
+   "options": [
+    {
+     "label": "Share table",
+     "glosses": "(ఒక మత సమూహానికి) చెందడం; ...బల్ల దగ్గర తినడం",
+     "definition": "(ఒక జాతీయం, వాచ్యంగా: ఒక బల్లలో పాలుపంచుకోవడం) ఆచారపరమైన భోజనం ద్వారా ఒక నిర్దిష్ట మత సమూహానికి చెందినట్టు చూపించడం"
+    }
+   ]
+  },
+  "G:002415001001000": {
+   "note": "\"ఏమి త్యాగం చేయబడింది\" is a question and \"త్యాగం\" means self-sacrifice; the IRV says విగ్రహాలకు అర్పించినది (10:28).",
+   "options": [
+    {
+     "label": "Sacrificed",
+     "glosses": "బలి అర్పించినది; విగ్రహార్పితం; దేవతకు బలి ఇచ్చినది",
+     "definition": "ఒక దేవతకు బలిగా అర్పించబడటానికి సంబంధించినది"
+    }
+   ]
+  },
+  "G:001411001009000": {
+   "note": "\"చట్టబద్ధమైన\" means legal (legitimate mistranslated); the IRV says ఘనత (11:15).",
+   "options": [
+    {
+     "label": "Pride",
+     "glosses": "గర్వకారణం; ఘనత",
+     "definition": "న్యాయమైన గర్వానికి కారణం లేదా ఆధారం"
+    }
+   ]
+  },
+  "G:002045001001000": {
+   "note": "Spot check: the gloss misses \"upon\" and the definition repeats \"నిర్మించడం\".",
+   "options": [
+    {
+     "label": "Build upon",
+     "glosses": "దాని మీద కట్టడం; పైన నిర్మించడం",
+     "definition": "ఒక నిర్దిష్ట స్థలం మీద ఏదైనా కట్టడం"
+    }
+   ]
+  },
+  "G:001268001001000": {
+   "note": "Spot check: the definition's parenthesis is garbled.",
+   "options": [
+    {
+     "label": "Discernment",
+     "glosses": "వివేచించే సామర్థ్యం; తీర్పు చెప్పగల సామర్థ్యం; నిర్ణయించే సామర్థ్యం",
+     "definition": "(διακρίνω ‘జాగ్రత్తగా పరిశీలించడం’ అనే పదం నుండి ఉత్పన్నం; ἀνακρίνω పదం చూడండి) పరిశీలించి తీర్పు చెప్పగల సామర్థ్యం"
+    }
+   ]
+  },
+  "G:003656001001000": {
+   "note": "Spot check: \"వాసన యొక్క భావం\" is a literal rendering; the definition repeats \"సామర్థ్యం\".",
+   "options": [
+    {
+     "label": "Smell",
+     "glosses": "వాసన చూసే శక్తి; ఘ్రాణ శక్తి",
+     "definition": "వాసన చూడగల సామర్థ్యం"
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "builder",
+   "title": "builder: బిల్డర్ → నిర్మాణకుడు",
+   "note": "\"బిల్డర్\" is an English word. The IRV says నిర్మాణకుడు (1 Corinthians 3:10). Only the exact forms బిల్డర్ and బిల్డర్లు change.",
+   "words": {
+    "బిల్డర్": "నిర్మాణకుడు",
+    "బిల్డర్లు": "నిర్మాణకులు"
+   }
+  },
+  {
+   "id": "athletic",
+   "title": "athletic: అథ్లెటిక్ → క్రీడా",
+   "note": "\"అథ్లెటిక్\" is an English word; క్రీడా పోటీ is standard Telugu. Only the exact form అథ్లెటిక్ changes.",
+   "words": {
+    "అథ్లెటిక్": "క్రీడా"
+   }
+  },
+  {
+   "id": "destroyer",
+   "title": "destroyer: డిస్ట్రాయర్ → నాశనం చేసేవాడు",
+   "note": "\"డిస్ట్రాయర్\" is an English word (the IRV says సంహార దూత in 1 Corinthians 10:10). Only meanings whose English mentions destroyer change.",
+   "when": "[Dd]estroyer",
+   "words": {
+    "డిస్ట్రాయర్": "నాశనం చేసేవాడు"
+   }
+  }
+ ]
+}
