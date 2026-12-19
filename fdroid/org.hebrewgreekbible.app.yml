@@ -1,0 +1,25 @@
+Categories:
+  - Reading
+License: GPL-3.0-or-later
+SourceCode: https://github.com/shanthannihal-afk/interlinear-bible
+IssueTracker: https://github.com/shanthannihal-afk/interlinear-bible/issues
+Changelog: https://github.com/shanthannihal-afk/interlinear-bible/releases
+
+AutoName: Hebrew Greek Bible
+
+RepoType: git
+Repo: https://github.com/shanthannihal-afk/interlinear-bible.git
+
+Builds:
+  - versionName: 1.1.0
+    versionCode: 21
+    commit: 60178877c7b71deb85471bb5b7e1aeb2cd99b2e6
+    subdir: android-app/app
+    gradle:
+      - yes
+    prebuild: sed -i -e '/signingConfig = signingConfigs.getByName("debug")/d' build.gradle.kts
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.1.0
+CurrentVersionCode: 21
