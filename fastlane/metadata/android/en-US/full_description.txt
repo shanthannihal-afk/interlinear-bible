@@ -7,17 +7,24 @@ Every word shows its original form, transliteration and meaning. Tap a word to s
 • Grammar explained in plain English ("Verb, Qal, Perfect, 3rd person masculine singular")
 • Pronunciation: hear the word, with a written guide showing the stressed syllable
 
-Read the full verse alongside in English (BSB), Telugu, Hindi or Tamil (IRV). Word meanings are also available in Spanish for the New Testament.
+Read the full verse alongside in English (Berean Standard Bible), Telugu, Hindi or Tamil (Indian Revised Version) or Spanish (Reina-Valera 1909). Word meanings are in English, Spanish, Telugu, Hindi and Tamil.
 
 For the New Testament, choose the modern critical text (Nestle-Aland 28), the Textus Receptus behind the King James Version, or the Byzantine text.
 
-Search by English word, Strong's number (H430, G3056) or Hebrew/Greek word.
+Study and reading:
+• About this book: history, purpose, summary, ancient manuscripts and archaeological finds, with an offline map of the places, for all 66 books
+• Cross-references for every verse
+• Bookmarks, highlights in five colours and your own notes, all in one Saved list you can share
+• Reading plans: the Gospels in 30 days, the New Testament in 90, Psalms and Proverbs in 60, or the whole Bible in a year, with an optional daily reminder
+• Hebrew calendar with the biblical feasts and their readings
+• Search by word, Strong's number (H430, G3056) or Hebrew/Greek word
 
 Built for everyone:
+• App in English, Telugu, Hindi, Tamil and Spanish
 • Light and dark themes, high contrast, bold text and text up to 200%
 • Adjustable spacing and fonts
 • Works with the TalkBack screen reader
 • Works completely offline
 • No ads, no accounts, no tracking, and no internet permission
 
-Open source (GPL-3.0). All Bible data is public domain or openly licensed (CC BY-SA 4.0): STEPBible (Tyndale House), UBS Dictionaries of Biblical Hebrew and New Testament Greek, Berean Standard Bible, and the Indian Revised Version (Bridge Connectivity Solutions).
+Open source (GPL-3.0). All Bible data is public domain or openly licensed (CC BY / CC BY-SA 4.0): STEPBible (Tyndale House), UBS Dictionaries of Biblical Hebrew and New Testament Greek, Berean Standard Bible, Indian Revised Version (Bridge Connectivity Solutions), Reina-Valera 1909, OpenBible.info cross-references and Natural Earth maps.

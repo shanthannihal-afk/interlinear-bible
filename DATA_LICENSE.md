@@ -23,10 +23,11 @@ its own repository).
 | UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testament: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989. ([ubs-open-license](https://github.com/ubsicap/ubs-open-license)) | Contextual meaning of each Greek word: senses, definitions, semantic domains, notes | CC BY-SA 4.0 |
 | UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies. ([ubs-open-license](https://github.com/ubsicap/ubs-open-license)) | Contextual meaning of each Hebrew word | CC BY-SA 4.0 |
 | The same UBS dictionaries, official Spanish editions | Spanish meanings and notes | CC BY-SA 4.0 |
-| Telugu, Hindi and Tamil translations of the UBS meanings and notes (`data-pipeline/translations/`), machine-translated and **not yet reviewed** by native speakers: a sample with Claude (Anthropic), the rest with [IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) (AI4Bharat, IIT Madras; model under the MIT licence), run offline | Meanings and notes in those languages, labelled "machine translated" in the app | CC BY-SA 4.0 (derivative of the UBS dictionaries) |
+| Telugu, Hindi and Tamil translations of the UBS meanings and notes (`data-pipeline/translations/`), machine-translated and **not yet reviewed** by native speakers (the Telugu meanings are being checked against the Greek and corrected book by book, Matthew to Philippians so far): a sample with Claude (Anthropic), the rest with [IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) (AI4Bharat, IIT Madras; model under the MIT licence), run offline | Meanings and notes in those languages, labelled "machine translated" in the app | CC BY-SA 4.0 (derivative of the UBS dictionaries) |
 | Indian Revised Version (IRV) Telugu 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tel2017)) | Telugu verse text | CC BY-SA 4.0 |
 | Indian Revised Version (IRV) Hindi 2019, © 2017, 2018, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=hin2017)) | Hindi verse text | CC BY-SA 4.0 |
 | Indian Revised Version (IRV) Tamil 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tam2017)) | Tamil verse text | CC BY-SA 4.0 |
+| Santa Biblia Reina-Valera 1909: Casiodoro de Reina (1569), revised by Cipriano de Valera (1602), 1909 revision ([eBible.org](https://ebible.org/find/details.php?id=spaRV1909)) | Spanish verse text | Public domain |
 | Book introductions, manuscript and archaeology notes and place coordinates (`data-pipeline/content/intro/`), written for this project from widely accepted historical and archaeological knowledge. The Telugu, Hindi, Tamil and Spanish versions were translated with Claude (Anthropic), spelling names as the IRV Bibles do, and are **not yet reviewed** by native speakers | "About this book": history, purpose, summary, finds and where they are kept, map places; translations are labelled "machine translated" in the app | CC BY-SA 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, 1:10m lakes and rivers, clipped to the Bible lands and simplified | Offline map in the book introductions | Public domain |
 | [OpenBible.info Cross References](https://www.openbible.info/labs/cross-references/) | Related verses for each verse (links with at least 3 votes, the 30 most helpful per verse) | CC BY 4.0 |
@@ -64,7 +65,14 @@ STEPBible's license asks users to note any changes. The pipeline
   and Scripture references unchanged, and the English book names in
   references are replaced with each language's book names at build time.
 - **Language packs:** eBible.org verse-per-line files are keyed by verse; books
-  outside the 66-book canon are skipped. Verse text is not changed.
+  outside the 66-book canon and empty verses (joined to a neighbouring verse) are
+  skipped. The Telugu and Tamil verse text is not changed. In the **Hindi IRV**,
+  cross-references printed inside verses, e.g. "(इब्रा. 1:10, इब्रा. 11:3)", are
+  removed (the app shows cross-references separately); other notes in
+  parentheses stay. The **Reina-Valera 1909** is given today's spelling: accents
+  dropped by the 1952 rules (á → a, fué → fue, dió → dio, destruído → destruido),
+  and each chapter's first word, printed in capitals ("EN el principio"), is
+  written normally ("En el principio"). Words are not changed.
 
 Corrections to the underlying data should be sent upstream (STEPBible:
 STEPBibleATGmail.com) so everyone benefits.

@@ -2,35 +2,73 @@
 
 A free, open-source Android app for reading the Bible word by word in its
 original languages (Hebrew, Aramaic and Greek), with the meaning of each word in
-English and, over time, in Telugu, Hindi, Tamil, Spanish and more.
+English, Telugu, Hindi, Tamil and Spanish.
 
 - **Free for everyone:** no ads, no tracking, no accounts, works offline.
 - **Copyright-safe:** built only from public-domain and openly licensed data
   (see [DATA_LICENSE.md](DATA_LICENSE.md)).
 - **Open:** code under GPL-3.0-or-later, data under CC BY-SA 4.0.
 
-## Features (v0.1)
+## Features (1.0)
 
 - Interlinear view: original word → transliteration → gloss → Strong's number
 - Tap a word for its **meaning in that verse**: UBS semantic dictionaries give
   the specific sense of each occurrence (e.g. ἀγαπάω "love based on high regard"
   vs φιλέω "love based on association"), with notes on synonyms and the word's
   other meanings. About 91% of Greek and 82% of Hebrew words are covered.
+  Meanings are in English and Spanish (UBS editions) and in Telugu, Hindi and
+  Tamil (machine translated; Telugu is being checked book by book).
 - Lexicon entry and a plain-language parsing ("Verb, Qal, Perfect, 3rd masc. sing.")
 - Pronunciation: hear any word, dictionary form or whole verse through the phone's
   Hebrew and Greek voices (modern pronunciation), plus a written stress guide
   (`be·re·SHIT`, `ē·GA·pē·sen`)
 - Critical text (NA28) or Textus Receptus / Byzantine for the NT
-- English (BSB) verse text, plus Telugu, Hindi and Tamil (IRV) language packs
-- Search by English word, Strong's number or original-language lemma
+- Full verse text beside the interlinear:
+
+  | Language | Translation | License |
+  |---|---|---|
+  | English | Berean Standard Bible (BSB) | Public domain |
+  | Telugu, Hindi, Tamil | Indian Revised Version (IRV) 2019 | CC BY-SA 4.0 |
+  | Spanish | Reina-Valera 1909, in modern spelling | Public domain |
+
+  These were chosen in December 2026 after comparing every complete, freely
+  licensed Bible in these languages on eBible.org (see [Choice of translations](#choice-of-translations)).
+- "About this book" for all 66 books: history, purpose, summary, manuscripts and
+  archaeological finds, and an offline map of the places
+- Cross-references for every verse (OpenBible.info)
+- Bookmarks, five highlight colours and notes, with a Saved list you can share as text
+- Reading plans (Gospels in 30 days, New Testament in 90, Psalms & Proverbs in 60,
+  the Bible in a year) with an optional daily reminder
+- Hebrew calendar with the feasts and their readings
+- Search by word, Strong's number or original-language lemma
+- App in English, Telugu, Hindi, Tamil and Spanish
 - Light / dark / system theme, high contrast, bold text, text size up to 200%,
   spacing and font choices, and TalkBack screen-reader support
+
+## Choice of translations
+
+Only texts that may be copied and shared freely were considered: public domain,
+CC BY or CC BY-SA. Texts marked "all rights reserved", non-commercial (NC) or
+under a custom license were left out.
+
+- **English:** the BSB is modern, accurate and public domain, and the app's
+  English word glosses come from it. (Also free: WEB, KJV, ASV, LSV, MSB.)
+- **Telugu, Hindi, Tamil:** the only complete free Bibles are the IRV and
+  Biblica's Open Contemporary Versions. The IRV keeps closer to the Hebrew and
+  Greek and to the wording churches know; the Contemporary Versions paraphrase
+  and add explanations (e.g. Romans 3:25 in Tamil, John 3:16 in Hindi), and
+  join more verses together. There is no public-domain modern Bible in these languages.
+- **Spanish:** the Reina-Valera 1909 is translated from Hebrew and Greek, close
+  to the originals and public domain. The Biblia libre para el mundo is a
+  translation of the English WEB and still a draft; the others paraphrase, leave
+  out passages or are new and unreviewed.
 
 ## Repository layout
 
 ```
 data-pipeline/   Node.js scripts: download sources → build SQLite databases → verify
 android-app/     Kotlin + Jetpack Compose app (reads the databases as bundled assets)
+fastlane/        Store listing (F-Droid / Play)
 ```
 
 ## Build
@@ -45,22 +83,18 @@ android-app/     Kotlin + Jetpack Compose app (reads the databases as bundled as
    cd android-app
    ./gradlew assembleDebug
    ```
-   The build bundles `data-pipeline/out/*.db` as assets, and fails with a clear
-   message if step 1 hasn't been run. On first launch the app copies the
-   databases to local storage (a few seconds).
+   The build bundles the compressed databases from `data-pipeline/out/app/` as
+   assets, and fails with a clear message if step 1 hasn't been run. On first
+   launch the app unpacks them to local storage (a few seconds).
 
-The app requests **no permissions**. It has no internet access, ads or analytics.
-
-## Roadmap
-
-1. **v0.1:** interlinear reader with English glosses, lexicon, morphology and search
-2. **v0.2:** Telugu/Hindi/Tamil word glosses via statistical alignment with the IRV, plus translated lexicon definitions
-3. **v0.3:** community corrections, more languages, learning tools (alphabet, vocabulary)
+The app has **no internet permission**. It asks to post notifications only if you
+turn on the reading-plan reminder, and restores that reminder after a restart.
 
 ## Contributing
 
 Corrections to the Hebrew/Greek data go upstream to [STEPBible](https://github.com/STEPBible/STEPBible-Data).
-Gloss corrections for other languages will be collected in this repository.
+Corrections to the Telugu, Hindi and Tamil meanings are welcome as issues or pull
+requests against `data-pipeline/translations/`.
 
 ## License
 

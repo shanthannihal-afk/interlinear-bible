@@ -1,0 +1,6 @@
+Version 1.0
+• Spanish verse text: Reina-Valera 1909 (public domain), in today's spelling
+• Hindi verses no longer show cross-references in brackets; tap a verse number for cross-references
+• Latest Telugu and Hindi IRV corrections from eBible.org
+• Telugu meanings checked and corrected from Matthew to Philippians
+• Phones set to Spanish now open with Spanish verse text

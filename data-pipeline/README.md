@@ -16,8 +16,8 @@ npm run all        # all three
 | File | Size | Contents |
 |---|---|---|
 | `bible-core.db` | ~64 MB | 66 books, 31,220 verses with BSB English, 447,748 Hebrew/Aramaic/Greek words, lexicon, morphology codes, source attributions |
-| `pack-te.db`, `pack-hi.db`, `pack-ta.db` | 10–14 MB | IRV Telugu / Hindi / Tamil verse text |
-| `pack-es.db` | ~2.4 MB | Spanish glosses for each Greek NT word |
+| `pack-te.db`, `pack-hi.db`, `pack-ta.db` | 24–30 MB | IRV Telugu / Hindi / Tamil verse text, translated meanings, book introductions |
+| `pack-es.db` | ~12 MB | Reina-Valera 1909 verse text, Spanish glosses for each Greek NT word, UBS Spanish meanings, book introductions |
 
 ## Schema (core)
 
