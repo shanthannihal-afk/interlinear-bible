@@ -8,22 +8,20 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -38,31 +36,73 @@ import org.openinterlinear.bible.ui.books.BooksScreen
 import org.openinterlinear.bible.ui.calendar.CalendarScreen
 import org.openinterlinear.bible.ui.intro.BookIntroScreen
 import org.openinterlinear.bible.ui.plans.PlansScreen
-import org.openinterlinear.bible.ui.saved.SavedScreen
 import org.openinterlinear.bible.ui.reader.ReaderScreen
+import org.openinterlinear.bible.ui.saved.SavedScreen
 import org.openinterlinear.bible.ui.search.SearchScreen
 import org.openinterlinear.bible.ui.settings.SettingsScreen
+import org.openinterlinear.bible.ui.theme.CodexNavBar
+import org.openinterlinear.bible.ui.theme.NavItem
+import org.openinterlinear.bible.ui.today.TodayScreen
 
-/** A bottom-bar tab. Search and settings opened from the reader keep a back arrow and no bar. */
+/*
+ * Information architecture (docs/ux-study.md):
+ *
+ *   Today ─┬─ Continue reading ──────────────► Reader
+ *          ├─ Today's reading ─► Plans ──────► Reader
+ *          ├─ Hebrew date ─────► Calendar ───► Reader
+ *          └─ Latest saved ────► Saved ──────► Reader
+ *   Bible ──── Book ─► Chapters sheet ─┬─────► Reader
+ *                                      └─────► Book introduction ─► Reader
+ *   Search ─── Results ──────────────────────► Reader
+ *   Saved ──── Bookmarks, highlights, notes ─► Reader
+ *   Settings ─ About & credits
+ *
+ * The reader links onward: word ► meanings ► Search (all occurrences); verse ► actions
+ * (save, copy, share) and cross-references ► Reader; title ► chapters sheet ► intro.
+ */
+
+/** A bottom-bar tab. Search and settings opened from inside a screen keep a back arrow and no bar. */
 private enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector? = null, @DrawableRes val drawable: Int = 0) {
+    TODAY("today", R.string.tab_today, Icons.Default.Home),
     BIBLE("books", R.string.tab_bible, drawable = R.drawable.ic_book),
     SEARCH("search", R.string.action_search, Icons.Default.Search),
-    CALENDAR("calendar", R.string.tab_calendar, Icons.Default.DateRange),
+    SAVED("saved", R.string.saved_title, drawable = R.drawable.ic_bookmarks),
     SETTINGS("settings", R.string.action_settings, Icons.Default.Settings),
 }
 
+/** Screens a launcher shortcut or the reminder notification can ask for. */
+object OpenRequest {
+    const val PLANS = "plans"
+    const val SEARCH = "search"
+    const val SAVED = "saved"
+    const val CONTINUE = "continue"
+}
+
+/** Switches to a tab, keeping each tab's own back stack. */
+private fun NavHostController.openTab(route: String) = navigate(route) {
+    popUpTo(graph.findStartDestination().id) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
+}
+
 /**
- * [openRequest] names a screen to show on top of the start screen ("plans" when the
- * reading reminder is tapped); [onOpened] clears it once shown.
+ * [openRequest] names a screen to show (see [OpenRequest]), from the reading reminder or a
+ * launcher shortcut; [onOpened] clears it once shown.
  */
 @Composable
 fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: () -> Unit = {}) {
     val nav = rememberNavController()
+    val openChapter = { book: Int, chapter: Int -> nav.navigate("reader/$book/$chapter") }
     val openVerse = { verseId: Int ->
         nav.navigate("reader/${Ref.book(verseId)}/${Ref.chapter(verseId)}?verse=${Ref.verse(verseId)}")
     }
     LaunchedEffect(openRequest) {
-        if (openRequest == "plans") nav.navigate("plans") { launchSingleTop = true }
+        when (openRequest) {
+            OpenRequest.PLANS -> nav.navigate("plans") { launchSingleTop = true }
+            OpenRequest.SEARCH -> nav.openTab(Tab.SEARCH.route)
+            OpenRequest.SAVED -> nav.openTab(Tab.SAVED.route)
+            OpenRequest.CONTINUE -> container.settings.lastPosition.value.let { openChapter(it?.book ?: 1, it?.chapter ?: 1) }
+        }
         if (openRequest != null) onOpened()
     }
     val entry by nav.currentBackStackEntryAsState()
@@ -74,60 +114,54 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
         contentWindowInsets = WindowInsets(0),
         bottomBar = {
             if (current != null) {
-                NavigationBar {
-                    for (tab in Tab.entries) {
-                        NavigationBarItem(
+                CodexNavBar(
+                    Tab.entries.map { tab ->
+                        NavItem(
+                            label = stringResource(tab.label),
+                            icon = if (tab.icon != null) rememberVectorPainter(tab.icon) else painterResource(tab.drawable),
                             selected = tab == current,
-                            onClick = {
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = {
-                                if (tab.icon != null) Icon(tab.icon, contentDescription = null)
-                                else Icon(painterResource(tab.drawable), contentDescription = null)
-                            },
-                            label = { Text(stringResource(tab.label)) },
+                            onClick = { nav.openTab(tab.route) },
                         )
-                    }
-                }
+                    },
+                )
             }
         },
     ) { inner ->
         NavHost(
             nav,
-            startDestination = Tab.BIBLE.route,
+            startDestination = Tab.TODAY.route,
             // The bar already covers the system navigation area; screens shouldn't pad for it again.
             modifier = Modifier.padding(inner).then(if (current != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
         ) {
-            composable(Tab.BIBLE.route) {
-                BooksScreen(
+            composable(Tab.TODAY.route) {
+                TodayScreen(
                     container = container,
-                    onOpen = { book, chapter -> nav.navigate("reader/$book/$chapter") },
-                    onIntro = { book -> nav.navigate("intro/$book") },
-                    onAbout = { nav.navigate("about") },
-                    onSaved = { nav.navigate("saved") },
+                    onOpenChapter = openChapter,
+                    onOpenVerse = openVerse,
                     onPlans = { nav.navigate("plans") },
+                    onCalendar = { nav.navigate("calendar") },
+                    onSaved = { nav.openTab(Tab.SAVED.route) },
                 )
             }
-            composable("saved") {
-                SavedScreen(container, onBack = { nav.navigateUp() }, onOpenVerse = openVerse)
+            composable(Tab.BIBLE.route) {
+                BooksScreen(container = container, onOpen = openChapter, onIntro = { book -> nav.navigate("intro/$book") })
             }
+            composable(Tab.SAVED.route) { SavedScreen(container, onOpenVerse = openVerse) }
             composable("plans") {
                 PlansScreen(
                     container,
-                    onBack = { if (!nav.navigateUp()) nav.navigate(Tab.BIBLE.route) },
-                    onOpenChapter = { book, chapter -> nav.navigate("reader/$book/$chapter") },
+                    onBack = { if (!nav.navigateUp()) nav.openTab(Tab.TODAY.route) },
+                    onOpenChapter = openChapter,
                 )
             }
+            composable("calendar") { CalendarScreen(container, onBack = { nav.navigateUp() }, onOpenVerse = openVerse) }
             composable("intro/{book}", arguments = listOf(navArgument("book") { type = NavType.IntType })) { e ->
                 BookIntroScreen(
                     container = container,
                     bookId = requireNotNull(e.arguments).getInt("book"),
                     onBack = { nav.navigateUp() },
                     onOpenVerse = openVerse,
+                    onOpenChapter = openChapter,
                 )
             }
             composable(
@@ -144,7 +178,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     book = args.getInt("book"),
                     chapter = args.getInt("chapter"),
                     verse = args.getInt("verse"),
-                    onBack = { nav.navigateUp() },
+                    onBack = { if (!nav.navigateUp()) nav.openTab(Tab.TODAY.route) },
                     onSearch = { q -> nav.navigate("search?q=${Uri.encode(q)}&back=true") },
                     onSettings = { nav.navigate("settings?back=true") },
                     onIntro = { book -> nav.navigate("intro/$book") },
@@ -165,12 +199,15 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onOpen = openVerse,
                 )
             }
-            composable(Tab.CALENDAR.route) { CalendarScreen(container, onOpenVerse = openVerse) }
             composable(
                 "settings?back={back}",
                 arguments = listOf(navArgument("back") { type = NavType.BoolType; defaultValue = false }),
             ) { e ->
-                SettingsScreen(container, onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null)
+                SettingsScreen(
+                    container,
+                    onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null,
+                    onAbout = { nav.navigate("about") },
+                )
             }
             composable("about") { AboutScreen(container, onBack = { nav.navigateUp() }) }
         }

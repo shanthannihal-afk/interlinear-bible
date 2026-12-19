@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window theme only; the UI is themed by Compose (ui/theme/Theme.kt). -->
-    <style name="Theme.HebrewGreekBible" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Window theme only; the UI is themed by Compose (ui/theme/Theme.kt). The parchment
+         background avoids a white flash before the first frame. -->
+    <style name="Theme.HebrewGreekBible" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/parchment</item>
+    </style>
 </resources>

@@ -18,8 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,8 +26,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,15 +50,18 @@ import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.Mark
 import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.ui.ChoiceChips
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.CodexTopBar
+import org.openinterlinear.bible.ui.theme.EmptyState
+import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.reader.color
 import org.openinterlinear.bible.ui.uiLanguage
 
 private enum class Filter { ALL, BOOKMARKS, HIGHLIGHTS, NOTES }
 
 /** Bookmarks, highlights and notes, newest first; tap one to open the verse. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SavedScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (Int) -> Unit) {
+fun SavedScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
     val lang = uiLanguage()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val marks by container.user.marks.collectAsStateWithLifecycle()
@@ -93,13 +92,8 @@ fun SavedScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (Int) 
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.saved_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
-                    }
-                },
+            CodexTopBar(
+                stringResource(R.string.saved_title),
                 actions = {
                     // There is no cloud backup; sharing the list as text is how notes leave the phone.
                     if (shown.isNotEmpty()) {
@@ -138,12 +132,7 @@ fun SavedScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (Int) 
             }
             if (shown.isEmpty()) {
                 item {
-                    Text(
-                        stringResource(R.string.saved_empty),
-                        Modifier.padding(24.dp),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    EmptyState(painterResource(R.drawable.ic_bookmarks), stringResource(R.string.saved_empty_title), stringResource(R.string.saved_empty_body))
                 }
             }
             items(shown, key = { it.verseId }) { m ->
@@ -155,7 +144,7 @@ fun SavedScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (Int) 
                         }
                     }
                 })
-                HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                Rule(Modifier.padding(horizontal = 16.dp))
             }
         }
     }
@@ -170,7 +159,7 @@ private fun SavedRow(mark: Mark, reference: String, text: String?, onClick: () -
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 mark.highlight?.let { h -> Box(Modifier.size(12.dp).clip(CircleShape).background(h.color())) }
-                Text(reference, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                Text(reference, style = MaterialTheme.typography.titleSmall, color = Codex.colors.rubric)
                 if (mark.bookmarked) {
                     Icon(painterResource(R.drawable.ic_bookmark), contentDescription = stringResource(R.string.bookmarked),
                         modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
@@ -192,7 +181,7 @@ private fun SavedRow(mark: Mark, reference: String, text: String?, onClick: () -
                     Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.has_note),
                         modifier = Modifier.size(16.dp).padding(top = 2.dp), tint = MaterialTheme.colorScheme.tertiary)
                     Text(it, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.tertiary)
+                        color = MaterialTheme.colorScheme.secondary)
                 }
             }
         }

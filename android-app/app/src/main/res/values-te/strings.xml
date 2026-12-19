@@ -80,7 +80,7 @@
     <string name="high_contrast">అధిక కాంట్రాస్ట్</string>
     <string name="high_contrast_desc">తక్కువ చూపు ఉన్నవారి కోసం నలుపు-తెలుపు, బలమైన రంగులు</string>
     <string name="wallpaper_colours">వాల్‌పేపర్ రంగులు</string>
-    <string name="wallpaper_colours_desc">మీ ఫోన్ రంగు థీమ్‌కు సరిపోయేలా</string>
+    <string name="wallpaper_colours_desc">యాప్ సొంత పార్చ్‌మెంట్ రంగులకు బదులు మీ ఫోన్ రంగు థీమ్ వాడండి</string>
     <string name="wallpaper_colours_off">అధిక కాంట్రాస్ట్ ఆన్‌లో ఉన్నప్పుడు ఆఫ్</string>
     <string name="reading_accessibility">చదవడం &amp; సౌలభ్యం</string>
     <string name="preview">నమూనా</string>
@@ -290,4 +290,60 @@
     <string name="reminder_channel">చదవడానికి జ్ఞాపిక</string>
     <string name="reminder_title">ఈరోజు చదవవలసినది</string>
     <string name="reminder_text">%2$d లో %1$dవ రోజు · %4$s · అధ్యాయాలు: %3$d</string>
+
+    <!-- 1.1: Today tab, Bible sections, Codex design, links -->
+    <string name="tab_today">ఈ రోజు</string>
+    <string name="testament_old">పాత నిబంధన</string>
+    <string name="testament_new">క్రొత్త నిబంధన</string>
+    <string name="testament_old_caption">హీబ్రూ, అరామిక్ భాషల్లో రాయబడింది · 39 పుస్తకాలు</string>
+    <string name="testament_new_caption">గ్రీకు భాషలో రాయబడింది · 27 పుస్తకాలు</string>
+    <string name="section_law">ధర్మశాస్త్రం (తోరా)</string>
+    <string name="section_history">చరిత్ర</string>
+    <string name="section_wisdom">కావ్యాలు, జ్ఞాన గ్రంథాలు</string>
+    <string name="section_major_prophets">పెద్ద ప్రవక్తలు</string>
+    <string name="section_minor_prophets">చిన్న ప్రవక్తలు</string>
+    <string name="section_gospels">సువార్తలు</string>
+    <string name="section_acts">తొలి సంఘం</string>
+    <string name="section_paul">పౌలు పత్రికలు</string>
+    <string name="section_general_letters">సాధారణ పత్రికలు</string>
+    <string name="section_prophecy">ప్రవచనం</string>
+    <string name="chapters_label">అధ్యాయాలు</string>
+    <string name="reading_now">ఇప్పుడు చదువుతున్నది</string>
+    <string name="choose_chapter">అధ్యాయం ఎంచుకోండి</string>
+    <string name="start_reading">చదవడం మొదలుపెట్టండి</string>
+    <string name="continue_action">కొనసాగించండి</string>
+    <string name="see_all">అన్నీ చూడండి</string>
+    <string name="open">తెరవండి</string>
+    <string name="plan_none_title">బైబిల్ మొత్తం చదవండి</string>
+    <string name="plan_none_body">ఒక ప్రణాళికను అనుసరించండి: 30 రోజుల్లో సువార్తలు, 90 రోజుల్లో క్రొత్త నిబంధన, కీర్తనలు, సామెతలు, లేదా ఒక సంవత్సరంలో బైబిల్ మొత్తం.</string>
+    <string name="plan_choose">ప్రణాళిక ఎంచుకోండి</string>
+    <string name="plan_read">చదవండి</string>
+    <string name="tips_title">ఇక్కడ ఎలా అధ్యయనం చేయాలి</string>
+    <string name="tip_word">ఏ హీబ్రూ లేదా గ్రీకు పదాన్నైనా తాకితే దాని అర్థం, వ్యాకరణం, ఉచ్చారణ కనిపిస్తాయి.</string>
+    <string name="tip_verse">వచనాన్ని బుక్‌మార్క్ చేయడానికి, రంగుతో గుర్తించడానికి, గమనిక రాయడానికి, కాపీ చేయడానికి లేదా పంచుకోవడానికి వచన సంఖ్యను తాకండి, లేదా వచనాన్ని నొక్కి పట్టుకోండి.</string>
+    <string name="tip_links">వచన సంఖ్య పక్కన ఉన్న లింక్ గుర్తు బైబిల్‌లో వేరే చోట్ల ఉన్న సంబంధిత వచనాలను తెరుస్తుంది.</string>
+    <string name="tip_languages">చదువుతున్నప్పుడు బైబిల్ పాఠం, అర్థాల భాషలను మార్చడానికి 文A బటన్ వాడండి.</string>
+    <string name="tips_done">సరే</string>
+    <string name="tips_show_again">అధ్యయన సూచనలు మళ్లీ చూపించు</string>
+    <string name="swipe_hint">అధ్యాయం మార్చడానికి పక్కకు స్వైప్ చేయండి</string>
+    <string name="copy">కాపీ</string>
+    <string name="share">పంచుకోండి</string>
+    <string name="verse_copied">వచనం కాపీ అయింది</string>
+    <string name="search_help">బైబిల్ పాఠంలోని పదాలు, H430 లేదా G26 వంటి స్ట్రాంగ్స్ సంఖ్య, లేదా హీబ్రూ, గ్రీకు పదం కోసం వెతకండి.</string>
+    <string name="search_try">ఇవి ప్రయత్నించండి</string>
+    <string name="recent_searches">ఇటీవలి శోధనలు</string>
+    <string name="clear">తుడిచివేయి</string>
+    <string name="saved_empty_title">ఇంకా ఏమీ భద్రపరచలేదు</string>
+    <string name="saved_empty_body">చదువుతున్నప్పుడు వచన సంఖ్యను తాకి బుక్‌మార్క్ చేయవచ్చు, రంగుతో గుర్తించవచ్చు, గమనిక రాయవచ్చు.</string>
+    <string name="about_credits">యాప్ గురించి, కృతజ్ఞతలు</string>
+    <string name="about_credits_link">మూలాలు, లైసెన్సులు, కృతజ్ఞతలు</string>
+    <string name="app_version">వెర్షన్ %1$s</string>
+    <plurals name="chapter_count">
+        <item quantity="one">%d అధ్యాయం</item>
+        <item quantity="other">%d అధ్యాయాలు</item>
+    </plurals>
+    <plurals name="cross_reference_count">
+        <item quantity="one">%d సంబంధిత వచనం</item>
+        <item quantity="other">%d సంబంధిత వచనాలు</item>
+    </plurals>
 </resources>

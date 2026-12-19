@@ -80,7 +80,7 @@
     <string name="high_contrast">உயர் மாறுபாடு</string>
     <string name="high_contrast_desc">குறைந்த பார்வைக்கு கருப்பு-வெள்ளை, அடர் நிறங்கள்</string>
     <string name="wallpaper_colours">வால்பேப்பர் நிறங்கள்</string>
-    <string name="wallpaper_colours_desc">உங்கள் கைபேசியின் நிறத் தீமுடன் பொருந்தும்</string>
+    <string name="wallpaper_colours_desc">செயலியின் சொந்தக் காகித நிறங்களுக்குப் பதிலாக உங்கள் கைபேசியின் நிறத் தீமைப் பயன்படுத்து</string>
     <string name="wallpaper_colours_off">உயர் மாறுபாடு இயக்கத்தில் இருக்கும்போது முடக்கம்</string>
     <string name="reading_accessibility">வாசிப்பு &amp; அணுகல்தன்மை</string>
     <string name="preview">முன்னோட்டம்</string>
@@ -290,4 +290,60 @@
     <string name="reminder_channel">வாசிப்பு நினைவூட்டல்</string>
     <string name="reminder_title">இன்றைய வாசிப்பு</string>
     <string name="reminder_text">%2$d இல் நாள் %1$d · %4$s · அதிகாரங்கள்: %3$d</string>
+
+    <!-- 1.1: Today tab, Bible sections, Codex design, links -->
+    <string name="tab_today">இன்று</string>
+    <string name="testament_old">பழைய ஏற்பாடு</string>
+    <string name="testament_new">புதிய ஏற்பாடு</string>
+    <string name="testament_old_caption">எபிரெயம், அரமேயம் மொழிகளில் எழுதப்பட்டது · 39 புத்தகங்கள்</string>
+    <string name="testament_new_caption">கிரேக்க மொழியில் எழுதப்பட்டது · 27 புத்தகங்கள்</string>
+    <string name="section_law">நியாயப்பிரமாணம் (தோரா)</string>
+    <string name="section_history">வரலாறு</string>
+    <string name="section_wisdom">கவிதையும் ஞானமும்</string>
+    <string name="section_major_prophets">பெரிய தீர்க்கதரிசிகள்</string>
+    <string name="section_minor_prophets">சிறிய தீர்க்கதரிசிகள்</string>
+    <string name="section_gospels">சுவிசேஷங்கள்</string>
+    <string name="section_acts">ஆதி திருச்சபை</string>
+    <string name="section_paul">பவுலின் நிருபங்கள்</string>
+    <string name="section_general_letters">பொது நிருபங்கள்</string>
+    <string name="section_prophecy">தீர்க்கதரிசனம்</string>
+    <string name="chapters_label">அதிகாரங்கள்</string>
+    <string name="reading_now">இப்போது வாசிப்பது</string>
+    <string name="choose_chapter">அதிகாரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="start_reading">வாசிக்கத் தொடங்குங்கள்</string>
+    <string name="continue_action">தொடருங்கள்</string>
+    <string name="see_all">அனைத்தையும் காண்க</string>
+    <string name="open">திற</string>
+    <string name="plan_none_title">முழு வேதாகமத்தையும் வாசியுங்கள்</string>
+    <string name="plan_none_body">ஒரு திட்டத்தைப் பின்பற்றுங்கள்: 30 நாட்களில் சுவிசேஷங்கள், 90 நாட்களில் புதிய ஏற்பாடு, சங்கீதமும் நீதிமொழிகளும், அல்லது ஒரு வருடத்தில் முழு வேதாகமம்.</string>
+    <string name="plan_choose">திட்டத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="plan_read">வாசிக்கவும்</string>
+    <string name="tips_title">இங்கே எப்படிப் படிப்பது</string>
+    <string name="tip_word">எந்த எபிரெய அல்லது கிரேக்க வார்த்தையையும் தொட்டு அதன் பொருள், இலக்கணம், உச்சரிப்பைக் காணுங்கள்.</string>
+    <string name="tip_verse">ஒரு வசனத்திற்குப் புத்தகக்குறி இட, வண்ணக் குறியிட, குறிப்பு எழுத, நகலெடுக்க அல்லது பகிர, வசன எண்ணைத் தொடுங்கள் அல்லது வசனத்தை அழுத்திப் பிடியுங்கள்.</string>
+    <string name="tip_links">வசன எண்ணின் அருகிலுள்ள இணைப்புக் குறி, வேதாகமத்தின் வேறு இடங்களிலுள்ள தொடர்புடைய வசனங்களைத் திறக்கும்.</string>
+    <string name="tip_languages">வாசிக்கும்போது வேதாகம உரை, பொருள் ஆகியவற்றின் மொழிகளை மாற்ற 文A பொத்தானைப் பயன்படுத்துங்கள்.</string>
+    <string name="tips_done">சரி</string>
+    <string name="tips_show_again">படிப்புக் குறிப்புகளை மீண்டும் காட்டு</string>
+    <string name="swipe_hint">அதிகாரத்தை மாற்ற பக்கவாட்டில் தள்ளுங்கள்</string>
+    <string name="copy">நகலெடு</string>
+    <string name="share">பகிர்</string>
+    <string name="verse_copied">வசனம் நகலெடுக்கப்பட்டது</string>
+    <string name="search_help">வேதாகம உரையிலுள்ள வார்த்தைகள், H430 அல்லது G26 போன்ற ஸ்ட்ராங் எண், அல்லது எபிரெய, கிரேக்க வார்த்தையைத் தேடுங்கள்.</string>
+    <string name="search_try">இவற்றை முயலுங்கள்</string>
+    <string name="recent_searches">சமீபத்திய தேடல்கள்</string>
+    <string name="clear">அழி</string>
+    <string name="saved_empty_title">இன்னும் எதுவும் சேமிக்கப்படவில்லை</string>
+    <string name="saved_empty_body">வாசிக்கும்போது வசன எண்ணைத் தொட்டு புத்தகக்குறி இடலாம், வண்ணக் குறியிடலாம், குறிப்பு எழுதலாம்.</string>
+    <string name="about_credits">செயலியைப் பற்றியும் நன்றிகளும்</string>
+    <string name="about_credits_link">மூலங்கள், உரிமங்கள், நன்றிகள்</string>
+    <string name="app_version">பதிப்பு %1$s</string>
+    <plurals name="chapter_count">
+        <item quantity="one">%d அதிகாரம்</item>
+        <item quantity="other">%d அதிகாரங்கள்</item>
+    </plurals>
+    <plurals name="cross_reference_count">
+        <item quantity="one">%d தொடர்புடைய வசனம்</item>
+        <item quantity="other">%d தொடர்புடைய வசனங்கள்</item>
+    </plurals>
 </resources>

@@ -17,16 +17,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -62,6 +57,11 @@ import org.openinterlinear.bible.data.readingLabel
 import org.openinterlinear.bible.data.today
 import org.openinterlinear.bible.notify.Reminders
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.GoldProgress
+import org.openinterlinear.bible.ui.theme.InkCard
+import org.openinterlinear.bible.ui.theme.LeafCard
+import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.uiLanguage
 
 @Composable
@@ -92,8 +92,8 @@ private fun ChoosePlan(modifier: Modifier, onStart: (ReadingPlan) -> Unit) {
             )
         }
         items(ReadingPlan.entries) { plan ->
-            OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Column(Modifier.padding(16.dp)) {
+            InkCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                Column {
                     Text(stringResource(plan.title), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(plan.about), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
                     Text(
@@ -102,7 +102,7 @@ private fun ChoosePlan(modifier: Modifier, onStart: (ReadingPlan) -> Unit) {
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Button(onClick = { onStart(plan) }, Modifier.padding(top = 8.dp)) { Text(stringResource(R.string.plan_start)) }
+                    Pill(stringResource(R.string.plan_start), { onStart(plan) }, Modifier.padding(top = 12.dp), emphasized = true)
                 }
             }
         }
@@ -125,17 +125,11 @@ private fun ActivePlan(
 
     LazyColumn(modifier, state = listState) {
         item {
-            Card(
-                Modifier.fillMaxWidth().padding(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-            ) {
-                Column(Modifier.padding(16.dp)) {
+            LeafCard(Modifier.fillMaxWidth().padding(16.dp), accent = Codex.colors.gold) {
+                Column {
                     Text(stringResource(plan.title), style = MaterialTheme.typography.titleLarge)
                     val done = state.done.count { it <= plan.days }
-                    LinearProgressIndicator(
-                        progress = { done / plan.days.toFloat() },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    )
+                    GoldProgress(done / plan.days.toFloat(), Modifier.padding(vertical = 8.dp))
                     Text(stringResource(R.string.plan_progress, done, plan.days), style = MaterialTheme.typography.bodyMedium)
                     val behind = state.behind(plan)
                     if (done == plan.days) {
@@ -145,7 +139,7 @@ private fun ActivePlan(
                             stringResource(R.string.plan_behind, behind),
                             Modifier.padding(top = 4.dp),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -157,7 +151,7 @@ private fun ActivePlan(
                     stringResource(R.string.plan_today, today),
                     Modifier.semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Codex.colors.rubric,
                 )
                 val chapters = plan.schedule[today - 1]
                 Text(readingLabel(chapters, books), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleLarge)

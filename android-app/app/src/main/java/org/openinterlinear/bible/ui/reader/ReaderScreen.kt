@@ -13,24 +13,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +53,27 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
+import org.openinterlinear.bible.data.Book
+import org.openinterlinear.bible.data.BookSection
+import org.openinterlinear.bible.data.ReadingPlan
+import org.openinterlinear.bible.data.readingLabel
+import org.openinterlinear.bible.data.today
+import org.openinterlinear.bible.ui.books.ChapterSheet
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.CodexTopBar
+import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.LeafCard
+import org.openinterlinear.bible.ui.theme.LinkText
+import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.Rule
+import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.CrossRef
@@ -69,7 +87,6 @@ import org.openinterlinear.bible.text.Display
 import org.openinterlinear.bible.ui.languageName
 import org.openinterlinear.bible.ui.uiLanguage
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReaderScreen(
     container: AppContainer,
@@ -92,10 +109,14 @@ fun ReaderScreen(
     val listState = rememberLazyListState()
     var scrolledToInitialVerse by rememberSaveable { mutableStateOf(false) }
     var showLanguages by rememberSaveable { mutableStateOf(false) }
-    // The verse whose actions sheet (bookmark, highlight, note, cross-references) is open.
+    var showChapters by rememberSaveable { mutableStateOf(false) }
+    // The verse whose actions sheet (bookmark, highlight, note, copy, share, cross-references)
+    // is open, and whether it opens on the cross-references.
     var actionsFor by rememberSaveable { mutableStateOf<Int?>(null) }
+    var actionsOnRefs by rememberSaveable { mutableStateOf(false) }
     val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
     val lang = uiLanguage()
+    val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
     LaunchedEffect(lang) { vm.setLanguage(lang) }
 
     // Jump to the requested verse once; after chapter changes, start at the top.
@@ -105,7 +126,8 @@ fun ReaderScreen(
             scrolledToInitialVerse = true
             if (state.position == vm.initialPosition && vm.initialVerse > 0) {
                 val index = state.verses.indexOfFirst { it.number == vm.initialVerse }
-                if (index >= 0) listState.scrollToItem(index)
+                // +1 for the chapter header.
+                if (index >= 0) listState.scrollToItem(index + 1)
             }
         } else {
             listState.scrollToItem(0)
@@ -114,17 +136,12 @@ fun ReaderScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                // The book name opens the book's introduction.
-                title = {
-                    Text(
-                        state.title,
-                        Modifier.clickable(onClickLabel = stringResource(R.string.intro_about_book)) { onIntro(state.position.book) },
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
-                },
+            CodexTopBar(
+                title = state.title,
+                onBack = onBack,
+                // The title opens the chapters of this book, and from there its introduction.
+                onTitleClick = { showChapters = true },
+                titleClickLabel = stringResource(R.string.choose_chapter),
                 actions = {
                     IconButton(onClick = vm::previous) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.previous_chapter))
@@ -144,11 +161,54 @@ fun ReaderScreen(
         if (state.loading) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         } else {
-            LazyColumn(state = listState, contentPadding = padding) {
+            val swipe = with(LocalDensity.current) { 96.dp.toPx() }
+            LazyColumn(
+                state = listState,
+                contentPadding = padding,
+                // A sideways swipe turns the page: left for the next chapter, right for the previous.
+                modifier = Modifier.pointerInput(state.position) {
+                    var dx = 0f
+                    detectHorizontalDragGestures(
+                        onDragStart = { dx = 0f },
+                        onDragEnd = {
+                            if (dx < -swipe) vm.next() else if (dx > swipe) vm.previous()
+                        },
+                    ) { _, amount -> dx += amount }
+                },
+            ) {
+                item(key = "header") { ChapterHeader(state.position.book, state.bookName, state.position.chapter) { onIntro(state.position.book) } }
                 items(state.verses, key = { it.id }) { v ->
-                    VerseItem(v, settings, marks[v.id], onWordClick = vm::select, onSpeak = speak, onActions = { actionsFor = v.id })
+                    VerseItem(
+                        v, settings, marks[v.id], state.crossRefs[v.id] ?: 0,
+                        onWordClick = vm::select,
+                        onSpeak = speak,
+                        onActions = { actionsOnRefs = false; actionsFor = v.id },
+                        onCrossRefs = { actionsOnRefs = true; actionsFor = v.id },
+                    )
+                }
+                item(key = "footer") {
+                    ChapterFooter(container, state, books, onPrevious = vm::previous, onNext = vm::next)
                 }
             }
+        }
+    }
+
+    if (showChapters) {
+        books.getOrNull(state.position.book - 1)?.let { b ->
+            ChapterSheet(
+                container = container,
+                book = b,
+                current = state.position.chapter,
+                onOpen = { c ->
+                    showChapters = false
+                    vm.open(b.id, c)
+                },
+                onIntro = {
+                    showChapters = false
+                    onIntro(b.id)
+                },
+                onDismiss = { showChapters = false },
+            )
         }
     }
 
@@ -156,10 +216,19 @@ fun ReaderScreen(
         val crossRefs by produceState<List<CrossRef>?>(null, verseId, settings.verseLang, lang) {
             value = container.repository.crossReferences(verseId, settings.verseLang, lang)
         }
+        val v = state.verses.firstOrNull { it.id == verseId }
+        val reference = "${state.title}:${Ref.verse(verseId)}"
+        val translation = if (settings.verseLang == "en") BSB_NAME else packs.firstOrNull { it.lang == settings.verseLang }?.translation ?: BSB_NAME
+        val shareText = buildString {
+            append(v?.text ?: v?.words?.joinToString(" ") { Display.original(it, false) }.orEmpty())
+            append("\n— ").append(reference).append(" (").append(translation).append(")")
+        }
         VerseActionsSheet(
-            reference = "${state.title}:${Ref.verse(verseId)}",
+            reference = reference,
             mark = marks[verseId],
             crossRefs = crossRefs,
+            startOnCrossRefs = actionsOnRefs,
+            shareText = shareText,
             onToggleBookmark = { container.user.toggleBookmark(verseId) },
             onHighlight = { container.user.setHighlight(verseId, it) },
             onSaveNote = { container.user.setNote(verseId, it) },
@@ -203,15 +272,82 @@ fun ReaderScreen(
     }
 }
 
+private const val BSB_NAME = "Berean Standard Bible"
+
+/** The chapter's title page: book name in its testament's colour, a large chapter numeral, and the way to the book's introduction. */
+@Composable
+private fun ChapterHeader(book: Int, bookName: String, chapter: Int, onIntro: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.s)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Eyebrow(stringResource(BookSection.of(book).label), color = bookAccent(book))
+                Text(bookName, Modifier.padding(top = Codex.space.xs), style = MaterialTheme.typography.headlineSmall)
+                LinkText(stringResource(R.string.intro_about_book), onIntro)
+            }
+            Text(
+                "$chapter",
+                style = MaterialTheme.typography.displayMedium,
+                color = Codex.colors.rubric,
+            )
+        }
+        Rule(Modifier.padding(top = Codex.space.s))
+    }
+}
+
+/**
+ * The end of the chapter: today's reading, if this chapter is part of it, and the way on
+ * to the chapters either side.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChapterFooter(container: AppContainer, state: ReaderState, books: List<Book>, onPrevious: () -> Unit, onNext: () -> Unit) {
+    val planState by container.user.plan.collectAsStateWithLifecycle()
+    Column(Modifier.fillMaxWidth().padding(Codex.space.l), verticalArrangement = Arrangement.spacedBy(Codex.space.m)) {
+        val plan = ReadingPlan.byId(planState.planId)
+        val day = planState.today()
+        if (plan != null && day != null && day <= plan.days && state.position in plan.schedule[day - 1]) {
+            val done = day in planState.done
+            LeafCard(accent = Codex.colors.gold) {
+                Eyebrow(stringResource(R.string.plan_today, day), color = MaterialTheme.colorScheme.secondary)
+                Text(readingLabel(plan.schedule[day - 1], books), Modifier.padding(top = Codex.space.xs), style = MaterialTheme.typography.titleMedium)
+                Pill(
+                    stringResource(if (done) R.string.plan_mark_unread else R.string.plan_mark_read),
+                    { container.user.setDayDone(day, !done) },
+                    Modifier.padding(top = Codex.space.s),
+                    icon = painterResource(R.drawable.ic_checklist),
+                    emphasized = !done,
+                )
+            }
+        }
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            state.previous?.let { (_, name) ->
+                Pill("‹  $name", onPrevious)
+            } ?: Spacer(Modifier.size(1.dp))
+            state.next?.let { (_, name) ->
+                Pill("$name  ›", onNext, emphasized = true)
+            }
+        }
+        Text(
+            stringResource(R.string.swipe_hint),
+            Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VerseItem(
     verse: Verse,
     settings: Settings,
     mark: Mark?,
+    crossRefs: Int,
     onWordClick: (Word) -> Unit,
     onSpeak: (text: String, lang: Char) -> Unit,
     onActions: () -> Unit,
+    onCrossRefs: () -> Unit,
 ) {
     val scale = settings.textScale
     val space = settings.spacing.factor
@@ -219,11 +355,19 @@ private fun VerseItem(
     else stringResource(R.string.verse_description, verse.number)
     val actionsLabel = stringResource(R.string.verse_actions)
     val background = mark?.highlight?.color() ?: Color.Transparent
-    Column(Modifier.fillMaxWidth().background(background).padding(horizontal = 16.dp, vertical = 12.dp * space)) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(background)
+            // Holding a verse also opens its actions.
+            .pointerInput(verse.id) { detectTapGestures(onLongPress = { onActions() }) }
+            .padding(horizontal = 16.dp, vertical = 12.dp * space),
+    ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             // Tapping the verse number opens bookmark, highlight, note and cross-references.
             Row(
                 Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp) // a full-size tap target
                     .clip(MaterialTheme.shapes.small)
                     .clickable(onClickLabel = actionsLabel, onClick = onActions)
                     .padding(horizontal = 4.dp, vertical = 2.dp),
@@ -237,9 +381,10 @@ private fun VerseItem(
                         contentDescription = verseLabel
                     },
                     style = MaterialTheme.typography.titleSmall,
-                    fontSize = 14.sp * scale,
+                    fontSize = 15.sp * scale,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    fontFamily = FontFamily.Serif,
+                    color = Codex.colors.rubric,
                 )
                 if (mark?.bookmarked == true) {
                     Icon(
@@ -260,6 +405,22 @@ private fun VerseItem(
             }
             verse.altRef?.let {
                 Text("  $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+            }
+            if (crossRefs > 0) {
+                // Related verses elsewhere: a small link mark that opens them directly.
+                val label = pluralStringResource(R.plurals.cross_reference_count, crossRefs, crossRefs)
+                Row(
+                    Modifier
+                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                        .clip(Codex.pill)
+                        .clickable(onClickLabel = label, onClick = onCrossRefs)
+                        .semantics(mergeDescendants = true) { contentDescription = label }
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(painterResource(R.drawable.ic_link), contentDescription = null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                    Text("$crossRefs", Modifier.padding(start = 2.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                }
             }
             Spacer(Modifier.weight(1f))
             if (verse.words.isNotEmpty()) {
@@ -322,5 +483,5 @@ private fun VerseItem(
             }
         }
     }
-    HorizontalDivider()
+    Rule()
 }

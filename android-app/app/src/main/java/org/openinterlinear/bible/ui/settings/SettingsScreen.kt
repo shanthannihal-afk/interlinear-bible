@@ -2,6 +2,7 @@ package org.openinterlinear.bible.ui.settings
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -31,7 +32,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,9 +51,13 @@ import org.openinterlinear.bible.speech.rememberSpeaker
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.reader.WordCard
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.LinkText
+import org.openinterlinear.bible.ui.theme.Rule
 
 @Composable
-fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?) {
+fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
     val update = container.settings::update
@@ -61,6 +65,10 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?) {
     val activity = LocalActivity.current
     val speak = rememberSpeaker(container.pronouncer, settings.speechRate)
     val appLanguage = remember { AppLanguage.current(context) }
+    val tipsDismissed by container.settings.tipsDismissed.collectAsStateWithLifecycle()
+    val version = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
+    }
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.action_settings), onBack) }) { padding ->
         Column(
@@ -69,7 +77,7 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?) {
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
-            Heading(stringResource(R.string.app_language))
+            Heading(stringResource(R.string.app_language), rule = false)
             ChoiceChips(
                 options = listOf("" to stringResource(R.string.app_language_phone)) +
                     AppLanguage.supported.map { it to AppLanguage.nativeName(it) },
@@ -181,6 +189,16 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?) {
                 steps = 5,
                 modifier = Modifier.semantics { contentDescription = speedLabel },
             )
+
+            Heading(stringResource(R.string.about_credits))
+            LinkText(stringResource(R.string.about_credits_link), onAbout)
+            if (tipsDismissed) LinkText(stringResource(R.string.tips_show_again), { container.settings.setTipsDismissed(false) })
+            Text(
+                stringResource(R.string.app_version, version),
+                Modifier.padding(top = 8.dp, bottom = 16.dp),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -190,13 +208,9 @@ private const val HEBREW_SAMPLE = "בְּרֵאשִׁית בָּרָא אֱלֹ�
 private const val GREEK_SAMPLE = "Εν αρχή ην ο λόγος"
 
 @Composable
-private fun Heading(text: String) {
-    Text(
-        text,
-        Modifier.padding(top = 24.dp, bottom = 8.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-    )
+private fun Heading(text: String, rule: Boolean = true) {
+    if (rule) Rule(Modifier.padding(top = 24.dp))
+    Eyebrow(text, Modifier.padding(top = if (rule) 16.dp else 4.dp, bottom = 8.dp))
 }
 
 @Composable
@@ -227,8 +241,9 @@ private val SAMPLE_WORDS = listOf(
 private fun SamplePreview(settings: Settings) {
     Surface(
         Modifier.fillMaxWidth().padding(bottom = 12.dp),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = Codex.leaf,
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(12.dp)) {
             Text(

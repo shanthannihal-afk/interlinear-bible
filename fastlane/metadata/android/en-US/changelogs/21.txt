@@ -1,0 +1,8 @@
+Version 1.1: a new look and easier to find your way
+• Today page: carry on reading, today's plan, the Hebrew date
+• Saved is a tab; books grouped by section with a chapter grid
+• Swipe or tap the title to change chapter
+• Link mark shows each verse's related verses
+• Copy or share a verse; hold a verse for its actions
+• Search: examples, recent searches, matches marked
+• Launcher shortcuts and a parchment-and-ink design

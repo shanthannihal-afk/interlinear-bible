@@ -27,6 +27,13 @@ data class ReaderState(
     val position: Position,
     val title: String = "",
     val verses: List<Verse> = emptyList(),
+    /** Cross-references per verse id, for the link marks. */
+    val crossRefs: Map<Int, Int> = emptyMap(),
+    /** Book name alone, for the chapter header and footer. */
+    val bookName: String = "",
+    /** The chapters either side and their names ("Genesis 2"), for the footer; null at the ends of the Bible. */
+    val previous: Pair<Position, String>? = null,
+    val next: Pair<Position, String>? = null,
     val loading: Boolean = true,
 )
 
@@ -55,7 +62,9 @@ class ReaderViewModel(
             books = repository.books(lang)
             val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
             val verses = repository.chapter(pos.book, pos.chapter, settingsStore.state.value)
-            ReaderState(pos, "$name ${pos.chapter}", verses, loading = false)
+            val xrefs = repository.crossRefCounts(pos.book, pos.chapter)
+            fun labelled(p: Position?) = p?.let { it to "${books.getOrNull(it.book - 1)?.name.orEmpty()} ${it.chapter}" }
+            ReaderState(pos, "$name ${pos.chapter}", verses, xrefs, name, labelled(step(pos, -1)), labelled(step(pos, +1)), loading = false)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReaderState(initialPosition))
 
@@ -104,21 +113,33 @@ class ReaderViewModel(
     }
 
     fun next() {
-        val (book, chapter) = position.value
-        val chapters = books.getOrNull(book - 1)?.chapters ?: return
-        position.value = when {
-            chapter < chapters -> Position(book, chapter + 1)
-            book < books.size -> Position(book + 1, 1)
-            else -> return
-        }
+        step(position.value, +1)?.let { position.value = it }
     }
 
     fun previous() {
-        val (book, chapter) = position.value
-        position.value = when {
-            chapter > 1 -> Position(book, chapter - 1)
-            book > 1 -> Position(book - 1, books.getOrNull(book - 2)?.chapters ?: return)
-            else -> return
+        step(position.value, -1)?.let { position.value = it }
+    }
+
+    fun open(book: Int, chapter: Int) {
+        position.value = Position(book, chapter)
+    }
+
+    /** The chapter [by] steps away (±1), crossing into the next or previous book. */
+    private fun step(from: Position, by: Int): Position? {
+        val (book, chapter) = from
+        return if (by > 0) {
+            val chapters = books.getOrNull(book - 1)?.chapters ?: return null
+            when {
+                chapter < chapters -> Position(book, chapter + 1)
+                book < books.size -> Position(book + 1, 1)
+                else -> null
+            }
+        } else {
+            when {
+                chapter > 1 -> Position(book, chapter - 1)
+                book > 1 -> Position(book - 1, books.getOrNull(book - 2)?.chapters ?: return null)
+                else -> null
+            }
         }
     }
 }

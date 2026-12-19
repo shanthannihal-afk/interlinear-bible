@@ -34,7 +34,6 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,6 +62,10 @@ import java.time.temporal.ChronoUnit
 import java.util.Locale
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.CodexTopBar
+import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.languageAccent
 import org.openinterlinear.bible.calendar.FEASTS
 import org.openinterlinear.bible.calendar.Feast
 import org.openinterlinear.bible.calendar.HebrewDate
@@ -114,7 +117,7 @@ internal fun hebrewMonthName(date: HebrewDate) =
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalendarScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
+fun CalendarScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (Int) -> Unit) {
     val lang = uiLanguage()
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
@@ -138,7 +141,7 @@ fun CalendarScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
         )
     }
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.calendar_title)) }) }) { padding ->
+    Scaffold(topBar = { CodexTopBar(stringResource(R.string.calendar_title), onBack) }) { padding ->
         LazyColumn(contentPadding = padding) {
             item { TodayCard(today, todayHebrew, feasts.firstOrNull { it.first.recurrence is Recurrence.Yearly }, locale) }
             item {
@@ -178,11 +181,13 @@ fun CalendarScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
 private fun TodayCard(today: LocalDate, hebrew: HebrewDate, next: Pair<Feast, ClosedRange<LocalDate>>?, locale: Locale) {
     Card(
         Modifier.fillMaxWidth().padding(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        shape = Codex.leaf,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.calendar_today), style = MaterialTheme.typography.labelLarge)
-            Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Medium)
+            Eyebrow(stringResource(R.string.calendar_today))
+            Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineMedium, color = languageAccent(true))
             Text("${hebrew.day} ${monthName(hebrew)} ${hebrew.year}", style = MaterialTheme.typography.titleMedium)
             Text(
                 today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)),

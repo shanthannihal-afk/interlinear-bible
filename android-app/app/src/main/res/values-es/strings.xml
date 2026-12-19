@@ -79,7 +79,7 @@
     <string name="high_contrast">Alto contraste</string>
     <string name="high_contrast_desc">Blanco y negro con colores más intensos, para baja visión</string>
     <string name="wallpaper_colours">Colores del fondo de pantalla</string>
-    <string name="wallpaper_colours_desc">Usar el tema de color de tu teléfono</string>
+    <string name="wallpaper_colours_desc">Usar el tema de color del teléfono en lugar de los colores de pergamino de la app</string>
     <string name="wallpaper_colours_off">Desactivado con alto contraste</string>
     <string name="reading_accessibility">Lectura y accesibilidad</string>
     <string name="preview">Vista previa</string>
@@ -289,4 +289,60 @@
     <string name="reminder_channel">Recordatorio de lectura</string>
     <string name="reminder_title">Lectura de hoy</string>
     <string name="reminder_text">Día %1$d de %2$d · %4$s · capítulos: %3$d</string>
+
+    <!-- 1.1: Today tab, Bible sections, Codex design, links -->
+    <string name="tab_today">Hoy</string>
+    <string name="testament_old">Antiguo Testamento</string>
+    <string name="testament_new">Nuevo Testamento</string>
+    <string name="testament_old_caption">Escrito en hebreo y arameo · 39 libros</string>
+    <string name="testament_new_caption">Escrito en griego · 27 libros</string>
+    <string name="section_law">La Ley (Torá)</string>
+    <string name="section_history">Historia</string>
+    <string name="section_wisdom">Poesía y sabiduría</string>
+    <string name="section_major_prophets">Profetas mayores</string>
+    <string name="section_minor_prophets">Profetas menores</string>
+    <string name="section_gospels">Evangelios</string>
+    <string name="section_acts">La iglesia primitiva</string>
+    <string name="section_paul">Cartas de Pablo</string>
+    <string name="section_general_letters">Cartas generales</string>
+    <string name="section_prophecy">Profecía</string>
+    <string name="chapters_label">Capítulos</string>
+    <string name="reading_now">Leyendo ahora</string>
+    <string name="choose_chapter">Elegir un capítulo</string>
+    <string name="start_reading">Empezar a leer</string>
+    <string name="continue_action">Continuar</string>
+    <string name="see_all">Ver todo</string>
+    <string name="open">Abrir</string>
+    <string name="plan_none_title">Lee toda la Biblia</string>
+    <string name="plan_none_body">Sigue un plan: los Evangelios en 30 días, el Nuevo Testamento en 90, Salmos y Proverbios, o toda la Biblia en un año.</string>
+    <string name="plan_choose">Elegir un plan</string>
+    <string name="plan_read">Leer</string>
+    <string name="tips_title">Cómo estudiar aquí</string>
+    <string name="tip_word">Toca cualquier palabra hebrea o griega para ver su significado, su gramática y su pronunciación.</string>
+    <string name="tip_verse">Toca el número de un versículo, o mantén pulsado el versículo, para marcarlo, resaltarlo, añadir una nota, copiarlo o compartirlo.</string>
+    <string name="tip_links">La marca de enlace junto al número de versículo abre versículos relacionados de otras partes de la Biblia.</string>
+    <string name="tip_languages">Usa el botón 文A mientras lees para cambiar los idiomas del texto bíblico y de los significados.</string>
+    <string name="tips_done">Entendido</string>
+    <string name="tips_show_again">Mostrar otra vez los consejos de estudio</string>
+    <string name="swipe_hint">Desliza hacia un lado para cambiar de capítulo</string>
+    <string name="copy">Copiar</string>
+    <string name="share">Compartir</string>
+    <string name="verse_copied">Versículo copiado</string>
+    <string name="search_help">Busca palabras del texto bíblico, un número Strong como H430 o G26, o una palabra hebrea o griega.</string>
+    <string name="search_try">Prueba</string>
+    <string name="recent_searches">Búsquedas recientes</string>
+    <string name="clear">Borrar</string>
+    <string name="saved_empty_title">Aún no hay nada guardado</string>
+    <string name="saved_empty_body">Mientras lees, toca el número de un versículo para marcarlo, resaltarlo o escribir una nota.</string>
+    <string name="about_credits">Acerca de y créditos</string>
+    <string name="about_credits_link">Fuentes, licencias y créditos</string>
+    <string name="app_version">Versión %1$s</string>
+    <plurals name="chapter_count">
+        <item quantity="one">%d capítulo</item>
+        <item quantity="other">%d capítulos</item>
+    </plurals>
+    <plurals name="cross_reference_count">
+        <item quantity="one">%d versículo relacionado</item>
+        <item quantity="other">%d versículos relacionados</item>
+    </plurals>
 </resources>

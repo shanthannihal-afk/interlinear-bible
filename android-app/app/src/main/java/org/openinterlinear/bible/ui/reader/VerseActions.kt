@@ -1,11 +1,18 @@
 package org.openinterlinear.bible.ui.reader
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.os.Build
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -26,7 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
+import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -41,6 +49,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,6 +63,8 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.CrossRef
 import org.openinterlinear.bible.data.Highlight
 import org.openinterlinear.bible.data.Mark
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.Pill
 
 /** Highlight colour behind a verse; softer in the dark theme so text stays readable. */
 @Composable
@@ -82,38 +94,58 @@ fun highlightName(h: Highlight): String = stringResource(
  * What can be done with one verse: bookmark, highlight, write a note, and see related
  * verses. Opened by tapping the verse number.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun VerseActionsSheet(
     reference: String,
     mark: Mark?,
     /** Null while loading. */
     crossRefs: List<CrossRef>?,
+    /** Open on the cross-references rather than highlight and note. */
+    startOnCrossRefs: Boolean = false,
+    /** The verse as text with its reference, for copying and sharing. */
+    shareText: String,
     onToggleBookmark: () -> Unit,
     onHighlight: (Highlight?) -> Unit,
     onSaveNote: (String) -> Unit,
     onOpenRef: (verseId: Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    var tab by rememberSaveable { mutableIntStateOf(if (startOnCrossRefs) 1 else 0) }
+    val context = LocalContext.current
+    val copied = stringResource(R.string.verse_copied)
+    val shareTitle = stringResource(R.string.share)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
-            Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(reference, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(reference, Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall, color = Codex.colors.rubric)
+            // The quick actions: keep, copy, send.
+            FlowRow(
+                Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 val bookmarked = mark?.bookmarked == true
-                TextButton(onClick = onToggleBookmark) {
-                    Icon(
-                        painterResource(if (bookmarked) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Text(
-                        stringResource(if (bookmarked) R.string.bookmarked else R.string.bookmark),
-                        Modifier.padding(start = 6.dp),
-                    )
-                }
+                Pill(
+                    stringResource(if (bookmarked) R.string.bookmarked else R.string.bookmark),
+                    onToggleBookmark,
+                    icon = painterResource(if (bookmarked) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border),
+                    emphasized = bookmarked,
+                )
+                Pill(stringResource(R.string.copy), {
+                    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(reference, shareText))
+                    // Android 13 and later confirm a copy themselves.
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(context, copied, Toast.LENGTH_SHORT).show()
+                }, icon = painterResource(R.drawable.ic_copy))
+                Pill(shareTitle, {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
+                    context.startActivity(Intent.createChooser(send, shareTitle))
+                }, icon = rememberVectorPainter(Icons.Default.Share))
             }
-            TabRow(selectedTabIndex = tab, modifier = Modifier.padding(top = 8.dp)) {
+            SecondaryTabRow(selectedTabIndex = tab, modifier = Modifier.padding(top = 8.dp), containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.highlight_and_note)) })
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = {
                     Text(stringResource(R.string.cross_references) + (crossRefs?.size?.takeIf { it > 0 }?.let { " ($it)" } ?: ""))

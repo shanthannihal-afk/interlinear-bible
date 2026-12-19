@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.intro
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +26,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,9 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -52,13 +51,24 @@ import org.openinterlinear.bible.data.BookIntro
 import org.openinterlinear.bible.data.IntroFind
 import org.openinterlinear.bible.data.MapShape
 import org.openinterlinear.bible.data.PlaceRole
+import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.family
 import org.openinterlinear.bible.ui.uiLanguage
 
 /** A book's story: what it is about, why and when it was written, and what archaeology has found. */
 @Composable
-fun BookIntroScreen(container: AppContainer, bookId: Int, onBack: () -> Unit, onOpenVerse: (Int) -> Unit) {
+fun BookIntroScreen(
+    container: AppContainer,
+    bookId: Int,
+    onBack: () -> Unit,
+    onOpenVerse: (Int) -> Unit,
+    onOpenChapter: (book: Int, chapter: Int) -> Unit,
+) {
     val lang = uiLanguage()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val book by produceState<Book?>(null, lang) { value = container.repository.books(lang).getOrNull(bookId - 1) }
@@ -77,13 +87,28 @@ fun BookIntroScreen(container: AppContainer, bookId: Int, onBack: () -> Unit, on
         LazyColumn(state = listState, contentPadding = padding) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Text(i.original, style = MaterialTheme.typography.headlineLarge, fontFamily = settings.originalFont.family)
+                    Eyebrow(stringResource(BookSection.of(bookId).label), color = bookAccent(bookId))
+                    Text(
+                        i.original,
+                        Modifier.padding(top = 8.dp),
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontFamily = settings.originalFont.family,
+                        color = bookAccent(bookId),
+                    )
                     Text("${i.translit} · ${i.meaning}", style = MaterialTheme.typography.titleMedium, fontStyle = FontStyle.Italic,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Facts, not buttons: shown as quiet tags.
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SuggestionChip(onClick = {}, label = { Text(i.genre) })
-                        book?.let { SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.intro_chapters, it.chapters)) }) }
+                        Tag(i.genre)
+                        book?.let { Tag(stringResource(R.string.intro_chapters, it.chapters)) }
                     }
+                    Pill(
+                        stringResource(R.string.start_reading),
+                        { onOpenChapter(bookId, 1) },
+                        Modifier.padding(top = 12.dp),
+                        icon = painterResource(R.drawable.ic_book),
+                        emphasized = true,
+                    )
                     if (i.inEnglish) {
                         Text(stringResource(R.string.intro_in_english), Modifier.padding(top = 8.dp),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary)
@@ -143,7 +168,9 @@ private fun mapIndex(i: BookIntro) = if (i.verses.isNotEmpty()) 7 else 6
 private fun Facts(i: BookIntro) {
     Card(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        shape = Codex.leaf,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Fact(stringResource(R.string.intro_author), i.author)
@@ -157,18 +184,28 @@ private fun Facts(i: BookIntro) {
 @Composable
 private fun Fact(label: String, value: String) {
     Column {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
         Text(value, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
 private fun Section(title: String) {
+    Eyebrow(title, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+}
+
+/** A label that is not a button: genre, chapter count, theme. */
+@Composable
+private fun Tag(text: String) {
     Text(
-        title,
-        Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 6.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
+        text,
+        Modifier
+            .padding(vertical = 4.dp)
+            .clip(Codex.pill)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -182,7 +219,7 @@ private fun Body(text: String) {
 private fun Themes(themes: List<String>) {
     Section(stringResource(R.string.intro_themes))
     FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (t in themes) SuggestionChip(onClick = {}, label = { Text(t) })
+        for (t in themes) Tag(t)
     }
 }
 

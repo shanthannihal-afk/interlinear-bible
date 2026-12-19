@@ -9,8 +9,16 @@ English, Telugu, Hindi, Tamil and Spanish.
   (see [DATA_LICENSE.md](DATA_LICENSE.md)).
 - **Open:** code under GPL-3.0-or-later, data under CC BY-SA 4.0.
 
-## Features (1.0)
+## Features (1.1)
 
+<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Bible"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Reader"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Word meaning"></p>
+
+- **Five tabs:** Today (carry on reading, today's plan, the Hebrew date, your latest
+  note), Bible (books grouped as Law, History, Wisdom, Prophets, Gospels, Paul's letters…
+  with a chapter grid), Search, Saved and Settings. See the
+  [UX study](docs/ux-study.md) for how the app is organised and why.
+- **Codex design:** parchment and ink, red rubrics, lapis links and gold progress, in light
+  and dark ([design system](docs/design-system.md)). Wallpaper colours are optional.
 - Interlinear view: original word → transliteration → gloss → Strong's number
 - Tap a word for its **meaning in that verse**: UBS semantic dictionaries give
   the specific sense of each occurrence (e.g. ἀγαπάω "love based on high regard"
@@ -35,7 +43,9 @@ English, Telugu, Hindi, Tamil and Spanish.
   licensed Bible in these languages on eBible.org (see [Choice of translations](#choice-of-translations)).
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
   archaeological finds, and an offline map of the places
-- Cross-references for every verse (OpenBible.info)
+- Cross-references for every verse (OpenBible.info); a link mark shows how many each verse has
+- Swipe or tap the chapter title to change chapter; copy or share any verse with its reference
+- Launcher shortcuts: Continue reading, Today's plan, Search, Saved
 - Bookmarks, five highlight colours and notes, with a Saved list you can share as text
 - Reading plans (Gospels in 30 days, New Testament in 90, Psalms & Proverbs in 60,
   the Bible in a year) with an optional daily reminder
@@ -68,7 +78,8 @@ under a custom license were left out.
 ```
 data-pipeline/   Node.js scripts: download sources → build SQLite databases → verify
 android-app/     Kotlin + Jetpack Compose app (reads the databases as bundled assets)
-fastlane/        Store listing (F-Droid / Play)
+fastlane/        Store listing (F-Droid / Play) and screenshots
+docs/            UX study, information architecture and the Codex design system
 ```
 
 ## Build

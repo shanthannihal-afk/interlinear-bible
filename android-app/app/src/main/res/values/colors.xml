@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FF3949AB</color>
+    <!-- Codex page colour (ui/theme/Theme.kt), for the window before Compose draws. -->
+    <color name="parchment">#F7F1E6</color>
 </resources>

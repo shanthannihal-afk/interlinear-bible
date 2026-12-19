@@ -48,8 +48,8 @@ data class Settings(
     val showCantillation: Boolean = false,
     // Appearance
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    /** Android 12+ colours taken from the wallpaper. */
-    val dynamicColor: Boolean = true,
+    /** Android 12+ colours taken from the wallpaper instead of the app's own (Codex) colours. */
+    val dynamicColor: Boolean = false,
     val highContrast: Boolean = false,
     // Reading & accessibility
     val textScale: Float = 1f,
@@ -102,6 +102,34 @@ class SettingsStore(context: Context) {
             .apply()
     }
 
+    private val _tipsDismissed = MutableStateFlow(prefs.getBoolean("tipsDismissed", false))
+    /** Whether the "how to study" tips on the Today screen were put away. */
+    val tipsDismissed: StateFlow<Boolean> = _tipsDismissed.asStateFlow()
+
+    fun setTipsDismissed(dismissed: Boolean) {
+        _tipsDismissed.value = dismissed
+        prefs.edit().putBoolean("tipsDismissed", dismissed).apply()
+    }
+
+    private val _recentSearches = MutableStateFlow(
+        prefs.getString("recentSearches", null)?.split('\n')?.filter { it.isNotBlank() }.orEmpty(),
+    )
+    /** The last few searches, newest first. Stay on the phone like everything else. */
+    val recentSearches: StateFlow<List<String>> = _recentSearches.asStateFlow()
+
+    fun addRecentSearch(query: String) {
+        val q = query.trim().replace('\n', ' ')
+        if (q.isEmpty()) return
+        val list = (listOf(q) + _recentSearches.value.filterNot { it.equals(q, ignoreCase = true) }).take(8)
+        _recentSearches.value = list
+        prefs.edit().putString("recentSearches", list.joinToString("\n")).apply()
+    }
+
+    fun clearRecentSearches() {
+        _recentSearches.value = emptyList()
+        prefs.edit().remove("recentSearches").apply()
+    }
+
     fun saveLastPosition(book: Int, chapter: Int) {
         _lastPosition.value = Position(book, chapter)
         prefs.edit().putInt("lastBook", book).putInt("lastChapter", chapter).apply()
@@ -111,6 +139,12 @@ class SettingsStore(context: Context) {
         prefs.getString(key, null)?.let { name -> enumValues<E>().firstOrNull { it.name == name } } ?: default
 
     private fun load(): Settings {
+        // Version 1.1 brought the app's own colours (Codex). Wallpaper colours used to be on
+        // by default; switch them off once so everyone sees the new design, and keep any
+        // later choice.
+        if (!prefs.getBoolean("codexColours", false)) {
+            prefs.edit().putBoolean("dynamicColor", false).putBoolean("codexColours", true).apply()
+        }
         val d = Settings(verseLang = defaultVerseLang(), glossLang = defaultGlossLang())
         return Settings(
             verseLang = prefs.getString("verseLang", d.verseLang) ?: d.verseLang,

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: straight to where you left off, today's reading, search or saved verses. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="continue"
+        android:icon="@drawable/ic_shortcut_book"
+        android:shortcutShortLabel="@string/continue_action"
+        android:shortcutLongLabel="@string/continue_reading">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.hebrewgreekbible.app"
+            android:targetClass="org.openinterlinear.bible.MainActivity">
+            <extra android:name="open" android:value="continue" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="plan"
+        android:icon="@drawable/ic_shortcut_plan"
+        android:shortcutShortLabel="@string/reminder_title"
+        android:shortcutLongLabel="@string/reminder_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.hebrewgreekbible.app"
+            android:targetClass="org.openinterlinear.bible.MainActivity">
+            <extra android:name="open" android:value="plans" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="search"
+        android:icon="@drawable/ic_shortcut_search"
+        android:shortcutShortLabel="@string/action_search"
+        android:shortcutLongLabel="@string/action_search">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.hebrewgreekbible.app"
+            android:targetClass="org.openinterlinear.bible.MainActivity">
+            <extra android:name="open" android:value="search" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="saved"
+        android:icon="@drawable/ic_shortcut_saved"
+        android:shortcutShortLabel="@string/saved_title"
+        android:shortcutLongLabel="@string/saved_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.hebrewgreekbible.app"
+            android:targetClass="org.openinterlinear.bible.MainActivity">
+            <extra android:name="open" android:value="saved" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,22 +1,30 @@
 package org.openinterlinear.bible.ui.search
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,20 +33,35 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.AppContainer
-import org.openinterlinear.bible.data.SearchHit
 import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.SearchHit
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.LinkText
+import org.openinterlinear.bible.ui.theme.Rule
+import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.uiLanguage
 
 private data class ResultRow(val hit: SearchHit, val reference: String)
+
+/** Example searches, one of each kind the search understands. */
+private val EXAMPLES = listOf("love", "H430", "G26", "λόγος", "שָׁלוֹם")
 
 @Composable
 fun SearchScreen(
@@ -48,16 +71,30 @@ fun SearchScreen(
     onOpen: (verseId: Int) -> Unit,
 ) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
+    val recent by container.settings.recentSearches.collectAsStateWithLifecycle()
     val lang = uiLanguage()
     var input by rememberSaveable { mutableStateOf(initialQuery) }
     var submitted by rememberSaveable { mutableStateOf(initialQuery) }
+    var testament by rememberSaveable { mutableStateOf("ALL") }
     var results by remember { mutableStateOf<List<ResultRow>?>(null) }
     var searching by remember { mutableStateOf(false) }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val submit: (String) -> Unit = { q ->
+        input = q
+        submitted = q
+        keyboard?.hide()
+    }
 
-    LaunchedEffect(submitted, settings.verseLang, settings.ntText, lang) {
+    LaunchedEffect(submitted, testament, settings.verseLang, settings.ntText, lang) {
         if (submitted.isBlank()) { results = null; return@LaunchedEffect }
         searching = true
-        results = container.repository.search(submitted, settings).map {
+        container.settings.addRecentSearch(submitted)
+        val books = when (testament) {
+            "OT" -> 1..39
+            "NT" -> 40..66
+            else -> 1..66
+        }
+        results = container.repository.search(submitted, settings, books).map {
             ResultRow(it, container.repository.reference(it.verseId, lang))
         }
         searching = false
@@ -68,40 +105,134 @@ fun SearchScreen(
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.s),
                 singleLine = true,
-                label = { Text(stringResource(R.string.search_hint)) },
+                shape = Codex.pill,
+                placeholder = { Text(stringResource(R.string.search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
-                    IconButton(onClick = { submitted = input }) { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) }
+                    if (input.isNotEmpty()) {
+                        IconButton(onClick = { input = ""; submitted = "" }) {
+                            Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.clear))
+                        }
+                    }
                 },
+                colors = OutlinedTextFieldDefaults.colors(
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                ),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { submitted = input }),
+                keyboardActions = KeyboardActions(onSearch = { submit(input) }),
             )
-            if (searching) LinearProgressIndicator(Modifier.fillMaxWidth())
-            results?.let { rows ->
+            if (searching) LinearProgressIndicator(Modifier.fillMaxWidth(), color = Codex.colors.gold)
+            val rows = results
+            if (rows == null) {
+                StartPage(recent, onPick = submit, onClear = container.settings::clearRecentSearches)
+            } else {
+                val shown = rows
+                run {
+                    // Filtering happens in the search itself, so a common word still finds
+                    // New Testament verses beyond the first 500 of the whole Bible.
+                    SegmentedToggle(
+                        listOf(
+                            "ALL" to stringResource(R.string.saved_all),
+                            "OT" to stringResource(R.string.testament_old),
+                            "NT" to stringResource(R.string.testament_new),
+                        ),
+                        testament,
+                        { testament = it },
+                        Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.xs),
+                    )
+                }
                 Text(
                     when {
-                        rows.isEmpty() -> stringResource(R.string.search_none)
+                        shown.isEmpty() -> stringResource(R.string.search_none)
                         rows.size >= 500 -> stringResource(R.string.search_first_500)
-                        else -> pluralStringResource(R.plurals.search_count, rows.size, rows.size)
+                        else -> pluralStringResource(R.plurals.search_count, shown.size, shown.size)
                     },
-                    Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    Modifier.padding(horizontal = Codex.space.l, vertical = Codex.space.s),
                     style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                // Word searches mark the word in each verse; Strong's and Hebrew/Greek searches
+                // find verses by their original words, so there is nothing to mark.
+                val mark = submitted.trim().takeIf { q -> q.none { it in 'Ͱ'..'Ͽ' || it in 'ἀ'..'῿' || it in '֐'..'׿' } && !STRONGS_LIKE.matches(q) }
+                val markStyle = SpanStyle(fontWeight = FontWeight.Bold, background = MaterialTheme.colorScheme.secondaryContainer)
                 LazyColumn {
-                    items(rows, key = { it.hit.verseId }) { row ->
+                    items(shown, key = { it.hit.verseId }) { row ->
                         Column(
                             Modifier
                                 .fillMaxWidth()
                                 .clickable { onOpen(row.hit.verseId) }
-                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                                .padding(horizontal = Codex.space.l, vertical = Codex.space.m),
                         ) {
-                            Text(row.reference, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                            Text(row.hit.text, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            Text(row.reference, style = MaterialTheme.typography.titleSmall, color = Codex.colors.rubric)
+                            Text(
+                                highlight(row.hit.text, mark, markStyle),
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
-                        HorizontalDivider()
+                        Rule(Modifier.padding(horizontal = Codex.space.l))
                     }
                 }
+            }
+        }
+    }
+}
+
+private val STRONGS_LIKE = Regex("""^[GHgh]\d+[A-Za-z]?$""")
+
+/** [text] with every occurrence of [term] (ignoring case) in [style]. */
+private fun highlight(text: String, term: String?, style: SpanStyle): AnnotatedString {
+    if (term.isNullOrEmpty()) return AnnotatedString(text)
+    return buildAnnotatedString {
+        var from = 0
+        while (true) {
+            val at = text.indexOf(term, from, ignoreCase = true)
+            if (at < 0) break
+            append(text.substring(from, at))
+            withStyle(style) { append(text.substring(at, at + term.length)) }
+            from = at + term.length
+        }
+        append(text.substring(from))
+    }
+}
+
+/** Before a search: what can be searched, with examples, and recent searches. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StartPage(recent: List<String>, onPick: (String) -> Unit, onClear: () -> Unit) {
+    LazyColumn(Modifier.padding(horizontal = Codex.space.l)) {
+        item {
+            Text(
+                stringResource(R.string.search_help),
+                Modifier.padding(vertical = Codex.space.s),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Eyebrow(stringResource(R.string.search_try), Modifier.padding(top = Codex.space.m))
+            FlowRow(Modifier.padding(top = Codex.space.s), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                for (e in EXAMPLES) SuggestionChip(onClick = { onPick(e) }, label = { Text(e) }, shape = Codex.pill)
+            }
+        }
+        if (recent.isNotEmpty()) {
+            item {
+                Row(Modifier.fillMaxWidth().padding(top = Codex.space.l), verticalAlignment = Alignment.CenterVertically) {
+                    Eyebrow(stringResource(R.string.recent_searches), Modifier.weight(1f))
+                    LinkText(stringResource(R.string.clear), onClear)
+                }
+            }
+            items(recent, key = { it }) { q ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { onPick(q) }.padding(vertical = Codex.space.m),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.Refresh, contentDescription = null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(q, Modifier.padding(start = Codex.space.m), style = MaterialTheme.typography.bodyLarge)
+                }
+                Rule()
             }
         }
     }

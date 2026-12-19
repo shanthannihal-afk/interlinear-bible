@@ -140,7 +140,15 @@ class BibleRepository(private val db: BibleDatabase) {
      * Searches by Strong's number ("H430", "G3056"), by original-language
      * lemma, or otherwise by words in the current verse-text language.
      */
-    suspend fun search(query: String, settings: Settings, limit: Int = 500): List<SearchHit> = withContext(Dispatchers.IO) {
+    suspend fun search(
+        query: String,
+        settings: Settings,
+        /** Only verses from these books: 1..39 for the Old Testament, 40..66 for the New. */
+        books: IntRange = 1..66,
+        limit: Int = 500,
+    ): List<SearchHit> = withContext(Dispatchers.IO) {
+        // Verse ids are BBCCCVVV, so a run of books is a range of ids.
+        val within = "BETWEEN ${books.first * 1_000_000} AND ${books.last * 1_000_000 + 999_999}"
         val q = query.trim()
         if (q.isEmpty()) return@withContext emptyList()
         val strongs = STRONGS.matchEntire(q)
@@ -149,9 +157,9 @@ class BibleRepository(private val db: BibleDatabase) {
                 val (prefix, digits, letter) = strongs.destructured
                 val base = prefix.uppercase() + digits.toInt().toString().padStart(4, '0')
                 val ids = if (letter.isNotEmpty()) {
-                    verseIdsWhere("strongs = ?", limit, base + letter.uppercase())
+                    verseIdsWhere("strongs = ? AND verse_id $within", limit, base + letter.uppercase())
                 } else {
-                    verseIdsWhere("strongs >= ? AND strongs < ?", limit, base, nextKey(base))
+                    verseIdsWhere("strongs >= ? AND strongs < ? AND verse_id $within", limit, base, nextKey(base))
                 }
                 hitsFor(ids, settings.verseLang)
             }
@@ -164,7 +172,7 @@ class BibleRepository(private val db: BibleDatabase) {
                     emptyList()
                 } else {
                     val marks = keys.joinToString(",") { "?" }
-                    hitsFor(verseIdsWhere("strongs IN ($marks)", limit, *keys.toTypedArray()), settings.verseLang)
+                    hitsFor(verseIdsWhere("strongs IN ($marks) AND verse_id $within", limit, *keys.toTypedArray()), settings.verseLang)
                 }
             }
             else -> {
@@ -174,11 +182,11 @@ class BibleRepository(private val db: BibleDatabase) {
                 val latin = q.all { it.code < 0x250 }
                 val pack = if (!latin && settings.verseLang != "en") db.pack(settings.verseLang) else null
                 if (pack != null) {
-                    pack.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' ORDER BY verse_id LIMIT $limit", like) {
+                    pack.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' AND verse_id $within ORDER BY verse_id LIMIT $limit", like) {
                         SearchHit(it.getInt(0), it.getString(1))
                     }
                 } else {
-                    db.core.list("SELECT id, text_en FROM verse WHERE text_en LIKE ? ESCAPE '\\' ORDER BY id LIMIT $limit", like) {
+                    db.core.list("SELECT id, text_en FROM verse WHERE text_en LIKE ? ESCAPE '\\' AND id $within ORDER BY id LIMIT $limit", like) {
                         SearchHit(it.getInt(0), it.getString(1))
                     }
                 }
@@ -232,6 +240,15 @@ class BibleRepository(private val db: BibleDatabase) {
             val text = texts.filterKeys { it in start..end }.toSortedMap().values.take(3).joinToString(" ")
             CrossRef(start, end, rangeLabel(start, end, books), text)
         }
+    }
+
+    /** How many cross-references each verse of a chapter has, for the link marks in the reader. */
+    suspend fun crossRefCounts(book: Int, chapter: Int): Map<Int, Int> = withContext(Dispatchers.IO) {
+        val lo = Ref.id(book, chapter, 0)
+        val hi = Ref.id(book, chapter, 999)
+        db.core.list("SELECT verse_id, COUNT(*) FROM xref WHERE verse_id BETWEEN $lo AND $hi GROUP BY verse_id") {
+            it.getInt(0) to it.getInt(1)
+        }.toMap()
     }
 
     private fun rangeLabel(start: Int, end: Int, books: List<Book>): String {

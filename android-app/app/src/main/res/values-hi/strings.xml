@@ -80,7 +80,7 @@
     <string name="high_contrast">हाई कंट्रास्ट</string>
     <string name="high_contrast_desc">कम दृष्टि वालों के लिए काला-सफ़ेद और गहरे रंग</string>
     <string name="wallpaper_colours">वॉलपेपर के रंग</string>
-    <string name="wallpaper_colours_desc">अपने फ़ोन की रंग थीम से मिलाएँ</string>
+    <string name="wallpaper_colours_desc">ऐप के अपने चर्मपत्र रंगों के बजाय फ़ोन की रंग थीम अपनाएँ</string>
     <string name="wallpaper_colours_off">हाई कंट्रास्ट चालू होने पर बंद</string>
     <string name="reading_accessibility">पढ़ना और सुलभता</string>
     <string name="preview">पूर्वावलोकन</string>
@@ -290,4 +290,60 @@
     <string name="reminder_channel">पठन अनुस्मारक</string>
     <string name="reminder_title">आज का पाठ</string>
     <string name="reminder_text">%2$d में से दिन %1$d · %4$s · अध्याय: %3$d</string>
+
+    <!-- 1.1: Today tab, Bible sections, Codex design, links -->
+    <string name="tab_today">आज</string>
+    <string name="testament_old">पुराना नियम</string>
+    <string name="testament_new">नया नियम</string>
+    <string name="testament_old_caption">इब्रानी और अरामी में लिखा गया · 39 पुस्तकें</string>
+    <string name="testament_new_caption">यूनानी में लिखा गया · 27 पुस्तकें</string>
+    <string name="section_law">व्यवस्था (तोराह)</string>
+    <string name="section_history">इतिहास</string>
+    <string name="section_wisdom">काव्य और ज्ञान</string>
+    <string name="section_major_prophets">बड़े भविष्यद्वक्ता</string>
+    <string name="section_minor_prophets">छोटे भविष्यद्वक्ता</string>
+    <string name="section_gospels">सुसमाचार</string>
+    <string name="section_acts">आरंभिक कलीसिया</string>
+    <string name="section_paul">पौलुस की पत्रियाँ</string>
+    <string name="section_general_letters">सामान्य पत्रियाँ</string>
+    <string name="section_prophecy">भविष्यवाणी</string>
+    <string name="chapters_label">अध्याय</string>
+    <string name="reading_now">अभी पढ़ रहे हैं</string>
+    <string name="choose_chapter">अध्याय चुनें</string>
+    <string name="start_reading">पढ़ना शुरू करें</string>
+    <string name="continue_action">जारी रखें</string>
+    <string name="see_all">सब देखें</string>
+    <string name="open">खोलें</string>
+    <string name="plan_none_title">पूरी बाइबल पढ़ें</string>
+    <string name="plan_none_body">एक योजना अपनाएँ: 30 दिनों में सुसमाचार, 90 दिनों में नया नियम, भजन संहिता और नीतिवचन, या एक साल में पूरी बाइबल।</string>
+    <string name="plan_choose">योजना चुनें</string>
+    <string name="plan_read">पढ़ें</string>
+    <string name="tips_title">यहाँ अध्ययन कैसे करें</string>
+    <string name="tip_word">किसी भी इब्रानी या यूनानी शब्द पर टैप करके उसका अर्थ, व्याकरण और उच्चारण देखें।</string>
+    <string name="tip_verse">पद को बुकमार्क करने, रंग लगाने, नोट लिखने, कॉपी या साझा करने के लिए पद संख्या पर टैप करें या पद को दबाकर रखें।</string>
+    <string name="tip_links">पद संख्या के पास का लिंक चिह्न बाइबल में दूसरी जगहों के संबंधित पद खोलता है।</string>
+    <string name="tip_languages">पढ़ते समय बाइबल पाठ और अर्थों की भाषा बदलने के लिए 文A बटन का उपयोग करें।</string>
+    <string name="tips_done">समझ गया</string>
+    <string name="tips_show_again">अध्ययन सुझाव फिर से दिखाएँ</string>
+    <string name="swipe_hint">अध्याय बदलने के लिए बगल में स्वाइप करें</string>
+    <string name="copy">कॉपी करें</string>
+    <string name="share">साझा करें</string>
+    <string name="verse_copied">पद कॉपी हो गया</string>
+    <string name="search_help">बाइबल पाठ के शब्द, H430 या G26 जैसी स्ट्रॉन्ग संख्या, या कोई इब्रानी या यूनानी शब्द खोजें।</string>
+    <string name="search_try">ये आज़माएँ</string>
+    <string name="recent_searches">हाल की खोजें</string>
+    <string name="clear">मिटाएँ</string>
+    <string name="saved_empty_title">अभी कुछ सहेजा नहीं गया</string>
+    <string name="saved_empty_body">पढ़ते समय पद संख्या पर टैप करके बुकमार्क करें, रंग लगाएँ या नोट लिखें।</string>
+    <string name="about_credits">ऐप के बारे में और आभार</string>
+    <string name="about_credits_link">स्रोत, लाइसेंस और आभार</string>
+    <string name="app_version">संस्करण %1$s</string>
+    <plurals name="chapter_count">
+        <item quantity="one">%d अध्याय</item>
+        <item quantity="other">%d अध्याय</item>
+    </plurals>
+    <plurals name="cross_reference_count">
+        <item quantity="one">%d संबंधित पद</item>
+        <item quantity="other">%d संबंधित पद</item>
+    </plurals>
 </resources>

@@ -3,13 +3,15 @@ package org.openinterlinear.bible.ui.reader
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -23,11 +25,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.fromHtml
@@ -40,7 +41,12 @@ import org.openinterlinear.bible.data.WordDetails
 import org.openinterlinear.bible.text.Display
 import org.openinterlinear.bible.text.WordSource
 import org.openinterlinear.bible.ui.ChoiceChips
+import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.family
+import org.openinterlinear.bible.ui.theme.languageAccent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,7 +66,7 @@ fun WordSheet(
     val type = MaterialTheme.typography
     val colors = MaterialTheme.colorScheme
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = colors.surfaceContainerLow) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -69,12 +75,28 @@ fun WordSheet(
                 .padding(bottom = 32.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(Display.original(word, settings.showCantillation), style = type.displaySmall, fontFamily = settings.originalFont.family)
+                Text(
+                    Display.original(word, settings.showCantillation),
+                    style = type.displaySmall,
+                    fontFamily = settings.originalFont.family,
+                    color = languageAccent(word.isHebrew),
+                )
                 SpeakButton(stringResource(R.string.pronounce_word)) { onSpeak(Display.speakable(word.text, word.lang), word.lang) }
             }
             word.translit?.let { Text(it, style = type.titleMedium, fontStyle = FontStyle.Italic, color = colors.onSurfaceVariant) }
             word.pron?.let { Text(stringResource(R.string.say_it, it), style = type.bodyMedium, color = colors.onSurfaceVariant) }
             Text("“${Display.gloss(word.gloss)}”", style = type.titleMedium, color = colors.primary)
+            // Every place this word is used: the main way on from a word, so it comes first.
+            val strongs = word.strongs
+            if (strongs != null && details.occurrences > 1) {
+                Pill(
+                    stringResource(R.string.find_all, details.occurrences),
+                    { onFindAll(strongs) },
+                    Modifier.padding(top = Codex.space.m),
+                    icon = rememberVectorPainter(Icons.Default.Search),
+                    emphasized = true,
+                )
+            }
 
             // Meanings can be read in any bundled language, switched right here; say where a
             // translation comes from (machine, reviewed, official).
@@ -187,12 +209,6 @@ fun WordSheet(
                 Text(AnnotatedString.fromHtml(Display.lexiconHtml(html)), style = type.bodyMedium)
             }
 
-            val strongs = word.strongs
-            if (strongs != null && details.occurrences > 1) {
-                Button(onClick = { onFindAll(strongs) }, Modifier.padding(top = 24.dp).fillMaxWidth()) {
-                    Text(stringResource(R.string.find_all, details.occurrences))
-                }
-            }
         }
     }
 }
@@ -253,13 +269,7 @@ private fun SpeakButton(description: String, onClick: () -> Unit) {
 
 @Composable
 private fun Section(title: String) {
-    HorizontalDivider(Modifier.padding(top = 16.dp, bottom = 8.dp))
-    // Not upper-cased: Greek/Hebrew words in titles keep their form, and most
-    // scripts have no capitals anyway.
-    Text(
-        title,
-        Modifier.semantics { heading() },
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.primary,
-    )
+    Rule(Modifier.padding(top = 16.dp, bottom = 10.dp))
+    Eyebrow(title)
+    Spacer(Modifier.height(4.dp))
 }
