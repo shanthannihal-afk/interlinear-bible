@@ -79,24 +79,29 @@ under a custom license were left out.
 data-pipeline/   Node.js scripts: download sources → build SQLite databases → verify
 android-app/     Kotlin + Jetpack Compose app (reads the databases as bundled assets)
 fastlane/        Store listing (F-Droid / Play) and screenshots
+fdroid/          F-Droid build recipe and how to submit it
 docs/            UX study, information architecture and the Codex design system
 ```
 
 ## Build
 
-1. **Data** (Node.js 22.13+). See [data-pipeline/README.md](data-pipeline/README.md) for the schema.
-   ```bash
-   cd data-pipeline
-   npm run all
-   ```
-2. **App:** open `android-app/` in Android Studio and press Run. From a terminal:
-   ```bash
-   cd android-app
-   ./gradlew assembleDebug
-   ```
-   The build bundles the compressed databases from `data-pipeline/out/app/` as
-   assets, and fails with a clear message if step 1 hasn't been run. On first
-   launch the app unpacks them to local storage (a few seconds).
+The compressed Bible databases are committed in `android-app/app/bible-data/`, so the
+app builds from a plain checkout:
+
+```bash
+cd android-app
+./gradlew assembleDebug        # or open android-app/ in Android Studio and press Run
+```
+
+On first launch the app unpacks the databases to local storage (a few seconds).
+
+To rebuild the data from the original sources (Node.js 22.13+; see
+[data-pipeline/README.md](data-pipeline/README.md) for the schema):
+
+```bash
+cd data-pipeline
+npm run all        # download → build → verify → package into android-app/app/bible-data/
+```
 
 The app has **no internet permission**. It asks to post notifications only if you
 turn on the reading-plan reminder, and restores that reminder after a restart.

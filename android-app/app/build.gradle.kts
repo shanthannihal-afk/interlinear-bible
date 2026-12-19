@@ -5,9 +5,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Databases produced by ../data-pipeline ("npm run all") are bundled as assets,
-// Brotli-compressed (*.db.br).
-val bibleData: File = rootProject.file("../data-pipeline/out/app")
+// Databases produced by ../data-pipeline ("npm run all"), Brotli-compressed (*.db.br)
+// and committed, so a plain checkout builds without downloading the sources.
+val bibleData: File = file("bible-data")
 
 android {
     namespace = "org.openinterlinear.bible"
@@ -24,7 +24,7 @@ android {
     buildTypes {
         release {
             // Signed with the local debug key so test builds install on a phone.
-            // Replace with a real release key before publishing to any store.
+            // F-Droid removes this line and signs with its own key (fdroid/README.md).
             signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
