@@ -2,7 +2,7 @@
 
 The **app source code** is licensed under the GNU GPL v3 or later (see `LICENSE`).
 
-The **generated databases** (`bible-core.db`, `pack-*.db`) combine the sources
+The **generated databases** (`bible-core.db`, `pack-*.db`, `text-*.db`) combine the sources
 below. Because some of them are share-alike, the combined data is distributed
 under **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**.
 Each individual source keeps its own license, as listed here.
@@ -27,6 +27,10 @@ its own repository).
 | Indian Revised Version (IRV) Telugu 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tel2017)) | Telugu verse text | CC BY-SA 4.0 |
 | Indian Revised Version (IRV) Hindi 2019, © 2017, 2018, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=hin2017)) | Hindi verse text | CC BY-SA 4.0 |
 | Indian Revised Version (IRV) Tamil 2019, © 2017, 2019 Bridge Connectivity Solutions ([eBible.org](https://ebible.org/find/details.php?id=tam2017)) | Tamil verse text | CC BY-SA 4.0 |
+| King James Version (Authorized Version), 1769 standard text ([eBible.org](https://ebible.org/find/details.php?id=eng-kjv2006)) | English verse text (KJV) | Public domain |
+| World English Bible ([eBible.org](https://ebible.org/find/details.php?id=engwebp)) | English verse text (WEB) | Public domain |
+| Literal Standard Version of the Holy Bible, copyright © 2020 Covenant Press and the Covenant Christian Coalition ([lsvbible.com](https://www.lsvbible.com), [eBible.org](https://ebible.org/find/details.php?id=englsv)) | English verse text (LSV) | CC BY-SA 4.0 |
+| Biblica® ఉచిత తెలుగు సమకాలీన అనువాదం™ ప్రచురణ హక్కులు © 1976, 1990, 2022, 2024 by Biblica, Inc. Biblica® Open Telugu Contemporary Version™ Copyright © 1976, 1990, 2022, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The original Work by its copyright holders is available for free at [www.biblica.com](https://www.biblica.com) and [open.bible](https://open.bible). ([eBible.org](https://ebible.org/find/details.php?id=telotsa)) | Telugu verse text (OTCV) | CC BY-SA 4.0 |
 | Santa Biblia Reina-Valera 1909: Casiodoro de Reina (1569), revised by Cipriano de Valera (1602), 1909 revision ([eBible.org](https://ebible.org/find/details.php?id=spaRV1909)) | Spanish verse text | Public domain |
 | Book introductions, manuscript and archaeology notes and place coordinates (`data-pipeline/content/intro/`), written for this project from widely accepted historical and archaeological knowledge. The Telugu, Hindi, Tamil and Spanish versions were translated with Claude (Anthropic), spelling names as the IRV Bibles do, and are **not yet reviewed** by native speakers | "About this book": history, purpose, summary, finds and where they are kept, map places; translations are labelled "machine translated" in the app | CC BY-SA 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, 1:10m lakes and rivers, clipped to the Bible lands and simplified | Offline map in the book introductions | Public domain |
@@ -73,6 +77,13 @@ STEPBible's license asks users to note any changes. The pipeline
   dropped by the 1952 rules (á → a, fué → fue, dió → dio, destruído → destruido),
   and each chapter's first word, printed in capitals ("EN el principio"), is
   written normally ("En el principio"). Words are not changed.
+- **More Bibles (`text-*.db`):** the KJV, WEB, LSV and Telugu Contemporary
+  Version are keyed by verse in the same way. In the **KJV** the paragraph marks
+  (¶) are removed; its [bracketed] words, supplied by the translators, stay. The
+  WEB, the LSV and the **Biblica® Open Telugu Contemporary Version** are not
+  changed in any way: the text and title are exactly as published. For a smaller
+  app, these four are packaged as plain text and turned back into the same
+  databases on the phone.
 
 Corrections to the underlying data should be sent upstream (STEPBible:
 STEPBibleATGmail.com) so everyone benefits.

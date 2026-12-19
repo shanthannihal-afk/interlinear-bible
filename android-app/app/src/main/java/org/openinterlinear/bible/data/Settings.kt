@@ -34,8 +34,11 @@ private fun defaultVerseLang() = Locale.getDefault().language.takeIf { it in set
 private fun defaultGlossLang() = if (Locale.getDefault().language == "es") "es" else "en"
 
 data class Settings(
-    /** Language of the full verse text: "en" (BSB) or a pack language. */
-    val verseLang: String = "en",
+    /**
+     * The complete Bible shown with the interlinear: "en" (BSB), a pack language ("te"
+     * for the IRV, "es" for the Reina-Valera) or an extra Bible ("en-kjv", "te-otcv").
+     */
+    val verseText: String = "en",
     /** Language of the word glosses: "en" or a pack language with glosses. */
     val glossLang: String = "en",
     /** Language of the dictionary meanings in the word sheet; null follows the app language. */
@@ -60,10 +63,13 @@ data class Settings(
     /** Text-to-speech rate; slower than normal by default, for learners. */
     val speechRate: Float = 0.75f,
 ) {
-    /** The settings that change which data a chapter loads (the rest are display-only). */
-    data class DataKey(val verseLang: String, val glossLang: String, val ntText: NtText)
+    /** Language of [verseText]. */
+    val verseLang: String get() = verseText.substringBefore('-')
 
-    val dataKey get() = DataKey(verseLang, glossLang, ntText)
+    /** The settings that change which data a chapter loads (the rest are display-only). */
+    data class DataKey(val verseText: String, val glossLang: String, val ntText: NtText)
+
+    val dataKey get() = DataKey(verseText, glossLang, ntText)
 }
 
 data class Position(val book: Int, val chapter: Int)
@@ -81,7 +87,7 @@ class SettingsStore(context: Context) {
     fun update(transform: (Settings) -> Settings) {
         val s = _state.updateAndGet(transform)
         prefs.edit()
-            .putString("verseLang", s.verseLang)
+            .putString("verseText", s.verseText)
             .putString("glossLang", s.glossLang)
             .putString("meaningLang", s.meaningLang)
             .putString("ntText", s.ntText.name)
@@ -145,9 +151,10 @@ class SettingsStore(context: Context) {
         if (!prefs.getBoolean("codexColours", false)) {
             prefs.edit().putBoolean("dynamicColor", false).putBoolean("codexColours", true).apply()
         }
-        val d = Settings(verseLang = defaultVerseLang(), glossLang = defaultGlossLang())
+        val d = Settings(verseText = defaultVerseLang(), glossLang = defaultGlossLang())
         return Settings(
-            verseLang = prefs.getString("verseLang", d.verseLang) ?: d.verseLang,
+            // Before 1.2 the choice was a language ("verseLang"); those values are still valid keys.
+            verseText = prefs.getString("verseText", null) ?: prefs.getString("verseLang", null) ?: d.verseText,
             glossLang = prefs.getString("glossLang", d.glossLang) ?: d.glossLang,
             meaningLang = prefs.getString("meaningLang", null),
             ntText = enumPref("ntText", d.ntText),

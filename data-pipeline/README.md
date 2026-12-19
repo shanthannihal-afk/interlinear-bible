@@ -6,7 +6,7 @@ needs Node.js 22.13+ and has **no dependencies**: it uses Node's built-in
 
 ```bash
 npm run download   # fetch sources into sources/ (skips files already present; --force to refetch)
-npm run build      # write out/bible-core.db and out/pack-*.db
+npm run build      # write out/bible-core.db, out/pack-*.db and out/text-*.db
 npm run verify     # sanity checks; exits non-zero on failure
 npm run all        # all three
 ```
@@ -18,6 +18,7 @@ npm run all        # all three
 | `bible-core.db` | ~64 MB | 66 books, 31,220 verses with BSB English, 447,748 Hebrew/Aramaic/Greek words, lexicon, morphology codes, source attributions |
 | `pack-te.db`, `pack-hi.db`, `pack-ta.db` | 24–30 MB | IRV Telugu / Hindi / Tamil verse text, translated meanings, book introductions |
 | `pack-es.db` | ~12 MB | Reina-Valera 1909 verse text, Spanish glosses for each Greek NT word, UBS Spanish meanings, book introductions |
+| `text-en-kjv.db`, `text-en-web.db`, `text-en-lsv.db`, `text-te-otcv.db` | 5–11 MB | More Bibles to read alongside: KJV, WEB, LSV, Telugu Open Contemporary Version (verse text and a `meta` table with the licence notice). `npm run package` ships them as compact text (`text-*.txt.br`); the app rebuilds the database the first time one is chosen |
 
 ## Schema (core)
 

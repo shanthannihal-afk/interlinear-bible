@@ -107,7 +107,7 @@ fun TodayScreen(
             if (!tipsDismissed) item(key = "tips") { Tips { container.settings.setTipsDismissed(true) } }
             item(key = "continue") {
                 val pos = last ?: Position(1, 1)
-                ContinueCard(container, pos, books, settings.verseLang, started = last != null) { onOpenChapter(pos.book, pos.chapter) }
+                ContinueCard(container, pos, books, settings.verseText, started = last != null) { onOpenChapter(pos.book, pos.chapter) }
             }
             item(key = "plan") {
                 SectionHeader(stringResource(R.string.plans_title), action = stringResource(R.string.see_all), onAction = onPlans)
@@ -119,7 +119,7 @@ fun TodayScreen(
             }
             item(key = "saved") {
                 SectionHeader(stringResource(R.string.saved_title), action = stringResource(R.string.see_all), onAction = onSaved)
-                SavedCard(container, marks.values.toList(), lang, settings.verseLang, onSaved, onOpenVerse)
+                SavedCard(container, marks.values.toList(), lang, settings.verseText, onSaved, onOpenVerse)
             }
         }
     }
@@ -140,11 +140,11 @@ private fun Tips(onDone: () -> Unit) {
 }
 
 @Composable
-private fun ContinueCard(container: AppContainer, pos: Position, books: List<Book>, verseLang: String, started: Boolean, onOpen: () -> Unit) {
+private fun ContinueCard(container: AppContainer, pos: Position, books: List<Book>, verseText: String, started: Boolean, onOpen: () -> Unit) {
     val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
     val first = Ref.id(pos.book, pos.chapter, 1)
-    val snippet by produceState<String?>(null, first, verseLang) {
-        value = container.repository.verses(listOf(first), verseLang).firstOrNull()?.text
+    val snippet by produceState<String?>(null, first, verseText) {
+        value = container.repository.verses(listOf(first), verseText).firstOrNull()?.text
     }
     LeafCard(onClick = onOpen, accent = bookAccent(pos.book)) {
         // A first-time reader sees where Genesis sits; the button says "Start reading".
@@ -244,7 +244,7 @@ private fun SavedCard(
     container: AppContainer,
     marks: List<Mark>,
     lang: String,
-    verseLang: String,
+    verseText: String,
     onSaved: () -> Unit,
     onOpenVerse: (Int) -> Unit,
 ) {
@@ -256,8 +256,8 @@ private fun SavedCard(
     }
     val latest = marks.maxBy { it.updated }
     val reference by produceState("", latest.verseId, lang) { value = container.repository.reference(latest.verseId, lang) }
-    val text by produceState<String?>(null, latest.verseId, verseLang) {
-        value = container.repository.verses(listOf(latest.verseId), verseLang).firstOrNull()?.text
+    val text by produceState<String?>(null, latest.verseId, verseText) {
+        value = container.repository.verses(listOf(latest.verseId), verseText).firstOrNull()?.text
     }
     InkCard(onClick = onSaved) {
         Row(horizontalArrangement = Arrangement.spacedBy(Codex.space.l)) {

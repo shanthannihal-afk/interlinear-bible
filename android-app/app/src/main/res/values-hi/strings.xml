@@ -66,7 +66,7 @@
     <string name="app_language_phone">फ़ोन की भाषा</string>
     <string name="english_only_note">व्याकरण की व्याख्याएँ और पूरी शब्दकोश प्रविष्टियाँ अंग्रेज़ी में हैं। \"मशीन अनुवाद\" चिह्नित अर्थ और टिप्पणियाँ अभी मातृभाषियों द्वारा जाँची नहीं गई हैं।</string>
     <string name="verse_translation">पद का अनुवाद</string>
-    <string name="english_bsb">English (BSB)</string>
+    <string name="translation_label">अनुवाद</string>
     <string name="english">अंग्रेज़ी</string>
     <string name="new_testament_only">%1$s (नया नियम)</string>
     <string name="nt_text">नए नियम का यूनानी पाठ</string>

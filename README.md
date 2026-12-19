@@ -36,11 +36,17 @@ English, Telugu, Hindi, Tamil and Spanish.
   | Language | Translation | License |
   |---|---|---|
   | English | Berean Standard Bible (BSB) | Public domain |
+  | English | King James Version (KJV) | Public domain |
+  | English | World English Bible (WEB) | Public domain |
+  | English | Literal Standard Version (LSV), © 2020 Covenant Press | CC BY-SA 4.0 |
   | Telugu, Hindi, Tamil | Indian Revised Version (IRV) 2019 | CC BY-SA 4.0 |
+  | Telugu | Biblica® Open Telugu Contemporary Version (OTCV), © Biblica, Inc. | CC BY-SA 4.0 |
   | Spanish | Reina-Valera 1909, in modern spelling | Public domain |
 
-  These were chosen in December 2026 after comparing every complete, freely
-  licensed Bible in these languages on eBible.org (see [Choice of translations](#choice-of-translations)).
+  Choose them under Languages in the reader: first the language, then the
+  translation. Search looks in the Bible being read. These were chosen in
+  December 2026 after comparing every complete, freely licensed Bible in these
+  languages on eBible.org (see [Choice of translations](#choice-of-translations)).
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
   archaeological finds, and an offline map of the places
 - Cross-references for every verse (OpenBible.info); a link mark shows how many each verse has
@@ -61,13 +67,19 @@ Only texts that may be copied and shared freely were considered: public domain,
 CC BY or CC BY-SA. Texts marked "all rights reserved", non-commercial (NC) or
 under a custom license were left out.
 
-- **English:** the BSB is modern, accurate and public domain, and the app's
-  English word glosses come from it. (Also free: WEB, KJV, ASV, LSV, MSB.)
+- **English:** the BSB is the default: modern, accurate and public domain, and the
+  app's English word glosses come from it. Also included: the **KJV** (1769 text;
+  the translation many churches read), the **WEB** (modern, public domain) and the
+  **LSV** (very literal, useful beside the interlinear). The NIV, ESV, NASB, NKJV
+  and NLT are copyrighted and cannot be included. (Also free but not included: ASV, YLT, MSB.)
 - **Telugu, Hindi, Tamil:** the only complete free Bibles are the IRV and
   Biblica's Open Contemporary Versions. The IRV keeps closer to the Hebrew and
-  Greek and to the wording churches know; the Contemporary Versions paraphrase
-  and add explanations (e.g. Romans 3:25 in Tamil, John 3:16 in Hindi), and
-  join more verses together. There is no public-domain modern Bible in these languages.
+  Greek and to the wording churches know, so it is the default; the Contemporary
+  Versions paraphrase and add explanations (e.g. Romans 3:25 in Tamil, John 3:16
+  in Hindi), and join more verses together. The **Telugu** Contemporary Version
+  is included too, as an easy-to-read second Bible. The Telugu Bible Society's
+  Old Version (1880s) is not available under a free licence. There is no
+  public-domain modern Bible in these languages.
 - **Spanish:** the Reina-Valera 1909 is translated from Hebrew and Greek, close
   to the originals and public domain. The Biblia libre para el mundo is a
   translation of the English WEB and still a draft; the others paraphrase, leave

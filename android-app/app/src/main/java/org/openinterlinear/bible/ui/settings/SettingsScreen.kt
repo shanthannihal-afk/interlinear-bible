@@ -86,7 +86,7 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
                     // Someone switching the app to Telugu most likely wants Telugu verses and meanings too.
                     update { s ->
                         s.copy(
-                            verseLang = if (s.verseLang == "en" && packs.any { it.lang == tag && it.hasVerses }) tag else s.verseLang,
+                            verseText = if (s.verseText == "en" && packs.any { it.lang == tag && it.hasVerses }) tag else s.verseText,
                             glossLang = if (s.glossLang == "en" && packs.any { it.lang == tag && it.hasGlosses }) tag else s.glossLang,
                             meaningLang = null, // meanings follow the app language again
                         )

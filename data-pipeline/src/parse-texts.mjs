@@ -65,6 +65,9 @@ export function* parseVplZip(zipPath, entry, clean = (t) => t) {
   }
 }
 
+/** The KJV marks new paragraphs with "¶ "; the reader shows one verse per line anyway. */
+export const kjvCleaner = (text) => text.replace(/¶\s*/g, '').trim();
+
 /**
  * The Hindi IRV prints cross-references inside the verse: "… की सृष्टि की। (इब्रा. 1:10, इब्रा. 11:3)".
  * The app has its own cross-references, so remove a parenthesis that holds only

@@ -2,7 +2,7 @@
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { OUT_DIR } from './paths.mjs';
-import { PACKS } from './sources.mjs';
+import { PACKS, EXTRA_TEXTS } from './sources.mjs';
 
 // Work on an in-memory copy with the indexes the app creates on first launch.
 const core = new DatabaseSync(':memory:');
@@ -105,6 +105,18 @@ for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   const g = db.prepare('SELECT COUNT(*) n FROM word_gloss').get().n;
   const sample = db.prepare('SELECT text FROM verse_text WHERE verse_id = 43003016').get()?.text ?? '';
   check(`pack-${p}`, v > 30_000 && (p !== 'es' || g > 130_000), `${v} verses, ${g} glosses ${sample.slice(0, 40)}`);
+  db.close();
+}
+
+// More complete Bibles (text-<key>.db): every verse of John 3:16 present, KJV without ¶
+for (const t of EXTRA_TEXTS) {
+  const db = new DatabaseSync(join(OUT_DIR, `text-${t.key}.db`), { readOnly: true });
+  const v = db.prepare('SELECT COUNT(*) n FROM verse_text').get().n;
+  const sample = db.prepare('SELECT text FROM verse_text WHERE verse_id = 43003016').get()?.text ?? '';
+  const pilcrows = db.prepare("SELECT COUNT(*) n FROM verse_text WHERE text LIKE '%¶%'").get().n;
+  const meta = Object.fromEntries(db.prepare('SELECT key, value FROM meta').all().map((r) => [r.key, r.value]));
+  check(`text-${t.key}`, v > 30_000 && sample.length > 40 && pilcrows === 0 && meta.copyright && meta.license,
+    `${v} verses, ${pilcrows} ¶, ${sample.slice(0, 40)}`);
   db.close();
 }
 

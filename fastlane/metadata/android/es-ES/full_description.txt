@@ -7,7 +7,7 @@ Cada palabra muestra su forma original, su transliteración y su significado. To
 • La gramática de la palabra (en inglés)
 • Pronunciación: escucha la palabra, con una guía escrita que marca la sílaba tónica
 
-Lee el versículo completo al lado en español (Reina-Valera 1909), inglés (Berean Standard Bible), telugu, hindi o tamil (Indian Revised Version). Los significados de las palabras están en español, inglés, telugu, hindi y tamil.
+Lee el versículo completo al lado en español (Reina-Valera 1909), inglés (Berean Standard Bible, King James Version, World English Bible o Literal Standard Version), telugu (Indian Revised Version o Biblica® Open Telugu Contemporary Version), hindi o tamil (Indian Revised Version). Los significados de las palabras están en español, inglés, telugu, hindi y tamil.
 
 Para el Nuevo Testamento, elige el texto crítico moderno (Nestle-Aland 28), el Textus Receptus en que se basa la Reina-Valera, o el texto bizantino.
 
@@ -28,4 +28,4 @@ Para todos:
 • Funciona completamente sin conexión
 • Sin anuncios, sin cuentas, sin rastreo y sin permiso de internet
 
-Código abierto (GPL-3.0). Todos los datos bíblicos son de dominio público o tienen licencia abierta (CC BY / CC BY-SA 4.0): STEPBible (Tyndale House), Diccionarios de Hebreo Bíblico y de Griego del Nuevo Testamento de las Sociedades Bíblicas Unidas, Berean Standard Bible, Indian Revised Version (Bridge Connectivity Solutions), Reina-Valera 1909, referencias cruzadas de OpenBible.info y mapas de Natural Earth.
+Código abierto (GPL-3.0). Todos los datos bíblicos son de dominio público o tienen licencia abierta (CC BY / CC BY-SA 4.0): STEPBible (Tyndale House), Diccionarios de Hebreo Bíblico y de Griego del Nuevo Testamento de las Sociedades Bíblicas Unidas, Berean Standard Bible, King James Version, World English Bible, Literal Standard Version (Covenant Press), Biblica® Open Telugu Contemporary Version (Biblica, Inc.), Indian Revised Version (Bridge Connectivity Solutions), Reina-Valera 1909, referencias cruzadas de OpenBible.info y mapas de Natural Earth.

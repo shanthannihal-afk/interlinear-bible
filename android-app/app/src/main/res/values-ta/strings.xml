@@ -66,7 +66,7 @@
     <string name="app_language_phone">கைபேசி மொழி</string>
     <string name="english_only_note">இலக்கண விளக்கங்களும் முழு அகராதிப் பதிவுகளும் ஆங்கிலத்தில் உள்ளன. \"இயந்திர மொழிபெயர்ப்பு\" எனக் குறிக்கப்பட்ட பொருள்களும் குறிப்புகளும் இன்னும் தாய்மொழியாளர்களால் சரிபார்க்கப்படவில்லை.</string>
     <string name="verse_translation">வசன மொழிபெயர்ப்பு</string>
-    <string name="english_bsb">English (BSB)</string>
+    <string name="translation_label">மொழிபெயர்ப்பு</string>
     <string name="english">ஆங்கிலம்</string>
     <string name="new_testament_only">%1$s (புதிய ஏற்பாடு)</string>
     <string name="nt_text">புதிய ஏற்பாட்டு கிரேக்கப் பாடம்</string>

@@ -7,7 +7,7 @@
 • शब्द का व्याकरण (अंग्रेज़ी में)
 • उच्चारण: शब्द सुनें, साथ में बलाघात वाले अक्षर को दिखाने वाली लिखित मार्गदर्शिका
 
-पूरा पद साथ में हिंदी, तेलुगु या तमिल (इंडियन रिवाइज्ड वर्जन), अंग्रेज़ी (Berean Standard Bible) या स्पेनिश (रेना-वालेरा 1909) में पढ़ें। शब्दों के अर्थ हिंदी, अंग्रेज़ी, तेलुगु, तमिल और स्पेनिश में हैं। हिंदी अर्थ मशीन अनुवाद हैं।
+पूरा पद साथ में हिंदी, तेलुगु या तमिल (इंडियन रिवाइज्ड वर्जन; तेलुगु में Biblica® ओपन तेलुगु कंटेम्पररी वर्जन भी), अंग्रेज़ी (Berean Standard Bible, King James Version, World English Bible या Literal Standard Version) या स्पेनिश (रेना-वालेरा 1909) में पढ़ें। शब्दों के अर्थ हिंदी, अंग्रेज़ी, तेलुगु, तमिल और स्पेनिश में हैं। हिंदी अर्थ मशीन अनुवाद हैं।
 
 नए नियम के लिए आधुनिक आलोचनात्मक पाठ (Nestle-Aland 28), किंग जेम्स वर्ज़न का आधार Textus Receptus, या बीजान्टिन पाठ चुनें।
 
@@ -28,4 +28,4 @@
 • पूरी तरह बिना इंटरनेट के काम करता है
 • कोई विज्ञापन नहीं, कोई खाता नहीं, कोई ट्रैकिंग नहीं, और इंटरनेट की अनुमति नहीं
 
-ओपन सोर्स (GPL-3.0)। बाइबिल का सारा डेटा पब्लिक डोमेन या खुले लाइसेंस (CC BY / CC BY-SA 4.0) के अंतर्गत है: STEPBible (Tyndale House), UBS बाइबिल इब्रानी और नए नियम यूनानी कोश, Berean Standard Bible, इंडियन रिवाइज्ड वर्जन (Bridge Connectivity Solutions), रेना-वालेरा 1909, OpenBible.info के संबंधित पद और Natural Earth के नक्शे।
+ओपन सोर्स (GPL-3.0)। बाइबिल का सारा डेटा पब्लिक डोमेन या खुले लाइसेंस (CC BY / CC BY-SA 4.0) के अंतर्गत है: STEPBible (Tyndale House), UBS बाइबिल इब्रानी और नए नियम यूनानी कोश, Berean Standard Bible, King James Version, World English Bible, Literal Standard Version (Covenant Press), Biblica® Open Telugu Contemporary Version (Biblica, Inc.), इंडियन रिवाइज्ड वर्जन (Bridge Connectivity Solutions), रेना-वालेरा 1909, OpenBible.info के संबंधित पद और Natural Earth के नक्शे।

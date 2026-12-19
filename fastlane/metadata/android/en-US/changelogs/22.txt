@@ -1,0 +1,5 @@
+Version 1.2: more Bibles to read alongside
+• English: King James Version, World English Bible and Literal Standard Version, as well as the BSB
+• Telugu: Biblica® Open Telugu Contemporary Version, as well as the IRV
+• Choose them under Languages in the reader: first the language, then the translation
+• Search looks in the Bible you are reading

@@ -2,19 +2,20 @@
 //   out/bible-core.db   books, verses (+ BSB English), original-language words,
 //                       lexicon, morphology codes, source attributions
 //   out/pack-<lang>.db  language packs (verse text; Spanish NT word glosses)
+//   out/text-<key>.db   more complete Bibles to switch to (KJV, WEB, LSV, Telugu OTCV)
 import { mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
 import { introFacts, introTexts, checkIntro } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
-import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName, stripCrossReferences, rv1909Cleaner } from './parse-texts.mjs';
+import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName, stripCrossReferences, rv1909Cleaner, kjvCleaner } from './parse-texts.mjs';
 
 // Bump when the schema changes; the app checks PRAGMA user_version.
 const SCHEMA_VERSION = 3;
@@ -355,7 +356,7 @@ function writeSenseTexts(db, senses, lookup, domainOf, localize = (t) => t) {
 
 function buildTranslationPack(pack, senses) {
   const db = createPack(pack.lang, {
-    name: pack.name, translation: pack.translation, abbr: pack.abbr,
+    name: pack.name, translation: pack.translation, abbr: pack.abbr, short: 'IRV',
     license: pack.license, copyright: pack.copyright, url: pack.homepage,
   });
   let n = 0, names = 0, meanings = 0;
@@ -385,7 +386,7 @@ function buildTranslationPack(pack, senses) {
 // Word ids tie the pack to the core build with the same data_version.
 function buildSpanishPack(words, senses) {
   const db = createPack('es', {
-    name: 'Español', translation: SPANISH_BIBLE.translation, abbr: SPANISH_BIBLE.abbr,
+    name: 'Español', translation: SPANISH_BIBLE.translation, abbr: SPANISH_BIBLE.abbr, short: SPANISH_BIBLE.abbr,
     license: SPANISH_BIBLE.license, copyright: SPANISH_BIBLE.copyright, url: SPANISH_BIBLE.homepage,
   });
   let n = 0, verses = 0, meanings = 0;
@@ -406,6 +407,31 @@ function buildSpanishPack(words, senses) {
   finish(db, `pack-es.db (${verses} verses, ${n} word glosses, ${meanings} meanings from the UBS Spanish editions, ${intros} introductions)`);
 }
 
+/**
+ * One more complete Bible in its own database, verse text only. The KJV loses its
+ * paragraph marks; the other texts are stored exactly as published.
+ */
+function buildTextPack(t) {
+  const db = openFresh(`text-${t.key}.db`);
+  db.exec(`
+    ${META_SQL}
+    CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL);
+  `);
+  putMeta(db, {
+    schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, key: t.key, lang: t.lang, short: t.short,
+    translation: t.translation, license: t.license, copyright: t.notice, url: t.homepage,
+  });
+  let n = 0;
+  inTransaction(db, () => {
+    const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
+    const clean = t.key === 'en-kjv' ? kjvCleaner : undefined;
+    for (const v of parseVplZip(src(t), t.vplEntry, clean)) { st.run(v.verseId, v.text); n++; }
+  });
+  if (n < 30000) throw new Error(`text-${t.key}: only ${n} verses`);
+  finish(db, `text-${t.key}.db (${n} verses, ${t.license})`);
+}
+
 const { words, senses } = buildCore();
 for (const pack of PACKS) buildTranslationPack(pack, senses);
+for (const t of EXTRA_TEXTS) buildTextPack(t);
 buildSpanishPack(words, senses);

@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.PackInfo
+import org.openinterlinear.bible.data.VerseTextInfo
 import org.openinterlinear.bible.data.SourceInfo
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.theme.Codex
@@ -32,6 +33,10 @@ import org.openinterlinear.bible.ui.theme.Rule
 fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
     val sources by produceState(emptyList<SourceInfo>()) { value = container.repository.sources() }
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
+    // The extra Bibles (KJV, WEB, LSV, Telugu OTCV); the BSB and the packs are credited above.
+    val texts by produceState(emptyList<VerseTextInfo>()) {
+        value = container.repository.verseTextOptions().filter { '-' in it.key }
+    }
     val type = MaterialTheme.typography
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.action_about), onBack) }) { padding ->
@@ -58,6 +63,9 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
             }
             for (p in packs) {
                 Credit(p.translation, p.license, p.copyright, p.url)
+            }
+            for (t in texts) {
+                Credit(t.translation, t.license, t.copyright, t.url)
             }
         }
     }

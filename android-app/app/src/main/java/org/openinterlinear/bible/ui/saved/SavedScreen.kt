@@ -78,8 +78,8 @@ fun SavedScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
         }
         .sortedByDescending { it.updated }
     val ids = shown.map { it.verseId }
-    val texts by produceState(emptyMap<Int, String>(), ids, settings.verseLang) {
-        value = container.repository.verses(ids, settings.verseLang).associate { it.verseId to it.text }
+    val texts by produceState(emptyMap<Int, String>(), ids, settings.verseText) {
+        value = container.repository.verses(ids, settings.verseText).associate { it.verseId to it.text }
     }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()

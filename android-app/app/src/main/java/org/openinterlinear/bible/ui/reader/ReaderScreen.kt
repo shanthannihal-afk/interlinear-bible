@@ -60,6 +60,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
+import org.openinterlinear.bible.data.BSB_NAME
 import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.data.ReadingPlan
@@ -104,6 +105,7 @@ fun ReaderScreen(
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
     val packs by vm.packs.collectAsStateWithLifecycle()
+    val verseTexts by vm.verseTexts.collectAsStateWithLifecycle()
     val meaningLang by vm.meaningLang.collectAsStateWithLifecycle()
     val marks by container.user.marks.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
@@ -213,12 +215,12 @@ fun ReaderScreen(
     }
 
     actionsFor?.let { verseId ->
-        val crossRefs by produceState<List<CrossRef>?>(null, verseId, settings.verseLang, lang) {
-            value = container.repository.crossReferences(verseId, settings.verseLang, lang)
+        val crossRefs by produceState<List<CrossRef>?>(null, verseId, settings.verseText, lang) {
+            value = container.repository.crossReferences(verseId, settings.verseText, lang)
         }
         val v = state.verses.firstOrNull { it.id == verseId }
         val reference = "${state.title}:${Ref.verse(verseId)}"
-        val translation = if (settings.verseLang == "en") BSB_NAME else packs.firstOrNull { it.lang == settings.verseLang }?.translation ?: BSB_NAME
+        val translation = verseTexts.firstOrNull { it.key == settings.verseText }?.translation ?: BSB_NAME
         val shareText = buildString {
             append(v?.text ?: v?.words?.joinToString(" ") { Display.original(it, false) }.orEmpty())
             append("\n— ").append(reference).append(" (").append(translation).append(")")
@@ -244,6 +246,7 @@ fun ReaderScreen(
         LanguagesSheet(
             settings = settings,
             packs = packs,
+            verseTexts = verseTexts,
             meaningLang = meaningLang,
             onUpdate = container.settings::update,
             onMeaningLang = vm::setMeaningLanguage,
@@ -272,7 +275,6 @@ fun ReaderScreen(
     }
 }
 
-private const val BSB_NAME = "Berean Standard Bible"
 
 /** The chapter's title page: book name in its testament's colour, a large chapter numeral, and the way to the book's introduction. */
 @Composable

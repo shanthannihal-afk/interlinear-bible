@@ -17,6 +17,7 @@ import org.openinterlinear.bible.AppLanguage
 import org.openinterlinear.bible.data.BibleRepository
 import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.PackInfo
+import org.openinterlinear.bible.data.VerseTextInfo
 import org.openinterlinear.bible.data.Position
 import org.openinterlinear.bible.data.SettingsStore
 import org.openinterlinear.bible.data.Verse
@@ -72,6 +73,10 @@ class ReaderViewModel(
     /** Bundled language packs, for the languages the reader can switch between. */
     val packs: StateFlow<List<PackInfo>> = _packs.asStateFlow()
 
+    private val _verseTexts = MutableStateFlow<List<VerseTextInfo>>(emptyList())
+    /** Every complete Bible the reader can show (BSB, KJV, the Telugu IRV…). */
+    val verseTexts: StateFlow<List<VerseTextInfo>> = _verseTexts.asStateFlow()
+
     /** Language the word sheet shows meanings in: the reader's choice, else the app language, else English. */
     val meaningLang: StateFlow<String> = combine(settingsStore.state, language, _packs) { s, ui, packs ->
         val wanted = s.meaningLang ?: ui
@@ -89,6 +94,7 @@ class ReaderViewModel(
         // Listed in the app's own language order (తెలుగు, हिन्दी, தமிழ், Español), not by code.
         viewModelScope.launch {
             _packs.value = repository.packs().sortedBy { AppLanguage.supported.indexOf(it.lang).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
+            _verseTexts.value = repository.verseTextOptions()
         }
     }
 

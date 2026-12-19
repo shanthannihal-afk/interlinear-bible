@@ -65,7 +65,7 @@
     <string name="app_language_phone">Idioma del teléfono</string>
     <string name="english_only_note">Las explicaciones gramaticales y las entradas completas del diccionario están en inglés. Los significados y notas son la traducción oficial de UBS al español.</string>
     <string name="verse_translation">Traducción del versículo</string>
-    <string name="english_bsb">English (BSB)</string>
+    <string name="translation_label">Traducción</string>
     <string name="english">Inglés</string>
     <string name="new_testament_only">%1$s (Nuevo Testamento)</string>
     <string name="nt_text">Texto griego del Nuevo Testamento</string>

@@ -63,7 +63,7 @@ class BibleRepository(private val db: BibleDatabase) {
             emptyMap()
         }
         val byVerse = words.groupBy({ it.first }, { (_, w) -> glosses[w.id]?.let { g -> w.copy(gloss = g) } ?: w })
-        val texts = verseTexts(settings.verseLang, lo, hi)
+        val texts = verseTexts(settings.verseText, lo, hi)
         db.core.list("SELECT id, alt_ref FROM verse WHERE id BETWEEN $lo AND $hi ORDER BY id") { c ->
             val id = c.getInt(0)
             Verse(id, c.stringOrNull(1), texts[id], byVerse[id].orEmpty())
@@ -138,7 +138,8 @@ class BibleRepository(private val db: BibleDatabase) {
 
     /**
      * Searches by Strong's number ("H430", "G3056"), by original-language
-     * lemma, or otherwise by words in the current verse-text language.
+     * lemma, or otherwise by words in the selected Bible (or the BSB for Latin-script
+     * queries when a Bible in another script is selected).
      */
     suspend fun search(
         query: String,
@@ -161,7 +162,7 @@ class BibleRepository(private val db: BibleDatabase) {
                 } else {
                     verseIdsWhere("strongs >= ? AND strongs < ? AND verse_id $within", limit, base, nextKey(base))
                 }
-                hitsFor(ids, settings.verseLang)
+                hitsFor(ids, settings.verseText)
             }
             q.any { it in '֐'..'׿' || it in 'Ͱ'..'Ͽ' || it in 'ἀ'..'῿' } -> {
                 val keys = db.core.list(
@@ -172,17 +173,18 @@ class BibleRepository(private val db: BibleDatabase) {
                     emptyList()
                 } else {
                     val marks = keys.joinToString(",") { "?" }
-                    hitsFor(verseIdsWhere("strongs IN ($marks) AND verse_id $within", limit, *keys.toTypedArray()), settings.verseLang)
+                    hitsFor(verseIdsWhere("strongs IN ($marks) AND verse_id $within", limit, *keys.toTypedArray()), settings.verseText)
                 }
             }
             else -> {
                 val like = "%" + escapeLike(q) + "%"
-                // Latin-script queries search the English text even when another
-                // verse language is selected; other scripts search that language.
+                // A query in the selected Bible's script searches that Bible (KJV, the
+                // Telugu IRV…); otherwise Latin-script queries search the BSB, as when
+                // Spanish or Telugu is selected and the query is in English.
                 val latin = q.all { it.code < 0x250 }
-                val pack = if (!latin && settings.verseLang != "en") db.pack(settings.verseLang) else null
-                if (pack != null) {
-                    pack.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' AND verse_id $within ORDER BY verse_id LIMIT $limit", like) {
+                val selected = if (latin == (settings.verseLang == "en")) textDb(settings.verseText) else null
+                if (selected != null) {
+                    selected.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' AND verse_id $within ORDER BY verse_id LIMIT $limit", like) {
                         SearchHit(it.getInt(0), it.getString(1))
                     }
                 } else {
@@ -218,14 +220,39 @@ class BibleRepository(private val db: BibleDatabase) {
         }
     }
 
-    /** Text of the given verses in [lang] (for the Saved list), in the order given. */
-    suspend fun verses(ids: List<Int>, lang: String): List<SearchHit> = withContext(Dispatchers.IO) { hitsFor(ids, lang) }
+    /**
+     * Every complete Bible the reader can choose, grouped by language (English first, then
+     * the app's languages in their usual order): the BSB, each pack's text, the extra Bibles.
+     */
+    suspend fun verseTextOptions(): List<VerseTextInfo> = withContext(Dispatchers.IO) {
+        fun meta(d: SQLiteDatabase) = d.list("SELECT key, value FROM meta") { it.getString(0) to it.getString(1) }.toMap()
+        val bsb = VerseTextInfo("en", "en", "BSB", BSB_NAME, "Public Domain", "", "https://berean.bible")
+        val packTexts = db.packLanguages.mapNotNull { lang ->
+            val pack = db.pack(lang) ?: return@mapNotNull null
+            if (pack.list("SELECT EXISTS (SELECT 1 FROM verse_text)") { it.getInt(0) == 1 }.first() != true) return@mapNotNull null
+            val m = meta(pack)
+            VerseTextInfo(lang, lang, m["short"] ?: m["abbr"] ?: lang, m["translation"].orEmpty(), m["license"].orEmpty(),
+                m["copyright"].orEmpty(), m["url"].orEmpty())
+        }
+        val extra = db.textKeys.map { key ->
+            val m = db.textMeta(key)
+            VerseTextInfo(key, m["lang"] ?: key.substringBefore('-'), m["short"] ?: key, m["translation"].orEmpty(),
+                m["license"].orEmpty(), m["copyright"].orEmpty(), m["url"].orEmpty())
+        }
+        val order = listOf("en") + org.openinterlinear.bible.AppLanguage.supported.filter { it != "en" }
+        (listOf(bsb) + packTexts + extra).sortedWith(
+            compareBy<VerseTextInfo>({ order.indexOf(it.lang).let { i -> if (i < 0) Int.MAX_VALUE else i } }, { it.key.contains('-') }),
+        )
+    }
+
+    /** Text of the given verses in the Bible [textKey] (for the Saved list), in the order given. */
+    suspend fun verses(ids: List<Int>, textKey: String): List<SearchHit> = withContext(Dispatchers.IO) { hitsFor(ids, textKey) }
 
     /**
      * Verses linked to [verseId] (OpenBible.info), the most helpful first, with their text in
      * [lang] and their references in [bookLang] (the app's language, like the reader's title).
      */
-    suspend fun crossReferences(verseId: Int, lang: String, bookLang: String): List<CrossRef> = withContext(Dispatchers.IO) {
+    suspend fun crossReferences(verseId: Int, textKey: String, bookLang: String): List<CrossRef> = withContext(Dispatchers.IO) {
         val links = db.core.list("SELECT to_start, to_end FROM xref WHERE verse_id = $verseId ORDER BY votes DESC") {
             it.getInt(0) to it.getInt(1)
         }
@@ -233,7 +260,7 @@ class BibleRepository(private val db: BibleDatabase) {
         val books = books(bookLang)
         val texts = HashMap<Int, String>()
         links.flatMap { listOf(it.first / 1000, it.second / 1000) }.distinct().forEach { k ->
-            texts.putAll(verseTexts(lang, k * 1000, k * 1000 + 999))
+            texts.putAll(verseTexts(textKey, k * 1000, k * 1000 + 999))
         }
         links.map { (start, end) ->
             // A range is shown by its first verses; the reader opens at the start.
@@ -267,8 +294,11 @@ class BibleRepository(private val db: BibleDatabase) {
             it.getLong(0) to it.getString(1)
         }?.toMap().orEmpty()
 
-    private fun verseTexts(lang: String, lo: Int, hi: Int): Map<Int, String> {
-        val pack = if (lang != "en") db.pack(lang) else null
+    /** The database holding the verse text of Bible [key]; null for the BSB, which is in the core. */
+    private fun textDb(key: String): SQLiteDatabase? = db.pack(key) ?: db.text(key)
+
+    private fun verseTexts(key: String, lo: Int, hi: Int): Map<Int, String> {
+        val pack = if (key != "en") textDb(key) else null
         val rows = pack?.list("SELECT verse_id, text FROM verse_text WHERE verse_id BETWEEN $lo AND $hi") {
             it.getInt(0) to it.getString(1)
         } ?: db.core.list("SELECT id, text_en FROM verse WHERE id BETWEEN $lo AND $hi AND text_en IS NOT NULL") {
@@ -282,12 +312,12 @@ class BibleRepository(private val db: BibleDatabase) {
             it.getInt(0)
         }
 
-    private fun hitsFor(ids: List<Int>, lang: String): List<SearchHit> {
+    private fun hitsFor(ids: List<Int>, textKey: String): List<SearchHit> {
         if (ids.isEmpty()) return emptyList()
         val texts = HashMap<Int, String>()
         // Verse ids of one search are usually spread out; fetch per chapter range.
         ids.groupBy { it / 1000 }.forEach { (chapterKey, _) ->
-            texts.putAll(verseTexts(lang, chapterKey * 1000, chapterKey * 1000 + 999))
+            texts.putAll(verseTexts(textKey, chapterKey * 1000, chapterKey * 1000 + 999))
         }
         return ids.map { SearchHit(it, texts[it].orEmpty()) }
     }

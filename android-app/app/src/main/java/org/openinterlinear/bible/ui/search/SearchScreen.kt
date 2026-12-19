@@ -85,7 +85,7 @@ fun SearchScreen(
         keyboard?.hide()
     }
 
-    LaunchedEffect(submitted, testament, settings.verseLang, settings.ntText, lang) {
+    LaunchedEffect(submitted, testament, settings.verseText, settings.ntText, lang) {
         if (submitted.isBlank()) { results = null; return@LaunchedEffect }
         searching = true
         container.settings.addRecentSearch(submitted)

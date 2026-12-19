@@ -66,7 +66,7 @@
     <string name="app_language_phone">ఫోన్ భాష</string>
     <string name="english_only_note">వ్యాకరణ వివరణలు, పూర్తి నిఘంటు వివరణలు ఆంగ్లంలో ఉన్నాయి. \"యంత్ర అనువాదం\" అని గుర్తించిన అర్థాలు, గమనికలు ఇంకా మాతృభాషీయులచే సరిచూడబడలేదు.</string>
     <string name="verse_translation">వచన అనువాదం</string>
-    <string name="english_bsb">English (BSB)</string>
+    <string name="translation_label">అనువాదం</string>
     <string name="english">ఆంగ్లం</string>
     <string name="new_testament_only">%1$s (క్రొత్త నిబంధన)</string>
     <string name="nt_text">క్రొత్త నిబంధన గ్రీకు పాఠం</string>

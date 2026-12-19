@@ -100,6 +100,24 @@ data class CrossRef(val start: Int, val end: Int, val label: String, val text: S
 
 data class SourceInfo(val name: String, val license: String, val url: String, val usage: String)
 
+/** The English Bible in the core database. */
+const val BSB_NAME = "Berean Standard Bible"
+
+/**
+ * A complete Bible the reader can show beside the interlinear: the BSB ("en", in the
+ * core database), a language pack's text ("te", "es"…) or an extra Bible ("en-kjv",
+ * "te-otcv"…, text-<key>.db). [short] is the label on its chip ("KJV").
+ */
+data class VerseTextInfo(
+    val key: String,
+    val lang: String,
+    val short: String,
+    val translation: String,
+    val license: String,
+    val copyright: String,
+    val url: String,
+)
+
 /** A downloadable/bundled language pack (pack-<lang>.db). */
 data class PackInfo(
     val lang: String,

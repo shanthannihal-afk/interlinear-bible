@@ -18,8 +18,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.openinterlinear.bible.AppLanguage
 import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.BSB_NAME
 import org.openinterlinear.bible.data.PackInfo
 import org.openinterlinear.bible.data.Settings
+import org.openinterlinear.bible.data.VerseTextInfo
 import org.openinterlinear.bible.ui.ChoiceChips
 
 /** Hides the verse text; stands in for a language among the verse choices. */
@@ -34,6 +36,7 @@ private const val VERSE_TEXT_OFF = "off"
 fun LanguagesSheet(
     settings: Settings,
     packs: List<PackInfo>,
+    verseTexts: List<VerseTextInfo>,
     meaningLang: String,
     onUpdate: ((Settings) -> Settings) -> Unit,
     onMeaningLang: (String) -> Unit,
@@ -51,15 +54,50 @@ fun LanguagesSheet(
             Text(stringResource(R.string.reading_languages), style = MaterialTheme.typography.titleLarge)
 
             Group(stringResource(R.string.verse_translation))
+            // First the language, then which Bible in it when there is more than one.
+            val texts = verseTexts.ifEmpty {
+                listOf(VerseTextInfo("en", "en", "BSB", BSB_NAME, "", "", "")) +
+                    packs.filter { it.hasVerses }.map { VerseTextInfo(it.lang, it.lang, it.lang, it.translation, it.license, "", "") }
+            }
+            val english = stringResource(R.string.english)
             ChoiceChips(
-                options = listOf("en" to stringResource(R.string.english_bsb)) +
-                    packs.filter { it.hasVerses }.map { it.lang to AppLanguage.nativeName(it.lang) } +
+                options = texts.map { it.lang }.distinct().map { it to if (it == "en") english else AppLanguage.nativeName(it) } +
                     (VERSE_TEXT_OFF to stringResource(R.string.hide_text)),
                 selected = if (settings.showVerseText) settings.verseLang else VERSE_TEXT_OFF,
                 onSelect = { lang ->
-                    onUpdate { if (lang == VERSE_TEXT_OFF) it.copy(showVerseText = false) else it.copy(verseLang = lang, showVerseText = true) }
+                    onUpdate {
+                        when (lang) {
+                            VERSE_TEXT_OFF -> it.copy(showVerseText = false)
+                            it.verseLang -> it.copy(showVerseText = true)
+                            else -> it.copy(verseText = texts.first { t -> t.lang == lang }.key, showVerseText = true)
+                        }
+                    }
                 },
             )
+            if (settings.showVerseText) {
+                val inLanguage = texts.filter { it.lang == settings.verseLang }
+                if (inLanguage.size > 1) {
+                    Text(
+                        stringResource(R.string.translation_label),
+                        Modifier.padding(top = 12.dp, bottom = 4.dp),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    ChoiceChips(
+                        options = inLanguage.map { it.key to it.short },
+                        selected = settings.verseText,
+                        onSelect = { key -> onUpdate { it.copy(verseText = key, showVerseText = true) } },
+                    )
+                }
+                texts.firstOrNull { it.key == settings.verseText }?.let { t ->
+                    Text(
+                        listOf(t.translation, t.license).filter { it.isNotBlank() }.joinToString(" · "),
+                        Modifier.padding(top = 4.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
 
             Group(stringResource(R.string.word_by_word))
             val ntOnly = stringResource(R.string.new_testament_only)

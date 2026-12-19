@@ -98,6 +98,44 @@ export const SPANISH_BIBLE = {
   vplEntry: 'spaRV1909_vpl.txt',
 };
 
+// More complete Bibles the reader can switch to, each in its own small database
+// (text-<key>.db, verse text only). Chosen in December 2026 from eBible's openly
+// licensed texts; the NIV and other copyrighted versions cannot be included.
+// [notice] is the copyright notice the licence asks to show with the text.
+export const EXTRA_TEXTS = [
+  {
+    key: 'en-kjv', lang: 'en', short: 'KJV', translation: 'King James Version', ebibleId: 'eng-kjv2006',
+    license: 'Public Domain',
+    notice: 'Authorized (King James) Version, standard text of 1769. Paragraph marks (¶) removed; words in [brackets] were supplied by the translators.',
+  },
+  {
+    key: 'en-web', lang: 'en', short: 'WEB', translation: 'World English Bible', ebibleId: 'engwebp',
+    license: 'Public Domain',
+    notice: 'World English Bible, a public domain modern English translation (eBible.org).',
+  },
+  {
+    key: 'en-lsv', lang: 'en', short: 'LSV', translation: 'Literal Standard Version', ebibleId: 'englsv',
+    license: 'CC BY-SA 4.0',
+    notice: 'Literal Standard Version of the Holy Bible, copyright © 2020 Covenant Press and the Covenant Christian Coalition. '
+      + 'Used under CC BY-SA 4.0; text unchanged. lsvbible.com',
+  },
+  {
+    key: 'te-otcv', lang: 'te', short: 'OTCV', ebibleId: 'telotsa', license: 'CC BY-SA 4.0',
+    // Biblica asks that the text and its title stay unchanged, with this notice.
+    translation: 'Biblica® ఉచిత తెలుగు సమకాలీన అనువాదం (Biblica® Open Telugu Contemporary Version)',
+    notice: 'Biblica® ఉచిత తెలుగు సమకాలీన అనువాదం™ ప్రచురణ హక్కులు © 1976, 1990, 2022, 2024 by Biblica, Inc. '
+      + 'Biblica® Open Telugu Contemporary Version™ Copyright © 1976, 1990, 2022, 2024 by Biblica, Inc. '
+      + '“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. '
+      + 'Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.',
+  },
+].map((t) => ({
+  ...t,
+  homepage: `https://ebible.org/find/details.php?id=${t.ebibleId}`,
+  url: `https://ebible.org/Scriptures/${t.ebibleId}_vpl.zip`,
+  file: `ebible/${t.ebibleId}_vpl.zip`,
+  vplEntry: `${t.ebibleId}_vpl.txt`,
+}));
+
 // Standard Spanish book names (facts, not copyrightable), for the Spanish pack.
 export const SPANISH_BOOK_NAMES = [
   'Génesis', 'Éxodo', 'Levítico', 'Números', 'Deuteronomio', 'Josué', 'Jueces', 'Rut', '1 Samuel', '2 Samuel',
@@ -133,5 +171,5 @@ export const allDownloads = () => [
   NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, OPENBIBLE_XREF,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
   STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
-  UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, SPANISH_BIBLE, ...PACKS, ...PACKS.map((p) => p.usfm),
+  UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, SPANISH_BIBLE, ...PACKS, ...PACKS.map((p) => p.usfm), ...EXTRA_TEXTS,
 ];

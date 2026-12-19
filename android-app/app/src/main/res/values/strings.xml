@@ -74,7 +74,7 @@
     <string name="app_language_phone">Phone language</string>
     <string name="english_only_note">Grammar explanations and full dictionary entries are in English. Meanings and notes marked \"machine translated\" have not yet been checked by native speakers.</string>
     <string name="verse_translation">Verse translation</string>
-    <string name="english_bsb">English (BSB)</string>
+    <string name="translation_label">Translation</string>
     <string name="english">English</string>
     <string name="new_testament_only">%1$s (New Testament)</string>
     <string name="nt_text">New Testament Greek text</string>
