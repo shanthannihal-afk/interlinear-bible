@@ -104,8 +104,17 @@ for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   const v = db.prepare('SELECT COUNT(*) n FROM verse_text').get().n;
   const g = db.prepare('SELECT COUNT(*) n FROM word_gloss').get().n;
   const sample = db.prepare('SELECT text FROM verse_text WHERE verse_id = 43003016').get()?.text ?? '';
-  check(`pack-${p}`, p === 'es' ? g > 130_000 : v > 30_000, `${v} verses, ${g} glosses ${sample.slice(0, 40)}`);
+  check(`pack-${p}`, v > 30_000 && (p !== 'es' || g > 130_000), `${v} verses, ${g} glosses ${sample.slice(0, 40)}`);
   db.close();
+}
+
+// Verse-text cleanups (parse-texts.mjs)
+{
+  const text = (p, id) => new DatabaseSync(join(OUT_DIR, `pack-${p}.db`), { readOnly: true })
+    .prepare('SELECT text FROM verse_text WHERE verse_id = ?').get(id)?.text ?? '';
+  check('Hindi cross-references removed', !text('hi', 1001001).includes('('), text('hi', 1001001));
+  check('Reina-Valera spelling', text('es', 1001005).includes('llamó Dios a la luz') && text('es', 1004001).startsWith('Y conoció Adam'),
+    `${text('es', 1001005).slice(0, 40)} / ${text('es', 1004001).slice(0, 25)}`);
 }
 
 core.close();

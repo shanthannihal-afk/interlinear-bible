@@ -68,7 +68,7 @@ export const PACKS = [
   {
     lang: 'hi', name: 'Hindi', translation: 'Indian Revised Version (IRV) Hindi 2019', abbr: 'IRVHin',
     ebibleId: 'hin2017', license: 'CC BY-SA 4.0',
-    copyright: 'Copyright © 2017, 2018, 2019 Bridge Connectivity Solutions',
+    copyright: 'Copyright © 2017, 2018, 2019 Bridge Connectivity Solutions. Cross-references removed from the verse text.',
   },
   {
     lang: 'ta', name: 'Tamil', translation: 'Indian Revised Version (IRV) Tamil 2019', abbr: 'IRVTam',
@@ -84,6 +84,19 @@ export const PACKS = [
   // USFM edition, used only for the book names in the pack's language
   usfm: { url: `https://ebible.org/Scriptures/${p.ebibleId}_usfm.zip`, file: `ebible/${p.ebibleId}_usfm.zip` },
 }));
+
+// Spanish verse text. Chosen in December 2026 over the other free Spanish Bibles on
+// eBible: translated from Hebrew and Greek (Biblia libre para el mundo is a
+// translation of the English WEB and still a draft), literal enough to sit beside the
+// interlinear, and public domain everywhere.
+export const SPANISH_BIBLE = {
+  translation: 'Santa Biblia Reina-Valera 1909', abbr: 'RV1909', ebibleId: 'spaRV1909', license: 'Public Domain',
+  copyright: 'Casiodoro de Reina (1569), revised by Cipriano de Valera (1602); 1909 revision. Spelling modernized.',
+  homepage: 'https://ebible.org/find/details.php?id=spaRV1909',
+  url: 'https://ebible.org/Scriptures/spaRV1909_vpl.zip',
+  file: 'ebible/spaRV1909_vpl.zip',
+  vplEntry: 'spaRV1909_vpl.txt',
+};
 
 // Standard Spanish book names (facts, not copyrightable), for the Spanish pack.
 export const SPANISH_BOOK_NAMES = [
@@ -120,5 +133,5 @@ export const allDownloads = () => [
   NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, OPENBIBLE_XREF,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
   STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
-  UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, ...PACKS, ...PACKS.map((p) => p.usfm),
+  UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, SPANISH_BIBLE, ...PACKS, ...PACKS.map((p) => p.usfm),
 ];

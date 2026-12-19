@@ -49,14 +49,75 @@ export function* parseBsb(path) {
   }
 }
 
-/** eBible.org VPL (inside the _vpl.zip): "GEN 1:1 text" */
-export function* parseVplZip(zipPath, entry) {
+/**
+ * eBible.org VPL (inside the _vpl.zip): "GEN 1:1 text". [clean] tidies one
+ * verse's text (see the cleaners below); empty verses (joined to a neighbour) are skipped.
+ */
+export function* parseVplZip(zipPath, entry, clean = (t) => t) {
   const text = readZipEntry(readFileSync(zipPath), entry).toString('utf8');
   for (const line of text.split(/\r?\n/)) {
-    const m = /^(\S+) (\d+):(\d+) (.*)$/.exec(line);
+    const m = /^(\S+) (\d+):(\d+) ?(.*)$/.exec(line);
     if (!m) continue;
     const book = byVpl.get(m[1]);
     if (!book) continue; // deuterocanon or other books not in the 66
-    yield { verseId: verseId(book.id, +m[2], +m[3]), text: m[4].trim() };
+    const t = clean(m[4].trim(), +m[3]);
+    if (t) yield { verseId: verseId(book.id, +m[2], +m[3]), text: t };
   }
+}
+
+/**
+ * The Hindi IRV prints cross-references inside the verse: "… की सृष्टि की। (इब्रा. 1:10, इब्रा. 11:3)".
+ * The app has its own cross-references, so remove a parenthesis that holds only
+ * references (book abbreviations and chapter:verse numbers); translator's notes stay.
+ */
+export function stripCrossReferences(text) {
+  return text.replace(/\s*\(([^()]*)\)/g, (all, inner) => {
+    const refs = inner.match(/\d+:\s*\d+/g);
+    if (!refs || !/^[\s\d:;,.\-–\p{L}\p{M}]+$/u.test(inner)) return all;
+    const words = inner.match(/[\p{L}\p{M}]+/gu) ?? [];
+    return words.length <= refs.length && words.every((w) => w.length <= 8) ? '' : all;
+  }).replace(/\s{2,}/g, ' ').trim();
+}
+
+// Monosyllables that lost their accent in the 1952 Spanish spelling rules.
+const RV1909_SPELLING = new Map(Object.entries({
+  á: 'a', Á: 'A', ó: 'o', Ó: 'O', é: 'e', É: 'E', ú: 'u', Ú: 'U',
+  fué: 'fue', Fué: 'Fue', fuí: 'fui', Fuí: 'Fui', dió: 'dio', Dió: 'Dio', vió: 'vio', Vió: 'Vio',
+  dí: 'di', Dí: 'Di', ví: 'vi', Ví: 'Vi', tí: 'ti', pié: 'pie',
+}));
+const RV1909_WORD = new RegExp(`(?<![\\p{L}])(${[...RV1909_SPELLING.keys()].join('|')})(?![\\p{L}])`, 'gu');
+
+const CAPS_RUN = /(?<![\p{L}])\p{Lu}{2,}(?: \p{Lu}{2,})*(?![\p{L}])/u;
+
+/**
+ * Returns a cleaner for the Reina-Valera 1909 in today's spelling: "llamó Dios á la
+ * luz" → "a la luz", fué → fue, destruído → destruido. Each chapter's first word (or
+ * words) is in capitals in the printed edition ("EN el principio", "Y CONOCIÓ Adam",
+ * "Y JEHOVÁ dijo"); those take the case the word has elsewhere in the text (conoció,
+ * Jehová). Capitals for emphasis elsewhere (YO SOY) stay.
+ */
+export function rv1909Cleaner(zipPath, entry) {
+  const lines = readZipEntry(readFileSync(zipPath), entry).toString('utf8').split(/\r?\n/);
+  const capitalized = new Map(); // lower-case word → [lower count, capitalized count]
+  for (const line of lines) {
+    const words = line.replace(/^\S+ \d+:\d+ /, '').match(/\p{L}+/gu) ?? [];
+    words.forEach((w, i) => {
+      if (i === 0 || /^\p{Lu}{2,}$/u.test(w)) return; // sentence start or capitals
+      const c = capitalized.get(w.toLowerCase()) ?? [0, 0];
+      c[/^\p{Lu}/u.test(w) ? 1 : 0]++;
+      capitalized.set(w.toLowerCase(), c);
+    });
+  }
+  const upperFirst = (w) => w.replace(/^\p{L}/u, (c) => c.toUpperCase());
+  return (text, verse) => {
+    let t = text;
+    if (verse === 1) {
+      t = t.replace(CAPS_RUN, (run, at) => run.toLowerCase().split(' ').map((w, i) => {
+        const [lower, upper] = capitalized.get(w) ?? [0, 0];
+        const sentenceStart = i === 0 && /(^|[.:;!?])[\s¿¡“"‘'(]*$/.test(t.slice(0, at));
+        return sentenceStart || upper > lower ? upperFirst(w) : w;
+      }).join(' '));
+    }
+    return t.replace(RV1909_WORD, (w) => RV1909_SPELLING.get(w)).replace(/uíd/g, 'uid');
+  };
 }

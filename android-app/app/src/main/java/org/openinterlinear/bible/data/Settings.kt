@@ -30,7 +30,7 @@ enum class Spacing(@StringRes val label: Int, val factor: Float) {
 }
 
 /** Verse text and word meanings default to the phone's language when there's a pack for it. */
-private fun defaultVerseLang() = Locale.getDefault().language.takeIf { it in setOf("te", "hi", "ta") } ?: "en"
+private fun defaultVerseLang() = Locale.getDefault().language.takeIf { it in setOf("te", "hi", "ta", "es") } ?: "en"
 private fun defaultGlossLang() = if (Locale.getDefault().language == "es") "es" else "en"
 
 data class Settings(

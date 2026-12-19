@@ -7,14 +7,14 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
 import { introFacts, introTexts, checkIntro } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
-import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName } from './parse-texts.mjs';
+import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName, stripCrossReferences, rv1909Cleaner } from './parse-texts.mjs';
 
 // Bump when the schema changes; the app checks PRAGMA user_version.
 const SCHEMA_VERSION = 3;
@@ -146,6 +146,9 @@ function buildCore() {
     s.run('stepbible', STEPBIBLE.name, STEPBIBLE.license, STEPBIBLE.homepage,
       'Hebrew & Greek text, transliteration, English glosses, Strong\'s tags, morphology, lexicons. Reformatted; see DATA_LICENSE.md for changes.');
     s.run('bsb', BSB.name, BSB.license, BSB.homepage, 'English verse text');
+    s.run('opengnt', 'Open Greek New Testament Project, Eliran Wong (inside STEPBible TAGNT)', 'CC BY-SA 4.0',
+      'https://github.com/eliranwong/OpenGNT',
+      'Spanish word glosses of the Greek NT. Spanish literal translation mapped and adjusted by E. Barrientos, GALEED Project 2017.');
     s.run('ubs-greek', UBS_GREEK.name, UBS_GREEK.license, UBS_GREEK.homepage,
       `Contextual meaning of each Greek word. ${UBS_GREEK.attribution} Markup converted to plain text.`);
     s.run('ubs-hebrew', UBS_HEBREW.name, UBS_HEBREW.license, UBS_HEBREW.homepage,
@@ -368,7 +371,8 @@ function buildTranslationPack(pack, senses) {
     meanings = writeSenseTexts(db, senses, (key) => translations.get(key), (d) => domains.get(d) ?? null,
       referenceLocalizer(localNames));
     const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
-    for (const v of parseVplZip(src(pack), pack.vplEntry)) { st.run(v.verseId, v.text); n++; }
+    const clean = pack.lang === 'hi' ? stripCrossReferences : undefined;
+    for (const v of parseVplZip(src(pack), pack.vplEntry, clean)) { st.run(v.verseId, v.text); n++; }
     const bn = db.prepare('INSERT OR REPLACE INTO book_name VALUES (?, ?)');
     localNames.forEach((name, i) => bn.run(i + 1, name));
   });
@@ -376,17 +380,15 @@ function buildTranslationPack(pack, senses) {
   finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions)`);
 }
 
-// Spanish word glosses ship with TAGNT (from the OpenGNT project, CC BY-SA).
+// Spanish verse text is the Reina-Valera 1909; word glosses ship with TAGNT (from the
+// OpenGNT project, CC BY-SA, credited in the core source table).
 // Word ids tie the pack to the core build with the same data_version.
 function buildSpanishPack(words, senses) {
   const db = createPack('es', {
-    name: 'Español', translation: 'Glosas del NT griego (STEPBible TAGNT / OpenGNT)',
-    abbr: 'ES', license: 'CC BY 4.0 (STEPBible) / CC BY-SA 4.0 (OpenGNT)',
-    copyright: 'STEPBible.org, Tyndale House; Open Greek New Testament Project, Eliran Wong; '
-      + 'Spanish literal translation mapped and adjusted by E. Barrientos (GALEED Project 2017)',
-    url: STEPBIBLE.homepage,
+    name: 'Español', translation: SPANISH_BIBLE.translation, abbr: SPANISH_BIBLE.abbr,
+    license: SPANISH_BIBLE.license, copyright: SPANISH_BIBLE.copyright, url: SPANISH_BIBLE.homepage,
   });
-  let n = 0, meanings = 0;
+  let n = 0, verses = 0, meanings = 0;
   // Official UBS Spanish editions share sense keys with the English ones.
   const spanish = new Map();
   for (const e of UBS_SPANISH) for (const [k, v] of loadUbsEdition(src(e), e.lang, 'es')) spanish.set(k, { ...v, source: 'ubs' });
@@ -394,11 +396,14 @@ function buildSpanishPack(words, senses) {
     meanings = writeSenseTexts(db, senses, (key) => spanish.get(key), () => null, referenceLocalizer(SPANISH_BOOK_NAMES));
     const st = db.prepare('INSERT INTO word_gloss VALUES (?, ?)');
     for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
+    const vt = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
+    const clean = rv1909Cleaner(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry);
+    for (const v of parseVplZip(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry, clean)) { vt.run(v.verseId, v.text); verses++; }
     const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');
     SPANISH_BOOK_NAMES.forEach((name, i) => bn.run(i + 1, name));
   });
   const intros = writePackIntro(db, 'es');
-  finish(db, `pack-es.db (${n} word glosses, ${meanings} meanings from the UBS Spanish editions, ${intros} introductions)`);
+  finish(db, `pack-es.db (${verses} verses, ${n} word glosses, ${meanings} meanings from the UBS Spanish editions, ${intros} introductions)`);
 }
 
 const { words, senses } = buildCore();
