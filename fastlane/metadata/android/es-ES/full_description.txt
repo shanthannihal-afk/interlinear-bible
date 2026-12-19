@@ -1,0 +1,30 @@
+Biblia en Hebreo y Griego te permite leer la Biblia palabra por palabra en sus idiomas originales: hebreo y arameo para el Antiguo Testamento, griego para el Nuevo Testamento.
+
+Cada palabra muestra su forma original, su transliteración y su significado. Toca una palabra para ver:
+• Su significado en ese versículo, de los diccionarios semánticos de las Sociedades Bíblicas Unidas (por ejemplo, en qué se diferencian ἀγαπάω y φιλέω, dos verbos griegos para «amar»)
+• Notas sobre sinónimos y los otros significados de la palabra
+• La entrada del diccionario, el número Strong y cuántas veces aparece
+• La gramática de la palabra (en inglés)
+• Pronunciación: escucha la palabra, con una guía escrita que marca la sílaba tónica
+
+Lee el versículo completo al lado en español (Reina-Valera 1909), inglés (Berean Standard Bible), telugu, hindi o tamil (Indian Revised Version). Los significados de las palabras están en español, inglés, telugu, hindi y tamil.
+
+Para el Nuevo Testamento, elige el texto crítico moderno (Nestle-Aland 28), el Textus Receptus en que se basa la Reina-Valera, o el texto bizantino.
+
+Estudio y lectura:
+• Acerca de este libro: historia, propósito, resumen, manuscritos antiguos y hallazgos arqueológicos, con un mapa sin conexión de los lugares, para los 66 libros
+• Referencias cruzadas para cada versículo
+• Marcadores, resaltado en cinco colores y tus propias notas, todo en una lista de Guardados que puedes compartir
+• Planes de lectura: los Evangelios en 30 días, el Nuevo Testamento en 90 días, Salmos y Proverbios en 60 días o toda la Biblia en un año, con un recordatorio diario opcional
+• Calendario hebreo con las fiestas bíblicas y sus lecturas
+• Búsqueda por palabra, número Strong (H430, G3056) o palabra hebrea o griega
+
+Para todos:
+• App en español, inglés, telugu, hindi y tamil
+• Temas claro y oscuro, alto contraste, texto en negrita y tamaño de letra hasta el 200 %
+• Espaciado y fuentes ajustables
+• Compatible con el lector de pantalla TalkBack
+• Funciona completamente sin conexión
+• Sin anuncios, sin cuentas, sin rastreo y sin permiso de internet
+
+Código abierto (GPL-3.0). Todos los datos bíblicos son de dominio público o tienen licencia abierta (CC BY / CC BY-SA 4.0): STEPBible (Tyndale House), Diccionarios de Hebreo Bíblico y de Griego del Nuevo Testamento de las Sociedades Bíblicas Unidas, Berean Standard Bible, Indian Revised Version (Bridge Connectivity Solutions), Reina-Valera 1909, referencias cruzadas de OpenBible.info y mapas de Natural Earth.
