@@ -120,6 +120,16 @@ fun BiblesScreen(container: AppContainer, onBack: () -> Unit) {
                     modifier = Modifier.padding(top = 12.dp),
                     icon = rememberVectorPainter(Icons.Default.Add),
                 )
+                // Everything not yet on the phone, in one go, while nothing else is downloading.
+                val missing = downloads.catalog.filter { states[it.key] == State.Available }
+                if (missing.isNotEmpty() && states.values.none { it is State.Downloading }) {
+                    val describe = stringResource(R.string.bibles_download_all_desc)
+                    Pill(
+                        stringResource(R.string.bibles_download_all, missing.sumOf { it.size } / 1_048_576.0),
+                        onClick = { downloads.downloadAll() },
+                        modifier = Modifier.padding(top = 8.dp).semantics { contentDescription = describe },
+                    )
+                }
             }
             for (lang in AppLanguage.supported) {
                 val builtIn = onPhone.filter { it.lang == lang && it.key !in catalogKeys }

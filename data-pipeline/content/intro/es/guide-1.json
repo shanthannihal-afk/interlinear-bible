@@ -1,0 +1,104 @@
+{
+  "home": {
+    "title": "La casa y la familia",
+    "summary": "La mayoría de los israelitas vivía en pequeñas casas de piedra con padres, hijos y nietos, y con los animales cerca.",
+    "sections": [
+      { "title": "La casa", "text": "Una casa de aldea típica tenía una base de piedra, muros de adobe y unas pocas habitaciones alrededor de un patio. De noche los animales solían quedarse en la planta baja, y la familia vivía y dormía encima o al lado. Por eso se podía engordar un becerro en la casa y acostar a un recién nacido en un pesebre." },
+      { "title": "La azotea", "text": "Los techos se hacían con vigas, ramas y barro apisonado. En ellos se secaban cosechas, se dormía y se oraba, y la Ley exigía un pretil para que nadie se cayera. Un techo así se podía abrir para bajar a un enfermo." },
+      { "title": "Luz, agua y pan", "text": "Pequeñas lámparas de barro ardían con aceite de oliva. Las mujeres sacaban agua de los pozos y guardaban el agua de lluvia en cisternas enlucidas. El grano se molía a mano cada día, por eso el molino de una familia no podía tomarse en prenda por una deuda." },
+      { "title": "La casa paterna", "text": "Una familia abarcaba tres generaciones o más bajo un mismo jefe: la «casa paterna». Las familias formaban clanes, y los clanes una tribu. En ese orden fue descubierto Acán: tribu, clan y familia." }
+    ]
+  },
+  "marriage": {
+    "title": "Matrimonio, hijos y herencia",
+    "summary": "Los matrimonios se acordaban entre familias, y la tierra y el nombre pasaban de padre a hijo.",
+    "sections": [
+      { "title": "El compromiso", "text": "Las familias acordaban el matrimonio, y la familia del novio pagaba una dote a la de la novia. El compromiso obligaba como el matrimonio: romperlo exigía un divorcio. Por eso José pensaba dejar a María en secreto antes de vivir juntos." },
+      { "title": "La boda", "text": "El novio iba a buscar a la novia, muchas veces de noche con un cortejo de lámparas, y el banquete podía durar una semana. El amigo del novio ayudaba a prepararlo." },
+      { "title": "Los hijos y la primogenitura", "text": "Los hijos, sobre todo los varones, continuaban el nombre y la tierra de la familia, por eso no poder tener hijos era un dolor profundo. El primogénito recibía doble porción de la herencia: la «primogenitura»." },
+      { "title": "La tierra en la familia", "text": "La tierra era un regalo de Dios a cada familia y no debía venderse para siempre. Si un hombre moría sin hijo, su hermano se casaba con la viuda para que un hijo continuara su nombre. Las hijas heredaban si no había hijos varones." },
+      { "title": "Más de una esposa", "text": "Algunos hombres, sobre todo los reyes, tenían varias esposas, pero los relatos muestran los celos y problemas que causaba. Jesús remitió al principio: un hombre y una mujer, una sola carne." }
+    ]
+  },
+  "food": {
+    "title": "Comida y comidas",
+    "summary": "Pan, aceite de oliva y vino eran lo básico; la carne quedaba para fiestas e invitados.",
+    "sections": [
+      { "title": "El pan de cada día", "text": "El pan se comía en todas las comidas, así que «partir el pan» quería decir simplemente comer. El pan de cebada era el de los pobres; el de trigo, el de los más acomodados. Se cocía cada día sobre piedras calientes o en un horno de barro." },
+      { "title": "Los frutos de la tierra", "text": "Deuteronomio alaba la tierra de trigo y cebada, vides, higueras y granados, aceite de oliva y miel (probablemente jarabe de dátil). Lentejas, habas, queso, cuajada y fruta completaban la dieta. Junto al mar de Galilea se comía pescado fresco o salado." },
+      { "title": "La carne", "text": "La mayoría de las familias solo comía carne en las fiestas, en los sacrificios o cuando llegaba un huésped importante. Matar el becerro gordo era señal de gran alegría." },
+      { "title": "Las leyes de alimentos", "text": "Israel comía solo animales «limpios» y nunca sangre. Estas leyes apartaban a Israel de las naciones. La iglesia primitiva aprendió que ya no se exigían a los creyentes gentiles." },
+      { "title": "A la mesa", "text": "En tiempos del Nuevo Testamento, en una comida formal los invitados se reclinaban en divanes alrededor de una mesa baja, apoyados en el codo izquierdo y con los pies hacia fuera. Así una mujer podía estar detrás de Jesús, a sus pies, y un discípulo podía recostarse sobre su pecho." },
+      { "title": "La sal y el vino", "text": "La sal sazonaba y conservaba los alimentos y simbolizaba un pacto duradero. El vino, a menudo mezclado con agua, era bebida diaria; la embriaguez se condenaba." }
+    ]
+  },
+  "clothing": {
+    "title": "La ropa",
+    "summary": "Túnica, manto, cinturón y sandalias: ropa sencilla que aparece en muchos dichos.",
+    "sections": [
+      { "title": "Túnica y manto", "text": "Se vestía una túnica de lana o lino con un manto grueso encima. Los pobres usaban el manto como cobija por la noche, así que un manto tomado en prenda debía devolverse antes de la puesta del sol." },
+      { "title": "Ceñirse", "text": "Para correr o trabajar, el hombre metía la túnica larga en el cinturón. «Ceñir los lomos» llegó a significar «prepararse para actuar»." },
+      { "title": "Los flecos", "text": "Los israelitas llevaban flecos con un cordón azul en las esquinas del manto para recordar los mandamientos de Dios. La mujer enferma tocó el fleco del manto de Jesús." },
+      { "title": "Las sandalias", "text": "Las sandalias se quitaban en tierra santa. Desatar las sandalias de otro era tarea de esclavos, y entregar una sandalia sellaba un trato." },
+      { "title": "Ropa de duelo y de riqueza", "text": "En el duelo se rasgaba la ropa y se vestía cilicio, una tela áspera de pelo de cabra, con ceniza. La púrpura, sacada de caracoles marinos, era tan cara que significaba realeza o gran riqueza." }
+    ]
+  },
+  "farming": {
+    "title": "El año agrícola",
+    "summary": "La vida seguía las lluvias y las cosechas, y también las fiestas de Israel.",
+    "sections": [
+      { "title": "Lluvia temprana y tardía", "text": "En verano no llueve. La «lluvia temprana» de octubre y noviembre ablandaba la tierra para arar y sembrar; la «tardía», en marzo y abril, llenaba el grano. Si faltaban las lluvias, llegaba el hambre." },
+      { "title": "Arar y sembrar", "text": "Se araba con bueyes y un arado de madera, y luego se esparcía la semilla a mano sobre caminos, piedras y espinos, además de la buena tierra. Dos animales bajo un mismo yugo tenían que tirar juntos." },
+      { "title": "Las cosechas", "text": "La cebada se cosechaba hacia la Pascua (marzo–abril) y el trigo hacia Pentecostés (mayo–junio). Seguían la fruta de verano, las uvas y las aceitunas, y el año agrícola terminaba con la fiesta de los Tabernáculos en otoño." },
+      { "title": "Trillar y aventar", "text": "En una era plana los bueyes pisaban las gavillas o arrastraban un trillo; no se les debía poner bozal. Después se lanzaba el grano a la brisa de la tarde, que se llevaba la paja ligera." },
+      { "title": "Rebusca y descanso", "text": "Los bordes del campo y las espigas caídas se dejaban para que los pobres y los extranjeros las recogieran. Cada siete años la tierra debía descansar." },
+      { "title": "Viñas y olivos", "text": "Una viña tenía cerca, torre de vigilancia y lagar excavado en la roca. Las aceitunas se prensaban para sacar aceite; el nombre Getsemaní significa «prensa de aceite»." }
+    ]
+  },
+  "shepherds": {
+    "title": "Pastores y rebaños",
+    "summary": "Ovejas y cabras eran riqueza, y el pastor llegó a ser imagen de Dios y de los buenos dirigentes.",
+    "sections": [
+      { "title": "Rebaños como riqueza", "text": "Las ovejas daban lana, leche y carne; las cabras, leche y pelo para las tiendas. La riqueza de un hombre se contaba en rebaños y manadas. Ovejas y cabras pastaban juntas y se separaban por la noche." },
+      { "title": "Guiar con la voz", "text": "El pastor caminaba delante y llamaba a sus ovejas, y ellas seguían su voz. De noche se guardaban en un redil de muros de piedra, y el pastor podía acostarse en la entrada como puerta." },
+      { "title": "Vara y cayado", "text": "El pastor llevaba un cayado para guiar a las ovejas y una vara para ahuyentar fieras como leones, osos y lobos. Un asalariado podía huir; el dueño respondía por cada animal perdido." },
+      { "title": "Pastores en la historia", "text": "El pastoreo se encargaba muchas veces a hijos menores como David. En tiempos de Jesús los pastores tenían poca consideración, y sin embargo los ángeles anunciaron su nacimiento primero a unos pastores." },
+      { "title": "Reyes como pastores", "text": "En el mundo antiguo al rey se le llamaba pastor de su pueblo. Los profetas condenaron a los malos pastores, y la Biblia llama a Dios, y a Jesús, el buen pastor." }
+    ]
+  },
+  "work": {
+    "title": "Trabajo, comercio y esclavitud",
+    "summary": "La mayoría cultivaba la tierra, pero en las ciudades había artesanos, comerciantes y jornaleros.",
+    "sections": [
+      { "title": "Oficios", "text": "En la Biblia aparecen alfareros, constructores y carpinteros, herreros, curtidores, tejedores y fabricantes de tiendas. Jesús era «tekton», constructor o carpintero, y Pablo hacía tiendas. Curtir pieles era un trabajo maloliente que volvía ritualmente impuro." },
+      { "title": "La pesca", "text": "En el mar de Galilea las familias trabajaban en barcas pequeñas con redes, a veces como socios. Pescaban sobre todo de noche y remendaban las redes de día." },
+      { "title": "Salarios y mercados", "text": "Los jornaleros esperaban en la plaza a que los contrataran y debían cobrar esa misma tarde, porque necesitaban el dinero para comer. Los comerciantes tenían que usar pesas justas." },
+      { "title": "Las deudas", "text": "Los israelitas debían prestar al vecino pobre sin interés. Las deudas se perdonaban cada siete años, y en el jubileo la tierra volvía a su familia." },
+      { "title": "La esclavitud", "text": "En Israel uno solía hacerse esclavo por deudas, y los esclavos hebreos quedaban libres el séptimo año. En el mundo romano los esclavos eran muchos: unos hacían trabajos duros, otros administraban casas o enseñaban. Los apóstoles dijeron a amos y esclavos que sirven a un mismo Señor." }
+    ]
+  },
+  "measures": {
+    "title": "Dinero, pesos y medidas",
+    "summary": "Qué eran un siclo, un denario o un codo, en medidas de hoy. Todas las cifras son aproximadas.",
+    "sections": [
+      { "title": "Siclo, mina y talento", "text": "Antes de las monedas, la plata se pesaba. Un siclo pesaba unos 11,4 g; una mina, 50 o 60 siclos; un talento, 3000 siclos, unos 34 kg. Treinta siclos era el precio de un esclavo." },
+      { "title": "Denario y dracma", "text": "El denario (romano) y la dracma (griega) eran monedas de plata, cada una el jornal de un día. Felipe calculó que doscientos denarios de pan no darían ni un poco a cada uno de cinco mil personas." },
+      { "title": "Monedas pequeñas y sumas enormes", "text": "Las dos blancas de la viuda (leptos) eran la moneda más pequeña que existía. Un talento de plata en las parábolas valía unos 6000 denarios, veinte años de salario, así que 10 000 talentos eran una deuda impagable." },
+      { "title": "Longitud y distancia", "text": "Un codo, del codo a la punta de los dedos, medía unos 45 cm; un palmo, unos 23 cm; un palmo menor, unos 7,5 cm. Un estadio medía unos 185 m, una milla romana unos 1,5 km y el «camino de un sábado» cerca de 1 km." },
+      { "title": "Medidas de áridos y líquidos", "text": "Un efa de grano eran unos 22 litros, un gomer la décima parte y un homer diez efas. Para líquidos, un bato eran unos 22 litros y un hin unos 4 litros. Tres medidas (seás) de harina, unos 22 litros, daban pan para mucha gente." },
+      { "title": "La libra", "text": "La libra romana pesaba unos 330 g. María derramó una libra de perfume costoso sobre Jesús, y en su sepultura se usaron unas cien libras de mirra y áloe." }
+    ]
+  },
+  "time": {
+    "title": "Días, horas y calendario",
+    "summary": "El día empezaba al ponerse el sol, las horas se contaban desde el amanecer y los meses seguían la luna.",
+    "sections": [
+      { "title": "Primero la tarde", "text": "Un día iba de puesta de sol a puesta de sol: «y fue la tarde y la mañana». Así el sábado empezaba el viernes por la tarde, y el viernes era «el día de la preparación»." },
+      { "title": "Las horas", "text": "Las horas del día se contaban desde las 6 de la mañana aproximadamente. La hora tercera eran las 9, la sexta el mediodía, la novena hacia las 3 de la tarde, hora de la oración y del sacrificio de la tarde, y la undécima hacia las 5." },
+      { "title": "Las vigilias de la noche", "text": "Israel dividía la noche en tres vigilias; los romanos, en cuatro. La «cuarta vigilia», cuando Jesús caminó sobre el agua, iba más o menos de las 3 a las 6 de la mañana." },
+      { "title": "La semana y el sábado", "text": "El séptimo día era de descanso de todo trabajo. El primer día de la semana, el día de la resurrección, llegó a ser el día en que se reunían los cristianos." },
+      { "title": "Meses y años", "text": "Los meses empezaban con la luna nueva. El año religioso comenzaba en primavera con el mes de la Pascua, y de vez en cuando se añadía un mes para mantenerlo al paso de las estaciones. El Calendario de esta app muestra los meses y las fiestas." },
+      { "title": "Contar los días", "text": "Una parte del día contaba como un día, así que del viernes por la tarde al domingo por la mañana eran «tres días», y la resurrección fue «al tercer día»." }
+    ]
+  }
+}

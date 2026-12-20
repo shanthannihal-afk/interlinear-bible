@@ -1,0 +1,17 @@
+{
+  "_comment": "Periods of Bible history in order: [key, from, to], years BC negative, null before recorded history. Dates before about 1000 BC are approximate and debated.",
+  "eras": [
+    ["beginnings", null, null],
+    ["patriarchs", -2000, -1700],
+    ["egypt", -1700, -1250],
+    ["judges", -1400, -1050],
+    ["kingdom", -1050, -930],
+    ["divided", -930, -722],
+    ["judah", -722, -586],
+    ["exile", -586, -539],
+    ["persia", -539, -400],
+    ["between", -400, -5],
+    ["jesus", -6, 30],
+    ["church", 30, 100]
+  ]
+}

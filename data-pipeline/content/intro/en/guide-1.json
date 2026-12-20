@@ -1,0 +1,296 @@
+{
+  "home": {
+    "title": "Houses and family",
+    "summary": "Most Israelites lived in small stone houses with their parents, children and grandchildren, and their animals close by.",
+    "sections": [
+      {
+        "title": "The house",
+        "text": "A typical village house had a stone base, mud-brick walls and a few rooms around a courtyard. Animals were often kept on the ground floor at night, and the family lived and slept above or beside them. That is why a calf could be fattened in the house and a newborn laid in a manger.",
+        "refs": ["1Sam 28:24", "Luke 2:7"]
+      },
+      {
+        "title": "The flat roof",
+        "text": "Roofs were made of beams, branches and packed clay. People dried crops, slept and prayed on them, and the Law required a low wall around the edge so no one would fall. A roof like this could be opened to lower a sick man down.",
+        "refs": ["Josh 2:6", "Deut 22:8", "Acts 10:9", "Mark 2:4"]
+      },
+      {
+        "title": "Light, water and bread",
+        "text": "Small clay lamps burned olive oil. Women drew water from wells and stored rainwater in plastered cisterns. Grain was ground by hand every day, so a family's millstone could not be taken as a pledge for a debt.",
+        "refs": ["Matt 5:15", "Gen 24:11", "Jer 2:13", "Deut 24:6", "Matt 24:41"]
+      },
+      {
+        "title": "The father's house",
+        "text": "A family meant three or more generations under one head, the 'father's house'. Families made up clans, and clans made up a tribe. This is the order in which Achan was found out, tribe by clan by family.",
+        "refs": ["Josh 7:14-18"]
+      }
+    ]
+  },
+  "marriage": {
+    "title": "Marriage, children and inheritance",
+    "summary": "Marriages were arranged between families, and land and the family name passed from father to son.",
+    "sections": [
+      {
+        "title": "Betrothal",
+        "text": "Families arranged a marriage, and the groom's family paid a bride price to the bride's family. Betrothal was as binding as marriage: breaking it needed a divorce. This is why Joseph planned to divorce Mary quietly before they lived together.",
+        "refs": ["Gen 34:12", "Exod 22:16", "Deut 22:23-24", "Matt 1:18-19"]
+      },
+      {
+        "title": "The wedding",
+        "text": "The bridegroom came to fetch the bride, often at night with a procession of lamps, and the feast could last a week. The friend of the bridegroom helped arrange it.",
+        "refs": ["Gen 29:27", "Judg 14:12", "Matt 25:1-13", "John 3:29"]
+      },
+      {
+        "title": "Children and the firstborn",
+        "text": "Children, especially sons, carried on the family's name and land, so being unable to have children was a deep sorrow. The firstborn son received a double share of the inheritance, the 'birthright'.",
+        "refs": ["Ps 127:3-5", "1Sam 1:5-11", "Deut 21:17", "Gen 25:31-34"]
+      },
+      {
+        "title": "Keeping land in the family",
+        "text": "The land was God's gift to each family and was not meant to be sold for ever. If a man died without a son, his brother married the widow so that a son would carry on his name. Daughters inherited if there were no sons.",
+        "refs": ["Lev 25:23", "1Kgs 21:3", "Deut 25:5-10", "Num 27:1-11"]
+      },
+      {
+        "title": "More than one wife",
+        "text": "Some men, especially kings, had several wives, but the stories show the jealousy and trouble it caused. Jesus pointed back to the beginning: one man and one woman becoming one flesh.",
+        "refs": ["Gen 30:1", "1Kgs 11:3-4", "Matt 19:4-6"]
+      }
+    ]
+  },
+  "food": {
+    "title": "Food and meals",
+    "summary": "Bread, olive oil and wine were the basics; meat was for feasts and guests.",
+    "sections": [
+      {
+        "title": "Daily bread",
+        "text": "Bread was eaten at every meal, so 'to break bread' simply meant to eat. Barley bread was the food of the poor, wheat bread of the better off. Loaves were baked each day on hot stones or in a clay oven.",
+        "refs": ["Matt 6:11", "John 6:9", "Lev 2:4"]
+      },
+      {
+        "title": "The produce of the land",
+        "text": "Deuteronomy praises the land of wheat and barley, vines, figs and pomegranates, olive oil and honey (probably date syrup). Lentils, beans, cheese, curds and fruit filled out the diet. Around the Sea of Galilee fish were eaten fresh or salted.",
+        "refs": ["Deut 8:8", "Gen 25:34", "John 21:9-13"]
+      },
+      {
+        "title": "Meat",
+        "text": "Most families ate meat only at festivals, sacrifices, or when an important guest came. Killing the fattened calf was a sign of great joy.",
+        "refs": ["Gen 18:7-8", "Luke 15:23"]
+      },
+      {
+        "title": "Food laws",
+        "text": "Israel ate only 'clean' animals and never ate blood. These laws set Israel apart from the nations. The early church learned that they were no longer required of Gentile believers.",
+        "refs": ["Lev 11:1-8", "Lev 17:10-12", "Acts 10:13-15", "Mark 7:19"]
+      },
+      {
+        "title": "At the table",
+        "text": "By New Testament times, at a formal meal guests reclined on couches around a low table, leaning on the left elbow with their feet away from the table. That is how a woman could stand behind Jesus at his feet, and how a disciple could lean back against his chest.",
+        "refs": ["Luke 7:38", "John 13:23-25"]
+      },
+      {
+        "title": "Salt and wine",
+        "text": "Salt seasoned and preserved food and stood for a lasting covenant. Wine, often mixed with water, was an everyday drink; drunkenness was condemned.",
+        "refs": ["Num 18:19", "Matt 5:13", "Prov 23:29-35", "Eph 5:18"]
+      }
+    ]
+  },
+  "clothing": {
+    "title": "Clothing",
+    "summary": "A tunic, a cloak, a belt and sandals: simple clothes that appear in many sayings.",
+    "sections": [
+      {
+        "title": "Tunic and cloak",
+        "text": "People wore a tunic of wool or linen, with a heavy cloak over it. The poor used the cloak as a blanket at night, so a cloak taken as a pledge had to be returned before sunset.",
+        "refs": ["Exod 22:26-27", "Deut 24:12-13", "Matt 5:40"]
+      },
+      {
+        "title": "Girding up",
+        "text": "To run or work, a man tucked the long tunic into his belt. 'Gird up your loins' came to mean 'get ready for action'.",
+        "refs": ["1Kgs 18:46", "Luke 12:35", "1Pet 1:13"]
+      },
+      {
+        "title": "Tassels",
+        "text": "Israelites wore tassels with a blue cord on the corners of their cloaks to remind them of God's commands. The sick woman touched the tassel of Jesus' cloak.",
+        "refs": ["Num 15:38-40", "Matt 9:20", "Matt 23:5"]
+      },
+      {
+        "title": "Sandals",
+        "text": "Sandals were taken off on holy ground. Untying someone's sandals was a slave's task, and handing over a sandal sealed a deal.",
+        "refs": ["Exod 3:5", "Mark 1:7", "Ruth 4:7"]
+      },
+      {
+        "title": "Clothes of grief and of wealth",
+        "text": "In grief people tore their clothes and wore sackcloth, a rough cloth of goat hair, with ashes. Purple dye, made from sea snails, was so costly that purple meant royalty or great wealth.",
+        "refs": ["Gen 37:34", "Esth 4:1", "Luke 16:19", "Acts 16:14"]
+      }
+    ]
+  },
+  "farming": {
+    "title": "The farming year",
+    "summary": "Life followed the rains and the harvests, and so did Israel's festivals.",
+    "sections": [
+      {
+        "title": "Early and late rain",
+        "text": "There is no rain in summer. The 'early rain' in October and November softened the ground for ploughing and sowing; the 'late rain' in March and April filled out the grain. If the rains failed, famine followed.",
+        "refs": ["Deut 11:14", "Joel 2:23", "Jas 5:7", "1Kgs 17:1"]
+      },
+      {
+        "title": "Ploughing and sowing",
+        "text": "Farmers ploughed with oxen and a wooden plough, then scattered seed by hand over paths, rocks and thorns as well as good soil. Two animals under one yoke had to pull together.",
+        "refs": ["Matt 13:3-8", "Deut 22:10", "Matt 11:29-30"]
+      },
+      {
+        "title": "The harvests",
+        "text": "Barley was harvested around Passover (March–April) and wheat by Pentecost (May–June). Summer fruit, grapes and olives followed, and the year's harvest ended with the Feast of Tabernacles in autumn.",
+        "refs": ["Ruth 1:22", "Exod 34:22", "Amos 8:1-2", "Deut 16:13-15"]
+      },
+      {
+        "title": "Threshing and winnowing",
+        "text": "On a flat threshing floor oxen trampled the sheaves or pulled a sledge over them; they were not to be muzzled. Then the grain was tossed into the evening breeze, which blew the light chaff away.",
+        "refs": ["Deut 25:4", "Ruth 3:2", "Ps 1:4", "Matt 3:12"]
+      },
+      {
+        "title": "Gleaning and rest",
+        "text": "The edges of a field and the grain that was dropped were left for the poor and foreigners to gather. Every seventh year the land was to rest.",
+        "refs": ["Lev 19:9-10", "Deut 24:19-22", "Lev 25:3-7"]
+      },
+      {
+        "title": "Vineyards and olives",
+        "text": "A vineyard had a wall, a watchtower and a winepress cut into the rock. Olives were crushed in a press for oil; the name Gethsemane means 'oil press'.",
+        "refs": ["Isa 5:1-7", "Mark 12:1", "Mark 14:32"]
+      }
+    ]
+  },
+  "shepherds": {
+    "title": "Shepherds and flocks",
+    "summary": "Sheep and goats were wealth, and the shepherd became a picture of God and of good leaders.",
+    "sections": [
+      {
+        "title": "Flocks as wealth",
+        "text": "Sheep gave wool, milk and meat; goats gave milk and hair for tents. A man's wealth was counted in flocks and herds. Sheep and goats grazed together and were separated at night.",
+        "refs": ["Job 1:3", "Matt 25:32"]
+      },
+      {
+        "title": "Leading by voice",
+        "text": "A shepherd walked ahead and called his sheep, and they followed his voice. At night they were kept in a fold of stone walls, and the shepherd could lie across the gap as its door.",
+        "refs": ["John 10:3-5", "John 10:7-11"]
+      },
+      {
+        "title": "Rod and staff",
+        "text": "The shepherd carried a staff to guide the sheep and a club to fight off wild animals such as lions, bears and wolves. A hired man might run away; the owner had to answer for every animal lost.",
+        "refs": ["1Sam 17:34-36", "Ps 23:4", "John 10:12-13", "Gen 31:39"]
+      },
+      {
+        "title": "Shepherds in the story",
+        "text": "Shepherding was often given to younger sons like David. By Jesus' time shepherds had little standing, yet the angels announced his birth to shepherds first.",
+        "refs": ["1Sam 16:11", "Luke 2:8-20"]
+      },
+      {
+        "title": "Kings as shepherds",
+        "text": "In the ancient world a king was called the shepherd of his people. The prophets condemned bad shepherds, and the Bible calls God, and Jesus, the good shepherd.",
+        "refs": ["2Sam 5:2", "Ezek 34:2-16", "Ps 23:1", "1Pet 5:2-4"]
+      }
+    ]
+  },
+  "work": {
+    "title": "Work, trade and slavery",
+    "summary": "Most people farmed, but towns had craftsmen, traders and day labourers.",
+    "sections": [
+      {
+        "title": "Crafts",
+        "text": "Potters, builders and carpenters, smiths, tanners, weavers and tentmakers appear in the Bible. Jesus was a 'tekton', a builder or carpenter, and Paul made tents. Tanning was smelly work that made a man ritually unclean.",
+        "refs": ["Jer 18:1-6", "Mark 6:3", "Acts 18:3", "Acts 9:43"]
+      },
+      {
+        "title": "Fishing",
+        "text": "On the Sea of Galilee families worked in small boats with nets, sometimes in partnerships. They fished mostly at night and mended their nets by day.",
+        "refs": ["Mark 1:16-20", "Luke 5:1-10", "John 21:3"]
+      },
+      {
+        "title": "Wages and markets",
+        "text": "Day labourers waited in the market to be hired and were to be paid the same evening, because they needed the money to eat. Traders had to use honest weights.",
+        "refs": ["Matt 20:1-8", "Deut 24:14-15", "Deut 25:13-16", "Amos 8:5"]
+      },
+      {
+        "title": "Debt",
+        "text": "Israelites were to lend to a poor neighbour without interest. Debts were cancelled every seventh year, and in the Jubilee land went back to its family.",
+        "refs": ["Exod 22:25", "Deut 15:1-2", "Lev 25:10"]
+      },
+      {
+        "title": "Slavery",
+        "text": "In Israel a person usually became a slave through debt, and Hebrew slaves were to go free in the seventh year. In the Roman world slaves were many: some laboured, others managed households or taught. The apostles told masters and slaves alike that they serve one Lord.",
+        "refs": ["Exod 21:2", "Deut 15:12-15", "Eph 6:5-9", "1Cor 7:21"]
+      }
+    ]
+  },
+  "measures": {
+    "title": "Money, weights and measures",
+    "summary": "What a shekel, a denarius or a cubit was, in today's terms. All figures are approximate.",
+    "sections": [
+      {
+        "title": "Shekel, mina and talent",
+        "text": "Before coins, silver was weighed. A shekel was about 11.4 g; a mina 50 or 60 shekels; a talent 3,000 shekels, about 34 kg. Thirty shekels was the price of a slave.",
+        "refs": ["Gen 23:16", "Exod 21:32", "Ezek 45:12", "Matt 26:15"]
+      },
+      {
+        "title": "Denarius and drachma",
+        "text": "The denarius (Roman) and the drachma (Greek) were silver coins, each a labourer's pay for a day. Philip reckoned that two hundred denarii of bread would not give five thousand people even a little each.",
+        "refs": ["Matt 20:2", "Luke 15:8", "John 6:7", "Mark 12:15-17"]
+      },
+      {
+        "title": "Small coins and huge sums",
+        "text": "The widow's two small copper coins (lepta) were the smallest money there was. A talent of silver in the parables was about 6,000 denarii, twenty years' wages, so 10,000 talents was an unpayable debt.",
+        "refs": ["Mark 12:42", "Matt 18:24", "Matt 25:15"]
+      },
+      {
+        "title": "Length and distance",
+        "text": "A cubit, from elbow to fingertip, was about 45 cm; a span about 23 cm; a handbreadth about 7.5 cm. A stadion was about 185 m, a Roman mile about 1.5 km, and a 'Sabbath day's journey' about 1 km.",
+        "refs": ["Gen 6:15", "1Sam 17:4", "Luke 24:13", "Matt 5:41", "Acts 1:12"]
+      },
+      {
+        "title": "Dry and liquid measures",
+        "text": "An ephah of grain was about 22 litres, an omer a tenth of that, and a homer ten ephahs. For liquids a bath was about 22 litres and a hin about 4 litres. Three measures (seahs) of flour, about 22 litres, made bread for a crowd.",
+        "refs": ["Exod 16:36", "Ruth 2:17", "Ezek 45:11", "Matt 13:33"]
+      },
+      {
+        "title": "The pound",
+        "text": "The Roman pound (litra) was about 330 g. Mary poured a pound of costly perfume on Jesus, and about a hundred pounds of myrrh and aloes were used at his burial.",
+        "refs": ["John 12:3", "John 19:39"]
+      }
+    ]
+  },
+  "time": {
+    "title": "Days, hours and the calendar",
+    "summary": "The day began at sunset, hours were counted from sunrise, and months followed the moon.",
+    "sections": [
+      {
+        "title": "Evening first",
+        "text": "A day ran from sunset to sunset: 'there was evening and there was morning'. So the Sabbath began on Friday evening, and Friday was 'the day of preparation'.",
+        "refs": ["Gen 1:5", "Lev 23:32", "Mark 15:42"]
+      },
+      {
+        "title": "The hours",
+        "text": "Daylight hours were counted from about 6 a.m. The third hour was about 9 a.m., the sixth noon, the ninth about 3 p.m., the time of afternoon prayer and sacrifice, and the eleventh about 5 p.m.",
+        "refs": ["Mark 15:25", "Matt 27:45-46", "Acts 3:1", "Matt 20:6"]
+      },
+      {
+        "title": "The watches of the night",
+        "text": "Israel divided the night into three watches; the Romans used four. The 'fourth watch', when Jesus walked on the water, was between about 3 and 6 a.m.",
+        "refs": ["Judg 7:19", "Mark 13:35", "Matt 14:25"]
+      },
+      {
+        "title": "Week and Sabbath",
+        "text": "The seventh day was a day of rest from all work. The first day of the week, the day of the resurrection, became the day Christians met.",
+        "refs": ["Exod 20:8-11", "Mark 16:2", "Acts 20:7"]
+      },
+      {
+        "title": "Months and years",
+        "text": "Months began with the new moon. The religious year began in spring with the month of the Passover, and an extra month was added now and then to keep it in step with the seasons. The Calendar in this app shows the months and feasts.",
+        "refs": ["Exod 12:2", "Num 10:10", "1Sam 20:5"]
+      },
+      {
+        "title": "Counting days",
+        "text": "Part of a day counted as a day, so Friday evening to Sunday morning was 'three days' and the resurrection was 'on the third day'.",
+        "refs": ["Matt 12:40", "1Cor 15:4"]
+      }
+    ]
+  }
+}

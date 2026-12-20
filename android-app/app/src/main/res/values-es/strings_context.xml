@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Book context, timeline, "Life in Bible times" and Download all -->
+<resources>
+    <string name="intro_when">Su lugar en la historia</string>
+    <string name="intro_when_events">Hechos</string>
+    <string name="intro_when_written">Escrito</string>
+    <string name="intro_when_alt">Escrito (otra opinión)</string>
+    <string name="intro_world">El mundo de la época</string>
+    <string name="intro_life">La vida diaria</string>
+    <string name="intro_life_more">Más: %1$s</string>
+    <string name="timeline_title">Cronología de la Biblia</string>
+    <string name="timeline_short">12 épocas, de la creación a la iglesia primitiva</string>
+    <string name="timeline_caption">Doce épocas, de los orígenes a la iglesia primitiva, con los libros cuya historia ocurre en cada una y las grandes potencias del momento.</string>
+    <string name="timeline_intro">Dónde ocurre la historia de cada libro, época por época. Toca un libro para leer sobre él.</string>
+    <string name="timeline_powers">Grandes potencias: %1$s</string>
+    <string name="timeline_open">Ver toda la cronología</string>
+    <string name="guide_title">La vida en tiempos bíblicos</string>
+    <string name="guide_short">Casas, comida, campo, dinero, culto y más</string>
+    <string name="guide_intro">Las costumbres y la vida diaria detrás de las historias de la Biblia, con los versículos que explican. Todo está guardado en la app y funciona sin internet.</string>
+    <string name="guide_articles">Temas</string>
+    <string name="guide_next">Siguiente: %1$s</string>
+    <string name="bibles_download_all">Descargar todas (%1$.0f MB)</string>
+    <string name="bibles_download_all_desc">Descarga una tras otra todas las Biblias de esta lista para tenerlas en este teléfono</string>
+</resources>

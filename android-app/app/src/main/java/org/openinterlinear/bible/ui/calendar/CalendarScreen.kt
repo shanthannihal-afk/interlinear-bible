@@ -1,6 +1,7 @@
 package org.openinterlinear.bible.ui.calendar
 
 import android.icu.util.HebrewCalendar
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -105,6 +106,37 @@ private val MONTH_PASSAGES = mapOf(
     HebrewCalendar.SHEVAT to listOf(Passage(38, 1, 7)),
     HebrewCalendar.ADAR_1 to listOf(Passage(17, 3, 7), Passage(15, 6, 15)),
     HebrewCalendar.ADAR to listOf(Passage(17, 3, 7), Passage(15, 6, 15)),
+)
+
+/** What a month was like in the land: its season, the farm work and the feasts, with the verses. */
+internal class MonthLife(@StringRes val season: Int, @StringRes val text: Int, val passages: List<Passage>)
+
+internal val MONTH_LIFE = mapOf(
+    HebrewCalendar.NISAN to MonthLife(R.string.month_season_nisan, R.string.month_life_nisan,
+        listOf(Passage(2, 12, 2), Passage(3, 23, 10, 11), Passage(6, 2, 6), Passage(10, 11, 1))),
+    HebrewCalendar.IYAR to MonthLife(R.string.month_season_iyar, R.string.month_life_iyar,
+        listOf(Passage(8, 2, 23), Passage(4, 9, 10, 11), Passage(11, 6, 1))),
+    HebrewCalendar.SIVAN to MonthLife(R.string.month_season_sivan, R.string.month_life_sivan,
+        listOf(Passage(2, 34, 22), Passage(3, 23, 17), Passage(8, 3, 2), Passage(44, 2, 1))),
+    HebrewCalendar.TAMUZ to MonthLife(R.string.month_season_tammuz, R.string.month_life_tammuz,
+        listOf(Passage(4, 13, 20), Passage(22, 2, 15), Passage(24, 39, 2))),
+    HebrewCalendar.AV to MonthLife(R.string.month_season_av, R.string.month_life_av,
+        listOf(Passage(12, 25, 8, 9), Passage(16, 13, 15))),
+    HebrewCalendar.ELUL to MonthLife(R.string.month_season_elul, R.string.month_life_elul,
+        listOf(Passage(30, 8, 1, 2), Passage(33, 7, 1), Passage(16, 6, 15))),
+    HebrewCalendar.TISHRI to MonthLife(R.string.month_season_tishri, R.string.month_life_tishri,
+        listOf(Passage(3, 23, 24), Passage(3, 23, 27), Passage(5, 16, 13, 14), Passage(11, 8, 2))),
+    HebrewCalendar.HESHVAN to MonthLife(R.string.month_season_cheshvan, R.string.month_life_cheshvan,
+        listOf(Passage(5, 11, 14), Passage(5, 24, 20), Passage(20, 20, 4), Passage(11, 6, 38))),
+    HebrewCalendar.KISLEV to MonthLife(R.string.month_season_kislev, R.string.month_life_kislev,
+        listOf(Passage(24, 36, 22), Passage(15, 10, 9), Passage(43, 10, 22, 23))),
+    HebrewCalendar.TEVET to MonthLife(R.string.month_season_tevet, R.string.month_life_tevet,
+        listOf(Passage(19, 147, 16), Passage(17, 2, 16), Passage(12, 25, 1))),
+    HebrewCalendar.SHEVAT to MonthLife(R.string.month_season_shevat, R.string.month_life_shevat,
+        listOf(Passage(24, 1, 11, 12), Passage(38, 1, 7))),
+    HebrewCalendar.ADAR_1 to MonthLife(R.string.month_season_adar1, R.string.month_life_adar1, emptyList()),
+    HebrewCalendar.ADAR to MonthLife(R.string.month_season_adar, R.string.month_life_adar,
+        listOf(Passage(22, 2, 11, 12), Passage(17, 9, 21, 22), Passage(15, 6, 15))),
 )
 
 @Composable
@@ -317,6 +349,22 @@ private fun MonthView(
         }
         if (year != HebrewDates.of(today).year || month != HebrewDates.of(today).month) {
             TextButton(onClick = onToday) { Text(stringResource(R.string.calendar_back_today)) }
+        }
+
+        // Season, weather, farm work and feasts in this month.
+        MONTH_LIFE[month]?.let { life ->
+            OutlinedCard(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(stringResource(R.string.calendar_life), Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(life.season), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelLarge,
+                        color = Codex.colors.rubric)
+                    Text(stringResource(life.text), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium)
+                    if (life.passages.isNotEmpty()) PassageChips(life.passages, books, onOpenVerse)
+                    Text(stringResource(R.string.calendar_life_note), Modifier.padding(top = 4.dp),
+                        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                }
+            }
         }
     }
 }

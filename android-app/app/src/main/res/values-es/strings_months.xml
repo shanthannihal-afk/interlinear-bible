@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_life">La vida en este mes</string>
+    <string name="calendar_short">Meses hebreos, fiestas y trabajo del campo durante el año</string>
+    <string name="calendar_this_week">Esta semana: %1$s</string>
+    <string name="calendar_week_legend">Arriba: el día del mes. En dorado: la fecha hebrea, que empieza al ponerse el sol la tarde anterior. La semana termina con el sábado, el día de reposo.</string>
+    <string name="calendar_life_note">Basado en el año agrícola que describe la Biblia y en el Calendario de Gezer, una lista de labores del campo grabada en piedra caliza en el siglo X a. C. El tiempo y las cosechas varían de un año a otro.</string>
+
+    <string name="month_season_nisan">Primavera · hacia marzo–abril</string>
+    <string name="month_life_nisan">Terminan las lluvias tardías y madura la cebada; la primera gavilla se ofrece en la Pascua. El lino se arranca y se seca en las azoteas, como hizo Rahab. Los caminos vuelven a estar secos, y era cuando los reyes salían a la guerra. Fiestas: Pascua, Panes sin levadura y Primicias.</string>
+    <string name="month_season_iyar">Primavera · hacia abril–mayo</string>
+    <string name="month_life_iyar">Empieza la estación seca. La siega de la cebada sigue por todo el país, y los pobres espigan detrás de los segadores, como Rut. Quien estaba impuro en la Pascua podía celebrarla un mes después, en este mes. Salomón empezó a construir el templo en Iyar.</string>
+    <string name="month_season_sivan">Comienzo del verano · hacia mayo–junio</string>
+    <string name="month_life_sivan">La siega del trigo. Las gavillas se llevan a las eras, los bueyes las trillan y se avientan con la brisa de la tarde. En la fiesta de las Semanas (Pentecostés) se ofrecen dos panes del trigo nuevo. Cincuenta días después de la Pascua vino el Espíritu Santo en Pentecostés.</string>
+    <string name="month_season_tammuz">Verano · hacia junio–julio</string>
+    <string name="month_life_tammuz">Calor y sequía, sin lluvia hasta el otoño. Los agricultores cuidan y podan las viñas y las protegen de las zorras, y maduran las primeras uvas. Los pastores llevan los rebaños más lejos en busca de pasto, y el agua sale de pozos y cisternas. Babilonia abrió brecha en la muralla de Jerusalén en este mes.</string>
+    <string name="month_season_av">Pleno verano · hacia julio–agosto</string>
+    <string name="month_life_av">El mes más caluroso. Se vendimia y se pisa la uva en los lagares, y maduran los higos. La gente duerme en las azoteas para estar fresca. En Av los babilonios quemaron el templo, y los judíos todavía lo lloran en este mes.</string>
+    <string name="month_season_elul">Final del verano · hacia agosto–septiembre</string>
+    <string name="month_life_elul">Se recoge la fruta de verano: higos, dátiles y granadas. Todavía se pisa la uva y el vino se guarda en tinajas. No llueve, pero de noche cae mucho rocío. Los constructores de Nehemías terminaron la muralla de Jerusalén el 25 de Elul, en 52 días.</string>
+    <string name="month_season_tishri">Otoño · hacia septiembre–octubre</string>
+    <string name="month_life_tishri">Empieza la cosecha de la aceituna y termina la recolección del año. En este mes caen la fiesta de las Trompetas, el Día de la Expiación y los Tabernáculos: las familias viven en enramadas y dan gracias por la cosecha. Todos miran al cielo esperando la primera lluvia.</string>
+    <string name="month_season_cheshvan">Otoño · hacia octubre–noviembre</string>
+    <string name="month_life_cheshvan">La lluvia temprana ablanda la tierra dura y empiezan la arada y la siembra del trigo y la cebada. Las aceitunas se varean y se prensan para sacar aceite. El perezoso que no ara ahora no tiene nada en la cosecha. Salomón terminó el templo en este mes.</string>
+    <string name="month_season_kislev">Comienzo del invierno · hacia noviembre–diciembre</string>
+    <string name="month_life_kislev">Llegan la lluvia y el frío. Se siembra entre tormenta y tormenta, y los rebaños se quedan más cerca de casa. Las casas se calientan con braseros, como la casa de invierno del rey Joacim. La fiesta de la Dedicación (Janucá) recuerda la purificación del templo en el 164 a. C.</string>
+    <string name="month_season_tevet">Invierno · hacia diciembre–enero</string>
+    <string name="month_life_tevet">El mes más frío y lluvioso, a veces con nieve en los montes que rodean Jerusalén. Se siembran cultivos tardíos como guisantes, lentejas y hortalizas, y poca gente viaja. Ester fue llevada al rey Asuero en Tevet, y el asedio babilonio de Jerusalén empezó el 10 de Tevet.</string>
+    <string name="month_season_shevat">Invierno · hacia enero–febrero</string>
+    <string name="month_life_shevat">Sigue lloviendo, y el almendro es el primero en florecer, señal de que la primavera está cerca. Continúa la siembra tardía y nacen los corderos. Las visiones nocturnas de Zacarías fueron en Shevat.</string>
+    <string name="month_season_adar">Final del invierno · hacia febrero–marzo</string>
+    <string name="month_life_adar">Los campos verdean y aparecen las flores; crecen el lino y la cebada. Purim celebra a Ester con banquetes y regalos a los pobres. El templo reconstruido se terminó el 3 de Adar del 516 a. C.</string>
+    <string name="month_season_adar1">Final del invierno · hacia febrero–marzo</string>
+    <string name="month_life_adar1">En los años bisiestos se añade este mes antes de Adar, para que la Pascua siga cayendo en primavera, cuando la cebada está madura. Lo tienen siete de cada diecinueve años. La vida sigue como en Shevat y Adar: lluvia, campos verdes y almendros en flor.</string>
+</resources>

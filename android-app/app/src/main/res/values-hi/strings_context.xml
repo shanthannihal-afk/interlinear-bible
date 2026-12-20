@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Book context, timeline, "Life in Bible times" and Download all -->
+<resources>
+    <string name="intro_when">इतिहास में इसका स्थान</string>
+    <string name="intro_when_events">घटनाएँ</string>
+    <string name="intro_when_written">लिखा गया</string>
+    <string name="intro_when_alt">लिखा गया (दूसरा मत)</string>
+    <string name="intro_world">उस समय का संसार</string>
+    <string name="intro_life">रोज़मर्रा का जीवन</string>
+    <string name="intro_life_more">और: %1$s</string>
+    <string name="timeline_title">बाइबल की समय-रेखा</string>
+    <string name="timeline_short">सृष्टि से आरम्भिक कलीसिया तक 12 युग</string>
+    <string name="timeline_caption">आरम्भ से आरम्भिक कलीसिया तक बारह युग, हर युग में घटी कहानियों वाली पुस्तकों और उस समय की महाशक्तियों के साथ।</string>
+    <string name="timeline_intro">हर पुस्तक की कहानी किस युग में घटती है, युग के अनुसार देखें। किसी पुस्तक के बारे में पढ़ने के लिए उसे दबाएँ।</string>
+    <string name="timeline_powers">महाशक्तियाँ: %1$s</string>
+    <string name="timeline_open">पूरी समय-रेखा देखें</string>
+    <string name="guide_title">बाइबल के समय का जीवन</string>
+    <string name="guide_short">घर, भोजन, खेती, पैसा, आराधना और बहुत कुछ</string>
+    <string name="guide_intro">बाइबल की कहानियों के पीछे के रीति-रिवाज और रोज़मर्रा का जीवन, उन वचनों के साथ जिन्हें वे समझाते हैं। यह सब ऐप में ही रखा है और बिना इंटरनेट के चलता है।</string>
+    <string name="guide_articles">विषय</string>
+    <string name="guide_next">अगला: %1$s</string>
+    <string name="bibles_download_all">सब डाउनलोड करें (%1$.0f MB)</string>
+    <string name="bibles_download_all_desc">यहाँ दी गई हर बाइबल को एक-एक करके डाउनलोड करें और इस फ़ोन पर रखें</string>
+</resources>

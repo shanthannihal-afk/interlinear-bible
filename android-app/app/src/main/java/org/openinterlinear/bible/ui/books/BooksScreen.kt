@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -46,6 +48,7 @@ import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
+import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.theme.bookAccent
@@ -60,6 +63,9 @@ fun BooksScreen(
     container: AppContainer,
     onOpen: (book: Int, chapter: Int) -> Unit,
     onIntro: (book: Int) -> Unit,
+    onGuide: () -> Unit,
+    onTimeline: () -> Unit,
+    onCalendar: () -> Unit,
 ) {
     val lang = uiLanguage()
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
@@ -95,6 +101,28 @@ fun BooksScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+            }
+            // Background to every book, stored in the app: the timeline and life in Bible times.
+            item(key = "background", span = { GridItemSpan(maxLineSpan) }) {
+                Column(verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onTimeline) {
+                            Text(stringResource(R.string.timeline_title), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.timeline_short), Modifier.padding(top = 2.dp),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onCalendar) {
+                            Text(stringResource(R.string.calendar_title), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.calendar_short), Modifier.padding(top = 2.dp),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    InkCard(Modifier.fillMaxWidth(), onClick = onGuide) {
+                        Text(stringResource(R.string.guide_title), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.guide_short), Modifier.padding(top = 2.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
             for (section in BookSection.entries.filter { it.testament == testament }) {

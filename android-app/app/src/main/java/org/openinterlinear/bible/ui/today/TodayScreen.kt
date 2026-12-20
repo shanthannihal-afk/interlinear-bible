@@ -13,6 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import java.time.DayOfWeek
+import java.time.format.TextStyle
+import org.openinterlinear.bible.calendar.feastsOn
+import org.openinterlinear.bible.ui.calendar.MONTH_LIFE
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -104,6 +111,11 @@ fun TodayScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(Codex.space.m),
         ) {
+            // The Hebrew calendar first: today's date and the whole week, Sunday to the Sabbath.
+            item(key = "calendar") {
+                SectionHeader(stringResource(R.string.calendar_title), action = stringResource(R.string.open), onAction = onCalendar)
+                CalendarCard(today, locale, onCalendar)
+            }
             if (!tipsDismissed) item(key = "tips") { Tips { container.settings.setTipsDismissed(true) } }
             item(key = "continue") {
                 val pos = last ?: Position(1, 1)
@@ -112,10 +124,6 @@ fun TodayScreen(
             item(key = "plan") {
                 SectionHeader(stringResource(R.string.plans_title), action = stringResource(R.string.see_all), onAction = onPlans)
                 PlanCard(container, books, onOpenChapter, onPlans)
-            }
-            item(key = "calendar") {
-                SectionHeader(stringResource(R.string.calendar_title), action = stringResource(R.string.open), onAction = onCalendar)
-                CalendarCard(today, locale, onCalendar)
             }
             item(key = "saved") {
                 SectionHeader(stringResource(R.string.saved_title), action = stringResource(R.string.see_all), onAction = onSaved)
@@ -223,9 +231,66 @@ private fun CalendarCard(today: LocalDate, locale: Locale, onOpen: () -> Unit) {
     val next = remember(today) {
         FEASTS.filter { it.recurrence is Recurrence.Yearly }.map { it to it.nextOccurrence(today) }.minByOrNull { it.second.start }
     }
+    // The Hebrew week runs from Sunday to the Sabbath (Saturday).
+    val week = remember(today) {
+        val sunday = today.minusDays((today.dayOfWeek.value % 7).toLong())
+        (0L..6L).map { sunday.plusDays(it) }
+    }
+    val gold = languageAccent(true)
+    val colors = MaterialTheme.colorScheme
     InkCard(onClick = onOpen) {
-        Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineSmall, color = languageAccent(true))
+        Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineSmall, color = gold)
         Text("${hebrew.day} ${monthName(hebrew)} ${hebrew.year}", style = MaterialTheme.typography.titleMedium)
+        MONTH_LIFE[hebrew.month]?.let { life ->
+            Text(stringResource(life.season), style = MaterialTheme.typography.labelLarge, color = Codex.colors.rubric)
+        }
+
+        Row(Modifier.fillMaxWidth().padding(top = Codex.space.s)) {
+            for (day in week) {
+                val h = HebrewDates.of(day)
+                val isToday = day == today
+                val sabbath = day.dayOfWeek == DayOfWeek.SATURDAY
+                val holy = feastsOn(day).isNotEmpty() || h.day == 1
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = 1.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (isToday) gold.copy(alpha = 0.16f) else Color.Transparent)
+                        .padding(vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (sabbath) colors.primary else colors.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                    Text(
+                        day.dayOfMonth.toString(),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                    )
+                    Text(h.day.toString(), style = MaterialTheme.typography.labelMedium, color = gold)
+                    Box(
+                        Modifier.padding(top = 2.dp).size(5.dp).clip(CircleShape)
+                            .background(if (holy) Codex.colors.rubric else Color.Transparent),
+                    )
+                }
+            }
+        }
+        // Feasts and new moons this week, by name.
+        val names = week.flatMap { day ->
+            val label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+            feastsOn(day).filter { it.recurrence is Recurrence.Yearly }.map { "${stringResource(it.name)} ($label)" } +
+                (if (HebrewDates.of(day).day == 1) listOf("${stringResource(R.string.feast_newmoon)} ($label)") else emptyList())
+        }.distinct()
+        if (names.isNotEmpty()) {
+            Text(stringResource(R.string.calendar_this_week, names.joinToString(", ")), Modifier.padding(top = Codex.space.xs),
+                style = MaterialTheme.typography.bodyMedium)
+        }
+        Text(stringResource(R.string.calendar_week_legend), Modifier.padding(top = Codex.space.xs),
+            style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         next?.let { (feast, range) ->
             val days = ChronoUnit.DAYS.between(today, range.start).toInt()
             val whenText = if (days <= 0) stringResource(R.string.calendar_today) else pluralStringResource(R.plurals.calendar_in_days, days, days)
@@ -233,7 +298,7 @@ private fun CalendarCard(today: LocalDate, locale: Locale, onOpen: () -> Unit) {
                 stringResource(R.string.calendar_next, "${stringResource(feast.name)} · $whenText"),
                 Modifier.padding(top = Codex.space.xs),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondary,
+                color = colors.secondary,
             )
         }
     }

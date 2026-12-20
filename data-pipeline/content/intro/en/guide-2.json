@@ -1,0 +1,291 @@
+{
+  "travel": {
+    "title": "Travel and roads",
+    "summary": "People walked, donkeys carried the loads, and Roman roads and ships later carried the gospel.",
+    "sections": [
+      {
+        "title": "On foot",
+        "text": "Most people walked, about 25–30 km a day. Donkeys carried loads and riders; camels crossed the deserts in caravans. Horses and chariots were mostly for war, and kings riding in peace came on a donkey.",
+        "refs": ["Gen 37:25", "Num 22:21", "1Kgs 10:26", "Zech 9:9"]
+      },
+      {
+        "title": "The great roads",
+        "text": "The Way of the Sea ran along the coast from Egypt to Damascus, and the King's Highway ran east of the Jordan. From Galilee to Jerusalem was three to five days' walk, through Samaria or down the Jordan valley to avoid it.",
+        "refs": ["Isa 9:1", "Num 20:17", "Luke 9:51-53", "John 4:4"]
+      },
+      {
+        "title": "Dangers on the road",
+        "text": "The road from Jerusalem down to Jericho drops about 1,000 m through desert hills where robbers hid. Travellers relied on the hospitality of strangers or on an inn.",
+        "refs": ["Luke 10:30-35", "Judg 19:15-21"]
+      },
+      {
+        "title": "Roman roads and the sea",
+        "text": "Rome's paved roads and its peace made long journeys safer; Paul used the Via Egnatia through Philippi and Thessalonica. Ships sailed from spring to autumn; sailing in winter was dangerous, as Paul's shipwreck shows.",
+        "refs": ["Acts 16:11-12", "Acts 27:9-12", "2Tim 4:21"]
+      }
+    ]
+  },
+  "towns": {
+    "title": "Towns, gates and justice",
+    "summary": "The town gate was court, market and meeting place; the Law protected the weak.",
+    "sections": [
+      {
+        "title": "Villages and towns",
+        "text": "Most people lived in villages and farmed the land around them. Towns stood on hills behind walls, and villagers fled into them in time of war.",
+        "refs": ["Num 13:28", "Jer 4:5"]
+      },
+      {
+        "title": "At the gate",
+        "text": "A town gate had chambers with benches inside it. There the elders sat to judge cases and witness agreements, and people met, traded and heard the news.",
+        "refs": ["Ruth 4:1-11", "Prov 31:23", "Deut 21:19", "2Kgs 7:1"]
+      },
+      {
+        "title": "Witnesses and judges",
+        "text": "A charge needed two or three witnesses, and a false witness received the punishment he intended for another. Judges were not to take bribes, and widows, orphans and foreigners were under God's special care.",
+        "refs": ["Deut 19:15-19", "Deut 16:18-20", "Exod 22:21-24", "Isa 1:17"]
+      },
+      {
+        "title": "Cities of refuge",
+        "text": "A person who killed someone by accident could flee to one of six cities of refuge, safe from the family's avenger until a trial.",
+        "refs": ["Num 35:9-15", "Josh 20:1-6"]
+      },
+      {
+        "title": "Kings and councils",
+        "text": "Kings brought officials, taxes and forced labour, as Samuel warned, and prophets confronted kings who abused power. In Jesus' time the Sanhedrin, the high council in Jerusalem, judged Jewish cases, but only the Roman governor could order an execution.",
+        "refs": ["1Sam 8:11-18", "2Sam 12:1-7", "Mark 14:55", "John 18:31"]
+      }
+    ]
+  },
+  "honour": {
+    "title": "Hospitality, honour and shame",
+    "summary": "Welcoming strangers was a sacred duty, and a person's honour mattered more than money.",
+    "sections": [
+      {
+        "title": "Welcoming strangers",
+        "text": "A traveller was fed, sheltered and protected, even at a cost to the host. A good host gave water to wash the feet, a kiss of greeting and oil for the head.",
+        "refs": ["Gen 18:1-8", "Job 31:32", "Luke 7:44-46", "Heb 13:2"]
+      },
+      {
+        "title": "Eating together",
+        "text": "Sharing a meal meant accepting someone as a friend. That is why people were shocked when Jesus ate with tax collectors and sinners, and why Peter's withdrawing from Gentile believers' table mattered so much.",
+        "refs": ["Mark 2:15-17", "Luke 15:1-2", "Gal 2:11-13"]
+      },
+      {
+        "title": "Honour and shame",
+        "text": "A person's honour was their public reputation. Seats at a feast were ranked, and taking the wrong one brought shame. Jesus taught his followers to take the lowest place and to serve.",
+        "refs": ["Luke 14:7-11", "Mark 10:42-45"]
+      },
+      {
+        "title": "Patrons",
+        "text": "Wealthy patrons did favours and expected loyalty and public praise in return; the centurion who built a synagogue was such a patron. Grace, a gift given freely to those who cannot repay, turned this world upside down.",
+        "refs": ["Luke 7:4-5", "Luke 14:12-14"]
+      },
+      {
+        "title": "The shame of the cross",
+        "text": "Crucifixion was the most shameful death of all. The New Testament says Jesus endured the cross, 'despising the shame', and that God gave him the name above every name.",
+        "refs": ["Heb 12:2", "Phil 2:8-9"]
+      },
+      {
+        "title": "Covenants",
+        "text": "Agreements were sealed with an oath, a shared meal, or by walking between the halves of animals cut in two.",
+        "refs": ["Gen 15:9-18", "Gen 31:44-54", "Jer 34:18"]
+      }
+    ]
+  },
+  "worship": {
+    "title": "Tabernacle, Temple and sacrifices",
+    "summary": "God's dwelling among his people, the priests who served there, and the offerings they brought.",
+    "sections": [
+      {
+        "title": "The tabernacle",
+        "text": "In the wilderness Israel worshipped at a tent sanctuary with a courtyard and altar, a Holy Place with the lampstand, the table of bread and the incense altar, and the Most Holy Place with the ark of the covenant.",
+        "refs": ["Exod 25:8-22", "Exod 40:17-35"]
+      },
+      {
+        "title": "The Temples",
+        "text": "Solomon's Temple followed the same plan; Babylon destroyed it in 586 BC. The returned exiles rebuilt it in 516 BC, and Herod the Great enlarged it from about 20 BC. The Romans destroyed it in AD 70, as Jesus had warned.",
+        "refs": ["1Kgs 6:1", "Ezra 6:15", "John 2:20", "Mark 13:1-2"]
+      },
+      {
+        "title": "Priests and Levites",
+        "text": "Priests, descendants of Aaron, served at the altar in turns, and the Levites helped them. Once a year, on the Day of Atonement, the high priest entered the Most Holy Place.",
+        "refs": ["Num 3:5-10", "Luke 1:8-9", "Lev 16:29-34", "Heb 9:7"]
+      },
+      {
+        "title": "The offerings",
+        "text": "The burnt offering was wholly burnt; the grain offering was flour and oil; the peace offering was shared in a meal; the sin and guilt offerings dealt with wrongdoing, with repayment where needed. The poor could bring birds instead of a lamb.",
+        "refs": ["Lev 1:3-9", "Lev 2:1-3", "Lev 3:1-5", "Lev 4:27-31", "Lev 5:7", "Luke 2:24"]
+      },
+      {
+        "title": "The feasts",
+        "text": "Every man was to go to the sanctuary three times a year: for Passover and Unleavened Bread, for Weeks (Pentecost) and for Tabernacles. Later feasts were Purim and Hanukkah, the Feast of Dedication.",
+        "refs": ["Deut 16:16", "Luke 2:41", "Esth 9:26-28", "John 10:22"]
+      },
+      {
+        "title": "Worship and justice",
+        "text": "The prophets warned that sacrifices without justice and mercy were worthless. Hebrews explains Jesus' death as the one sacrifice that the others pointed to.",
+        "refs": ["1Sam 15:22", "Isa 1:11-17", "Mic 6:6-8", "Heb 10:11-14"]
+      }
+    ]
+  },
+  "purity": {
+    "title": "Clean and unclean",
+    "summary": "Purity was about being fit to come near God's presence, not about being dirty or sinful.",
+    "sections": [
+      {
+        "title": "What made someone unclean",
+        "text": "Childbirth, bodily discharges, some skin diseases and touching a dead body made a person ritually unclean for a time. It was often unavoidable and not a sin, but an unclean person could not enter the sanctuary.",
+        "refs": ["Lev 12:1-4", "Lev 15:16-18", "Num 19:11"]
+      },
+      {
+        "title": "Becoming clean",
+        "text": "Cleansing came by waiting, washing, and sometimes an offering. Many stepped pools for ritual bathing from Jesus' time have been found, including near the Temple steps. Mary and Joseph offered for her purification after Jesus' birth.",
+        "refs": ["Lev 15:13", "Luke 2:22-24"]
+      },
+      {
+        "title": "Skin disease",
+        "text": "A person with a skin disease (often translated 'leprosy') lived outside the camp and had to call out 'Unclean!'. Jesus touched such people, healed them and sent them to the priest.",
+        "refs": ["Lev 13:45-46", "Mark 1:40-44", "Luke 17:12-14"]
+      },
+      {
+        "title": "Washing and Gentiles",
+        "text": "The Pharisees applied priestly purity to everyday life, washing hands and dishes before meals. Strict Jews avoided entering a Gentile's house.",
+        "refs": ["Mark 7:1-5", "John 18:28", "Acts 10:28"]
+      },
+      {
+        "title": "Made clean",
+        "text": "Jesus taught that what defiles comes from the heart, declaring all foods clean, and Peter learned not to call any person unclean. The New Testament speaks of being cleansed by Christ's blood.",
+        "refs": ["Mark 7:18-23", "Acts 10:34-35", "Heb 9:13-14", "1John 1:7"]
+      }
+    ]
+  },
+  "synagogue": {
+    "title": "Synagogues and Jewish groups",
+    "summary": "Who the Pharisees, Sadducees, scribes, Samaritans and tax collectors were.",
+    "sections": [
+      {
+        "title": "The synagogue",
+        "text": "Synagogues were meeting places for prayer and for reading and explaining the Scriptures. By Jesus' time every town had one. On the Sabbath the Law and the Prophets were read, and a visitor could be invited to speak, as Jesus and Paul were.",
+        "refs": ["Luke 4:16-21", "Acts 13:14-15", "Acts 15:21", "Mark 5:22"]
+      },
+      {
+        "title": "Pharisees",
+        "text": "The Pharisees were a popular movement devoted to keeping the Law in daily life, guided by the traditions of the elders. They believed in the resurrection and in angels. Paul had been a Pharisee.",
+        "refs": ["Mark 7:3", "Acts 23:6-8", "Phil 3:5"]
+      },
+      {
+        "title": "Sadducees and priests",
+        "text": "The Sadducees were the wealthy priestly families who ran the Temple. They rejected the resurrection and the Pharisees' traditions.",
+        "refs": ["Mark 12:18", "Acts 4:1-2", "Acts 5:17"]
+      },
+      {
+        "title": "Scribes, Zealots and Herodians",
+        "text": "Scribes were experts in the Law. Some, called Zealots, wanted to drive out Rome by force; one of the Twelve was Simon the Zealot. The Herodians supported Herod's family.",
+        "refs": ["Mark 12:28", "Luke 6:15", "Acts 5:36-37", "Mark 3:6"]
+      },
+      {
+        "title": "Samaritans",
+        "text": "The Samaritans descended from northern Israelites mixed with settlers brought in by Assyria. They worshipped on Mount Gerizim and accepted only the five books of Moses. Jews and Samaritans avoided each other, which makes the Good Samaritan so striking.",
+        "refs": ["2Kgs 17:24-29", "John 4:9", "John 4:20", "Luke 10:33"]
+      },
+      {
+        "title": "Tax collectors",
+        "text": "Tax collectors were local men who bought the right to collect tolls for Rome or Herod's sons and often took more than was due. They were despised as traitors, yet Jesus called one, Matthew, to follow him.",
+        "refs": ["Luke 19:1-8", "Matt 9:9-11", "Luke 3:12-13"]
+      }
+    ]
+  },
+  "rome": {
+    "title": "Living under Rome",
+    "summary": "Emperors, governors, taxes and soldiers: the world of the New Testament.",
+    "sections": [
+      {
+        "title": "Rulers",
+        "text": "Rome took Judea in 63 BC. Herod the Great ruled as king until 4 BC; his kingdom was then divided among his sons, and Herod Antipas ruled Galilee in Jesus' time. Judea was governed by Roman prefects such as Pontius Pilate (AD 26–36).",
+        "refs": ["Matt 2:1", "Matt 2:22", "Luke 3:1", "Luke 23:6-7"]
+      },
+      {
+        "title": "Taxes",
+        "text": "People paid a land tax, a head tax and tolls. A census counted people for taxation. The denarius bore the emperor's image, which is why Jesus asked whose picture was on it.",
+        "refs": ["Luke 2:1-3", "Mark 12:14-17", "Rom 13:6-7"]
+      },
+      {
+        "title": "Soldiers",
+        "text": "A centurion commanded about eighty men. A soldier could force a civilian to carry his pack for a mile; Jesus told his hearers to go two.",
+        "refs": ["Matt 8:5-10", "Acts 10:1-2", "Matt 5:41"]
+      },
+      {
+        "title": "Citizens and the cross",
+        "text": "A Roman citizen could not be flogged without trial and could appeal to the emperor, as Paul did. Crucifixion was Rome's punishment for slaves and rebels, designed to shame and to warn.",
+        "refs": ["Acts 16:37-38", "Acts 22:25-29", "Acts 25:11", "Mark 15:24-27"]
+      },
+      {
+        "title": "Languages",
+        "text": "Greek was the common language of the eastern empire, so the New Testament was written in Greek. Latin was used by officials, and Aramaic was spoken at home in Judea and Galilee; the sign on the cross was in all three.",
+        "refs": ["John 19:20", "Mark 5:41"]
+      },
+      {
+        "title": "Emperor worship and war",
+        "text": "Cities built temples to the emperor, and Christians who would not honour him as a god faced pressure. The Jewish revolt of AD 66 ended with Jerusalem and its Temple destroyed in AD 70.",
+        "refs": ["Rev 2:13", "Luke 21:20-24"]
+      }
+    ]
+  },
+  "death": {
+    "title": "Death, mourning and burial",
+    "summary": "Burial was quick, mourning was loud, and hope looked beyond the grave.",
+    "sections": [
+      {
+        "title": "Burial the same day",
+        "text": "In a hot land and under the Law, the dead were buried quickly, usually the same day. The body was washed and wrapped in linen with spices.",
+        "refs": ["Deut 21:23", "Acts 9:37", "John 19:39-40", "Mark 16:1"]
+      },
+      {
+        "title": "Family tombs",
+        "text": "Families were buried together in caves or rock-cut tombs, so to die was to be 'gathered to one's people'. In Jesus' time bodies were laid on a stone bench; a year later the bones were gathered into a stone box (ossuary). A rich man's tomb could be closed with a rolling stone.",
+        "refs": ["Gen 23:17-20", "Gen 49:29-31", "Mark 15:46", "Mark 16:3-4"]
+      },
+      {
+        "title": "Mourning",
+        "text": "Mourners wept aloud, tore their clothes, put on sackcloth and ashes and fasted. Professional mourners and flute players were hired. Mourning usually lasted seven days, and friends came to comfort the family.",
+        "refs": ["Jer 9:17-18", "Matt 9:23", "Gen 50:10", "John 11:19"]
+      },
+      {
+        "title": "Tombs and purity",
+        "text": "Touching a dead body or a grave made a person unclean, so tombs were whitewashed to warn passers-by.",
+        "refs": ["Num 19:16", "Matt 23:27"]
+      },
+      {
+        "title": "Hope",
+        "text": "The Old Testament speaks of Sheol, the grave, as a place of silence, but hope of resurrection grows in the prophets. In the New Testament Jesus' resurrection is the centre of that hope.",
+        "refs": ["Ps 88:10-12", "Dan 12:2", "John 11:25", "1Cor 15:20-22"]
+      }
+    ]
+  },
+  "writing": {
+    "title": "Writing, reading and learning",
+    "summary": "How words were written down, how letters travelled, and how most people heard the Scriptures.",
+    "sections": [
+      {
+        "title": "Writing materials",
+        "text": "People wrote on clay, stone, broken pottery and wax tablets, and on scrolls of papyrus or leather. Early Christians soon used the codex, a book with pages, for the Scriptures.",
+        "refs": ["Exod 34:1", "Jer 36:2", "2Tim 4:13"]
+      },
+      {
+        "title": "Scribes and letters",
+        "text": "Trained scribes wrote for others. Baruch wrote Jeremiah's words, and Tertius wrote down Paul's letter to Rome. Letters were carried by trusted messengers who also brought the news.",
+        "refs": ["Jer 36:4", "Rom 16:22", "Col 4:7-9"]
+      },
+      {
+        "title": "Learning at home",
+        "text": "Parents were to teach God's words to their children at home and on the road. Much was learned by heart. Later, boys learned the Scriptures in synagogue schools, and some studied with teachers such as Gamaliel.",
+        "refs": ["Deut 6:6-9", "Prov 1:8", "Acts 22:3"]
+      },
+      {
+        "title": "Reading aloud",
+        "text": "Few people owned scrolls, so the Scriptures were read aloud to the people. Ezra read the Law to the crowd, Jesus read from Isaiah in the synagogue, and Paul's letters were read in the churches.",
+        "refs": ["Neh 8:1-8", "Luke 4:16-20", "Col 4:16"]
+      }
+    ]
+  }
+}

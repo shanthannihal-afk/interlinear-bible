@@ -6,10 +6,10 @@
 import { mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { BOOKS } from './books.mjs';
+import { BOOKS, verseId } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
 import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
-import { introFacts, introTexts, checkIntro } from './intro.mjs';
+import { introFacts, introTexts, checkIntro, parseRef } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
@@ -207,7 +207,7 @@ function buildCore() {
     }
   });
 
-  writeIntro(db);
+  writeIntro(db, new Set(verses.keys()));
   writeCrossReferences(db, new Set(verses.keys()));
 
   db.exec(`
@@ -224,10 +224,28 @@ function buildCore() {
  * Book introductions (English) and the map shapes, in the core database.
  * intro.facts is language-neutral JSON; intro.text holds the English texts.
  */
-function writeIntro(db) {
+function writeIntro(db, known) {
   const facts = introFacts();
   const en = introTexts('en');
   const problems = checkIntro(facts, en, 'en');
+  // Every reference must be a real verse (or chapter) of the Bible.
+  const exists = (norm) => {
+    const [b, c, v] = norm.split('-')[0].split('.').map(Number);
+    return known.has(verseId(b, c, v ?? 1)) || (v == null && known.has(verseId(b, c, 0)));
+  };
+  const refs = (list, bookId, where) => (list ?? []).map((r) => {
+    const norm = parseRef(r, bookId);
+    if (norm && !exists(norm)) problems.push(`${where}: no such verse ${r}`);
+    return norm;
+  });
+  const books = {};
+  for (let id = 1; id <= 66; id++) {
+    const t = en.books[id];
+    books[id] = { ...t, life: (t?.life ?? []).map((item, n) => ({ ...item, refs: refs(item.refs, id, `book ${id} life ${n}`) })) };
+  }
+  const guide = Object.fromEntries(Object.entries(en.guide).map(([key, g]) => [key, {
+    ...g, sections: g.sections.map((sec, n) => ({ ...sec, refs: refs(sec.refs, 0, `guide ${key} section ${n}`) })),
+  }]));
   if (problems.length) throw new Error(`book introductions:\n  ${problems.join('\n  ')}`);
   db.exec(`
     CREATE TABLE intro (book_id INTEGER PRIMARY KEY NOT NULL, facts TEXT NOT NULL, text TEXT NOT NULL);
@@ -235,12 +253,24 @@ function writeIntro(db) {
     CREATE TABLE intro_find (key TEXT PRIMARY KEY NOT NULL, site TEXT NOT NULL,
       name TEXT NOT NULL, date TEXT NOT NULL, kept TEXT NOT NULL, note TEXT NOT NULL);
     CREATE TABLE intro_label (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+    -- Periods of Bible history, in order; start/end are years (BC negative), null before history.
+    CREATE TABLE era (key TEXT PRIMARY KEY NOT NULL, ord INTEGER NOT NULL, start INTEGER, end INTEGER,
+      name TEXT NOT NULL, dates TEXT NOT NULL, summary TEXT NOT NULL, powers TEXT NOT NULL);
+    -- "Life in Bible times": one JSON article per row {title, summary, sections: [{title, text, refs}]}.
+    CREATE TABLE guide (key TEXT PRIMARY KEY NOT NULL, ord INTEGER NOT NULL, text TEXT NOT NULL);
     -- Land, lakes and rivers for the maps: Int16 pairs of (longitude, latitude) × 100.
     CREATE TABLE map_shape (id INTEGER PRIMARY KEY NOT NULL, kind TEXT NOT NULL, name TEXT, data BLOB NOT NULL);
   `);
   inTransaction(db, () => {
     const b = db.prepare('INSERT INTO intro VALUES (?, ?, ?)');
-    for (let id = 1; id <= 66; id++) b.run(id, JSON.stringify(facts.books[id]), JSON.stringify(en.books[id]));
+    for (let id = 1; id <= 66; id++) b.run(id, JSON.stringify(facts.books[id]), JSON.stringify(books[id]));
+    const e = db.prepare('INSERT INTO era VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    facts.eras.forEach(([key, start, end], ord) => {
+      const t = en.eras[key];
+      e.run(key, ord, start, end, t.name, t.dates, t.summary, t.powers);
+    });
+    const g = db.prepare('INSERT INTO guide VALUES (?, ?, ?)');
+    facts.guide.forEach((key, ord) => g.run(key, ord, JSON.stringify(guide[key])));
     const p = db.prepare('INSERT INTO intro_place VALUES (?, ?, ?, ?)');
     for (const [key, [lat, lon]] of Object.entries(facts.places)) p.run(key, lat, lon, en.places[key]);
     const f = db.prepare('INSERT INTO intro_find VALUES (?, ?, ?, ?, ?, ?)');
@@ -250,6 +280,7 @@ function writeIntro(db) {
     }
     const l = db.prepare('INSERT INTO intro_label VALUES (?, ?)');
     for (const [key, value] of Object.entries(en.genres)) l.run(`genre.${key}`, value);
+    l.run('era.note', en.eraNote);
     const m = db.prepare('INSERT INTO map_shape (kind, name, data) VALUES (?, ?, ?)');
     for (const s of mapShapes()) m.run(s.kind, s.name, s.data);
     const s = db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)');
@@ -285,8 +316,14 @@ function writePackIntro(db, lang) {
     CREATE TABLE intro_place (key TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL);
     CREATE TABLE intro_find (key TEXT PRIMARY KEY NOT NULL, name TEXT, date TEXT, kept TEXT, note TEXT);
     CREATE TABLE intro_label (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+    CREATE TABLE era (key TEXT PRIMARY KEY NOT NULL, name TEXT, dates TEXT, summary TEXT, powers TEXT);
+    CREATE TABLE guide (key TEXT PRIMARY KEY NOT NULL, text TEXT NOT NULL);
   `);
   const source = texts.source ?? 'machine';
+  const e = db.prepare('INSERT INTO era VALUES (?, ?, ?, ?, ?)');
+  for (const [key, t] of Object.entries(texts.eras)) e.run(key, t.name ?? null, t.dates ?? null, t.summary ?? null, t.powers ?? null);
+  const g = db.prepare('INSERT INTO guide VALUES (?, ?)');
+  for (const [key, t] of Object.entries(texts.guide)) g.run(key, JSON.stringify(t));
   const b = db.prepare('INSERT INTO intro VALUES (?, ?, ?)');
   for (const [id, t] of Object.entries(texts.books)) b.run(+id, JSON.stringify(t), t.source ?? source);
   const p = db.prepare('INSERT INTO intro_place VALUES (?, ?)');
@@ -295,6 +332,7 @@ function writePackIntro(db, lang) {
   for (const [key, t] of Object.entries(texts.finds)) f.run(key, t.name ?? null, t.date ?? null, t.kept ?? null, t.note ?? null);
   const l = db.prepare('INSERT INTO intro_label VALUES (?, ?)');
   for (const [key, value] of Object.entries(texts.genres)) l.run(`genre.${key}`, value);
+  if (texts.eraNote) l.run('era.note', texts.eraNote);
   return Object.keys(texts.books).length;
 }
 

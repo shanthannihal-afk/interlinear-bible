@@ -356,6 +356,27 @@
         <item quantity="one">%d related verse</item>
         <item quantity="other">%d related verses</item>
     </plurals>
+    <!-- Book context: timeline, world, daily life; "Life in Bible times" guide; whole-Bible timeline -->
+    <string name="intro_when">Where it fits in history</string>
+    <string name="intro_when_events">Events</string>
+    <string name="intro_when_written">Written</string>
+    <string name="intro_when_alt">Written (another view)</string>
+    <string name="intro_world">The world at the time</string>
+    <string name="intro_life">Daily life</string>
+    <string name="intro_life_more">More: %1$s</string>
+    <string name="timeline_title">Timeline of the Bible</string>
+    <string name="timeline_short">12 eras, from creation to the early church</string>
+    <string name="timeline_caption">Twelve eras, from the beginnings to the early church, with the books whose story falls in each and the great powers of the time.</string>
+    <string name="timeline_intro">Where each book\'s story happens, era by era. Tap a book to read about it.</string>
+    <string name="timeline_powers">Great powers: %1$s</string>
+    <string name="timeline_open">See the whole timeline</string>
+    <string name="guide_title">Life in Bible times</string>
+    <string name="guide_short">Homes, food, farming, money, worship and more</string>
+    <string name="guide_intro">The customs and daily life behind the Bible\'s stories, with the verses they explain. All of it is stored in the app and works without internet.</string>
+    <string name="guide_articles">Topics</string>
+    <string name="guide_next">Next: %1$s</string>
+    <string name="bibles_download_all">Download all (%1$.0f MB)</string>
+    <string name="bibles_download_all_desc">Download every Bible listed here, one after another, to keep on this phone</string>
     <!-- Settings → Bibles (downloads) -->
     <string name="more_bibles">More Bibles</string>
     <string name="bibles_title">Bibles</string>

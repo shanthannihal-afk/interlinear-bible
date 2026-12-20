@@ -36,6 +36,9 @@ import org.openinterlinear.bible.ui.bibles.BiblesScreen
 import org.openinterlinear.bible.ui.books.BooksScreen
 import org.openinterlinear.bible.ui.calendar.CalendarScreen
 import org.openinterlinear.bible.ui.intro.BookIntroScreen
+import org.openinterlinear.bible.ui.guide.GuideArticleScreen
+import org.openinterlinear.bible.ui.guide.GuideScreen
+import org.openinterlinear.bible.ui.guide.TimelineScreen
 import org.openinterlinear.bible.ui.plans.PlansScreen
 import org.openinterlinear.bible.ui.reader.ReaderScreen
 import org.openinterlinear.bible.ui.saved.SavedScreen
@@ -145,7 +148,14 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                 )
             }
             composable(Tab.BIBLE.route) {
-                BooksScreen(container = container, onOpen = openChapter, onIntro = { book -> nav.navigate("intro/$book") })
+                BooksScreen(
+                    container = container,
+                    onOpen = openChapter,
+                    onIntro = { book -> nav.navigate("intro/$book") },
+                    onGuide = { nav.navigate("guide") },
+                    onTimeline = { nav.navigate("timeline") },
+                    onCalendar = { nav.navigate("calendar") },
+                )
             }
             composable(Tab.SAVED.route) { SavedScreen(container, onOpenVerse = openVerse) }
             composable("plans") {
@@ -163,7 +173,31 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onBack = { nav.navigateUp() },
                     onOpenVerse = openVerse,
                     onOpenChapter = openChapter,
+                    onGuide = { key -> nav.navigate(if (key == null) "guide" else "guide/$key") },
+                    onTimeline = { nav.navigate("timeline") },
                 )
+            }
+            composable("guide") {
+                GuideScreen(
+                    container,
+                    onBack = { nav.navigateUp() },
+                    onArticle = { key -> nav.navigate("guide/$key") },
+                    onTimeline = { nav.navigate("timeline") },
+                    onCalendar = { nav.navigate("calendar") },
+                )
+            }
+            composable("guide/{key}") { e ->
+                GuideArticleScreen(
+                    container,
+                    key = requireNotNull(e.arguments?.getString("key")),
+                    onBack = { nav.navigateUp() },
+                    onOpenVerse = openVerse,
+                    // The next article replaces this one, so Back returns to the guide.
+                    onArticle = { key -> nav.navigate("guide/$key") { popUpTo("guide/{key}") { inclusive = true } } },
+                )
+            }
+            composable("timeline") {
+                TimelineScreen(container, onBack = { nav.navigateUp() }, onIntro = { book -> nav.navigate("intro/$book") })
             }
             composable(
                 "reader/{book}/{chapter}?verse={verse}",

@@ -1,0 +1,103 @@
+{
+  "travel": {
+    "title": "Viajes y caminos",
+    "summary": "La gente iba a pie, los asnos llevaban las cargas, y más tarde los caminos y barcos romanos llevaron el evangelio.",
+    "sections": [
+      { "title": "A pie", "text": "Casi todos caminaban, unos 25–30 km al día. Los asnos llevaban cargas y jinetes; los camellos cruzaban los desiertos en caravanas. Caballos y carros eran sobre todo para la guerra, y un rey que venía en paz montaba un asno." },
+      { "title": "Los grandes caminos", "text": "El Camino del Mar bordeaba la costa desde Egipto hasta Damasco, y el Camino Real iba al este del Jordán. De Galilea a Jerusalén había de tres a cinco días a pie, por Samaria o bajando por el valle del Jordán para evitarla." },
+      { "title": "Peligros del camino", "text": "El camino de Jerusalén a Jericó baja unos 1000 m entre colinas desérticas donde se escondían ladrones. Los viajeros dependían de la hospitalidad de extraños o de una posada." },
+      { "title": "Calzadas romanas y el mar", "text": "Las calzadas empedradas de Roma y su paz hacían más seguros los viajes largos; Pablo usó la Vía Egnatia por Filipos y Tesalónica. Los barcos navegaban de primavera a otoño; navegar en invierno era peligroso, como muestra el naufragio de Pablo." }
+    ]
+  },
+  "towns": {
+    "title": "Ciudades, puertas y justicia",
+    "summary": "La puerta de la ciudad era tribunal, mercado y lugar de reunión; la Ley protegía al débil.",
+    "sections": [
+      { "title": "Aldeas y ciudades", "text": "La mayoría vivía en aldeas y cultivaba las tierras de alrededor. Las ciudades estaban en colinas, tras murallas, y en tiempo de guerra los aldeanos huían a ellas." },
+      { "title": "En la puerta", "text": "La puerta de una ciudad tenía cámaras con bancos. Allí se sentaban los ancianos para juzgar causas y atestiguar acuerdos, y la gente se reunía, comerciaba y se enteraba de las noticias." },
+      { "title": "Testigos y jueces", "text": "Una acusación necesitaba dos o tres testigos, y el testigo falso recibía el castigo que quería para otro. Los jueces no debían aceptar sobornos, y viudas, huérfanos y extranjeros estaban bajo el cuidado especial de Dios." },
+      { "title": "Ciudades de refugio", "text": "Quien había matado a alguien sin querer podía huir a una de seis ciudades de refugio, a salvo del vengador de la familia hasta el juicio." },
+      { "title": "Reyes y consejos", "text": "Los reyes trajeron funcionarios, impuestos y trabajos forzados, como había advertido Samuel, y los profetas se enfrentaron a reyes que abusaban del poder. En tiempos de Jesús el Sanedrín, el consejo supremo de Jerusalén, juzgaba las causas judías, pero solo el gobernador romano podía ordenar una ejecución." }
+    ]
+  },
+  "honour": {
+    "title": "Hospitalidad, honor y vergüenza",
+    "summary": "Recibir al forastero era un deber sagrado, y el honor de una persona valía más que el dinero.",
+    "sections": [
+      { "title": "Recibir al forastero", "text": "Al viajero se le daba comida, techo y protección, aunque le costara al anfitrión. Un buen anfitrión daba agua para los pies, un beso de saludo y aceite para la cabeza." },
+      { "title": "Comer juntos", "text": "Compartir la mesa significaba aceptar a alguien como amigo. Por eso escandalizaba que Jesús comiera con publicanos y pecadores, y por eso fue tan grave que Pedro se apartara de la mesa de los creyentes gentiles." },
+      { "title": "Honor y vergüenza", "text": "El honor era la reputación pública. En un banquete los puestos tenían rango, y ocupar el que no correspondía avergonzaba. Jesús enseñó a sus seguidores a tomar el último lugar y a servir." },
+      { "title": "Los patronos", "text": "Los patronos ricos hacían favores y esperaban lealtad y alabanza pública a cambio; el centurión que construyó una sinagoga era uno de ellos. La gracia, un regalo dado libremente a quien no puede devolverlo, puso ese mundo al revés." },
+      { "title": "La vergüenza de la cruz", "text": "La crucifixión era la muerte más vergonzosa de todas. El Nuevo Testamento dice que Jesús sufrió la cruz «menospreciando el oprobio», y que Dios le dio el nombre que es sobre todo nombre." },
+      { "title": "Los pactos", "text": "Los acuerdos se sellaban con un juramento, una comida compartida o pasando entre las mitades de animales partidos en dos." }
+    ]
+  },
+  "worship": {
+    "title": "Tabernáculo, templo y sacrificios",
+    "summary": "La morada de Dios en medio de su pueblo, los sacerdotes que servían allí y las ofrendas que traían.",
+    "sections": [
+      { "title": "El tabernáculo", "text": "En el desierto Israel adoraba en un santuario de tienda con un atrio y un altar, un Lugar Santo con el candelero, la mesa del pan y el altar del incienso, y el Lugar Santísimo con el arca del pacto." },
+      { "title": "Los templos", "text": "El templo de Salomón seguía el mismo plano; Babilonia lo destruyó en el 586 a. C. Los que volvieron del exilio lo reconstruyeron en el 516 a. C., y Herodes el Grande lo amplió desde hacia el 20 a. C. Los romanos lo destruyeron en el 70 d. C., como Jesús había advertido." },
+      { "title": "Sacerdotes y levitas", "text": "Los sacerdotes, descendientes de Aarón, servían en el altar por turnos, y los levitas les ayudaban. Una vez al año, en el Día de la Expiación, el sumo sacerdote entraba en el Lugar Santísimo." },
+      { "title": "Las ofrendas", "text": "El holocausto se quemaba entero; la ofrenda de cereal era harina y aceite; la ofrenda de paz se compartía en una comida; las ofrendas por el pecado y por la culpa trataban el mal hecho, con restitución cuando hacía falta. Los pobres podían traer aves en lugar de un cordero." },
+      { "title": "Las fiestas", "text": "Todo varón debía ir al santuario tres veces al año: en la Pascua y los Panes sin levadura, en las Semanas (Pentecostés) y en los Tabernáculos. Más tarde se añadieron Purim y Janucá, la fiesta de la Dedicación." },
+      { "title": "Culto y justicia", "text": "Los profetas advirtieron que los sacrificios sin justicia ni misericordia no valían nada. Hebreos explica la muerte de Jesús como el único sacrificio al que apuntaban los demás." }
+    ]
+  },
+  "purity": {
+    "title": "Puro e impuro",
+    "summary": "La pureza tenía que ver con estar en condiciones de acercarse a la presencia de Dios, no con estar sucio o ser pecador.",
+    "sections": [
+      { "title": "Qué volvía impuro", "text": "El parto, los flujos del cuerpo, algunas enfermedades de la piel y tocar un cadáver volvían a una persona ritualmente impura por un tiempo. A menudo era inevitable y no era pecado, pero un impuro no podía entrar en el santuario." },
+      { "title": "Volver a ser puro", "text": "La purificación llegaba esperando, lavándose y a veces con una ofrenda. Se han hallado muchas piletas escalonadas para baños rituales de la época de Jesús, también junto a las escaleras del templo. María y José ofrecieron por la purificación de ella tras el nacimiento de Jesús." },
+      { "title": "Enfermedades de la piel", "text": "Quien tenía una enfermedad de la piel (a menudo traducida «lepra») vivía fuera del campamento y debía gritar «¡Impuro!». Jesús tocó a esas personas, las sanó y las envió al sacerdote." },
+      { "title": "Lavados y gentiles", "text": "Los fariseos aplicaban la pureza de los sacerdotes a la vida diaria, lavándose las manos y la vajilla antes de comer. Los judíos estrictos evitaban entrar en casa de un gentil." },
+      { "title": "Hechos limpios", "text": "Jesús enseñó que lo que contamina sale del corazón, y declaró limpios todos los alimentos; Pedro aprendió a no llamar impuro a nadie. El Nuevo Testamento habla de ser limpiados por la sangre de Cristo." }
+    ]
+  },
+  "synagogue": {
+    "title": "Sinagogas y grupos judíos",
+    "summary": "Quiénes eran los fariseos, saduceos, escribas, samaritanos y publicanos.",
+    "sections": [
+      { "title": "La sinagoga", "text": "Las sinagogas eran lugares de reunión para orar y para leer y explicar las Escrituras. En tiempos de Jesús había una en cada ciudad. El sábado se leían la Ley y los Profetas, y se podía invitar a un visitante a hablar, como a Jesús y a Pablo." },
+      { "title": "Los fariseos", "text": "Los fariseos eran un movimiento popular dedicado a cumplir la Ley en la vida diaria, guiado por las tradiciones de los ancianos. Creían en la resurrección y en los ángeles. Pablo había sido fariseo." },
+      { "title": "Saduceos y sacerdotes", "text": "Los saduceos eran las familias sacerdotales ricas que dirigían el templo. Rechazaban la resurrección y las tradiciones de los fariseos." },
+      { "title": "Escribas, zelotes y herodianos", "text": "Los escribas eran expertos en la Ley. Algunos, llamados zelotes, querían expulsar a Roma por la fuerza; uno de los Doce era Simón el Zelote. Los herodianos apoyaban a la familia de Herodes." },
+      { "title": "Los samaritanos", "text": "Los samaritanos descendían de israelitas del norte mezclados con colonos traídos por Asiria. Adoraban en el monte Gerizim y aceptaban solo los cinco libros de Moisés. Judíos y samaritanos se evitaban, y por eso el buen samaritano sorprende tanto." },
+      { "title": "Los publicanos", "text": "Los publicanos eran hombres del lugar que compraban el derecho a cobrar peajes para Roma o para los hijos de Herodes, y a menudo cobraban de más. Se les despreciaba como traidores, pero Jesús llamó a uno, Mateo, a seguirle." }
+    ]
+  },
+  "rome": {
+    "title": "La vida bajo Roma",
+    "summary": "Emperadores, gobernadores, impuestos y soldados: el mundo del Nuevo Testamento.",
+    "sections": [
+      { "title": "Los gobernantes", "text": "Roma tomó Judea en el 63 a. C. Herodes el Grande reinó hasta el 4 a. C.; luego su reino se repartió entre sus hijos, y Herodes Antipas gobernaba Galilea en tiempos de Jesús. Judea estaba a cargo de prefectos romanos como Poncio Pilato (26–36 d. C.)." },
+      { "title": "Los impuestos", "text": "Se pagaba un impuesto sobre la tierra, otro por persona y peajes. Un censo contaba a la gente para cobrar impuestos. El denario llevaba la imagen del emperador, por eso Jesús preguntó de quién era la imagen." },
+      { "title": "Los soldados", "text": "Un centurión mandaba unos ochenta hombres. Un soldado podía obligar a un civil a llevarle la carga una milla; Jesús dijo a sus oyentes que fueran dos." },
+      { "title": "Ciudadanos y la cruz", "text": "A un ciudadano romano no se le podía azotar sin juicio y podía apelar al emperador, como hizo Pablo. La crucifixión era el castigo romano para esclavos y rebeldes, pensado para avergonzar y escarmentar." },
+      { "title": "Las lenguas", "text": "El griego era la lengua común del oriente del imperio, por eso el Nuevo Testamento se escribió en griego. Los funcionarios usaban el latín, y en casa, en Judea y Galilea, se hablaba arameo; el letrero de la cruz estaba en las tres." },
+      { "title": "Culto al emperador y guerra", "text": "Las ciudades levantaban templos al emperador, y los cristianos que no lo honraban como dios sufrían presión. La rebelión judía del 66 d. C. terminó con Jerusalén y su templo destruidos en el 70 d. C." }
+    ]
+  },
+  "death": {
+    "title": "Muerte, luto y sepultura",
+    "summary": "La sepultura era rápida, el luto ruidoso, y la esperanza miraba más allá de la tumba.",
+    "sections": [
+      { "title": "Sepultura el mismo día", "text": "En una tierra calurosa y según la Ley, a los muertos se les enterraba pronto, por lo general el mismo día. El cuerpo se lavaba y se envolvía en lino con especias." },
+      { "title": "Tumbas familiares", "text": "Las familias se enterraban juntas en cuevas o tumbas excavadas en la roca, así que morir era «ser reunido a su pueblo». En tiempos de Jesús el cuerpo se ponía en un banco de piedra; un año después los huesos se recogían en una caja de piedra (osario). La tumba de un rico podía cerrarse con una piedra rodante." },
+      { "title": "El luto", "text": "Los dolientes lloraban en voz alta, rasgaban su ropa, se vestían de cilicio y ceniza y ayunaban. Se contrataban plañideras y flautistas. El luto solía durar siete días, y los amigos venían a consolar a la familia." },
+      { "title": "Tumbas y pureza", "text": "Tocar un cadáver o una tumba volvía impuro, por eso los sepulcros se blanqueaban para avisar a los que pasaban." },
+      { "title": "La esperanza", "text": "El Antiguo Testamento habla del Seol, la tumba, como un lugar de silencio, pero la esperanza de la resurrección crece en los profetas. En el Nuevo Testamento la resurrección de Jesús es el centro de esa esperanza." }
+    ]
+  },
+  "writing": {
+    "title": "Escribir, leer y aprender",
+    "summary": "Cómo se ponían las palabras por escrito, cómo viajaban las cartas y cómo la mayoría oía las Escrituras.",
+    "sections": [
+      { "title": "Materiales de escritura", "text": "Se escribía en arcilla, piedra, trozos de cerámica y tablillas de cera, y en rollos de papiro o de cuero. Los primeros cristianos pronto usaron el códice, un libro con páginas, para las Escrituras." },
+      { "title": "Escribas y cartas", "text": "Escribas formados escribían para otros. Baruc escribió las palabras de Jeremías, y Tercio puso por escrito la carta de Pablo a Roma. Las cartas las llevaban mensajeros de confianza que también traían noticias." },
+      { "title": "Aprender en casa", "text": "Los padres debían enseñar las palabras de Dios a sus hijos en casa y por el camino. Mucho se aprendía de memoria. Más tarde los niños aprendían las Escrituras en escuelas de la sinagoga, y algunos estudiaban con maestros como Gamaliel." },
+      { "title": "Leer en voz alta", "text": "Pocos tenían rollos propios, así que las Escrituras se leían en voz alta al pueblo. Esdras leyó la Ley a la multitud, Jesús leyó a Isaías en la sinagoga y las cartas de Pablo se leían en las iglesias." }
+    ]
+  }
+}

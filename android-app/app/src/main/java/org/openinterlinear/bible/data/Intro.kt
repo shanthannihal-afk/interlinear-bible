@@ -32,6 +32,12 @@ data class BookIntro(
     val verses: List<IntroVerse>,
     val markers: List<MapMarker>,
     val finds: List<IntroFind>,
+    /** "The world at the time": rulers, empires and the religious situation. */
+    val world: String,
+    /** Daily-life customs that help to understand the book. */
+    val life: List<LifeTopic>,
+    /** Where the book fits in Bible history; null if the data has no timeline. */
+    val timeline: BookTimeline?,
     /** True when the text is shown in English because the reader's language has no translation yet. */
     val inEnglish: Boolean,
     /** "machine" or "reviewed" for a translation; null for the English original. */
@@ -40,3 +46,41 @@ data class BookIntro(
 
 /** Land, lakes and rivers: [points] are longitude, latitude pairs. */
 class MapShape(val kind: String, val points: FloatArray)
+
+/** A Bible reference from the content, e.g. "Leviticus 19:9–10", and the verse it opens. */
+data class IntroRef(val label: String, val verseId: Int)
+
+/** A custom of daily life, with the verses it explains and the guide article that says more. */
+data class LifeTopic(val title: String, val text: String, val refs: List<IntroRef>, val guide: String?)
+
+/** A period of Bible history, e.g. "Exile in Babylon", 586–539 BC. */
+data class Era(val key: String, val name: String, val dates: String, val summary: String, val powers: String)
+
+/**
+ * A book on the timeline of [eras]: when its events happen ([events], null for books such as Psalms
+ * that tell no story), when it was written, and where scholars disagree, a second view ([alt]).
+ * Ranges are indices into [eras].
+ */
+data class BookTimeline(
+    val eras: List<Era>,
+    val events: IntRange?,
+    val written: IntRange,
+    val alt: IntRange?,
+    val note: String,
+)
+
+/** One era of the whole-Bible timeline, with the books whose story (or writing) falls in it. */
+data class TimelineEra(val era: Era, val books: List<Book>)
+
+/** A "Life in Bible times" article. */
+data class GuideArticle(
+    val key: String,
+    val title: String,
+    val summary: String,
+    val sections: List<GuideSection>,
+    /** True when shown in English because the reader's language has no translation yet. */
+    val inEnglish: Boolean,
+    val translation: String?,
+)
+
+data class GuideSection(val title: String, val text: String, val refs: List<IntroRef>)

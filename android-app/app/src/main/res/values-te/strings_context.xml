@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Book context, timeline, "Life in Bible times" and Download all -->
+<resources>
+    <string name="intro_when">చరిత్రలో దీని స్థానం</string>
+    <string name="intro_when_events">సంఘటనలు</string>
+    <string name="intro_when_written">రాసిన కాలం</string>
+    <string name="intro_when_alt">రాసిన కాలం (మరో అభిప్రాయం)</string>
+    <string name="intro_world">అప్పటి లోకం</string>
+    <string name="intro_life">రోజువారీ జీవితం</string>
+    <string name="intro_life_more">ఇంకా: %1$s</string>
+    <string name="timeline_title">బైబిలు కాలరేఖ</string>
+    <string name="timeline_short">సృష్టి నుండి తొలి సంఘం వరకూ 12 యుగాలు</string>
+    <string name="timeline_caption">ఆరంభాల నుండి తొలి సంఘం వరకూ పన్నెండు యుగాలు; ప్రతి యుగంలో జరిగిన కథల పుస్తకాలతో, ఆ కాలపు మహా శక్తులతో.</string>
+    <string name="timeline_intro">ప్రతి పుస్తకపు కథ ఏ యుగంలో జరుగుతుందో చూడండి. ఒక పుస్తకం గురించి చదవడానికి దాన్ని నొక్కండి.</string>
+    <string name="timeline_powers">మహా శక్తులు: %1$s</string>
+    <string name="timeline_open">పూర్తి కాలరేఖ చూడండి</string>
+    <string name="guide_title">బైబిలు కాలంలో జీవితం</string>
+    <string name="guide_short">ఇళ్లు, ఆహారం, వ్యవసాయం, డబ్బు, ఆరాధన ఇంకా ఎన్నో</string>
+    <string name="guide_intro">బైబిలు కథల వెనుక ఉన్న ఆచారాలు, రోజువారీ జీవితం, అవి వివరించే వచనాలతో. ఇదంతా యాప్‌లోనే ఉంటుంది, ఇంటర్నెట్ లేకుండా పని చేస్తుంది.</string>
+    <string name="guide_articles">అంశాలు</string>
+    <string name="guide_next">తర్వాత: %1$s</string>
+    <string name="bibles_download_all">అన్నీ డౌన్‌లోడ్ చేయండి (%1$.0f MB)</string>
+    <string name="bibles_download_all_desc">ఇక్కడ ఉన్న ప్రతి బైబిలునూ ఒకదాని తర్వాత ఒకటి డౌన్‌లోడ్ చేసి ఈ ఫోన్‌లో ఉంచండి</string>
+</resources>

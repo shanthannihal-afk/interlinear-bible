@@ -44,7 +44,9 @@ English, Telugu, Hindi, Tamil and Spanish.
   | Spanish | Reina-Valera 1909, in modern spelling | Public domain |
 
   **25 more free Bibles can be downloaded** in the app (Settings → Bibles, about
-  1 MB each), or added from a file someone shared, phone to phone without data:
+  1 MB each, one at a time or all at once with Download all, 22 MB), or added from
+  a file someone shared, phone to phone without data. Once downloaded they stay on
+  the phone and work offline:
 
   | Language | Downloadable Bibles |
   |---|---|
@@ -58,14 +60,21 @@ English, Telugu, Hindi, Tamil and Spanish.
   December 2026 after comparing every complete, freely licensed Bible in these
   languages on eBible.org (see [Choice of translations](#choice-of-translations)).
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
-  archaeological finds, and an offline map of the places
+  archaeological finds, an offline map of the places, when its events happened and
+  when it was written, the world at the time, and the daily life behind it
+- Life in Bible times: 18 short guides (homes, marriage, food, clothing, farming,
+  shepherds, work, money and measures, time, travel, towns and justice, honour,
+  worship, purity, synagogue, life under Rome, burial, writing), each with the
+  verses it explains
+- A timeline of the Bible in 12 eras, with the books and the great powers of each
 - Cross-references for every verse (OpenBible.info); a link mark shows how many each verse has
 - Swipe or tap the chapter title to change chapter; copy or share any verse with its reference
 - Launcher shortcuts: Continue reading, Today's plan, Search, Saved
 - Bookmarks, five highlight colours and notes, with a Saved list you can share as text
 - Reading plans (Gospels in 30 days, New Testament in 90, Psalms & Proverbs in 60,
   the Bible in a year) with an optional daily reminder
-- Hebrew calendar with the feasts and their readings
+- Hebrew calendar: this week's Hebrew dates at the top of Today, the feasts and
+  their readings, and the season and farm work of each month
 - Search by word, Strong's number or original-language lemma
 - App in English, Telugu, Hindi, Tamil and Spanish
 - Light / dark / system theme, high contrast, bold text, text size up to 200%,

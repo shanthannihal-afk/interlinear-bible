@@ -1,0 +1,315 @@
+{
+  "1": {
+    "world": "Chapters 1–11 reach back before recorded history. The patriarchs lived when Egypt was a strong kingdom on the Nile and Mesopotamia was a land of rival city-states such as Ur, Mari and Babylon. Canaan, between them, had small walled towns, each with its own king, linked by trade routes. Abraham's family were herders who moved between these towns, lived in tents and owned almost no land.",
+    "life": [
+      {
+        "title": "Tents, flocks and wells",
+        "text": "The patriarchs were wealthy herders who moved with their flocks between pastures. Water was precious, so digging a well gave a claim to the land around it, and herders quarrelled over wells.",
+        "refs": ["13:2-7", "26:18-22"],
+        "guide": "shepherds"
+      },
+      {
+        "title": "Welcoming strangers",
+        "text": "Abraham ran to meet three travellers, gave them water for their feet, and served bread, a calf, curds and milk. Hospitality like this was a sacred duty, and the hosts' safety extended to their guests.",
+        "refs": ["18:1-8", "19:1-8"],
+        "guide": "honour"
+      },
+      {
+        "title": "Birthright and blessing",
+        "text": "The firstborn son received a double share and leadership of the family. Esau sold that birthright for a meal, and a father's deathbed blessing, once given, could not be taken back.",
+        "refs": ["25:31-34", "27:33-37", "48:13-20"],
+        "guide": "marriage"
+      },
+      {
+        "title": "Making covenants",
+        "text": "Agreements were sealed by walking between halves of animals cut in two, by a solemn oath, or by a heap of stones and a shared meal as a witness.",
+        "refs": ["15:9-18", "24:2-3", "31:44-54"],
+        "guide": "honour"
+      }
+    ]
+  },
+  "2": {
+    "world": "Egypt's New Kingdom was the greatest power of its day. Its pharaohs were worshipped as gods and built cities and temples with forced labour, especially in the eastern Nile delta where Israel lived. Egypt had many gods, of the Nile, the sun and the land, and the plagues show the LORD's power over them (12:12).",
+    "life": [
+      {
+        "title": "Making bricks",
+        "text": "Bricks were made of Nile mud mixed with straw, shaped in moulds and dried in the sun. Egyptian tomb paintings show foreign workers making bricks under taskmasters, with daily quotas.",
+        "refs": ["1:11-14", "5:6-19"],
+        "guide": "work"
+      },
+      {
+        "title": "The Passover meal",
+        "text": "Each household killed a lamb, put its blood on the doorframe, and ate it roasted with unleavened bread and bitter herbs, dressed for travel, sandals on and staff in hand.",
+        "refs": ["12:3-11"],
+        "guide": "worship"
+      },
+      {
+        "title": "A tent for God",
+        "text": "Israel lived in tents, and God's dwelling was a tent too: the tabernacle, which could be taken down and carried as the people moved.",
+        "refs": ["25:8-9", "40:34-38"],
+        "guide": "worship"
+      },
+      {
+        "title": "Laws for daily life",
+        "text": "The laws after the Ten Commandments deal with slaves, injuries, loans and pledges, showing how to live justly in a farming community. A poor man's cloak had to be returned by sunset.",
+        "refs": ["21:2", "22:25-27", "23:4-5"],
+        "guide": "work"
+      }
+    ]
+  },
+  "3": {
+    "world": "Israel is camped at Sinai, a people just freed from Egypt and about to enter Canaan. The nations around them worshipped many gods with images, and some practices Leviticus forbids, such as offering children to Molech and consulting the dead, were part of that world (18:21; 20:2-6). The book sets Israel apart as the people of one holy God.",
+    "life": [
+      {
+        "title": "Offerings",
+        "text": "Burnt, grain, peace, sin and guilt offerings each had a purpose: giving oneself to God, thanksgiving, fellowship, or putting wrong right. Most offerings were animals or grain from the family's own farm.",
+        "refs": ["1:3-9", "3:1-5", "4:27-31"],
+        "guide": "worship"
+      },
+      {
+        "title": "Clean and unclean",
+        "text": "Rules about food, skin disease, childbirth and contact with the dead marked what could come near God's presence. Being unclean was usually not a sin, but it had to be dealt with before worship.",
+        "refs": ["11:44-47", "13:45-46", "15:31"],
+        "guide": "purity"
+      },
+      {
+        "title": "The yearly feasts",
+        "text": "Israel's calendar followed the harvest: Passover and the barley firstfruits in spring, Weeks at the wheat harvest, and Trumpets, the Day of Atonement and Tabernacles in autumn.",
+        "refs": ["23:5-6", "23:15-16", "23:27", "23:34"],
+        "guide": "time"
+      },
+      {
+        "title": "Jubilee",
+        "text": "Every fiftieth year land that had been sold returned to its family, and Israelites who had sold themselves for debt went free, because the land and the people belonged to God.",
+        "refs": ["25:10-13", "25:23", "25:39-41"],
+        "guide": "work"
+      }
+    ]
+  },
+  "4": {
+    "world": "Israel spends about forty years in the wilderness of Sinai and the Negev, a dry land of rock, scrub and oases, then reaches the plains of Moab east of the Jordan. On the way they meet Edom, Moab, the Amorite kings Sihon and Og, and Midianite tribes. Balaam was a famous diviner of the region, also named in an inscription found at Deir Alla in Jordan.",
+    "life": [
+      {
+        "title": "Camp and tribes",
+        "text": "The people were counted by tribe, clan and family for war, and camped in order around the tabernacle, each tribe under its own banner.",
+        "refs": ["1:2-3", "2:1-2"],
+        "guide": "home"
+      },
+      {
+        "title": "Living in the desert",
+        "text": "Israel moved when the cloud over the tabernacle moved. Food was manna, ground and baked into cakes, and water was always scarce.",
+        "refs": ["9:17-23", "11:7-9", "20:2-11"],
+        "guide": "travel"
+      },
+      {
+        "title": "Vows and blessing",
+        "text": "A man or woman could take a Nazirite vow: no wine, no haircut and no contact with the dead for a set time. The priests blessed the people with words still used today.",
+        "refs": ["6:1-8", "6:24-26"],
+        "guide": "worship"
+      },
+      {
+        "title": "Daughters who inherited",
+        "text": "Zelophehad had no sons, so his five daughters asked for his land. Their case set the rule that daughters inherit when there is no son.",
+        "refs": ["27:1-11", "36:6-9"],
+        "guide": "marriage"
+      }
+    ]
+  },
+  "5": {
+    "world": "Moses speaks on the plains of Moab before Israel crosses the Jordan. Canaan's religion centred on Baal, the storm god believed to send rain, and on fertility rites at hilltop shrines (12:2-3). Deuteronomy is shaped like ancient treaties between a great king and his people: history, laws, blessings and curses, and witnesses.",
+    "life": [
+      {
+        "title": "A covenant like a treaty",
+        "text": "Ancient treaties recalled what the great king had done, set out the people's duties, and listed blessings and curses. Deuteronomy follows the same pattern, calling heaven and earth as witnesses.",
+        "refs": ["4:13", "28:1-2", "28:15", "30:19"],
+        "guide": "honour"
+      },
+      {
+        "title": "Teaching at home",
+        "text": "Parents were to talk about God's words at home and on the road, and to write them on doorposts and gates. Faith was handed on in the family.",
+        "refs": ["6:4-9", "11:18-21"],
+        "guide": "writing"
+      },
+      {
+        "title": "Care for the poor",
+        "text": "Every third year's tithe fed the Levites, foreigners, orphans and widows. Debts were cancelled every seventh year, and the gleanings of every harvest were left for the poor.",
+        "refs": ["14:28-29", "15:1-11", "24:19-22"],
+        "guide": "work"
+      },
+      {
+        "title": "A land watered by rain",
+        "text": "Egypt was watered from the Nile; Canaan depended on rain in its season. So the rain became a sign of God's blessing, and drought a warning.",
+        "refs": ["11:10-14", "11:16-17"],
+        "guide": "farming"
+      }
+    ]
+  },
+  "6": {
+    "world": "Canaan was a patchwork of walled city-states such as Jericho, Hazor and Gezer, each with its own king, loosely under Egypt's control. The Amarna letters from the 14th century BC show these rulers quarrelling and begging Pharaoh for help against raiders. Canaanite religion worshipped Baal and Asherah.",
+    "life": [
+      {
+        "title": "Walled cities and their kings",
+        "text": "Each city had its own king and walls; Rahab's house was built into Jericho's wall. Joshua's list of conquered kings shows how small these kingdoms were.",
+        "refs": ["2:15", "12:7-24"],
+        "guide": "towns"
+      },
+      {
+        "title": "Dividing the land",
+        "text": "The land was shared out by lot to tribes and clans, so that every family had its own fields to pass on, marked by boundary stones.",
+        "refs": ["14:1-2", "18:10", "Deut 19:14"],
+        "guide": "marriage"
+      },
+      {
+        "title": "Cities of refuge",
+        "text": "Six cities were set aside where someone who had killed by accident could flee from the dead person's avenging relative.",
+        "refs": ["20:1-6"],
+        "guide": "towns"
+      },
+      {
+        "title": "Stones as witnesses",
+        "text": "Israel set up stones to remember the Jordan crossing and the renewal of the covenant at Shechem, so that children would ask what they meant.",
+        "refs": ["4:4-7", "24:25-27"],
+        "guide": "honour"
+      }
+    ]
+  },
+  "7": {
+    "world": "Israel lived in small farming villages in the hill country, with no king or central government. Neighbours pressed in: Moab, Ammon, Midianite raiders on camels, and the Philistines, newcomers from the Aegean who settled on the coast around 1175 BC in strong cities. Canaanite Baal worship kept drawing Israel away.",
+    "life": [
+      {
+        "title": "Threshing in hiding",
+        "text": "Midianite raiders came at harvest time and took the crops, so Gideon threshed wheat in a winepress, out of sight, instead of on an open threshing floor.",
+        "refs": ["6:3-6", "6:11"],
+        "guide": "farming"
+      },
+      {
+        "title": "Vows",
+        "text": "Samson was a Nazirite from birth, never to cut his hair. Jephthah made a rash vow that cost him his daughter. A vow to God was binding.",
+        "refs": ["13:4-5", "11:30-35"],
+        "guide": "worship"
+      },
+      {
+        "title": "Wedding feasts",
+        "text": "Samson's wedding feast lasted seven days, with thirty companions and a riddle game with a prize of fine clothes.",
+        "refs": ["14:10-12"],
+        "guide": "marriage"
+      },
+      {
+        "title": "When hospitality failed",
+        "text": "A Levite travelling with his concubine waited in the square at Gibeah because no one took them in. The horror that followed showed how far Israel had fallen.",
+        "refs": ["19:15-21", "21:25"],
+        "guide": "honour"
+      }
+    ]
+  },
+  "8": {
+    "world": "The story is set in the time of the judges, when Israel had no king and harvests could fail. Moab, across the Dead Sea, worshipped Chemosh and was often hostile to Israel (Deut 23:3). Bethlehem was a small farming village in the hills of Judah, where everyone knew everyone.",
+    "life": [
+      {
+        "title": "Gleaning",
+        "text": "The Law told farmers to leave the edges of their fields and the dropped grain for the poor, widows and foreigners. Ruth, a poor foreign widow, gathered barley this way, and Boaz let her take more.",
+        "refs": ["2:2-3", "2:15-17", "Lev 19:9-10"],
+        "guide": "farming"
+      },
+      {
+        "title": "The kinsman-redeemer",
+        "text": "A close relative, the go'el, had the duty to buy back family land and to keep a dead man's name alive. Boaz was such a redeemer, though one man was closer.",
+        "refs": ["2:20", "3:9-12", "Lev 25:25"],
+        "guide": "marriage"
+      },
+      {
+        "title": "Business at the gate",
+        "text": "Boaz settled the matter at the town gate before ten elders. The other man gave his sandal to show he gave up his right.",
+        "refs": ["4:1-11"],
+        "guide": "towns"
+      }
+    ]
+  },
+  "9": {
+    "world": "Around 1050 BC the Philistines, from five strong cities on the coast, pressed into Israel's hill country and controlled iron-working. The tribes, loosely led by judges and by priests at Shiloh, asked for a king to fight for them, like the nations around them (8:20).",
+    "life": [
+      {
+        "title": "Iron and the Philistines",
+        "text": "There was no smith in Israel, so Israelites had to go to the Philistines even to sharpen a plough. In Saul's army only he and Jonathan had a sword and spear.",
+        "refs": ["13:19-22"],
+        "guide": "work"
+      },
+      {
+        "title": "Pilgrimage to Shiloh",
+        "text": "Elkanah's family went up each year to sacrifice at Shiloh and ate their share of the peace offering together. Hannah prayed there for a son.",
+        "refs": ["1:3-5", "1:9-11", "2:13-14"],
+        "guide": "worship"
+      },
+      {
+        "title": "The shepherd's sling",
+        "text": "David, the youngest son, kept the sheep and defended them from lions and bears. Shepherds carried slings, and skilled slingers were used in war.",
+        "refs": ["16:11", "17:34-40", "Judg 20:16"],
+        "guide": "shepherds"
+      },
+      {
+        "title": "Anointing",
+        "text": "Pouring oil on someone's head set them apart for God's service. Samuel anointed Saul and then David as king.",
+        "refs": ["10:1", "16:13"],
+        "guide": "worship"
+      }
+    ]
+  },
+  "10": {
+    "world": "With Philistine power broken and Egypt and Assyria both weak, David could build a kingdom that reached towards the Euphrates (8:3). He captured Jebus (Jerusalem), a city between Judah and the northern tribes, and made it his capital. Hiram, king of Tyre in Phoenicia, traded with him.",
+    "life": [
+      {
+        "title": "The city of David",
+        "text": "Jerusalem was a small hill town with a spring below it. David took it, built a palace with cedar from Tyre, and brought the ark there with music and dancing.",
+        "refs": ["5:6-11", "6:12-17"],
+        "guide": "towns"
+      },
+      {
+        "title": "When kings go to war",
+        "text": "Wars were fought in spring, after the winter rains and before the harvest, when roads were dry and food could be found.",
+        "refs": ["11:1"],
+        "guide": "farming"
+      },
+      {
+        "title": "The royal court",
+        "text": "David's kingdom had officials: an army commander, a recorder, priests, a secretary and a bodyguard. A king's wives and concubines were a sign of his power, which is why Absalom took his father's.",
+        "refs": ["8:15-18", "16:21-22"],
+        "guide": "towns"
+      },
+      {
+        "title": "Mourning",
+        "text": "David tore his clothes, wept and fasted for Saul and Jonathan and for his dying child, and cried out for Absalom.",
+        "refs": ["1:11-12", "12:16-23", "18:33"],
+        "guide": "death"
+      }
+    ]
+  },
+  "11": {
+    "world": "Solomon's reign was a time of peace and trade: horses from Egypt and Kue, ships with Hiram of Tyre, and a visit from the queen of Sheba in Arabia. After the kingdom split around 930 BC, Israel in the north and Judah in the south often fought, while Aram (Damascus) grew strong. Ahab married Jezebel of Sidon, who promoted the worship of Baal.",
+    "life": [
+      {
+        "title": "Building the Temple",
+        "text": "Cedar and cypress came from Lebanon by sea, and tens of thousands of labourers cut and carried stone. The stones were dressed at the quarry, so no hammer was heard at the Temple.",
+        "refs": ["5:6-18", "6:7"],
+        "guide": "worship"
+      },
+      {
+        "title": "Trade and wealth",
+        "text": "Solomon received 666 talents of gold a year. His ships brought gold, silver, ivory, apes and peacocks, and he traded horses and chariots.",
+        "refs": ["10:14-15", "10:22", "10:28-29"],
+        "guide": "measures"
+      },
+      {
+        "title": "Baal and the rain",
+        "text": "Baal was believed to be the storm god who sent rain. Elijah's drought and the contest on Mount Carmel showed who truly controls the rain and fire.",
+        "refs": ["17:1", "18:21-39", "18:41-45"],
+        "guide": "farming"
+      },
+      {
+        "title": "Naboth's vineyard",
+        "text": "Naboth refused to sell his family land even to the king, because it was his inheritance from his fathers. Jezebel had him killed on false witness.",
+        "refs": ["21:1-4", "21:8-14"],
+        "guide": "marriage"
+      }
+    ]
+  }
+}

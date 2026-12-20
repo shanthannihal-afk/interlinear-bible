@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Book context, timeline, "Life in Bible times" and Download all -->
+<resources>
+    <string name="intro_when">வரலாற்றில் இதன் இடம்</string>
+    <string name="intro_when_events">நிகழ்வுகள்</string>
+    <string name="intro_when_written">எழுதப்பட்ட காலம்</string>
+    <string name="intro_when_alt">எழுதப்பட்ட காலம் (மற்றொரு கருத்து)</string>
+    <string name="intro_world">அக்கால உலகம்</string>
+    <string name="intro_life">அன்றாட வாழ்க்கை</string>
+    <string name="intro_life_more">மேலும்: %1$s</string>
+    <string name="timeline_title">வேதாகமக் காலவரிசை</string>
+    <string name="timeline_short">படைப்பு முதல் ஆதிச் சபை வரை 12 காலங்கள்</string>
+    <string name="timeline_caption">ஆரம்பம் முதல் ஆதிச் சபை வரை பன்னிரண்டு காலங்கள்; ஒவ்வொன்றிலும் நடந்த கதைகளின் புத்தகங்களோடும் அக்கால வல்லரசுகளோடும்.</string>
+    <string name="timeline_intro">ஒவ்வொரு புத்தகத்தின் கதையும் எந்தக் காலத்தில் நடக்கிறது என்று பாருங்கள். ஒரு புத்தகத்தைப் பற்றிப் படிக்க அதைத் தொடுங்கள்.</string>
+    <string name="timeline_powers">வல்லரசுகள்: %1$s</string>
+    <string name="timeline_open">முழுக் காலவரிசையைப் பாருங்கள்</string>
+    <string name="guide_title">வேதாகமக் கால வாழ்க்கை</string>
+    <string name="guide_short">வீடுகள், உணவு, விவசாயம், பணம், ஆராதனை இன்னும் பல</string>
+    <string name="guide_intro">வேதாகமக் கதைகளுக்குப் பின்னால் உள்ள பழக்கவழக்கங்களும் அன்றாட வாழ்க்கையும், அவை விளக்கும் வசனங்களோடு. இவை அனைத்தும் ஆப்பிலேயே உள்ளன; இணையம் இல்லாமல் இயங்கும்.</string>
+    <string name="guide_articles">தலைப்புகள்</string>
+    <string name="guide_next">அடுத்து: %1$s</string>
+    <string name="bibles_download_all">அனைத்தையும் பதிவிறக்கு (%1$.0f MB)</string>
+    <string name="bibles_download_all_desc">இங்குள்ள ஒவ்வொரு வேதாகமத்தையும் ஒன்றன்பின் ஒன்றாகப் பதிவிறக்கி இந்த ஃபோனில் வைத்திருங்கள்</string>
+</resources>

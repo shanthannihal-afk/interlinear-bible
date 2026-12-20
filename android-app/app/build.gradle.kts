@@ -17,8 +17,8 @@ android {
         applicationId = "org.hebrewgreekbible.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.3.0"
+        versionCode = 24
+        versionName = "1.4.0"
     }
 
     buildTypes {

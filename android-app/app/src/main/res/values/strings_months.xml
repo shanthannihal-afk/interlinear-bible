@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hebrew calendar: life and farm work in each month (bundled, works offline) -->
+<resources>
+    <string name="calendar_life">Life this month</string>
+    <string name="calendar_short">Hebrew months, feasts and farm work through the year</string>
+    <string name="calendar_this_week">This week: %1$s</string>
+    <string name="calendar_week_legend">Top: the day of the month. Gold: the Hebrew date, which begins at sunset the evening before. The week ends with the Sabbath (Saturday).</string>
+    <string name="calendar_life_note">Based on the farming year described in the Bible and on the Gezer Calendar, a list of farm work scratched on limestone in the 10th century BC. Weather and harvests vary from year to year.</string>
+
+    <string name="month_season_nisan">Spring · about March–April</string>
+    <string name="month_life_nisan">The late rains end and the barley ripens; the first sheaf is offered at Passover. Flax is pulled and dried on the roofs, as Rahab did. The roads are dry again, so this is when kings went to war. Feasts: Passover, Unleavened Bread and Firstfruits.</string>
+    <string name="month_season_iyar">Spring · about April–May</string>
+    <string name="month_life_iyar">The dry season begins. The barley harvest goes on across the land, and the poor glean behind the reapers, as Ruth did. Anyone unclean at Passover could keep it a month later, in this month. Solomon began building the Temple in Iyar.</string>
+    <string name="month_season_sivan">Early summer · about May–June</string>
+    <string name="month_life_sivan">The wheat harvest. Sheaves are carried to the threshing floors, trodden by oxen and winnowed in the evening breeze. At the Feast of Weeks (Pentecost) two loaves baked from the new wheat are offered. Fifty days after Passover the Holy Spirit came at Pentecost.</string>
+    <string name="month_season_tammuz">Summer · about June–July</string>
+    <string name="month_life_tammuz">Hot and dry, with no rain until autumn. Farmers tend and prune the vines and guard them from foxes, and the first grapes ripen. Shepherds lead their flocks further to find grass, and water comes from wells and cisterns. Babylon broke through Jerusalem\'s wall in this month.</string>
+    <string name="month_season_av">High summer · about July–August</string>
+    <string name="month_life_av">The hottest month. Grapes are picked and trodden in the winepresses, and figs ripen. People sleep on the flat roofs to keep cool. In Av the Babylonians burned the Temple, and Jews still mourn it in this month.</string>
+    <string name="month_season_elul">Late summer · about August–September</string>
+    <string name="month_life_elul">Summer fruit is gathered: figs, dates and pomegranates. Grapes are still pressed and the wine stored in jars. No rain falls, but heavy dew wets the ground at night. Nehemiah\'s builders finished Jerusalem\'s wall on 25 Elul, after 52 days.</string>
+    <string name="month_season_tishri">Autumn · about September–October</string>
+    <string name="month_life_tishri">The olive harvest begins and the year\'s ingathering ends. The Feast of Trumpets, the Day of Atonement and Tabernacles fall in this month: families live in shelters of branches and give thanks for the harvest. Everyone watches the sky for the first rain.</string>
+    <string name="month_season_cheshvan">Autumn · about October–November</string>
+    <string name="month_life_cheshvan">The early rain softens the hard ground, and ploughing and sowing of wheat and barley begin. Olives are beaten from the trees and pressed for oil. A lazy man who will not plough now has nothing at harvest. Solomon finished the Temple in this month.</string>
+    <string name="month_season_kislev">Early winter · about November–December</string>
+    <string name="month_life_kislev">Rain and cold set in. Sowing goes on between the storms, and flocks are kept closer to home. Houses are warmed with charcoal braziers, like King Jehoiakim\'s winter house. The Feast of Dedication (Hanukkah) remembers the Temple cleansed in 164 BC.</string>
+    <string name="month_season_tevet">Winter · about December–January</string>
+    <string name="month_life_tevet">The coldest and wettest month, with snow at times on the hills around Jerusalem. Farmers sow late crops such as peas, lentils and vegetables, and few people travel. Esther was taken to King Xerxes in Tevet, and Babylon\'s siege of Jerusalem began on 10 Tevet.</string>
+    <string name="month_season_shevat">Winter · about January–February</string>
+    <string name="month_life_shevat">The rain goes on, and the almond tree is the first to blossom, a sign that spring is near. Late sowing continues and lambs are born. Zechariah\'s night visions came in Shevat.</string>
+    <string name="month_season_adar">Late winter · about February–March</string>
+    <string name="month_life_adar">The fields turn green and flowers appear; flax and barley are growing. Purim celebrates Esther with feasting and gifts to the poor. The rebuilt Temple was finished on 3 Adar, in 516 BC.</string>
+    <string name="month_season_adar1">Late winter · about February–March</string>
+    <string name="month_life_adar1">In a leap year this extra month comes before Adar, so that Passover stays in spring when the barley is ripe. Seven years in every nineteen have it. Life goes on as in Shevat and Adar: rain, green fields and almond blossom.</string>
+</resources>

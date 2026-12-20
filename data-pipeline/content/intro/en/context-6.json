@@ -1,0 +1,266 @@
+{
+  "56": {
+    "world": "Crete was a large island with many towns, known in the ancient world for lying and greed, as Paul notes by quoting the Cretan poet Epimenides (1:12). Titus was left there to appoint elders in every town. The letter teaches households, older and younger men and women, and slaves how to live well among their neighbours.",
+    "life": [
+      {
+        "title": "A reputation",
+        "text": "'Cretans are always liars' was a well-known saying; even a Cretan poet had said it. Paul wants the believers to be known for the opposite.",
+        "refs": ["1:12-13"],
+        "guide": "honour"
+      },
+      {
+        "title": "Elders in every town",
+        "text": "Each town's church was to have elders: married men of good character, hospitable, able to teach, whose children believed.",
+        "refs": ["1:5-9"],
+        "guide": "towns"
+      },
+      {
+        "title": "Slaves in the household",
+        "text": "Slaves who believed were to be honest and trustworthy, so that their lives would make the teaching about God attractive.",
+        "refs": ["2:9-10"],
+        "guide": "work"
+      }
+    ]
+  },
+  "57": {
+    "world": "Philemon was a wealthy believer in Colossae whose house hosted a church (1:2). His slave Onesimus had left him and met Paul in prison. Under Roman law a runaway slave could be severely punished; Paul sends him back, asking Philemon to receive him as a brother.",
+    "life": [
+      {
+        "title": "Slavery in the Roman world",
+        "text": "Slaves were legally property, but a slave could be freed. Paul asks Philemon to welcome Onesimus no longer as a slave but as a beloved brother.",
+        "refs": ["1:15-16"],
+        "guide": "work"
+      },
+      {
+        "title": "A church in a house",
+        "text": "The church met in Philemon's home, so how he treated Onesimus would be seen by everyone.",
+        "refs": ["1:2"],
+        "guide": "home"
+      },
+      {
+        "title": "An IOU",
+        "text": "Paul writes a promise to pay in his own hand: whatever Onesimus owes, charge it to me.",
+        "refs": ["1:18-19"],
+        "guide": "writing"
+      }
+    ]
+  },
+  "58": {
+    "world": "Hebrews was written to Jewish believers, probably before AD 70, who had suffered public shame, prison and the loss of property (10:32-34) and were tempted to return to the familiar ways of the synagogue and Temple. The writer explains the tabernacle and priesthood to show that Jesus is the greater priest and sacrifice.",
+    "life": [
+      {
+        "title": "The tabernacle",
+        "text": "The writer describes the lampstand, the table, the golden altar and the ark, and the high priest entering once a year with blood.",
+        "refs": ["9:1-7"],
+        "guide": "worship"
+      },
+      {
+        "title": "Living in tents",
+        "text": "Abraham lived in tents as a foreigner in the promised land, looking for a lasting city.",
+        "refs": ["11:8-10", "11:13-16"],
+        "guide": "shepherds"
+      },
+      {
+        "title": "Outside the camp",
+        "text": "The bodies of sin-offering animals were burned outside the camp; Jesus suffered outside the city gate, so believers go to him there, bearing his shame.",
+        "refs": ["13:11-13"],
+        "guide": "worship"
+      },
+      {
+        "title": "The race",
+        "text": "Like runners in a stadium full of spectators, believers throw off every weight and run with their eyes on Jesus.",
+        "refs": ["12:1-2"],
+        "guide": "rome"
+      }
+    ]
+  },
+  "59": {
+    "world": "James, the leader of the Jerusalem church, writes to Jewish believers 'scattered among the nations' (1:1). Many were poor labourers and farmers, in a land where rich landowners held back wages and dragged the poor into court (2:6; 5:4). The letter is full of Old Testament wisdom and the teaching of Jesus.",
+    "life": [
+      {
+        "title": "Rich and poor at the meeting",
+        "text": "A rich man with gold rings and fine clothes was given a good seat, and a poor man was told to stand or sit on the floor.",
+        "refs": ["2:1-4"],
+        "guide": "honour"
+      },
+      {
+        "title": "Wages held back",
+        "text": "Labourers who mowed the fields were owed their pay at sunset; landowners who kept it back are warned that their cries reach the Lord.",
+        "refs": ["5:4", "Deut 24:15"],
+        "guide": "work"
+      },
+      {
+        "title": "Waiting for rain",
+        "text": "A farmer waits patiently for the early and late rains. Believers are to wait for the Lord's coming in the same way.",
+        "refs": ["5:7-8"],
+        "guide": "farming"
+      },
+      {
+        "title": "Anointing the sick",
+        "text": "Olive oil was used as medicine. The elders were to pray over the sick and anoint them with oil in the Lord's name.",
+        "refs": ["5:14-15"],
+        "guide": "worship"
+      }
+    ]
+  },
+  "60": {
+    "world": "Peter writes to believers scattered across five Roman provinces in what is now Turkey (1:1). Many were Gentiles who had left their old ways and were slandered by neighbours for no longer joining in feasts, idol worship and drinking parties (4:3-4). They were 'foreigners and exiles', outsiders in their own towns.",
+    "life": [
+      {
+        "title": "Foreigners and exiles",
+        "text": "Resident foreigners had few rights and little standing in a city. Peter tells believers that this is now their place in the world.",
+        "refs": ["1:1", "2:11-12"],
+        "guide": "towns"
+      },
+      {
+        "title": "Slaves under harsh masters",
+        "text": "Many believers were household slaves. Peter speaks to those who suffered unjustly from harsh masters, pointing them to Christ who suffered.",
+        "refs": ["2:18-21"],
+        "guide": "work"
+      },
+      {
+        "title": "Shepherds of the flock",
+        "text": "Elders are to shepherd God's flock willingly, not for money, until the chief Shepherd appears.",
+        "refs": ["5:2-4"],
+        "guide": "shepherds"
+      }
+    ]
+  },
+  "61": {
+    "world": "Written as Peter's farewell (1:13-15), the letter warns of false teachers who denied that Jesus would return and used freedom as an excuse for greed and immorality (2:1-3; 3:3-4). Many in the Greek world believed that the world never really changes, and some thought what one did with the body did not matter.",
+    "life": [
+      {
+        "title": "Taking down the tent",
+        "text": "Peter calls his body a tent he must soon put aside, a picture everyone knew from travellers and herders.",
+        "refs": ["1:13-14"],
+        "guide": "shepherds"
+      },
+      {
+        "title": "Not myths but eyewitnesses",
+        "text": "The Greek world was full of myths about the gods. Peter insists that he saw Jesus' glory himself on the mountain.",
+        "refs": ["1:16-18"]
+      },
+      {
+        "title": "A lamp in a dark place",
+        "text": "In houses lit only by small oil lamps, a lamp in the dark was a vivid picture of God's word until the day dawns.",
+        "refs": ["1:19"],
+        "guide": "home"
+      }
+    ]
+  },
+  "62": {
+    "world": "John writes to churches, probably around Ephesus, after a split: some had left, teaching that Jesus had not truly come in the flesh (2:19; 4:2-3). Many in the Greek world thought that matter was inferior and only the spirit mattered, which made the idea of God becoming human hard to accept.",
+    "life": [
+      {
+        "title": "Light and darkness",
+        "text": "In a world lit by lamps and the sun, walking in the light was an easy picture of living openly before God.",
+        "refs": ["1:5-7"],
+        "guide": "home"
+      },
+      {
+        "title": "Sharing with those in need",
+        "text": "Love that sees a brother in need and keeps its goods to itself is not love at all.",
+        "refs": ["3:17-18"],
+        "guide": "honour"
+      },
+      {
+        "title": "Keep away from idols",
+        "text": "Temples, statues and the emperor's cult filled cities like Ephesus. The letter ends simply: keep yourselves from idols.",
+        "refs": ["5:21"],
+        "guide": "rome"
+      }
+    ]
+  },
+  "63": {
+    "world": "A short letter to 'the elect lady and her children', probably a church and its members (1:1). Travelling teachers went from church to church and relied on hospitality; some were spreading the teaching that Jesus had not come in the flesh (1:7).",
+    "life": [
+      {
+        "title": "Whom to welcome",
+        "text": "Giving a travelling teacher lodging meant supporting his work, so the church was not to welcome those who denied the truth about Christ.",
+        "refs": ["1:10-11"],
+        "guide": "honour"
+      },
+      {
+        "title": "Paper and ink",
+        "text": "Letters were written on papyrus with ink; John would rather speak face to face.",
+        "refs": ["1:12"],
+        "guide": "writing"
+      }
+    ]
+  },
+  "64": {
+    "world": "Written to Gaius, a church member who welcomed travelling missionaries, while Diotrephes, a local leader who loved to be first, refused them and put out those who did (1:9-10). Such teachers depended on churches for food and lodging on their journeys.",
+    "life": [
+      {
+        "title": "Sending travellers on their way",
+        "text": "Hosts gave missionaries food and money for the next stage of the journey, 'in a manner worthy of God'.",
+        "refs": ["1:5-8"],
+        "guide": "travel"
+      },
+      {
+        "title": "Loving first place",
+        "text": "Diotrephes wanted the honour of being first, and used his position to shut others out.",
+        "refs": ["1:9-10"],
+        "guide": "honour"
+      },
+      {
+        "title": "Pen and ink",
+        "text": "John had much to say but did not want to write it with pen and ink; he hoped to visit soon.",
+        "refs": ["1:13-14"],
+        "guide": "writing"
+      }
+    ]
+  },
+  "65": {
+    "world": "Jude, brother of James and of Jesus, writes to believers threatened by teachers who turned God's grace into an excuse for immorality (1:4). He refers to Jewish writings his readers knew well: 1 Enoch and a tradition about Moses' body (1:9; 1:14-15).",
+    "life": [
+      {
+        "title": "Love feasts",
+        "text": "Churches shared meals together, called love feasts. False teachers joined them and fed only themselves.",
+        "refs": ["1:12"],
+        "guide": "food"
+      },
+      {
+        "title": "Pictures from nature",
+        "text": "Jude describes them as clouds without rain, trees without fruit, wild waves and wandering stars: images every farmer and sailor understood.",
+        "refs": ["1:12-13"],
+        "guide": "farming"
+      },
+      {
+        "title": "Books of the time",
+        "text": "Jude quotes the book of 1 Enoch, written between the Testaments and widely read by Jews of his day.",
+        "refs": ["1:14-15"],
+        "guide": "writing"
+      }
+    ]
+  },
+  "66": {
+    "world": "John was exiled on Patmos, a small island off Asia, 'because of the word of God' (1:9). The seven churches lived in rich cities where trade guilds, temples and the worship of the emperor were part of daily life. Refusing to take part could cost a believer their business, or their life (2:13; 13:16-17).",
+    "life": [
+      {
+        "title": "Seven real cities",
+        "text": "Each message fits its city. Laodicea, a banking town known for its wool and eye ointment, had lukewarm water piped in from a distance.",
+        "refs": ["3:15-18"],
+        "guide": "towns"
+      },
+      {
+        "title": "Buying and selling",
+        "text": "Trade guilds held feasts in honour of their gods. The list of Babylon's cargoes, from gold to slaves, shows the wealth of Rome's trade.",
+        "refs": ["13:16-17", "18:11-13"],
+        "guide": "work"
+      },
+      {
+        "title": "Where Satan's throne is",
+        "text": "Pergamum had a great altar of Zeus and was an early centre of emperor worship; there Antipas was killed for his faith.",
+        "refs": ["2:13"],
+        "guide": "rome"
+      },
+      {
+        "title": "A sealed scroll",
+        "text": "Important documents such as wills were sealed with several seals, to be opened only by someone with the right.",
+        "refs": ["5:1-5"],
+        "guide": "writing"
+      }
+    ]
+  }
+}

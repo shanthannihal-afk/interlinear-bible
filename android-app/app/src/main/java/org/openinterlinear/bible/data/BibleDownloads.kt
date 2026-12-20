@@ -32,7 +32,8 @@ import org.json.JSONObject
 class BibleDownloads(context: Context, private val db: BibleDatabase) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val jobs = HashMap<String, Job>()
+    private val jobs = java.util.concurrent.ConcurrentHashMap<String, Job>()
+    @Volatile private var allJob: Job? = null
 
     data class Entry(
         val key: String,
@@ -122,6 +123,22 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
 
     fun cancel(key: String) {
         jobs.remove(key)?.cancel()
+    }
+
+    /**
+     * Downloads every Bible in the catalog that is not on the phone yet, one after another, so they
+     * can all be read offline later. Stops at the first one that fails or is stopped.
+     */
+    fun downloadAll() {
+        if (allJob?.isActive == true) return
+        allJob = scope.launch {
+            for (entry in catalog) {
+                if (db.isDownloaded(entry.key)) continue
+                download(entry.key)
+                jobs[entry.key]?.join()
+                if (!db.isDownloaded(entry.key)) break
+            }
+        }
     }
 
     private suspend fun fetch(entry: Entry, target: File) = withContext(Dispatchers.IO) {

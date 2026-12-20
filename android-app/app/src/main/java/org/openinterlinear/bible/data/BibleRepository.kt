@@ -384,6 +384,29 @@ class BibleRepository(private val db: BibleDatabase) {
             IntroVerse(v, Ref.id(bookId, chapter, verse))
         }
 
+        // Daily life: titles and texts may be translated; references and guide links come from English.
+        val bookNames = books(lang)
+        val englishLife = english.optJSONArray("life")
+        val translatedLife = text?.optJSONArray("life")?.takeIf { it.length() == englishLife?.length() }
+        val life = englishLife?.let { a ->
+            List(a.length()) { n ->
+                val en = a.getJSONObject(n)
+                val tr = translatedLife?.optJSONObject(n)
+                LifeTopic(
+                    title = tr?.optString("title")?.takeIf { it.isNotBlank() } ?: en.optString("title"),
+                    text = tr?.optString("text")?.takeIf { it.isNotBlank() } ?: en.optString("text"),
+                    refs = introRefs(en, bookNames),
+                    guide = en.optString("guide").takeIf { it.isNotBlank() },
+                )
+            }
+        }.orEmpty()
+
+        val (eras, eraNote) = eras(lang)
+        val timeline = facts.optJSONObject("when")?.let { w ->
+            fun range(name: String) = w.optJSONArray(name)?.let { a -> eraIndex(eras, a.getString(0))..eraIndex(eras, a.getString(1)) }
+            range("written")?.let { BookTimeline(eras, range("events"), it, range("alt"), eraNote) }
+        }
+
         BookIntro(
             bookId = bookId,
             original = facts.optString("original"),
@@ -401,9 +424,119 @@ class BibleRepository(private val db: BibleDatabase) {
             verses = verses,
             markers = markers,
             finds = finds,
+            world = field("world"),
+            life = life,
+            timeline = timeline,
             inEnglish = lang != "en" && text == null,
             translation = translated?.second,
         )
+    }
+
+    private fun eraIndex(eras: List<Era>, key: String) = eras.indexOfFirst { it.key == key }.coerceAtLeast(0)
+
+    /** The references of a daily-life topic or guide section ("book.chapter[.verse[-end]]"), labelled in the reader's language. */
+    private fun introRefs(o: org.json.JSONObject, books: List<Book>): List<IntroRef> {
+        val a = o.optJSONArray("refs") ?: return emptyList()
+        return List(a.length()) { a.getString(it) }.mapNotNull { norm ->
+            val end = norm.substringAfter('-', "").toIntOrNull()
+            val parts = norm.substringBefore('-').split('.').map { it.toIntOrNull() ?: return@mapNotNull null }
+            val book = books.getOrNull(parts[0] - 1) ?: return@mapNotNull null
+            val chapter = parts.getOrNull(1) ?: return@mapNotNull null
+            val verse = parts.getOrNull(2)
+            val label = buildString {
+                append(book.name).append(' ').append(chapter)
+                if (verse != null) append(':').append(verse)
+                if (end != null) append('–').append(end)
+            }
+            IntroRef(label, Ref.id(book.id, chapter, verse ?: 1))
+        }
+    }
+
+    /** A label from the language pack's intro_label table, or the English one. */
+    private fun introLabel(key: String, lang: String): String? {
+        val pack = if (lang == "en") null else db.pack(lang)
+        val sql = "SELECT value FROM intro_label WHERE key = ?"
+        return pack?.let { p -> runCatching { p.list(sql, key) { it.getString(0) }.firstOrNull() }.getOrNull() }
+            ?: db.core.list(sql, key) { it.getString(0) }.firstOrNull()
+    }
+
+    private val eraCache = java.util.concurrent.ConcurrentHashMap<String, Pair<List<Era>, String>>()
+
+    /** The periods of Bible history in order, in [lang] where translated, and the note about dates. */
+    suspend fun eras(lang: String): Pair<List<Era>, String> = eraCache[lang] ?: withContext(Dispatchers.IO) {
+        val pack = if (lang == "en") null else db.pack(lang)
+        val translated = pack?.let { p ->
+            runCatching {
+                p.list("SELECT key, name, dates, summary, powers FROM era") { c ->
+                    c.getString(0) to List(4) { c.stringOrNull(it + 1) }
+                }.toMap()
+            }.getOrNull()
+        }.orEmpty()
+        val eras = db.core.list("SELECT key, name, dates, summary, powers FROM era ORDER BY ord") { c ->
+            val t = translated[c.getString(0)]
+            Era(
+                c.getString(0),
+                t?.get(0) ?: c.getString(1),
+                t?.get(1) ?: c.getString(2),
+                t?.get(2) ?: c.getString(3),
+                t?.get(3) ?: c.getString(4),
+            )
+        }
+        (eras to introLabel("era.note", lang).orEmpty()).also { eraCache[lang] = it }
+    }
+
+    /**
+     * The whole-Bible timeline: each era with the books whose story falls in it. A book's "overview"
+     * eras, if given, place books that span many eras or tell no story (Psalms, Proverbs…).
+     */
+    suspend fun timeline(lang: String): Pair<List<TimelineEra>, String> = withContext(Dispatchers.IO) {
+        val (eras, note) = eras(lang)
+        val books = books(lang)
+        val byEra = List(eras.size) { mutableListOf<Book>() }
+        db.core.list("SELECT book_id, facts FROM intro ORDER BY book_id") { it.getInt(0) to org.json.JSONObject(it.getString(1)) }
+            .forEach { (id, facts) ->
+                val w = facts.optJSONObject("when") ?: return@forEach
+                val book = books.getOrNull(id - 1) ?: return@forEach
+                val overview = w.optJSONArray("overview")
+                if (overview != null) {
+                    for (i in 0 until overview.length()) byEra[eraIndex(eras, overview.getString(i))] += book
+                } else {
+                    val a = w.optJSONArray("events") ?: w.optJSONArray("written") ?: return@forEach
+                    for (i in eraIndex(eras, a.getString(0))..eraIndex(eras, a.getString(1))) byEra[i] += book
+                }
+            }
+        eras.mapIndexed { i, e -> TimelineEra(e, byEra[i]) } to note
+    }
+
+    /** All "Life in Bible times" articles in [lang], falling back to English per article. */
+    suspend fun guide(lang: String): List<GuideArticle> = withContext(Dispatchers.IO) {
+        val bookNames = books(lang)
+        val pack = if (lang == "en") null else db.pack(lang)
+        val translated = pack?.let { p ->
+            runCatching { p.list("SELECT key, text FROM guide") { it.getString(0) to org.json.JSONObject(it.getString(1)) }.toMap() }.getOrNull()
+        }.orEmpty()
+        db.core.list("SELECT key, text FROM guide ORDER BY ord") { it.getString(0) to org.json.JSONObject(it.getString(1)) }
+            .map { (key, en) ->
+                val enSections = en.getJSONArray("sections")
+                val tr = translated[key]?.takeIf { it.optJSONArray("sections")?.length() == enSections.length() }
+                val trSections = tr?.getJSONArray("sections")
+                GuideArticle(
+                    key = key,
+                    title = tr?.optString("title")?.takeIf { it.isNotBlank() } ?: en.getString("title"),
+                    summary = tr?.optString("summary")?.takeIf { it.isNotBlank() } ?: en.getString("summary"),
+                    sections = List(enSections.length()) { n ->
+                        val e = enSections.getJSONObject(n)
+                        val t = trSections?.optJSONObject(n)
+                        GuideSection(
+                            t?.optString("title")?.takeIf { it.isNotBlank() } ?: e.getString("title"),
+                            t?.optString("text")?.takeIf { it.isNotBlank() } ?: e.getString("text"),
+                            introRefs(e, bookNames),
+                        )
+                    },
+                    inEnglish = lang != "en" && tr == null,
+                    translation = if (tr != null) "machine" else null,
+                )
+            }
     }
 
     @Volatile private var shapes: List<MapShape>? = null

@@ -1,0 +1,17 @@
+{
+  "note": "Las fechas anteriores a hacia 1000 a. C. son aproximadas y se discuten. Para el éxodo, unos proponen hacia 1446 a. C. (por 1 Reyes 6:1) y otros hacia 1260 a. C.",
+  "eras": {
+    "beginnings": { "name": "Los orígenes", "dates": "Antes de la historia escrita", "summary": "La creación, los primeros seres humanos, el diluvio y la torre de Babel", "powers": "" },
+    "patriarchs": { "name": "Los patriarcas", "dates": "Hacia 2000–1700 a. C.", "summary": "Abraham, Isaac, Jacob y José van y vienen entre Mesopotamia, Canaán y Egipto", "powers": "El Reino Medio de Egipto; ciudades-estado de Mesopotamia y Canaán" },
+    "egypt": { "name": "Egipto, el éxodo y el desierto", "dates": "Hacia 1700–1250 a. C.", "summary": "Israel crece en Egipto y es esclavizado; Moisés saca al pueblo; la Ley se da en el Sinaí", "powers": "El Reino Nuevo de Egipto; ciudades-estado cananeas" },
+    "judges": { "name": "Conquista y jueces", "dates": "Hacia 1400–1050 a. C.", "summary": "Josué lleva a Israel a Canaán; jueces como Débora, Gedeón y Sansón", "powers": "Ciudades cananeas, los filisteos, Moab, Amón y Madián; Egipto en declive" },
+    "kingdom": { "name": "El reino unido", "dates": "Hacia 1050–930 a. C.", "summary": "Saúl, David y Salomón; Jerusalén es la capital y se construye el templo", "powers": "Egipto y Asiria están débiles; la fenicia Tiro comercia por el mar" },
+    "divided": { "name": "Israel y Judá", "dates": "930–722 a. C.", "summary": "El reino se divide en dos; Elías, Eliseo, Amós y Oseas; Samaria cae ante Asiria", "powers": "Aram (Damasco) y después Asiria" },
+    "judah": { "name": "Judá sola", "dates": "722–586 a. C.", "summary": "Ezequías y Josías; Isaías, Miqueas y Jeremías; Babilonia destruye Jerusalén", "powers": "Asiria y después Babilonia; Egipto" },
+    "exile": { "name": "El exilio en Babilonia", "dates": "586–539 a. C.", "summary": "Los dirigentes de Judá viven en Babilonia; Ezequiel y Daniel", "powers": "Babilonia (Nabucodonosor)" },
+    "persia": { "name": "El regreso bajo Persia", "dates": "539–hacia 400 a. C.", "summary": "Ciro deja volver a los exiliados; se reconstruyen el templo y los muros de Jerusalén; Esdras, Nehemías y Ester", "powers": "Persia (Ciro, Darío, Jerjes, Artajerjes)" },
+    "between": { "name": "Entre los Testamentos", "dates": "Hacia 400–5 a. C.", "summary": "Dominio griego tras Alejandro, la rebelión de los macabeos y luego Roma; las Escrituras se traducen al griego y se extienden las sinagogas", "powers": "Alejandro y sus sucesores (tolomeos, seléucidas); los reyes asmoneos; Roma desde el 63 a. C." },
+    "jesus": { "name": "La vida de Jesús", "dates": "Hacia 6 a. C. – 30 d. C.", "summary": "El nacimiento de Jesús, su ministerio en Galilea y Judea, su muerte y resurrección", "powers": "Roma (Augusto, Tiberio); Herodes el Grande y sus hijos; Poncio Pilato" },
+    "church": { "name": "La iglesia primitiva", "dates": "30–100 d. C.", "summary": "Pentecostés; los viajes y cartas de Pablo; Jerusalén destruida en el 70 d. C.", "powers": "Roma (Claudio, Nerón, Vespasiano, Domiciano)" }
+  }
+}

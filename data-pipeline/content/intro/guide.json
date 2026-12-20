@@ -1,0 +1,4 @@
+{
+  "_comment": "The order of the 'Life in Bible times' articles. Texts are in <lang>/guide-*.json; references use OSIS book codes and are checked against the verse list.",
+  "order": ["home", "marriage", "food", "clothing", "farming", "shepherds", "work", "measures", "time", "travel", "towns", "honour", "worship", "purity", "synagogue", "rome", "death", "writing"]
+}

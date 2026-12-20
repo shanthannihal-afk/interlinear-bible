@@ -52,6 +52,10 @@ import org.openinterlinear.bible.data.IntroFind
 import org.openinterlinear.bible.data.MapShape
 import org.openinterlinear.bible.data.PlaceRole
 import org.openinterlinear.bible.data.BookSection
+import org.openinterlinear.bible.data.LifeTopic
+import org.openinterlinear.bible.ui.guide.RefChips
+import org.openinterlinear.bible.ui.theme.InkCard
+import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.Eyebrow
@@ -68,12 +72,17 @@ fun BookIntroScreen(
     onBack: () -> Unit,
     onOpenVerse: (Int) -> Unit,
     onOpenChapter: (book: Int, chapter: Int) -> Unit,
+    onGuide: (String?) -> Unit,
+    onTimeline: () -> Unit,
 ) {
     val lang = uiLanguage()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val book by produceState<Book?>(null, lang) { value = container.repository.books(lang).getOrNull(bookId - 1) }
     val intro by produceState<BookIntro?>(null, lang) { value = container.repository.intro(bookId, lang) }
     val shapes by produceState(emptyList<MapShape>()) { value = container.repository.mapShapes() }
+    val guideTitles by produceState(emptyMap<String, String>(), lang) {
+        value = container.repository.guide(lang).associate { it.key to it.title }
+    }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -123,6 +132,14 @@ fun BookIntroScreen(
             item { Themes(i.themes) }
             if (i.verses.isNotEmpty()) item { KeyVerses(i, book, onOpenVerse) }
             item { Section(stringResource(R.string.intro_purpose)); Body(i.purpose) }
+            i.timeline?.let { t ->
+                item {
+                    Section(stringResource(R.string.intro_when))
+                    BookTimelineView(t, bookAccent(bookId), onTimeline, Modifier.padding(horizontal = 16.dp))
+                }
+            }
+            if (i.world.isNotBlank()) item { Section(stringResource(R.string.intro_world)); Body(i.world) }
+            if (i.life.isNotEmpty()) item { DailyLife(i.life, guideTitles, onOpenVerse, onGuide) }
             item { Section(stringResource(R.string.intro_history)); Body(i.history) }
             item {
                 Section(stringResource(R.string.intro_map))
@@ -161,8 +178,28 @@ fun BookIntroScreen(
     }
 }
 
-/** Position of the map in the list (header, facts, summary, themes, verses?, purpose, history, map). */
-private fun mapIndex(i: BookIntro) = if (i.verses.isNotEmpty()) 7 else 6
+/** Position of the map in the list: header, facts, summary, themes, verses?, purpose, timeline?, world?, life?, history, map. */
+private fun mapIndex(i: BookIntro) = 6 +
+    listOf(i.verses.isNotEmpty(), i.timeline != null, i.world.isNotBlank(), i.life.isNotEmpty()).count { it }
+
+/** Customs of daily life that explain the book, each with its verses and a link to the guide. */
+@Composable
+private fun DailyLife(life: List<LifeTopic>, guideTitles: Map<String, String>, onOpenVerse: (Int) -> Unit, onGuide: (String?) -> Unit) {
+    Section(stringResource(R.string.intro_life))
+    Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (topic in life) {
+            InkCard {
+                Text(topic.title, style = MaterialTheme.typography.titleSmall)
+                Text(topic.text, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
+                RefChips(topic.refs, onOpenVerse)
+                topic.guide?.let { g -> guideTitles[g] }?.let { title ->
+                    LinkText(stringResource(R.string.intro_life_more, title), { onGuide(topic.guide) })
+                }
+            }
+        }
+        LinkText(stringResource(R.string.guide_title), { onGuide(null) })
+    }
+}
 
 @Composable
 private fun Facts(i: BookIntro) {

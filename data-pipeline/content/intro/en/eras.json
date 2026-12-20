@@ -1,0 +1,17 @@
+{
+  "note": "Dates before about 1000 BC are approximate and debated. For the Exodus, some say about 1446 BC (from 1 Kings 6:1), others about 1260 BC.",
+  "eras": {
+    "beginnings": { "name": "Beginnings", "dates": "Before recorded history", "summary": "Creation, the first people, the flood and the tower of Babel", "powers": "" },
+    "patriarchs": { "name": "The patriarchs", "dates": "c. 2000–1700 BC", "summary": "Abraham, Isaac, Jacob and Joseph move between Mesopotamia, Canaan and Egypt", "powers": "Egypt's Middle Kingdom; city-states in Mesopotamia and Canaan" },
+    "egypt": { "name": "Egypt, the Exodus and the wilderness", "dates": "c. 1700–1250 BC", "summary": "Israel grows in Egypt and is enslaved; Moses leads the people out; the Law is given at Sinai", "powers": "Egypt's New Kingdom; Canaanite city-states" },
+    "judges": { "name": "Conquest and judges", "dates": "c. 1400–1050 BC", "summary": "Joshua leads Israel into Canaan; judges such as Deborah, Gideon and Samson", "powers": "Canaanite cities, the Philistines, Moab, Ammon and Midian; Egypt in decline" },
+    "kingdom": { "name": "The united kingdom", "dates": "c. 1050–930 BC", "summary": "Saul, David and Solomon; Jerusalem becomes the capital and the Temple is built", "powers": "Egypt and Assyria are weak; Phoenician Tyre trades across the sea" },
+    "divided": { "name": "Israel and Judah", "dates": "930–722 BC", "summary": "The kingdom splits in two; Elijah, Elisha, Amos and Hosea; Samaria falls to Assyria", "powers": "Aram (Damascus), then Assyria" },
+    "judah": { "name": "Judah alone", "dates": "722–586 BC", "summary": "Hezekiah and Josiah; Isaiah, Micah and Jeremiah; Babylon destroys Jerusalem", "powers": "Assyria, then Babylon; Egypt" },
+    "exile": { "name": "Exile in Babylon", "dates": "586–539 BC", "summary": "Judah's leaders live in Babylonia; Ezekiel and Daniel", "powers": "Babylon (Nebuchadnezzar)" },
+    "persia": { "name": "Return under Persia", "dates": "539–c. 400 BC", "summary": "Cyrus lets the exiles go home; the Temple and Jerusalem's walls are rebuilt; Ezra, Nehemiah and Esther", "powers": "Persia (Cyrus, Darius, Xerxes, Artaxerxes)" },
+    "between": { "name": "Between the Testaments", "dates": "c. 400–5 BC", "summary": "Greek rule after Alexander, the Maccabean revolt, then Rome; the Scriptures are translated into Greek and synagogues spread", "powers": "Alexander and his successors (Ptolemies, Seleucids); the Hasmonean kings; Rome from 63 BC" },
+    "jesus": { "name": "The life of Jesus", "dates": "c. 6 BC – AD 30", "summary": "Jesus' birth, his ministry in Galilee and Judea, his death and resurrection", "powers": "Rome (Augustus, Tiberius); Herod the Great and his sons; Pontius Pilate" },
+    "church": { "name": "The early church", "dates": "AD 30–100", "summary": "Pentecost; Paul's journeys and letters; Jerusalem destroyed in AD 70", "powers": "Rome (Claudius, Nero, Vespasian, Domitian)" }
+  }
+}
