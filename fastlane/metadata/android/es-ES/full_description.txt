@@ -9,6 +9,8 @@ Cada palabra muestra su forma original, su transliteración y su significado. To
 
 Lee el versículo completo al lado en español (Reina-Valera 1909), inglés (Berean Standard Bible, King James Version, World English Bible o Literal Standard Version), telugu (Indian Revised Version o Biblica® Open Telugu Contemporary Version), hindi o tamil (Indian Revised Version). Los significados de las palabras están en español, inglés, telugu, hindi y tamil.
 
+Descarga 25 Biblias libres más dentro de la app, de alrededor de 1 MB cada una: en inglés la ASV, Young's Literal, Darby, Ginebra 1599, el Tanaj JPS, el Nuevo Testamento de Tyndale y más; las versiones contemporáneas en hindi y tamil, y seis Biblias en español. Compártelas de teléfono a teléfono como archivo, sin datos.
+
 Para el Nuevo Testamento, elige el texto crítico moderno (Nestle-Aland 28), el Textus Receptus en que se basa la Reina-Valera, o el texto bizantino.
 
 Estudio y lectura:
@@ -25,7 +27,7 @@ Para todos:
 • Temas claro y oscuro, alto contraste, texto en negrita y tamaño de letra hasta el 200 %
 • Espaciado y fuentes ajustables
 • Compatible con el lector de pantalla TalkBack
-• Funciona completamente sin conexión
-• Sin anuncios, sin cuentas, sin rastreo y sin permiso de internet
+• Funciona completamente sin conexión; internet solo se usa para descargar una Biblia que elijas
+• Sin anuncios, sin cuentas, sin rastreo
 
 Código abierto (GPL-3.0). Todos los datos bíblicos son de dominio público o tienen licencia abierta (CC BY / CC BY-SA 4.0): STEPBible (Tyndale House), Diccionarios de Hebreo Bíblico y de Griego del Nuevo Testamento de las Sociedades Bíblicas Unidas, Berean Standard Bible, King James Version, World English Bible, Literal Standard Version (Covenant Press), Biblica® Open Telugu Contemporary Version (Biblica, Inc.), Indian Revised Version (Bridge Connectivity Solutions), Reina-Valera 1909, referencias cruzadas de OpenBible.info y mapas de Natural Earth.

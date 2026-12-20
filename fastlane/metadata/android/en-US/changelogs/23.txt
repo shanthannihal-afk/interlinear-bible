@@ -1,0 +1,4 @@
+Version 1.3: every free Bible
+• Settings → Bibles: download 25 more free Bibles, about 1 MB each: ASV, Young's Literal, Darby, Geneva 1599, JPS Tanakh, Tyndale NT and more; Hindi and Tamil Contemporary Versions; six Spanish Bibles
+• Share a Bible as a file, phone to phone without data, and add it from the file
+• The internet is used only when you tap Download

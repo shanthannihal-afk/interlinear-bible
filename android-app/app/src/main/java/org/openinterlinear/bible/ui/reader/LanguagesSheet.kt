@@ -22,6 +22,7 @@ import org.openinterlinear.bible.data.BSB_NAME
 import org.openinterlinear.bible.data.PackInfo
 import org.openinterlinear.bible.data.Settings
 import org.openinterlinear.bible.data.VerseTextInfo
+import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.ChoiceChips
 
 /** Hides the verse text; stands in for a language among the verse choices. */
@@ -41,6 +42,8 @@ fun LanguagesSheet(
     onUpdate: ((Settings) -> Settings) -> Unit,
     onMeaningLang: (String) -> Unit,
     onAllSettings: () -> Unit,
+    /** Opens Settings → Bibles, to download more. */
+    onMoreBibles: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -98,6 +101,7 @@ fun LanguagesSheet(
                     )
                 }
             }
+            LinkText(stringResource(R.string.more_bibles), onMoreBibles, Modifier.padding(top = 4.dp))
 
             Group(stringResource(R.string.word_by_word))
             val ntOnly = stringResource(R.string.new_testament_only)

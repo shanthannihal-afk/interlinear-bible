@@ -45,6 +45,8 @@ class ReaderViewModel(
     chapter: Int,
     /** Verse to scroll to when the screen first opens; 0 = top. */
     val initialVerse: Int,
+    /** Goes up when a Bible is downloaded or removed ([org.openinterlinear.bible.data.BibleDownloads.changes]). */
+    bibleChanges: kotlinx.coroutines.flow.Flow<Int>,
 ) : ViewModel() {
     val initialPosition = Position(book, chapter)
     private val position = MutableStateFlow(initialPosition)
@@ -94,7 +96,9 @@ class ReaderViewModel(
         // Listed in the app's own language order (తెలుగు, हिन्दी, தமிழ், Español), not by code.
         viewModelScope.launch {
             _packs.value = repository.packs().sortedBy { AppLanguage.supported.indexOf(it.lang).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
-            _verseTexts.value = repository.verseTextOptions()
+        }
+        viewModelScope.launch {
+            bibleChanges.collect { _verseTexts.value = repository.verseTextOptions() }
         }
     }
 

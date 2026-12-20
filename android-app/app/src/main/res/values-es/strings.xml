@@ -345,4 +345,28 @@
         <item quantity="one">%d versículo relacionado</item>
         <item quantity="other">%d versículos relacionados</item>
     </plurals>
+    <!-- Settings → Bibles (downloads) -->
+    <string name="more_bibles">Más Biblias</string>
+    <string name="bibles_title">Biblias</string>
+    <string name="bibles_settings_link">Descargar más Biblias o añadir una desde un archivo</string>
+    <string name="bibles_intro">Las Biblias marcadas como Incluida están siempre en este teléfono. Las demás ocupan alrededor de 1 MB cada una: descarga una o añade un archivo que alguien te haya enviado. Toca una Biblia del teléfono para leer con ella.</string>
+    <string name="bibles_add_file">Añadir Biblia desde archivo</string>
+    <string name="bibles_built_in">Incluida</string>
+    <string name="bibles_downloaded">En este teléfono</string>
+    <string name="bibles_download">Descargar</string>
+    <string name="bibles_download_desc">Descargar %1$s, %2$s</string>
+    <string name="bibles_stop">Detener</string>
+    <string name="bibles_size_mb">%1$.1f MB</string>
+    <string name="bibles_ot_only">Solo Antiguo Testamento</string>
+    <string name="bibles_nt_only">Solo Nuevo Testamento</string>
+    <string name="bibles_reading">Leyendo ahora</string>
+    <string name="bibles_more_actions">Más opciones para %1$s</string>
+    <string name="bibles_share_file">Compartir como archivo</string>
+    <string name="bibles_remove">Quitar del teléfono</string>
+    <string name="bibles_share_text">%1$s para la app Hebrew Greek Bible. Para añadirla, abre la app: Ajustes → Biblias → Añadir Biblia desde archivo.</string>
+    <string name="bibles_added">Añadida: %1$s</string>
+    <string name="bibles_error_network">No se pudo descargar. Revisa la conexión a internet e inténtalo de nuevo.</string>
+    <string name="bibles_error_damaged">El archivo llegó incompleto o dañado. Inténtalo de nuevo.</string>
+    <string name="bibles_error_file">Este archivo no es una Biblia para esta app.</string>
+    <string name="bibles_source_note">Las descargas vienen de la página de GitHub de esta app (github.com/shanthannihal-afk/interlinear-bible) y solo cuando tocas Descargar. No se envía nada sobre ti. Créditos completos: Ajustes → Acerca de.</string>
 </resources>

@@ -356,4 +356,28 @@
         <item quantity="one">%d related verse</item>
         <item quantity="other">%d related verses</item>
     </plurals>
+    <!-- Settings → Bibles (downloads) -->
+    <string name="more_bibles">More Bibles</string>
+    <string name="bibles_title">Bibles</string>
+    <string name="bibles_settings_link">Download more Bibles, or add one from a file</string>
+    <string name="bibles_intro">Bibles marked Built in are always on this phone. The others are about 1 MB each: download one, or add a file someone shared with you. Tap a Bible on the phone to read with it.</string>
+    <string name="bibles_add_file">Add Bible from file</string>
+    <string name="bibles_built_in">Built in</string>
+    <string name="bibles_downloaded">On this phone</string>
+    <string name="bibles_download">Download</string>
+    <string name="bibles_download_desc">Download %1$s, %2$s</string>
+    <string name="bibles_stop">Stop</string>
+    <string name="bibles_size_mb">%1$.1f MB</string>
+    <string name="bibles_ot_only">Old Testament only</string>
+    <string name="bibles_nt_only">New Testament only</string>
+    <string name="bibles_reading">Reading now</string>
+    <string name="bibles_more_actions">More for %1$s</string>
+    <string name="bibles_share_file">Share as a file</string>
+    <string name="bibles_remove">Remove from phone</string>
+    <string name="bibles_share_text">%1$s for the Hebrew Greek Bible app. To add it, open the app: Settings → Bibles → Add Bible from file.</string>
+    <string name="bibles_added">Added: %1$s</string>
+    <string name="bibles_error_network">Could not download. Check the internet connection and try again.</string>
+    <string name="bibles_error_damaged">The file was incomplete or damaged. Please try again.</string>
+    <string name="bibles_error_file">This file is not a Bible for this app.</string>
+    <string name="bibles_source_note">Downloads come from this app\'s GitHub page (github.com/shanthannihal-afk/interlinear-bible), only when you tap Download. Nothing about you is sent. Full credits: Settings → About.</string>
 </resources>

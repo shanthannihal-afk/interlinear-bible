@@ -32,6 +32,7 @@ import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.ui.about.AboutScreen
+import org.openinterlinear.bible.ui.bibles.BiblesScreen
 import org.openinterlinear.bible.ui.books.BooksScreen
 import org.openinterlinear.bible.ui.calendar.CalendarScreen
 import org.openinterlinear.bible.ui.intro.BookIntroScreen
@@ -181,6 +182,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onBack = { if (!nav.navigateUp()) nav.openTab(Tab.TODAY.route) },
                     onSearch = { q -> nav.navigate("search?q=${Uri.encode(q)}&back=true") },
                     onSettings = { nav.navigate("settings?back=true") },
+                    onBibles = { nav.navigate("bibles") },
                     onIntro = { book -> nav.navigate("intro/$book") },
                     onOpenVerse = openVerse,
                 )
@@ -207,9 +209,11 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     container,
                     onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null,
                     onAbout = { nav.navigate("about") },
+                    onBibles = { nav.navigate("bibles") },
                 )
             }
             composable("about") { AboutScreen(container, onBack = { nav.navigateUp() }) }
+            composable("bibles") { BiblesScreen(container, onBack = { nav.navigateUp() }) }
         }
     }
 }

@@ -11,14 +11,18 @@ import java.io.File
  * The databases built by data-pipeline ship as Brotli-compressed APK assets
  * (name.db.br). On first launch, and after every app update, they are
  * decompressed into the databases directory and then opened read-only.
- * The extra Bibles ship as compact text (text-<key>.txt.br) and are built into
- * text-<key>.db here.
+ * The extra Bibles come as compact text (text-<key>.txt.br), either in the APK or
+ * downloaded into files/bibles/ (see [BibleDownloads]), and are built into
+ * text-<key>.db here the first time one is chosen.
  */
 class BibleDatabase(context: Context) {
     private val appContext = context.applicationContext
     private val dir: File = appContext.getDatabasePath(CORE).parentFile!!
     private val packs = HashMap<String, SQLiteDatabase>()
     private val texts = HashMap<String, SQLiteDatabase>()
+    /** Downloaded (or imported) Bibles: text-<key>.txt.br. */
+    val downloadDir = File(appContext.filesDir, "bibles")
+    private var bundledTextKeys: List<String> = emptyList()
 
     @Volatile
     private var installed = false
@@ -27,9 +31,15 @@ class BibleDatabase(context: Context) {
     var packLanguages: List<String> = emptyList()
         private set
 
-    /** Keys ("en-kjv", "te-otcv"…) of the extra Bibles. Valid after [install]. */
+    /** Keys ("en-kjv", "en-asv"…) of the extra Bibles on the phone, in the APK or downloaded. Valid after [install]. */
+    @Volatile
     var textKeys: List<String> = emptyList()
         private set
+
+    private fun downloadedKeys(): List<String> =
+        downloadDir.list()?.mapNotNull { TEXT_ASSET.matchEntire(it)?.groupValues?.get(1) }.orEmpty()
+
+    fun isDownloaded(key: String) = File(downloadDir, "text-$key.txt.br").exists()
 
     val core: SQLiteDatabase by lazy {
         check(installed) { "install() must be called first" }
@@ -61,7 +71,8 @@ class BibleDatabase(context: Context) {
         prefs.edit().putLong(KEY_STAMP, stamp).apply()
 
         packLanguages = names.mapNotNull { PACK_NAME.matchEntire(it)?.groupValues?.get(1) }.sorted()
-        textKeys = textAssets.map { it.groupValues[1] }.sorted()
+        bundledTextKeys = textAssets.map { it.groupValues[1] }.sorted()
+        textKeys = (bundledTextKeys + downloadedKeys()).distinct().sorted()
         installed = true
     }
 
@@ -77,7 +88,7 @@ class BibleDatabase(context: Context) {
         if (key !in textKeys) return null
         return texts.getOrPut(key) {
             val file = File(dir, "text-$key.db")
-            if (!file.exists()) buildText("text-$key.txt.br", file)
+            if (!file.exists()) buildText(key, file)
             open(file.name)
         }
     }
@@ -88,8 +99,42 @@ class BibleDatabase(context: Context) {
     @Synchronized
     fun textMeta(key: String): Map<String, String> = textMetas.getOrPut(key) {
         if (key !in textKeys) return emptyMap()
-        val json = BrotliInputStream(appContext.assets.open("text-$key.txt.br")).bufferedReader().use { it.readLine() }
-        JSONObject(json).let { o -> o.keys().asSequence().associateWith { o.getString(it) } }
+        readMeta(textSource(key))
+    }
+
+    /** The packaged text of Bible [key]: the downloaded file, else the APK asset. */
+    private fun textSource(key: String): () -> java.io.InputStream {
+        val file = File(downloadDir, "text-$key.txt.br")
+        return if (file.exists()) ({ file.inputStream() }) else ({ appContext.assets.open("text-$key.txt.br") })
+    }
+
+    /**
+     * Adds a downloaded or imported Bible: [file] (already checked) becomes
+     * files/bibles/text-<key>.txt.br, replacing any older copy.
+     */
+    @Synchronized
+    fun addDownloaded(key: String, file: File) {
+        forget(key)
+        downloadDir.mkdirs()
+        val target = File(downloadDir, "text-$key.txt.br")
+        target.delete()
+        check(file.renameTo(target) || file.copyTo(target, overwrite = true).exists()) { "Could not save $key" }
+        file.delete()
+        if (installed) textKeys = (textKeys + key).distinct().sorted()
+    }
+
+    /** Removes a downloaded Bible and the database built from it. Bibles in the APK stay. */
+    @Synchronized
+    fun removeDownloaded(key: String) {
+        forget(key)
+        File(downloadDir, "text-$key.txt.br").delete()
+        if (key !in bundledTextKeys) textKeys = textKeys - key
+    }
+
+    private fun forget(key: String) {
+        texts.remove(key)?.close()
+        textMetas.remove(key)
+        File(dir, "text-$key.db").delete()
     }
 
     /**
@@ -97,7 +142,7 @@ class BibleDatabase(context: Context) {
      * a JSON meta line, then one verse per line; "id<TAB>text" where the verse id
      * doesn't follow the previous one.
      */
-    private fun buildText(asset: String, target: File) {
+    private fun buildText(key: String, target: File) {
         val started = System.currentTimeMillis()
         val tmp = File(dir, "${target.name}.tmp")
         tmp.delete()
@@ -109,21 +154,17 @@ class BibleDatabase(context: Context) {
             db.execSQL("CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL)")
             db.beginTransaction()
             try {
-                BrotliInputStream(appContext.assets.open(asset)).bufferedReader().use { reader ->
-                    val meta = JSONObject(reader.readLine())
+                readText(textSource(key)) { meta, verses ->
                     val m = db.compileStatement("INSERT INTO meta VALUES (?, ?)")
-                    for (key in meta.keys()) {
-                        m.bindString(1, key)
-                        m.bindString(2, meta.getString(key))
+                    for ((k, v) in meta) {
+                        m.bindString(1, k)
+                        m.bindString(2, v)
                         m.executeInsert()
                     }
                     val v = db.compileStatement("INSERT INTO verse_text VALUES (?, ?)")
-                    var id = 0L
-                    reader.forEachLine { line ->
-                        val tab = line.indexOf('\t')
-                        id = if (tab >= 0) line.substring(0, tab).toLong() else id + 1
-                        v.bindLong(1, id)
-                        v.bindString(2, if (tab >= 0) line.substring(tab + 1) else line)
+                    for ((id, text) in verses) {
+                        v.bindLong(1, id.toLong())
+                        v.bindString(2, text)
                         v.executeInsert()
                     }
                 }
@@ -160,6 +201,31 @@ class BibleDatabase(context: Context) {
 
     companion object {
         const val CORE = "bible-core.db"
+
+        /** The meta line of a packaged Bible text (see [readText]). */
+        fun readMeta(open: () -> java.io.InputStream): Map<String, String> =
+            BrotliInputStream(open()).bufferedReader().use { r -> parseMeta(r.readLine() ?: error("empty file")) }
+
+        private fun parseMeta(line: String): Map<String, String> =
+            JSONObject(line).let { o -> o.keys().asSequence().associateWith { o.getString(it) } }
+
+        /**
+         * Reads a packaged Bible text: Brotli-compressed lines, the first a JSON object
+         * with the meta table, then one verse per line, "id<TAB>text" where the id
+         * doesn't follow on from the previous verse. [use] gets the meta and the verses
+         * as a sequence that is read while it is consumed.
+         */
+        fun <T> readText(open: () -> java.io.InputStream, use: (Map<String, String>, Sequence<Pair<Int, String>>) -> T): T =
+            BrotliInputStream(open()).bufferedReader().use { reader ->
+                val meta = parseMeta(reader.readLine() ?: error("empty file"))
+                var id = 0
+                val verses = generateSequence { reader.readLine() }.map { line ->
+                    val tab = line.indexOf('\t')
+                    id = if (tab >= 0) line.substring(0, tab).toInt() else id + 1
+                    id to if (tab >= 0) line.substring(tab + 1) else line
+                }
+                use(meta, verses)
+            }
         private const val KEY_STAMP = "installed_stamp"
         private val PACK_NAME = Regex("""pack-(\w+)\.db""")
         private val TEXT_ASSET = Regex("""text-([\w-]+)\.txt\.br""")

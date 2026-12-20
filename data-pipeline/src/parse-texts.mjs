@@ -65,6 +65,13 @@ export function* parseVplZip(zipPath, entry, clean = (t) => t) {
   }
 }
 
+/**
+ * The JPS Tanakh (1917) is numbered like English Bibles on eBible.org, with the
+ * Hebrew number in front of verses where the two differ: "(32-1) And early in the
+ * morning…". The app shows the Hebrew number itself, so the marks go.
+ */
+export const jpsCleaner = (text) => text.replace(/\(\d+-\d+\)\s*/g, '').trim();
+
 /** The KJV marks new paragraphs with "¶ "; the reader shows one verse per line anyway. */
 export const kjvCleaner = (text) => text.replace(/¶\s*/g, '').trim();
 

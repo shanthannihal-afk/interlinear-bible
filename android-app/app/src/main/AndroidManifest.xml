@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No internet permission: the app works fully offline and collects nothing. -->
+<!-- The app works fully offline and collects nothing. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Only to download a Bible the reader asks for (Settings → Bibles), from this
+         project's GitHub releases. Nothing else is sent or fetched. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Only for the optional daily reading reminder; asked for when the reader turns it on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -36,6 +40,17 @@
             <!-- Launcher shortcuts: continue reading, today's reading, search, saved. -->
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- Shares a downloaded Bible as a file, so another phone can add it without data. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <receiver android:name=".notify.ReminderReceiver" android:exported="false" />
         <!-- Exported only so the system can deliver BOOT_COMPLETED, which apps cannot send. -->

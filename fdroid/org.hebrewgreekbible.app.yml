@@ -20,6 +20,6 @@ Builds:
     prebuild: sed -i -e '/signingConfig = signingConfigs.getByName("debug")/d' build.gradle.kts
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags
+UpdateCheckMode: Tags ^v[0-9.]+$
 CurrentVersion: 1.2.0
 CurrentVersionCode: 22

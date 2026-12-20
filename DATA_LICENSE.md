@@ -31,10 +31,38 @@ its own repository).
 | World English Bible ([eBible.org](https://ebible.org/find/details.php?id=engwebp)) | English verse text (WEB) | Public domain |
 | Literal Standard Version of the Holy Bible, copyright © 2020 Covenant Press and the Covenant Christian Coalition ([lsvbible.com](https://www.lsvbible.com), [eBible.org](https://ebible.org/find/details.php?id=englsv)) | English verse text (LSV) | CC BY-SA 4.0 |
 | Biblica® ఉచిత తెలుగు సమకాలీన అనువాదం™ ప్రచురణ హక్కులు © 1976, 1990, 2022, 2024 by Biblica, Inc. Biblica® Open Telugu Contemporary Version™ Copyright © 1976, 1990, 2022, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The original Work by its copyright holders is available for free at [www.biblica.com](https://www.biblica.com) and [open.bible](https://open.bible). ([eBible.org](https://ebible.org/find/details.php?id=telotsa)) | Telugu verse text (OTCV) | CC BY-SA 4.0 |
+| Downloadable Bibles (not in the APK; fetched from this project's GitHub release or added from a file), all from [eBible.org](https://ebible.org), each shown in the app with the notice below | English, Hindi, Tamil and Spanish verse text | See below |
 | Santa Biblia Reina-Valera 1909: Casiodoro de Reina (1569), revised by Cipriano de Valera (1602), 1909 revision ([eBible.org](https://ebible.org/find/details.php?id=spaRV1909)) | Spanish verse text | Public domain |
 | Book introductions, manuscript and archaeology notes and place coordinates (`data-pipeline/content/intro/`), written for this project from widely accepted historical and archaeological knowledge. The Telugu, Hindi, Tamil and Spanish versions were translated with Claude (Anthropic), spelling names as the IRV Bibles do, and are **not yet reviewed** by native speakers | "About this book": history, purpose, summary, finds and where they are kept, map places; translations are labelled "machine translated" in the app | CC BY-SA 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, 1:10m lakes and rivers, clipped to the Bible lands and simplified | Offline map in the book introductions | Public domain |
 | [OpenBible.info Cross References](https://www.openbible.info/labs/cross-references/) | Related verses for each verse (links with at least 3 votes, the 30 most helpful per verse) | CC BY 4.0 |
+
+### Downloadable Bibles
+
+| Bible (eBible id) | Licence and notice |
+|---|---|
+| American Standard Version 1901 (eng-asv), Young's Literal Translation 1898 (engylt), Darby 1890 (engDBY), Geneva Bible 1599 (enggnv), Webster 1833 (engwebster), Revised Version 1885 (eng-rv), Bible in Basic English (engBBE), Majority Standard Bible (engmsb), World Messianic Bible (engwmb), JPS Tanakh 1917 (engjps), Leeser Tanakh 1853 (englee), Masoretic English Tanakh (engmet), Tyndale New Testament 1534 (engtnt) | Public domain |
+| Free Bible Version (engfbv) | Copyright © 2018 Dr. Jonathan Gallagher. CC BY-SA 4.0 |
+| Unlocked Literal Bible (engULB) | Copyright © 2017 Door43 World Missions Community. CC BY-SA 4.0 |
+| The Orthodox Jewish Bible (engojb) | Copyright © 2002-2011, 2021, 2024 Artists for Israel International. CC BY 4.0 |
+| The New Testament with Commentary according to Family 35, 2nd Edition (engf35) | Copyright © 2016 Wilbur N. Pickering. CC BY-SA 4.0 (verse text only) |
+| Biblica® हिंदी समकालीन संस्करण-स्वतंत्र उपलब्धि™ / Biblica® Open Hindi Contemporary Version™ (hincv) | Copyright © 1978, 2009, 2016, 2019 by Biblica, Inc. CC BY-SA 4.0 |
+| Biblica® திறந்தநிலை தமிழ் சமகால பதிப்பு™ / Biblica® Open Indian Tamil Contemporary Version™ (tamtcv) | Copyright © 2005, 2020, 2022 by Biblica, Inc. CC BY-SA 4.0 |
+| Biblica® Open Nueva Biblia Viva™ (spaonbv) | Copyright © 2006, 2008 by Biblica, Inc. CC BY-SA 4.0 |
+| La Biblia en Español Sencillo (spabes), Santa Biblia libre Latinoamericano (spabll), Santa Biblia libre para el mundo (spablm) | Public domain |
+| Palabra de Dios para ti (spapddpt) | Copyright © 2020 Asociación Bíblica Latinoamericana. CC BY 4.0 |
+| Versión Biblia Libre (spavbl) | Copyright © 2025 Jonathan Gallagher. CC BY-SA 4.0 |
+
+For the Biblica texts: “Biblica” is a trademark registered in the United States
+Patent and Trademark Office by Biblica, Inc. Used with permission. The original
+Work by its copyright holders is available for free at www.biblica.com and open.bible.
+
+Not included: Douay-Rheims and the Brenton Septuagint (Latin and Greek verse
+numbering would not line up with the Hebrew), Translation for Translators
+(translators' markup), Wycliffe modern spelling and the English Majority Text
+Version (non-commercial, no derivatives), the Text-Critical English NT (its name may
+not be used for an altered form, and its footnotes are not in the verse files), and
+the NET Bible, RVG and Valera Purificada (their own licences).
 
 ## Changes made to the source data
 
@@ -77,6 +105,13 @@ STEPBible's license asks users to note any changes. The pipeline
   dropped by the 1952 rules (á → a, fué → fue, dió → dio, destruído → destruido),
   and each chapter's first word, printed in capitals ("EN el principio"), is
   written normally ("En el principio"). Words are not changed.
+- **Downloadable Bibles** are stored as published, except: in the **JPS Tanakh**
+  the marks giving the Hebrew verse number, e.g. "(32-1)", are removed; the
+  **Orthodox Jewish Bible** and **Masoretic English Tanakh** Old Testaments, which
+  follow the Hebrew verse numbering, are renumbered to the English numbering the
+  interlinear uses (e.g. Malachi 3:19 → 4:1; Psalm titles become verse 0), without
+  changing any words; the **Family 35** New Testament is verse text without its
+  commentary footnotes.
 - **More Bibles (`text-*.db`):** the KJV, WEB, LSV and Telugu Contemporary
   Version are keyed by verse in the same way. In the **KJV** the paragraph marks
   (¶) are removed; its [bracketed] words, supplied by the translators, stay. The

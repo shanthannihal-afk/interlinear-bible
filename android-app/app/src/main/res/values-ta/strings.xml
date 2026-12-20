@@ -346,4 +346,28 @@
         <item quantity="one">%d தொடர்புடைய வசனம்</item>
         <item quantity="other">%d தொடர்புடைய வசனங்கள்</item>
     </plurals>
+    <!-- Settings → Bibles (downloads) -->
+    <string name="more_bibles">மேலும் வேதாகமங்கள்</string>
+    <string name="bibles_title">வேதாகமங்கள்</string>
+    <string name="bibles_settings_link">மேலும் வேதாகமங்களைப் பதிவிறக்குங்கள், அல்லது கோப்பிலிருந்து சேருங்கள்</string>
+    <string name="bibles_intro">“உள்ளமைந்தது” என்று உள்ள வேதாகமங்கள் எப்போதும் இந்தத் தொலைபேசியில் இருக்கும். மற்றவை ஒவ்வொன்றும் சுமார் 1 MB: பதிவிறக்குங்கள், அல்லது யாராவது அனுப்பிய கோப்பைச் சேருங்கள். தொலைபேசியில் உள்ள வேதாகமத்தைத் தொட்டு அதனுடன் வாசியுங்கள்.</string>
+    <string name="bibles_add_file">கோப்பிலிருந்து வேதாகமம் சேர்</string>
+    <string name="bibles_built_in">உள்ளமைந்தது</string>
+    <string name="bibles_downloaded">இந்தத் தொலைபேசியில்</string>
+    <string name="bibles_download">பதிவிறக்கு</string>
+    <string name="bibles_download_desc">%1$s பதிவிறக்கு, %2$s</string>
+    <string name="bibles_stop">நிறுத்து</string>
+    <string name="bibles_size_mb">%1$.1f MB</string>
+    <string name="bibles_ot_only">பழைய ஏற்பாடு மட்டும்</string>
+    <string name="bibles_nt_only">புதிய ஏற்பாடு மட்டும்</string>
+    <string name="bibles_reading">இப்போது வாசிப்பது</string>
+    <string name="bibles_more_actions">%1$s க்கு மேலும்</string>
+    <string name="bibles_share_file">கோப்பாக அனுப்பு</string>
+    <string name="bibles_remove">தொலைபேசியிலிருந்து நீக்கு</string>
+    <string name="bibles_share_text">Hebrew Greek Bible செயலிக்கான %1$s. சேர்க்க, செயலியைத் திறந்து: அமைப்புகள் → வேதாகமங்கள் → கோப்பிலிருந்து வேதாகமம் சேர்.</string>
+    <string name="bibles_added">சேர்க்கப்பட்டது: %1$s</string>
+    <string name="bibles_error_network">பதிவிறக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="bibles_error_damaged">கோப்பு முழுமையாக வரவில்லை அல்லது சேதமடைந்துள்ளது. மீண்டும் முயலுங்கள்.</string>
+    <string name="bibles_error_file">இந்தக் கோப்பு இந்தச் செயலிக்கான வேதாகமம் அல்ல.</string>
+    <string name="bibles_source_note">நீங்கள் பதிவிறக்கு என்பதைத் தொடும்போது மட்டுமே, இந்தச் செயலியின் GitHub பக்கத்திலிருந்து (github.com/shanthannihal-afk/interlinear-bible) வரும். உங்களைப் பற்றி எதுவும் அனுப்பப்படாது. முழு நன்றிகள்: அமைப்புகள் → பற்றி.</string>
 </resources>

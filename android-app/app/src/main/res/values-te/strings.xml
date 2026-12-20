@@ -346,4 +346,28 @@
         <item quantity="one">%d సంబంధిత వచనం</item>
         <item quantity="other">%d సంబంధిత వచనాలు</item>
     </plurals>
+    <!-- Settings → Bibles (downloads) -->
+    <string name="more_bibles">మరిన్ని బైబిళ్లు</string>
+    <string name="bibles_title">బైబిళ్లు</string>
+    <string name="bibles_settings_link">మరిన్ని బైబిళ్లను డౌన్‌లోడ్ చేయండి, లేదా ఫైల్ నుండి చేర్చండి</string>
+    <string name="bibles_intro">“అంతర్నిర్మితం” అని ఉన్న బైబిళ్లు ఎప్పుడూ ఈ ఫోన్‌లోనే ఉంటాయి. మిగతావి ఒక్కొక్కటి సుమారు 1 MB: డౌన్‌లోడ్ చేయండి, లేదా ఎవరైనా పంపిన ఫైల్‌ను చేర్చండి. ఫోన్‌లో ఉన్న బైబిల్‌ను తాకితే దానితో చదవవచ్చు.</string>
+    <string name="bibles_add_file">ఫైల్ నుండి బైబిల్ చేర్చండి</string>
+    <string name="bibles_built_in">అంతర్నిర్మితం</string>
+    <string name="bibles_downloaded">ఈ ఫోన్‌లో ఉంది</string>
+    <string name="bibles_download">డౌన్‌లోడ్</string>
+    <string name="bibles_download_desc">%1$s డౌన్‌లోడ్ చేయండి, %2$s</string>
+    <string name="bibles_stop">ఆపు</string>
+    <string name="bibles_size_mb">%1$.1f MB</string>
+    <string name="bibles_ot_only">పాత నిబంధన మాత్రమే</string>
+    <string name="bibles_nt_only">క్రొత్త నిబంధన మాత్రమే</string>
+    <string name="bibles_reading">ఇప్పుడు చదువుతున్నది</string>
+    <string name="bibles_more_actions">%1$s కోసం మరిన్ని</string>
+    <string name="bibles_share_file">ఫైల్‌గా పంపండి</string>
+    <string name="bibles_remove">ఫోన్ నుండి తీసివేయండి</string>
+    <string name="bibles_share_text">Hebrew Greek Bible యాప్ కోసం %1$s. చేర్చడానికి యాప్‌ను తెరవండి: సెట్టింగ్‌లు → బైబిళ్లు → ఫైల్ నుండి బైబిల్ చేర్చండి.</string>
+    <string name="bibles_added">చేర్చబడింది: %1$s</string>
+    <string name="bibles_error_network">డౌన్‌లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="bibles_error_damaged">ఫైల్ పూర్తిగా రాలేదు లేదా పాడైంది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="bibles_error_file">ఈ ఫైల్ ఈ యాప్ కోసం బైబిల్ కాదు.</string>
+    <string name="bibles_source_note">మీరు డౌన్‌లోడ్ నొక్కినప్పుడు మాత్రమే, ఈ యాప్ GitHub పేజీ (github.com/shanthannihal-afk/interlinear-bible) నుండి వస్తాయి. మీ గురించి ఏ సమాచారమూ పంపబడదు. పూర్తి వివరాలు: సెట్టింగ్‌లు → గురించి.</string>
 </resources>

@@ -8,14 +8,14 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
 import { introFacts, introTexts, checkIntro } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
-import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName, stripCrossReferences, rv1909Cleaner, kjvCleaner } from './parse-texts.mjs';
+import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName, stripCrossReferences, rv1909Cleaner, kjvCleaner, jpsCleaner } from './parse-texts.mjs';
 
 // Bump when the schema changes; the app checks PRAGMA user_version.
 const SCHEMA_VERSION = 3;
@@ -408,8 +408,27 @@ function buildSpanishPack(words, senses) {
 }
 
 /**
- * One more complete Bible in its own database, verse text only. The KJV loses its
- * paragraph marks; the other texts are stored exactly as published.
+ * For texts numbered like the Hebrew Bible: the Hebrew-numbered verse that each
+ * English-numbered Old Testament verse of the interlinear corresponds to (the core
+ * verse table's alt_ref, e.g. Malachi 4:1 = "(3.19)", Psalm 3:0 = "(3.1)").
+ */
+function hebrewNumbering() {
+  const core = new DatabaseSync(join(OUT_DIR, 'bible-core.db'), { readOnly: true });
+  const rows = core.prepare('SELECT id, alt_ref FROM verse WHERE id < 40000000').all();
+  core.close();
+  return rows.map(({ id, alt_ref: alt }) => {
+    const m = alt && /^\((\d+)\.(\d+)\)$/.exec(alt);
+    return [id, m ? Math.floor(id / 1e6) * 1e6 + Number(m[1]) * 1000 + Number(m[2]) : id];
+  });
+}
+
+const CLEANERS = { kjv: kjvCleaner, jps: jpsCleaner };
+// Fewest verses a text may have: whole Bibles about 31,100; one Testament 23,100 or 7,950.
+const MIN_VERSES = { all: 29000, ot: 22000, nt: 7900 };
+
+/**
+ * One more complete Bible (or Testament) in its own database, verse text only.
+ * Texts are stored as published, apart from the clean-ups their notice names.
  */
 function buildTextPack(t) {
   const db = openFresh(`text-${t.key}.db`);
@@ -418,17 +437,23 @@ function buildTextPack(t) {
     CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL);
   `);
   putMeta(db, {
-    schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, key: t.key, lang: t.lang, short: t.short,
-    translation: t.translation, license: t.license, copyright: t.notice, url: t.homepage,
+    schema_version: SCHEMA_VERSION, data_version: t.bundled ? DATA_VERSION : DOWNLOADS.tag, key: t.key, lang: t.lang, short: t.short,
+    translation: t.translation, license: t.license, copyright: t.notice, url: t.homepage, testament: t.testament,
   });
-  let n = 0;
+  const source = new Map();
+  for (const v of parseVplZip(src(t), t.vplEntry, CLEANERS[t.clean])) if (v.text) source.set(v.verseId, v.text);
+  let verses = source;
+  if (t.hebrewNumbers) {
+    verses = new Map([...source].filter(([id]) => id >= 40_000_000));
+    for (const [english, hebrew] of hebrewNumbering()) if (source.has(hebrew)) verses.set(english, source.get(hebrew));
+  }
   inTransaction(db, () => {
-    const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
-    const clean = t.key === 'en-kjv' ? kjvCleaner : undefined;
-    for (const v of parseVplZip(src(t), t.vplEntry, clean)) { st.run(v.verseId, v.text); n++; }
+    const st = db.prepare('INSERT INTO verse_text VALUES (?, ?)');
+    for (const [id, text] of [...verses].sort((a, b) => a[0] - b[0])) st.run(id, text);
   });
-  if (n < 30000) throw new Error(`text-${t.key}: only ${n} verses`);
-  finish(db, `text-${t.key}.db (${n} verses, ${t.license})`);
+  const n = verses.size;
+  if (n < MIN_VERSES[t.testament]) throw new Error(`text-${t.key}: only ${n} verses`);
+  finish(db, `text-${t.key}.db (${n} verses, ${t.license}${t.bundled ? ', in the APK' : ', download'})`);
 }
 
 const { words, senses } = buildCore();

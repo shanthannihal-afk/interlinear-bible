@@ -3,6 +3,7 @@ package org.openinterlinear.bible
 import android.app.Application
 import android.content.Context
 import org.openinterlinear.bible.data.BibleDatabase
+import org.openinterlinear.bible.data.BibleDownloads
 import org.openinterlinear.bible.data.BibleRepository
 import org.openinterlinear.bible.data.SettingsStore
 import org.openinterlinear.bible.data.UserStore
@@ -24,7 +25,10 @@ class BibleApp : Application() {
 
 /** Manual dependency container; the app is small enough not to need a DI framework. */
 class AppContainer(context: Context) {
-    val repository = BibleRepository(BibleDatabase(context))
+    private val database = BibleDatabase(context)
+    val repository = BibleRepository(database)
+    /** Bibles that are not in the APK: download, add from a file, share, remove. */
+    val downloads = BibleDownloads(context, database)
     val settings = SettingsStore(context)
     /** Bookmarks, highlights, notes and reading-plan progress. */
     val user = UserStore(context)

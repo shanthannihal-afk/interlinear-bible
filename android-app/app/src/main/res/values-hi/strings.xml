@@ -346,4 +346,28 @@
         <item quantity="one">%d संबंधित पद</item>
         <item quantity="other">%d संबंधित पद</item>
     </plurals>
+    <!-- Settings → Bibles (downloads) -->
+    <string name="more_bibles">और बाइबल संस्करण</string>
+    <string name="bibles_title">बाइबल संस्करण</string>
+    <string name="bibles_settings_link">और बाइबल संस्करण डाउनलोड करें, या फ़ाइल से जोड़ें</string>
+    <string name="bibles_intro">“अंतर्निर्मित” वाले संस्करण हमेशा इस फ़ोन में रहते हैं। बाकी हर एक लगभग 1 MB का है: डाउनलोड करें, या किसी की भेजी फ़ाइल जोड़ें। फ़ोन में मौजूद संस्करण को छूकर उससे पढ़ें।</string>
+    <string name="bibles_add_file">फ़ाइल से बाइबल जोड़ें</string>
+    <string name="bibles_built_in">अंतर्निर्मित</string>
+    <string name="bibles_downloaded">इस फ़ोन में</string>
+    <string name="bibles_download">डाउनलोड</string>
+    <string name="bibles_download_desc">%1$s डाउनलोड करें, %2$s</string>
+    <string name="bibles_stop">रोकें</string>
+    <string name="bibles_size_mb">%1$.1f MB</string>
+    <string name="bibles_ot_only">केवल पुराना नियम</string>
+    <string name="bibles_nt_only">केवल नया नियम</string>
+    <string name="bibles_reading">अभी पढ़ रहे हैं</string>
+    <string name="bibles_more_actions">%1$s के लिए और विकल्प</string>
+    <string name="bibles_share_file">फ़ाइल के रूप में भेजें</string>
+    <string name="bibles_remove">फ़ोन से हटाएँ</string>
+    <string name="bibles_share_text">Hebrew Greek Bible ऐप के लिए %1$s। जोड़ने के लिए ऐप खोलें: सेटिंग्स → बाइबल संस्करण → फ़ाइल से बाइबल जोड़ें।</string>
+    <string name="bibles_added">जोड़ा गया: %1$s</string>
+    <string name="bibles_error_network">डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="bibles_error_damaged">फ़ाइल अधूरी या खराब थी। कृपया फिर कोशिश करें।</string>
+    <string name="bibles_error_file">यह फ़ाइल इस ऐप की बाइबल नहीं है।</string>
+    <string name="bibles_source_note">डाउनलोड केवल तब होते हैं जब आप डाउनलोड दबाते हैं, इस ऐप के GitHub पेज (github.com/shanthannihal-afk/interlinear-bible) से। आपके बारे में कुछ भी नहीं भेजा जाता। पूरा श्रेय: सेटिंग्स → जानकारी।</string>
 </resources>

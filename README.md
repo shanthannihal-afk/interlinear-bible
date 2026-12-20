@@ -43,6 +43,16 @@ English, Telugu, Hindi, Tamil and Spanish.
   | Telugu | Biblica® Open Telugu Contemporary Version (OTCV), © Biblica, Inc. | CC BY-SA 4.0 |
   | Spanish | Reina-Valera 1909, in modern spelling | Public domain |
 
+  **25 more free Bibles can be downloaded** in the app (Settings → Bibles, about
+  1 MB each), or added from a file someone shared, phone to phone without data:
+
+  | Language | Downloadable Bibles |
+  |---|---|
+  | English | ASV (1901), Young's Literal, Darby, Geneva 1599, Webster, Revised Version (1885), Bible in Basic English, Majority Standard Bible, World Messianic Bible (public domain); Free Bible Version, Unlocked Literal Bible (CC BY-SA); Orthodox Jewish Bible (CC BY) |
+  | English, one Testament | JPS Tanakh 1917, Leeser Tanakh, Masoretic English Tanakh, Tyndale New Testament 1534 (public domain); Family 35 New Testament (CC BY-SA) |
+  | Hindi, Tamil | Biblica® Open Hindi / Indian Tamil Contemporary Versions (CC BY-SA) |
+  | Spanish | Biblia en Español Sencillo, Biblia libre Latinoamericano, Biblia libre para el mundo (public domain); Palabra de Dios para ti (CC BY); Biblica® Open Nueva Biblia Viva, Versión Biblia Libre (CC BY-SA) |
+
   Choose them under Languages in the reader: first the language, then the
   translation. Search looks in the Bible being read. These were chosen in
   December 2026 after comparing every complete, freely licensed Bible in these
@@ -115,8 +125,26 @@ cd data-pipeline
 npm run all        # download → build → verify → package into android-app/app/bible-data/
 ```
 
-The app has **no internet permission**. It asks to post notifications only if you
-turn on the reading-plan reminder, and restores that reminder after a restart.
+The app works offline. It uses the internet **only** to download a Bible you pick
+under Settings → Bibles, from this repository's GitHub releases; nothing about you is
+sent. It asks to post notifications only if you turn on the reading-plan reminder,
+and restores that reminder after a restart.
+
+### Downloadable Bibles
+
+`npm run package` writes the Bibles that are not in the APK to
+`data-pipeline/out/downloads/text-*.txt.br` and lists them, with size and SHA-256,
+in `android-app/app/bible-data/bibles.json`. The app downloads them from the assets
+of the GitHub release named by `DOWNLOADS.tag` in `data-pipeline/src/sources.mjs`
+(now `bibles-1`), and checks each file against the list. To publish them:
+
+```bash
+gh release create bibles-1 data-pipeline/out/downloads/*.txt.br --title "Downloadable Bibles" --notes "..."
+```
+
+The files are rebuilt byte for byte the same, so a rebuild does not need a new
+release. If a text changes, `npm run package` stops with a message: bump the tag
+(`bibles-2`), upload a new release and keep the old one for older app versions.
 
 ## Contributing
 

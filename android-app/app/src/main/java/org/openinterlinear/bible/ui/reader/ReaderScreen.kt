@@ -97,10 +97,11 @@ fun ReaderScreen(
     onBack: () -> Unit,
     onSearch: (String) -> Unit,
     onSettings: () -> Unit,
+    onBibles: () -> Unit,
     onIntro: (book: Int) -> Unit,
     onOpenVerse: (verseId: Int) -> Unit,
 ) {
-    val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse) }
+    val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse, container.downloads.changes) }
     val state by vm.state.collectAsStateWithLifecycle()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
@@ -253,6 +254,10 @@ fun ReaderScreen(
             onAllSettings = {
                 showLanguages = false
                 onSettings()
+            },
+            onMoreBibles = {
+                showLanguages = false
+                onBibles()
             },
             onDismiss = { showLanguages = false },
         )

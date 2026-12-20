@@ -108,15 +108,20 @@ for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   db.close();
 }
 
-// More complete Bibles (text-<key>.db): every verse of John 3:16 present, KJV without ¶
+// More complete Bibles (text-<key>.db): enough verses for their Testaments, a sample
+// verse present, no KJV ¶ or JPS "(32-1)" marks, licence notice in meta, and texts
+// numbered like the Hebrew Bible moved onto English numbers (Malachi 4:1 = 3:19).
+const MIN = { all: 29_000, ot: 22_000, nt: 7_900 };
 for (const t of EXTRA_TEXTS) {
   const db = new DatabaseSync(join(OUT_DIR, `text-${t.key}.db`), { readOnly: true });
+  const one = (id) => db.prepare('SELECT text FROM verse_text WHERE verse_id = ?').get(id)?.text ?? '';
   const v = db.prepare('SELECT COUNT(*) n FROM verse_text').get().n;
-  const sample = db.prepare('SELECT text FROM verse_text WHERE verse_id = 43003016').get()?.text ?? '';
-  const pilcrows = db.prepare("SELECT COUNT(*) n FROM verse_text WHERE text LIKE '%¶%'").get().n;
+  const sample = one(t.testament === 'ot' ? 1001001 : 43003016);
+  const marks = db.prepare("SELECT COUNT(*) n FROM verse_text WHERE text LIKE '%¶%' OR text GLOB '*([0-9]*-[0-9]*)*'").get().n;
   const meta = Object.fromEntries(db.prepare('SELECT key, value FROM meta').all().map((r) => [r.key, r.value]));
-  check(`text-${t.key}`, v > 30_000 && sample.length > 40 && pilcrows === 0 && meta.copyright && meta.license,
-    `${v} verses, ${pilcrows} ¶, ${sample.slice(0, 40)}`);
+  const numbered = t.testament === 'nt' || (one(39004001) !== '' && one(39003019) === '');
+  check(`text-${t.key}`, v > MIN[t.testament] && sample.length > 30 && marks === 0 && numbered && meta.copyright && meta.license,
+    `${v} verses, ${marks} marks, Mal 4:1 ${numbered ? 'ok' : 'MISSING'}, ${sample.slice(0, 40)}`);
   db.close();
 }
 

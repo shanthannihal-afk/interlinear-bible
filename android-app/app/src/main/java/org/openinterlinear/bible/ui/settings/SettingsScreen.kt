@@ -57,7 +57,7 @@ import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Rule
 
 @Composable
-fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit) {
+fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onBibles: () -> Unit) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
     val update = container.settings::update
@@ -96,6 +96,9 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
             )
             // The Bible text and meaning languages are switched while reading (the 文A button).
             Note(stringResource(R.string.languages_hint))
+
+            Heading(stringResource(R.string.bibles_title))
+            LinkText(stringResource(R.string.bibles_settings_link), onBibles)
 
             Heading(stringResource(R.string.nt_text))
             ChoiceChips(

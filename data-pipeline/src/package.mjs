@@ -1,5 +1,8 @@
-// Compresses the databases for the app: out/*.db -> android-app/app/bible-data/*.db.br
-// (and out/text-*.db -> text-*.txt.br, see textLines).
+// Compresses the databases for the app: out/*.db -> android-app/app/bible-data/*.db.br.
+// The extra Bibles (out/text-*.db) become compact text, text-*.txt.br (see textLines):
+// those in the APK go to bible-data/ too; the downloads go to out/downloads/, to be
+// uploaded as the assets of the GitHub release DOWNLOADS.tag, and are listed with
+// their size and SHA-256 in bible-data/bibles.json, which the app reads.
 //
 // The compressed files are committed, so the app builds from a plain checkout
 // (F-Droid builds it that way) without downloading the sources again.
@@ -8,15 +11,24 @@
 // APK's own zip compression, which keeps the whole Bible, every language pack
 // and the translated meanings inside one APK that works offline. The app
 // decompresses each file once, on first launch.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { brotliCompressSync, constants } from 'node:zlib';
 import { OUT_DIR as OUT, ROOT } from './paths.mjs';
+import { DOWNLOADS, EXTRA_TEXTS } from './sources.mjs';
 
 const APP = join(ROOT, '..', 'android-app', 'app', 'bible-data');
+const DOWNLOAD_DIR = join(OUT, 'downloads');
+const CATALOG = join(APP, 'bibles.json');
+// The catalog the last package run wrote: a download whose bytes change while the
+// release tag stays the same would no longer match the file already on GitHub.
+const previous = existsSync(CATALOG) ? JSON.parse(readFileSync(CATALOG, 'utf8')) : null;
 rmSync(APP, { recursive: true, force: true });
+rmSync(DOWNLOAD_DIR, { recursive: true, force: true });
 mkdirSync(APP, { recursive: true });
+mkdirSync(DOWNLOAD_DIR, { recursive: true });
 
 const brotli = (data) => brotliCompressSync(data, {
   params: {
@@ -26,18 +38,45 @@ const brotli = (data) => brotliCompressSync(data, {
   },
 });
 
-let raw = 0, packed = 0;
+const texts = new Map(EXTRA_TEXTS.map((t) => [t.key, t]));
+const catalog = [];
+let raw = 0, packed = 0, downloads = 0;
 for (const name of readdirSync(OUT).filter((f) => f.endsWith('.db')).sort()) {
   const data = readFileSync(join(OUT, name));
-  // The extra Bibles (text-<key>.db) ship as plain text, about 1 MB smaller in all
-  // than SQLite files; the app builds the database from it on the phone.
-  const [file, out] = name.startsWith('text-')
-    ? [name.replace(/\.db$/, '.txt.br'), brotli(textLines(join(OUT, name)))]
-    : [`${name}.br`, brotli(data)];
-  writeFileSync(join(APP, file), out);
-  raw += data.length;
-  packed += out.length;
-  console.log(`${file.padEnd(20)} ${mb(data.length)} -> ${mb(out.length)}`);
+  const key = /^text-(.+)\.db$/.exec(name)?.[1];
+  const text = key && texts.get(key);
+  if (key && !text) continue; // left over from a Bible no longer in the list
+  const [file, out] = text ? [`text-${key}.txt.br`, brotli(textLines(join(OUT, name)))] : [`${name}.br`, brotli(data)];
+  if (text && !text.bundled) {
+    writeFileSync(join(DOWNLOAD_DIR, file), out);
+    const verses = new DatabaseSync(join(OUT, name), { readOnly: true }).prepare('SELECT COUNT(*) n FROM verse_text').get().n;
+    catalog.push({
+      key, lang: text.lang, short: text.short, translation: text.translation, license: text.license,
+      notice: text.notice, testament: text.testament, verses, size: out.length,
+      sha256: createHash('sha256').update(out).digest('hex'), url: `${DOWNLOADS.base}/${file}`,
+    });
+    downloads += out.length;
+  } else {
+    writeFileSync(join(APP, file), out);
+    raw += data.length;
+    packed += out.length;
+  }
+  console.log(`${file.padEnd(22)} ${mb(data.length)} -> ${mb(out.length)}${text && !text.bundled ? '  (download)' : ''}`);
+}
+
+// In the app's order: by language as the app lists them, then as in sources.mjs.
+const LANGS = ['en', 'te', 'hi', 'ta', 'es'];
+const order = [...texts.keys()];
+catalog.sort((a, b) => LANGS.indexOf(a.lang) - LANGS.indexOf(b.lang) || order.indexOf(a.key) - order.indexOf(b.key));
+writeFileSync(CATALOG, JSON.stringify({ tag: DOWNLOADS.tag, bibles: catalog }, null, 1) + '\n');
+
+const changed = previous?.tag === DOWNLOADS.tag
+  ? catalog.filter((c) => previous.bibles.some((p) => p.key === c.key && p.sha256 !== c.sha256)).map((c) => c.key)
+  : [];
+if (changed.length) {
+  console.error(`\nThese downloads changed but the release tag is still ${DOWNLOADS.tag}: ${changed.join(', ')}.`
+    + '\nBump DOWNLOADS.tag in sources.mjs and upload a new release (README: "Downloadable Bibles").');
+  process.exitCode = 1;
 }
 
 /**
@@ -47,7 +86,7 @@ for (const name of readdirSync(OUT).filter((f) => f.endsWith('.db')).sort()) {
  */
 function textLines(path) {
   const db = new DatabaseSync(path, { readOnly: true });
-  const meta = Object.fromEntries(db.prepare('SELECT key, value FROM meta').all().map((r) => [r.key, r.value]));
+  const meta = Object.fromEntries(db.prepare('SELECT key, value FROM meta ORDER BY key').all().map((r) => [r.key, r.value]));
   const lines = [JSON.stringify(meta)];
   let prev = 0;
   for (const { verse_id: id, text } of db.prepare('SELECT verse_id, text FROM verse_text ORDER BY verse_id').all()) {
@@ -59,6 +98,7 @@ function textLines(path) {
   return Buffer.from(lines.join('\n'));
 }
 console.log(`total ${mb(raw)} -> ${mb(packed)} in android-app/app/bible-data/`);
+console.log(`${catalog.length} downloads, ${mb(downloads)} in out/downloads/ (release ${DOWNLOADS.tag}), listed in bible-data/bibles.json`);
 
 function mb(n) {
   return `${(n / 1e6).toFixed(1)} MB`;

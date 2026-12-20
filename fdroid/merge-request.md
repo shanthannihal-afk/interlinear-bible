@@ -14,8 +14,10 @@ are in English, Telugu, Hindi, Tamil and Spanish.
 
 * Source: https://github.com/shanthannihal-afk/interlinear-bible
 * Code licence: GPL-3.0-or-later
-* No internet permission, no ads, no accounts, no tracking. The only permissions are
-  notifications and boot-completed, for an optional daily reading reminder.
+* No ads, no accounts, no tracking. Permissions: notifications and boot-completed,
+  for an optional daily reading reminder, and internet, used only when the reader
+  taps Download on one of the extra free Bibles (files from this project's GitHub
+  releases, listed with their SHA-256 in the APK). Everything else works offline.
 * No proprietary dependencies (AndroidX, Jetpack Compose, Kotlin coroutines,
   org.brotli:dec). The Google dependency-info block is turned off.
 

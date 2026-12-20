@@ -99,42 +99,134 @@ export const SPANISH_BIBLE = {
 };
 
 // More complete Bibles the reader can switch to, each in its own small database
-// (text-<key>.db, verse text only). Chosen in December 2026 from eBible's openly
-// licensed texts; the NIV and other copyrighted versions cannot be included.
-// [notice] is the copyright notice the licence asks to show with the text.
+// (text-<key>.db, verse text only), from eBible's openly licensed texts. The NIV,
+// ESV and other copyrighted versions cannot be included.
+//
+// - bundled: inside the APK. The rest are downloads (a GitHub release, see
+//   DOWNLOADS) that the app fetches, or imports from a shared file, on request.
+// - testament: 'ot' or 'nt' for texts with only one Testament.
+// - hebrewNumbers: the Old Testament follows the Hebrew verse numbering
+//   (Malachi 3:19-24, Psalm titles as verse 1…) and is renumbered to the English
+//   numbering the interlinear uses, through the core verse table's alt_ref.
+// - notice: the copyright notice the licence asks to show with the text, and
+//   any change made to it.
+//
+// Chosen in December 2026 from every complete, freely licensed Bible in the app's
+// languages (eBible translations.csv). Left out: Douay-Rheims and the Brenton
+// Septuagint (Latin and Greek verse numbering, so the verses would not line up
+// with the Hebrew), Translation for Translators (translators' markup), Wycliffe
+// modern spelling and the English Majority Text Version (CC BY-NC-ND), the
+// Text-Critical English NT (its name may not be used once the footnotes are
+// left out), and the NET Bible and two Spanish texts under their own licences.
+const BIBLICA = '“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. '
+  + 'Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.';
+const unchanged = (license) => `Used under ${license}; text unchanged.`;
+
 export const EXTRA_TEXTS = [
+  // In the APK (1.2.0)
   {
-    key: 'en-kjv', lang: 'en', short: 'KJV', translation: 'King James Version', ebibleId: 'eng-kjv2006',
-    license: 'Public Domain',
+    key: 'en-kjv', lang: 'en', short: 'KJV', translation: 'King James Version', ebibleId: 'eng-kjv2006', bundled: true,
+    license: 'Public Domain', clean: 'kjv',
     notice: 'Authorized (King James) Version, standard text of 1769. Paragraph marks (¶) removed; words in [brackets] were supplied by the translators.',
   },
   {
-    key: 'en-web', lang: 'en', short: 'WEB', translation: 'World English Bible', ebibleId: 'engwebp',
+    key: 'en-web', lang: 'en', short: 'WEB', translation: 'World English Bible', ebibleId: 'engwebp', bundled: true,
     license: 'Public Domain',
     notice: 'World English Bible, a public domain modern English translation (eBible.org).',
   },
   {
-    key: 'en-lsv', lang: 'en', short: 'LSV', translation: 'Literal Standard Version', ebibleId: 'englsv',
+    key: 'en-lsv', lang: 'en', short: 'LSV', translation: 'Literal Standard Version', ebibleId: 'englsv', bundled: true,
     license: 'CC BY-SA 4.0',
     notice: 'Literal Standard Version of the Holy Bible, copyright © 2020 Covenant Press and the Covenant Christian Coalition. '
       + 'Used under CC BY-SA 4.0; text unchanged. lsvbible.com',
   },
   {
-    key: 'te-otcv', lang: 'te', short: 'OTCV', ebibleId: 'telotsa', license: 'CC BY-SA 4.0',
+    key: 'te-otcv', lang: 'te', short: 'OTCV', ebibleId: 'telotsa', bundled: true, license: 'CC BY-SA 4.0',
     // Biblica asks that the text and its title stay unchanged, with this notice.
     translation: 'Biblica® ఉచిత తెలుగు సమకాలీన అనువాదం (Biblica® Open Telugu Contemporary Version)',
     notice: 'Biblica® ఉచిత తెలుగు సమకాలీన అనువాదం™ ప్రచురణ హక్కులు © 1976, 1990, 2022, 2024 by Biblica, Inc. '
-      + 'Biblica® Open Telugu Contemporary Version™ Copyright © 1976, 1990, 2022, 2024 by Biblica, Inc. '
-      + '“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. '
-      + 'Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.',
+      + 'Biblica® Open Telugu Contemporary Version™ Copyright © 1976, 1990, 2022, 2024 by Biblica, Inc. ' + BIBLICA,
   },
+
+  // Downloads: English
+  { key: 'en-asv', lang: 'en', short: 'ASV', translation: 'American Standard Version (1901)', ebibleId: 'eng-asv', license: 'Public Domain',
+    notice: 'American Standard Version, 1901. Words in [brackets] were supplied by the translators.' },
+  { key: 'en-ylt', lang: 'en', short: 'YLT', translation: "Young's Literal Translation (1898)", ebibleId: 'engylt', license: 'Public Domain',
+    notice: "Robert Young's Literal Translation, 1898 edition. Words in [brackets] were supplied by the translator." },
+  { key: 'en-dby', lang: 'en', short: 'Darby', translation: 'Darby Translation (1890)', ebibleId: 'engDBY', license: 'Public Domain',
+    notice: 'John Nelson Darby’s translation, 1890. Words in [brackets] were supplied by the translator; * marks his notes on a word.' },
+  { key: 'en-gnv', lang: 'en', short: 'Geneva', translation: 'Geneva Bible (1599)', ebibleId: 'enggnv', license: 'Public Domain',
+    notice: 'Geneva Bible, 1599 edition, in its original spelling. A few chapters (e.g. Numbers 13 and 30, 1 Samuel 20 and 24) divide their verses differently from today’s Bibles.' },
+  { key: 'en-wbt', lang: 'en', short: 'Webster', translation: 'Webster Bible (1833)', ebibleId: 'engwebster', license: 'Public Domain',
+    notice: 'Noah Webster’s revision of the King James Version, 1833. Words in [brackets] were supplied by the translators.' },
+  { key: 'en-rv', lang: 'en', short: 'RV', translation: 'Revised Version (1885)', ebibleId: 'eng-rv', license: 'Public Domain',
+    notice: 'English Revised Version, 1881–1885. Words in [brackets] were supplied by the translators.' },
+  { key: 'en-bbe', lang: 'en', short: 'BBE', translation: 'Bible in Basic English', ebibleId: 'engBBE', license: 'Public Domain',
+    notice: 'The Bible in Basic English (1949, 1964), written with a vocabulary of about 1,000 simple English words.' },
+  { key: 'en-msb', lang: 'en', short: 'MSB', translation: 'Majority Standard Bible', ebibleId: 'engmsb', license: 'Public Domain',
+    notice: 'Majority Standard Bible: the Berean Standard Bible with the New Testament following the Majority Text. Public domain.' },
+  { key: 'en-wmb', lang: 'en', short: 'WMB', translation: 'World Messianic Bible', ebibleId: 'engwmb', license: 'Public Domain',
+    notice: 'World Messianic Bible: the World English Bible with Hebrew forms of names, as spoken among Messianic Jews (eBible.org). Public domain.' },
+  { key: 'en-fbv', lang: 'en', short: 'FBV', translation: 'Free Bible Version', ebibleId: 'engfbv', license: 'CC BY-SA 4.0',
+    notice: `Free Bible Version, copyright © 2018 Dr. Jonathan Gallagher. ${unchanged('CC BY-SA 4.0')}` },
+  { key: 'en-ulb', lang: 'en', short: 'ULB', translation: 'Unlocked Literal Bible', ebibleId: 'engULB', license: 'CC BY-SA 4.0',
+    notice: `Unlocked Literal Bible, copyright © 2017 Door43 World Missions Community. ${unchanged('CC BY-SA 4.0')}` },
+  { key: 'en-ojb', lang: 'en', short: 'OJB', translation: 'Orthodox Jewish Bible', ebibleId: 'engojb', license: 'CC BY 4.0', hebrewNumbers: true,
+    notice: 'The Orthodox Jewish Bible, copyright © 2002-2011, 2021, 2024 Artists for Israel International (afii.org). Used under CC BY 4.0. '
+      + 'The words are unchanged; Old Testament verses are numbered as in English Bibles here (the original follows the Hebrew numbering).' },
+  { key: 'en-jps', lang: 'en', short: 'JPS', translation: 'JPS Tanakh (1917)', ebibleId: 'engjps', license: 'Public Domain', testament: 'ot', clean: 'jps',
+    notice: 'The Holy Scriptures according to the Masoretic Text, Jewish Publication Society, 1917. Old Testament only. The marks giving the Hebrew verse number, e.g. (32-1), are removed.' },
+  { key: 'en-lee', lang: 'en', short: 'Leeser', translation: 'Leeser Tanakh (1853)', ebibleId: 'englee', license: 'Public Domain', testament: 'ot',
+    notice: 'Isaac Leeser’s translation of the Hebrew Bible, 1853. Old Testament only. Words in [brackets] were supplied by the translator.' },
+  { key: 'en-met', lang: 'en', short: 'MET', translation: 'Masoretic English Tanakh', ebibleId: 'engmet', license: 'Public Domain', testament: 'ot', hebrewNumbers: true,
+    notice: 'The Tanakh in English, conformed to the Masoretic Text (eBible.org). Old Testament only, renumbered to English verse numbers.' },
+  { key: 'en-tnt', lang: 'en', short: 'Tyndale', translation: 'Tyndale New Testament (1534)', ebibleId: 'engtnt', license: 'Public Domain', testament: 'nt',
+    notice: 'William Tyndale’s New Testament, 1534 edition, in its original spelling. New Testament only.' },
+  { key: 'en-f35', lang: 'en', short: 'F35', translation: 'New Testament according to Family 35', ebibleId: 'engf35', license: 'CC BY-SA 4.0', testament: 'nt',
+    notice: 'The New Testament with Commentary according to Family 35, 2nd Edition, copyright © 2016 Wilbur N. Pickering. Used under CC BY-SA 4.0. '
+      + 'Verse text only: the commentary footnotes are not included. New Testament only.' },
+
+  // Downloads: Hindi, Tamil, Spanish
+  { key: 'hi-ohcv', lang: 'hi', short: 'OHCV', ebibleId: 'hincv', license: 'CC BY-SA 4.0',
+    translation: 'Biblica® हिंदी समकालीन संस्करण-स्वतंत्र उपलब्धि (Biblica® Open Hindi Contemporary Version)',
+    notice: 'Biblica® हिंदी समकालीन संस्करण-स्वतंत्र उपलब्धि™ सर्वाधिकार © 1978, 2009, 2016, 2019 Biblica, Inc. '
+      + 'Biblica® Open Hindi Contemporary Version™ Copyright © 1978, 2009, 2016, 2019 by Biblica, Inc. ' + BIBLICA },
+  { key: 'ta-otcv', lang: 'ta', short: 'OTCV', ebibleId: 'tamtcv', license: 'CC BY-SA 4.0',
+    translation: 'Biblica® திறந்தநிலை தமிழ் சமகால பதிப்பு (Biblica® Open Indian Tamil Contemporary Version)',
+    notice: 'Biblica® திறந்தநிலை தமிழ் சமகால பதிப்பு™ பதிப்புரிமை © 2005, 2020, 2022 Biblica, Inc. '
+      + 'Biblica® Open Indian Tamil Contemporary Version™ Copyright © 2005, 2020, 2022 by Biblica, Inc. ' + BIBLICA },
+  { key: 'es-nbv', lang: 'es', short: 'NBV', ebibleId: 'spaonbv', license: 'CC BY-SA 4.0',
+    translation: 'Biblica® Open Nueva Biblia Viva',
+    notice: 'Biblica® Open Nueva Biblia Viva™ Copyright © 2006, 2008 by Biblica, Inc. '
+      + '“Biblica” es una marca registrada en la oficina de Patentes y Marcas de los Estados Unidos por Biblica, Inc. Usado con permiso. ' + BIBLICA },
+  { key: 'es-bes', lang: 'es', short: 'BES', translation: 'La Biblia en Español Sencillo', ebibleId: 'spabes', license: 'Public Domain',
+    notice: 'La Biblia en Español Sencillo (eBible.org). Dominio público.' },
+  { key: 'es-bll', lang: 'es', short: 'BLL', translation: 'Santa Biblia libre Latinoamericano', ebibleId: 'spabll', license: 'Public Domain',
+    notice: 'Santa Biblia libre Latinoamericano (eBible.org). Dominio público.' },
+  { key: 'es-blm', lang: 'es', short: 'BLM', translation: 'Santa Biblia libre para el mundo', ebibleId: 'spablm', license: 'Public Domain',
+    notice: 'Santa Biblia libre para el mundo (eBible.org), a translation still being revised. Dominio público.' },
+  { key: 'es-pdt', lang: 'es', short: 'PDT', translation: 'Palabra de Dios para ti', ebibleId: 'spapddpt', license: 'CC BY 4.0',
+    notice: `Palabra de Dios para ti, copyright © 2020 Asociación Bíblica Latinoamericana. ${unchanged('CC BY 4.0')}` },
+  { key: 'es-vbl', lang: 'es', short: 'VBL', translation: 'Versión Biblia Libre', ebibleId: 'spavbl', license: 'CC BY-SA 4.0',
+    notice: `Versión Biblia Libre, copyright © 2025 Jonathan Gallagher. ${unchanged('CC BY-SA 4.0')}` },
 ].map((t) => ({
+  testament: 'all',
+  bundled: false,
   ...t,
   homepage: `https://ebible.org/find/details.php?id=${t.ebibleId}`,
   url: `https://ebible.org/Scriptures/${t.ebibleId}_vpl.zip`,
   file: `ebible/${t.ebibleId}_vpl.zip`,
   vplEntry: `${t.ebibleId}_vpl.txt`,
 }));
+
+// Where the app downloads the Bibles that are not in the APK: assets of a GitHub
+// release of this repository, uploaded by hand after `npm run package` (see
+// README). A new tag is used whenever the files change, so old app versions keep
+// finding the files they know.
+export const DOWNLOADS = {
+  tag: 'bibles-1',
+  base: 'https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1',
+};
 
 // Standard Spanish book names (facts, not copyrightable), for the Spanish pack.
 export const SPANISH_BOOK_NAMES = [

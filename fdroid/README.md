@@ -13,7 +13,7 @@ Files here:
 
 The recipe was checked on 2026-12-20: a fresh clone of the v1.2.0 tag, with the
 recipe's `prebuild` line applied, builds `app-release-unsigned.apk` (versionCode 22,
-no internet permission, no dependency-info block).
+no dependency-info block).
 
 ## Submitting (first time)
 

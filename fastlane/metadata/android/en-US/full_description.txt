@@ -9,6 +9,8 @@ Every word shows its original form, transliteration and meaning. Tap a word to s
 
 Read the full verse alongside in English (Berean Standard Bible, King James Version, World English Bible or Literal Standard Version), Telugu (Indian Revised Version or Biblica® Open Telugu Contemporary Version), Hindi or Tamil (Indian Revised Version) or Spanish (Reina-Valera 1909). Word meanings are in English, Spanish, Telugu, Hindi and Tamil.
 
+Download 25 more free Bibles inside the app, about 1 MB each: the ASV, Young's Literal, Darby, Geneva 1599, the JPS Tanakh, the Tyndale New Testament and more in English, the Hindi and Tamil Contemporary Versions, and six Spanish Bibles. Share them phone to phone as a file, without data.
+
 For the New Testament, choose the modern critical text (Nestle-Aland 28), the Textus Receptus behind the King James Version, or the Byzantine text.
 
 Study and reading:
@@ -25,7 +27,7 @@ Built for everyone:
 • Light and dark themes, high contrast, bold text and text up to 200%
 • Adjustable spacing and fonts
 • Works with the TalkBack screen reader
-• Works completely offline
-• No ads, no accounts, no tracking, and no internet permission
+• Works completely offline; the internet is used only to download a Bible you choose
+• No ads, no accounts, no tracking
 
 Open source (GPL-3.0). All Bible data is public domain or openly licensed (CC BY / CC BY-SA 4.0): STEPBible (Tyndale House), UBS Dictionaries of Biblical Hebrew and New Testament Greek, Berean Standard Bible, King James Version, World English Bible, Literal Standard Version (Covenant Press), Biblica® Open Telugu Contemporary Version (Biblica, Inc.), Indian Revised Version (Bridge Connectivity Solutions), Reina-Valera 1909, OpenBible.info cross-references and Natural Earth maps.
