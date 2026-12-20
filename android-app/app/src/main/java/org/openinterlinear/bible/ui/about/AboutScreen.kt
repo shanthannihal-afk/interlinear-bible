@@ -27,6 +27,9 @@ import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Rule
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 /** Credits every data source, as their licenses require. */
 @Composable
@@ -39,7 +42,8 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
     }
     val type = MaterialTheme.typography
 
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.action_about), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.action_about), onBack, bar) }) { padding ->
         Column(
             Modifier
                 .padding(padding)
@@ -57,7 +61,7 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
             LinkText("GNU GPL v3", { runCatching { uri.openUri("https://www.gnu.org/licenses/gpl-3.0.html") } })
             LinkText("CC BY-SA 4.0", { runCatching { uri.openUri("https://creativecommons.org/licenses/by-sa/4.0/") } })
 
-            Eyebrow(stringResource(R.string.sources), Modifier.padding(top = 24.dp, bottom = 8.dp))
+            SectionTitle(stringResource(R.string.sources), Modifier.padding(top = 24.dp, bottom = 8.dp))
             for (s in sources) {
                 Credit(s.name, s.license, s.usage, s.url)
             }

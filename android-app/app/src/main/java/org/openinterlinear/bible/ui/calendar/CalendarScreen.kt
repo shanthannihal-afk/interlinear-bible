@@ -77,6 +77,8 @@ import org.openinterlinear.bible.calendar.feastsOn
 import org.openinterlinear.bible.calendar.nextOccurrence
 import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
 
 /** Month names in Hebrew script, by ICU month index (Adar II for a leap year's ADAR is separate). */
 private val HEBREW_MONTHS = listOf(
@@ -173,7 +175,8 @@ fun CalendarScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (In
         )
     }
 
-    Scaffold(topBar = { CodexTopBar(stringResource(R.string.calendar_title), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(Modifier.barScroll(bar), topBar = { CodexTopBar(stringResource(R.string.calendar_title), onBack, scroll = bar) }) { padding ->
         LazyColumn(contentPadding = padding) {
             item { TodayCard(today, todayHebrew, feasts.firstOrNull { it.first.recurrence is Recurrence.Yearly }, locale) }
             item {

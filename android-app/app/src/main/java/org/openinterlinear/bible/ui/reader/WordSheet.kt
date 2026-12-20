@@ -47,6 +47,7 @@ import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.family
 import org.openinterlinear.bible.ui.theme.languageAccent
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -281,6 +282,6 @@ private fun SpeakButton(description: String, onClick: () -> Unit) {
 @Composable
 private fun Section(title: String) {
     Rule(Modifier.padding(top = 16.dp, bottom = 10.dp))
-    Eyebrow(title)
+    SectionTitle(title)
     Spacer(Modifier.height(4.dp))
 }

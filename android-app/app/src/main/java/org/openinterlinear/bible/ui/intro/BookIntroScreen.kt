@@ -63,6 +63,12 @@ import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.family
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.CodexPageTopBar
+import org.openinterlinear.bible.ui.theme.PageTitle
+import org.openinterlinear.bible.ui.theme.headingGone
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 /** A book's story: what it is about, why and when it was written, and what archaeology has found. */
 @Composable
@@ -87,7 +93,20 @@ fun BookIntroScreen(
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
 
-    Scaffold(topBar = { BackTopBar(book?.name.orEmpty(), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(
+        Modifier.barScroll(bar),
+        topBar = {
+            // Named like the link that leads here, so the page is not mistaken for the chapter.
+            CodexPageTopBar(
+                section = stringResource(R.string.intro_about_book),
+                title = book?.name.orEmpty(),
+                titleShown = listState.headingGone(64.dp),
+                onBack = onBack,
+                scroll = bar,
+            )
+        },
+    ) { padding ->
         val i = intro
         if (i == null) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -96,11 +115,12 @@ fun BookIntroScreen(
         LazyColumn(state = listState, contentPadding = padding) {
             item {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    // As on the book's sheet: its group, its name, then its name in the original.
                     Eyebrow(stringResource(BookSection.of(bookId).label), color = bookAccent(bookId))
+                    PageTitle(book?.name.orEmpty(), Modifier.padding(top = 8.dp), MaterialTheme.typography.headlineMedium)
                     Text(
                         i.original,
-                        Modifier.padding(top = 8.dp),
-                        style = MaterialTheme.typography.headlineLarge,
+                        style = MaterialTheme.typography.headlineSmall,
                         fontFamily = settings.originalFont.family,
                         color = bookAccent(bookId),
                     )
@@ -228,7 +248,7 @@ private fun Fact(label: String, value: String) {
 
 @Composable
 private fun Section(title: String) {
-    Eyebrow(title, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+    SectionTitle(title, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
 }
 
 /** A label that is not a button: genre, chapter count, theme. */

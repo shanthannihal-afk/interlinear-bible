@@ -12,10 +12,15 @@ import androidx.compose.ui.unit.dp
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
+import org.openinterlinear.bible.ui.theme.BarScroll
 
-/** A top bar with a back arrow, or none when [onBack] is null (a bottom-bar tab). */
+/**
+ * A top bar with a back arrow, or none when [onBack] is null (a bottom-bar tab). Tabs pass
+ * the app's name as [eyebrow], so every tab's title sits at the same height.
+ */
 @Composable
-fun BackTopBar(title: String, onBack: (() -> Unit)?) = CodexTopBar(title, onBack)
+fun BackTopBar(title: String, onBack: (() -> Unit)?, scroll: BarScroll? = null, eyebrow: String? = null) =
+    CodexTopBar(title, onBack, eyebrow = eyebrow, scroll = scroll)
 
 /** One choice out of a few, as a wrapping row of chips. */
 @OptIn(ExperimentalLayoutApi::class)

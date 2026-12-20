@@ -1,5 +1,17 @@
 package org.openinterlinear.bible.ui.theme
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,8 +74,30 @@ import org.openinterlinear.bible.R
  */
 
 /**
+ * Scroll tracking for a top bar: pass it to [CodexTopBar] or [CodexPageTopBar], and put
+ * [barScroll] on the Scaffold. Once the page scrolls under the bar, the bar takes a darker
+ * paper and a hairline, so the page no longer looks cut off at the top.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun rememberBarScroll(): BarScroll {
+    val behavior = TopAppBarDefaults.pinnedScrollBehavior()
+    return remember(behavior) { BarScroll(behavior) }
+}
+
+/** A top bar's scroll tracking. Wraps Material's, which is still marked experimental, so screens need no opt-in. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Stable
+class BarScroll internal constructor(internal val behavior: TopAppBarScrollBehavior)
+
+/** Lets the bar under [scroll] see the page scroll; for the Scaffold's modifier. */
+@OptIn(ExperimentalMaterial3Api::class)
+fun Modifier.barScroll(scroll: BarScroll): Modifier = nestedScroll(scroll.behavior.nestedScrollConnection)
+
+/**
  * The top bar: serif title, an optional rubric [eyebrow] above it, and a back arrow when
- * [onBack] is set. With [onTitleClick] the title shows a ▾ and opens a picker.
+ * [onBack] is set. [titleEnd] follows the title and is never cut short (the chapter number
+ * after a long book name). With [onTitleClick] the title shows a ▾ and opens a picker.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,31 +107,64 @@ fun CodexTopBar(
     eyebrow: String? = null,
     onTitleClick: (() -> Unit)? = null,
     titleClickLabel: String? = null,
+    titleEnd: String? = null,
+    scroll: BarScroll? = null,
     actions: @Composable RowScope.() -> Unit = {},
+) = CodexBar(onBack, scroll, actions) { BarTitle(title, eyebrow, titleEnd, onTitleClick, titleClickLabel) }
+
+/**
+ * The top bar of a page about one thing (a person, an article, a family line, a book) that
+ * opens with its own heading ([PageTitle]). While that heading is on screen the bar names
+ * the [section]; once it has scrolled away ([titleShown]), the bar names the thing, with the
+ * section above it in rubric. So the name is never shown twice, and a long one is read in
+ * full on the page before the bar has to cut it short.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CodexPageTopBar(
+    section: String,
+    title: String,
+    titleShown: Boolean,
+    onBack: () -> Unit,
+    scroll: BarScroll? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+) = CodexBar(onBack, scroll, actions) {
+    Crossfade(titleShown && title.isNotEmpty(), label = "bar title") { shown ->
+        if (shown) BarTitle(title, section) else BarTitle(section, null)
+    }
+}
+
+/** The heading a page opens with, under a [CodexPageTopBar]: wraps rather than being cut short. */
+@Composable
+fun PageTitle(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.headlineSmall) {
+    Text(text, modifier.semantics { heading() }, style = style)
+}
+
+/** True once the page's opening heading, the top [height] of its first item, has scrolled under the bar. */
+@Composable
+fun LazyListState.headingGone(height: Dp = 32.dp): Boolean {
+    val px = with(LocalDensity.current) { height.toPx() }
+    val gone by remember(this, px) { derivedStateOf { firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > px } }
+    return gone
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CodexBar(
+    onBack: (() -> Unit)?,
+    scroll: BarScroll?,
+    actions: @Composable RowScope.() -> Unit,
+    title: @Composable () -> Unit,
 ) {
+    val scrolled by remember(scroll) { derivedStateOf { (scroll?.behavior?.state?.overlappedFraction ?: 0f) > 0.01f } }
+    val hairline = MaterialTheme.colorScheme.outlineVariant
     TopAppBar(
-        title = {
-            Column(
-                if (onTitleClick != null) {
-                    Modifier
-                        .clip(MaterialTheme.shapes.small)
-                        .clickable(onClickLabel = titleClickLabel, onClick = onTitleClick)
-                        .padding(horizontal = Codex.space.xs, vertical = Codex.space.xxs)
-                } else Modifier,
-            ) {
-                eyebrow?.let {
-                    Text(it, style = MaterialTheme.typography.labelSmall, color = Codex.colors.rubric, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        title,
-                        Modifier.weight(1f, fill = false),
-                        style = MaterialTheme.typography.titleLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (onTitleClick != null) Icon(Icons.Default.ArrowDropDown, contentDescription = null)
-                }
+        title = title,
+        modifier = Modifier.drawWithContent {
+            drawContent()
+            if (scrolled) {
+                val y = size.height - 0.5.dp.toPx()
+                drawLine(hairline, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx())
             }
         },
         navigationIcon = {
@@ -111,19 +179,72 @@ fun CodexTopBar(
             containerColor = MaterialTheme.colorScheme.background,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         ),
+        scrollBehavior = scroll?.behavior,
     )
 }
 
-/** A rubric label with a short rule before it: the heading of a section. */
+@Composable
+private fun BarTitle(
+    title: String,
+    eyebrow: String?,
+    titleEnd: String? = null,
+    onTitleClick: (() -> Unit)? = null,
+    titleClickLabel: String? = null,
+) {
+    Column(
+        if (onTitleClick != null) {
+            Modifier
+                .clip(MaterialTheme.shapes.small)
+                .clickable(onClickLabel = titleClickLabel, onClick = onTitleClick)
+                .padding(horizontal = Codex.space.xs, vertical = Codex.space.xxs)
+        } else Modifier,
+    ) {
+        eyebrow?.let {
+            Text(it, style = MaterialTheme.typography.labelSmall, color = Codex.colors.rubric, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                title,
+                Modifier.weight(1f, fill = false),
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            titleEnd?.let { Text("\u00A0$it", style = MaterialTheme.typography.titleLarge, maxLines = 1, softWrap = false) }
+            if (onTitleClick != null) Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+        }
+    }
+}
+
+/**
+ * A small rubric label that names what follows it closely: a book's group above its name,
+ * "Today" at the top of a card. Not for the sections of a page: those take [SectionTitle].
+ */
 @Composable
 fun Eyebrow(text: String, modifier: Modifier = Modifier, color: Color = Codex.colors.rubric) {
-    Row(modifier.semantics { heading() }, verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(14.dp).height(2.dp).background(color))
-        Spacer(Modifier.width(Codex.space.s))
-        // Not upper-cased: most of the app's scripts have no capitals, and Greek or
-        // Hebrew words in a heading must keep their form.
-        Text(text, style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp), color = color)
-    }
+    // Not upper-cased: most of the app's scripts have no capitals, and Greek or Hebrew
+    // words in a label must keep their form.
+    Text(
+        text,
+        modifier.semantics { heading() },
+        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.8.sp),
+        color = color,
+    )
+}
+
+/**
+ * The heading of a section of a page ("Parents", "Gospels", "Sources"): serif in ink, like
+ * the sub-headings of a printed Bible, one step below the page's own title. Type alone sets
+ * it apart; no rule or mark beside it.
+ */
+@Composable
+fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier.semantics { heading() },
+        style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 26.sp),
+        color = MaterialTheme.colorScheme.onSurface,
+    )
 }
 
 /** A section heading with an optional link on the right ("See all ›"). */
@@ -135,7 +256,7 @@ fun SectionHeader(
     onAction: (() -> Unit)? = null,
 ) {
     Row(modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
-        Eyebrow(text, Modifier.weight(1f))
+        SectionTitle(text, Modifier.weight(1f))
         if (action != null && onAction != null) LinkText(action, onAction)
     }
 }

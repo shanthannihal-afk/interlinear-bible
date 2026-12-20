@@ -72,6 +72,13 @@ import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.CodexPageTopBar
+import org.openinterlinear.bible.ui.theme.PageTitle
+import org.openinterlinear.bible.ui.theme.headingGone
+import androidx.compose.foundation.lazy.rememberLazyListState
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 /** Adam and Eve's family: the tree, finding someone, the family lines and articles. */
 @Composable
@@ -87,7 +94,8 @@ fun FamilyScreen(
     val family by produceState<Family?>(null, lang) { value = container.family.family(lang) }
     val articles by produceState(emptyList<GuideArticle>(), lang) { value = container.repository.guide(lang, family = true) }
     var query by rememberSaveable { mutableStateOf("") }
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.family_title), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.family_title), onBack, bar) }) { padding ->
         val f = family ?: return@Scaffold Loading(padding)
         val names = rememberNames(f)
         LazyColumn(
@@ -133,7 +141,7 @@ fun FamilyScreen(
                 )
             }
             if (query.isNotBlank()) item { SearchResults(f, names, query) { onPerson(it.id) } }
-            item { Eyebrow(stringResource(R.string.family_lines), Modifier.padding(top = Codex.space.m)) }
+            item { SectionTitle(stringResource(R.string.family_lines), Modifier.padding(top = Codex.space.m)) }
             items(f.lines, key = { it.key }) { line ->
                 InkCard(onClick = { onLine(line.key) }) {
                     Text(line.title, style = MaterialTheme.typography.titleSmall)
@@ -151,7 +159,7 @@ fun FamilyScreen(
                 }
             }
             if (articles.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_articles), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_articles), Modifier.padding(top = Codex.space.m)) }
                 items(articles, key = { it.key }) { a ->
                     InkCard(onClick = { onArticle(a.key) }) {
                         Text(a.title, style = MaterialTheme.typography.titleSmall)
@@ -223,12 +231,18 @@ fun PersonScreen(
     val f = family
     val p = f?.find(id)
     val names = f?.let { rememberNames(it) }
+    val bar = rememberBarScroll()
+    val listState = rememberLazyListState()
     Scaffold(
+        Modifier.barScroll(bar),
         topBar = {
-            CodexTopBar(
+            CodexPageTopBar(
+                section = stringResource(R.string.family_title),
                 title = if (p != null && names != null) names[p] else "",
+                // The name is the heading of the first card.
+                titleShown = listState.headingGone(56.dp),
                 onBack = onBack,
-                eyebrow = stringResource(R.string.family_title),
+                scroll = bar,
             )
         },
     ) { padding ->
@@ -246,6 +260,7 @@ fun PersonScreen(
         }
         val colors = treeColors()
         LazyColumn(
+            state = listState,
             contentPadding = PaddingValues(
                 start = Codex.space.l, end = Codex.space.l,
                 top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
@@ -303,7 +318,7 @@ fun PersonScreen(
             }
 
             if (facts.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_years), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_years), Modifier.padding(top = Codex.space.m)) }
                 items(facts) { Text(it, style = MaterialTheme.typography.bodyLarge) }
                 if (p.bornAm != null || p.fatherAt != null) {
                     item {
@@ -328,26 +343,26 @@ fun PersonScreen(
             val children = f.children(p.id)
             val siblings = f.siblings(p.id)
             if (parents.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_parents), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_parents), Modifier.padding(top = Codex.space.m)) }
                 items(parents, key = { "p" + it.parent }) { k -> PersonRow(f[k.parent], names, onPerson, kinNote(k)) }
             }
             if (spouses.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_spouses), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_spouses), Modifier.padding(top = Codex.space.m)) }
                 items(spouses, key = { "s" + it.first.id }) { (s, _) -> PersonRow(s, names, onPerson) }
             }
             if (children.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_children, children.size), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_children, children.size), Modifier.padding(top = Codex.space.m)) }
                 item { PeopleChips(children.map { f[it.child] }, names, onPerson) }
             }
             if (siblings.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_siblings, siblings.size), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_siblings, siblings.size), Modifier.padding(top = Codex.space.m)) }
                 item { PeopleChips(siblings, names, onPerson) }
             }
 
             // Back to Adam, along the tree.
             val ancestors = f.ancestors(p.id)
             if (ancestors.size > 1) {
-                item { Eyebrow(stringResource(R.string.family_from_adam, ancestors.size), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_from_adam, ancestors.size), Modifier.padding(top = Codex.space.m)) }
                 item {
                     val shown = if (allAncestors || ancestors.size <= 9) ancestors else ancestors.take(3) + listOf(null) + ancestors.takeLast(5)
                     FlowRow(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -371,12 +386,12 @@ fun PersonScreen(
             // Family lines that include them.
             val lines = f.lines.filter { p.id in it.people }
             if (lines.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_in_lines), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_in_lines), Modifier.padding(top = Codex.space.m)) }
                 items(lines, key = { "l" + it.key }) { l -> LinkText(l.title, { onLine(l.key) }) }
             }
 
             if (verses.isNotEmpty()) {
-                item { Eyebrow(stringResource(R.string.family_verses, verses.size), Modifier.padding(top = Codex.space.m)) }
+                item { SectionTitle(stringResource(R.string.family_verses, verses.size), Modifier.padding(top = Codex.space.m)) }
                 item {
                     val shown = if (allVerses) verses else verses.take(24)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -446,18 +461,27 @@ fun LineScreen(
     val family by produceState<Family?>(null, lang) { value = container.family.family(lang) }
     val f = family
     val line = f?.lines?.firstOrNull { it.key == key }
-    Scaffold(topBar = { CodexTopBar(line?.title.orEmpty(), onBack, eyebrow = stringResource(R.string.family_title)) }) { padding ->
+    val bar = rememberBarScroll()
+    val listState = rememberLazyListState()
+    Scaffold(
+        Modifier.barScroll(bar),
+        topBar = {
+            CodexPageTopBar(stringResource(R.string.family_title), line?.title.orEmpty(), listState.headingGone(), onBack, bar)
+        },
+    ) { padding ->
         if (f == null || line == null) return@Scaffold Loading(padding)
         val names = rememberNames(f)
         val colors = treeColors()
         val people = line.people.map { f[it] }
         LazyColumn(
+            state = listState,
             contentPadding = PaddingValues(
                 start = Codex.space.l, end = Codex.space.l,
                 top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
             ),
         ) {
             item {
+                PageTitle(line.title, Modifier.padding(top = Codex.space.xs, bottom = Codex.space.s))
                 line.note?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
                 RefChips(line.refs, onOpenVerse, Modifier.padding(top = Codex.space.s))
                 people.lastOrNull { it.placed }?.let { last ->
@@ -467,10 +491,10 @@ fun LineScreen(
             }
             val lives = people.filter { it.bornAm != null && it.lived != null }
             if (lives.size >= 3) {
-                item { Eyebrow(stringResource(R.string.family_lifetimes), Modifier.padding(top = Codex.space.l, bottom = Codex.space.s)) }
+                item { SectionTitle(stringResource(R.string.family_lifetimes), Modifier.padding(top = Codex.space.l, bottom = Codex.space.s)) }
                 item { Lifetimes(lives, names, colors.line) }
             }
-            item { Eyebrow(stringResource(R.string.family_people_in_order, people.size), Modifier.padding(top = Codex.space.l, bottom = Codex.space.xs)) }
+            item { SectionTitle(stringResource(R.string.family_people_in_order, people.size), Modifier.padding(top = Codex.space.l, bottom = Codex.space.xs)) }
             itemsIndexed(people, key = { n, p -> "$n-${p.id}" }) { n, p ->
                 Row(
                     Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable { onPerson(p.id) }.heightIn(min = 48.dp).padding(vertical = 6.dp),

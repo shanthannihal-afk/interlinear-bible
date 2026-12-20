@@ -40,6 +40,7 @@ import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 /**
  * A book's chapters to choose from, with its original title and a link to its
@@ -83,7 +84,7 @@ fun ChapterSheet(
             }
             LinkText(stringResource(R.string.intro_about_book), onIntro, Modifier.padding(top = Codex.space.s))
 
-            Eyebrow(stringResource(R.string.chapters_label), Modifier.padding(top = Codex.space.l, bottom = Codex.space.m))
+            SectionTitle(stringResource(R.string.chapters_label), Modifier.padding(top = Codex.space.l, bottom = Codex.space.m))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Codex.space.s), verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
                 for (chapter in 1..book.chapters) {
                     val here = chapter == current

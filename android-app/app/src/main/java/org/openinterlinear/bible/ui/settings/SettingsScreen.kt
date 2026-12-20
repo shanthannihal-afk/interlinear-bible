@@ -55,6 +55,9 @@ import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Rule
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 @Composable
 fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onBibles: () -> Unit) {
@@ -70,7 +73,11 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
     }
 
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.action_settings), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(
+        Modifier.barScroll(bar),
+        topBar = { BackTopBar(stringResource(R.string.action_settings), onBack, bar, eyebrow = stringResource(R.string.app_name)) },
+    ) { padding ->
         Column(
             Modifier
                 .padding(padding)
@@ -213,7 +220,7 @@ private const val GREEK_SAMPLE = "Εν αρχή ην ο λόγος"
 @Composable
 private fun Heading(text: String, rule: Boolean = true) {
     if (rule) Rule(Modifier.padding(top = 24.dp))
-    Eyebrow(text, Modifier.padding(top = if (rule) 16.dp else 4.dp, bottom = 8.dp))
+    SectionTitle(text, Modifier.padding(top = if (rule) 16.dp else 4.dp, bottom = 8.dp))
 }
 
 @Composable

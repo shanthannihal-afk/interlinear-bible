@@ -69,6 +69,8 @@ import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.languageAccent
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
 
 /**
  * The start screen: where you left off, today's reading, today in the Hebrew calendar and
@@ -93,11 +95,14 @@ fun TodayScreen(
     val tipsDismissed by container.settings.tipsDismissed.collectAsStateWithLifecycle()
     val today = remember { LocalDate.now() }
 
+    val bar = rememberBarScroll()
     Scaffold(
+        Modifier.barScroll(bar),
         topBar = {
             CodexTopBar(
                 stringResource(R.string.app_name),
                 eyebrow = today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)),
+                scroll = bar,
             )
         },
     ) { padding ->

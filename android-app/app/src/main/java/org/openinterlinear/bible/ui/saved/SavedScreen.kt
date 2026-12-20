@@ -56,6 +56,8 @@ import org.openinterlinear.bible.ui.theme.EmptyState
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.reader.color
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
 
 private enum class Filter { ALL, BOOKMARKS, HIGHLIGHTS, NOTES }
 
@@ -90,10 +92,14 @@ fun SavedScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
 
     fun reference(id: Int) = "${books.getOrNull(Ref.book(id) - 1)?.name ?: ""} ${Ref.chapter(id)}:${Ref.verse(id)}"
 
+    val bar = rememberBarScroll()
     Scaffold(
+        Modifier.barScroll(bar),
         topBar = {
             CodexTopBar(
                 stringResource(R.string.saved_title),
+                eyebrow = stringResource(R.string.app_name),
+                scroll = bar,
                 actions = {
                     // There is no cloud backup; sharing the list as text is how notes leave the phone.
                     if (shown.isNotEmpty()) {

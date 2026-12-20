@@ -1,0 +1,5 @@
+Version 1.5.1: clearer headings
+• Section headings in serif type, like a printed Bible, without the small dashes
+• Every tab's title at the same height; the top bar darkens with a fine line when the page scrolls under it
+• Person, family line, article and book pages open with their own heading; once it scrolls away, the bar shows the name
+• The chapter number in the reader's title is never cut short

@@ -63,6 +63,8 @@ import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
 
 @Composable
 fun PlansScreen(container: AppContainer, onBack: () -> Unit, onOpenChapter: (book: Int, chapter: Int) -> Unit) {
@@ -71,7 +73,8 @@ fun PlansScreen(container: AppContainer, onBack: () -> Unit, onOpenChapter: (boo
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
     val plan = ReadingPlan.byId(state.planId)
 
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.plans_title), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.plans_title), onBack, bar) }) { padding ->
         if (plan == null || state.start == null) {
             ChoosePlan(Modifier.padding(padding)) { container.user.startPlan(it.id) }
         } else {

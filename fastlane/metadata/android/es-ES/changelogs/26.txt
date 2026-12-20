@@ -1,0 +1,5 @@
+Versión 1.5.1: encabezados más claros
+• Los títulos de sección, en letra con remates como en una Biblia impresa y sin las rayitas
+• El título de cada pestaña a la misma altura; la barra superior se oscurece con una línea fina al desplazar la página
+• Las páginas de personas, linajes, artículos y libros empiezan con su propio título; cuando se pierde de vista, la barra muestra el nombre
+• El número de capítulo en el título del lector nunca se corta

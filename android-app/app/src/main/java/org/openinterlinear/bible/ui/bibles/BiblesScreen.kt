@@ -53,6 +53,9 @@ import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.GoldProgress
 import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 /**
  * Settings → Bibles: every Bible the app can show. Those in the APK are always there;
@@ -103,8 +106,10 @@ fun BiblesScreen(container: AppContainer, onBack: () -> Unit) {
     val read = { key: String -> container.settings.update { it.copy(verseText = key, showVerseText = true) } }
     val catalogKeys = remember { downloads.catalog.map { it.key }.toSet() }
 
+    val bar = rememberBarScroll()
     Scaffold(
-        topBar = { BackTopBar(stringResource(R.string.bibles_title), onBack) },
+        Modifier.barScroll(bar),
+        topBar = { BackTopBar(stringResource(R.string.bibles_title), onBack, bar) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         LazyColumn(
@@ -136,9 +141,9 @@ fun BiblesScreen(container: AppContainer, onBack: () -> Unit) {
                 val more = downloads.catalog.filter { it.lang == lang }
                 if (builtIn.isEmpty() && more.isEmpty()) continue
                 item(key = "lang-$lang") {
-                    Eyebrow(
+                    SectionTitle(
                         if (lang == "en") stringResource(R.string.english) else AppLanguage.nativeName(lang),
-                        Modifier.padding(top = 16.dp, bottom = 4.dp),
+                        Modifier.padding(top = 20.dp, bottom = 4.dp),
                     )
                 }
                 items(builtIn, key = { it.key }) { t ->

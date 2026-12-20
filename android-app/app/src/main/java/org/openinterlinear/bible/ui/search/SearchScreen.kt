@@ -57,6 +57,9 @@ import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 private data class ResultRow(val hit: SearchHit, val reference: String)
 
@@ -100,7 +103,11 @@ fun SearchScreen(
         searching = false
     }
 
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.action_search), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(
+        Modifier.barScroll(bar),
+        topBar = { BackTopBar(stringResource(R.string.action_search), onBack, bar, eyebrow = stringResource(R.string.app_name)) },
+    ) { padding ->
         Column(Modifier.padding(padding)) {
             OutlinedTextField(
                 value = input,
@@ -212,7 +219,7 @@ private fun StartPage(recent: List<String>, onPick: (String) -> Unit, onClear: (
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Eyebrow(stringResource(R.string.search_try), Modifier.padding(top = Codex.space.m))
+            SectionTitle(stringResource(R.string.search_try), Modifier.padding(top = Codex.space.m))
             FlowRow(Modifier.padding(top = Codex.space.s), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
                 for (e in EXAMPLES) SuggestionChip(onClick = { onPick(e) }, label = { Text(e) }, shape = Codex.pill)
             }
@@ -220,7 +227,7 @@ private fun StartPage(recent: List<String>, onPick: (String) -> Unit, onClear: (
         if (recent.isNotEmpty()) {
             item {
                 Row(Modifier.fillMaxWidth().padding(top = Codex.space.l), verticalAlignment = Alignment.CenterVertically) {
-                    Eyebrow(stringResource(R.string.recent_searches), Modifier.weight(1f))
+                    SectionTitle(stringResource(R.string.recent_searches), Modifier.weight(1f))
                     LinkText(stringResource(R.string.clear), onClear)
                 }
             }

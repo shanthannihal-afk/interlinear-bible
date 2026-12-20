@@ -87,6 +87,8 @@ import org.openinterlinear.bible.speech.rememberSpeaker
 import org.openinterlinear.bible.text.Display
 import org.openinterlinear.bible.ui.languageName
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
 
 @Composable
 fun ReaderScreen(
@@ -138,10 +140,15 @@ fun ReaderScreen(
         }
     }
 
+    val bar = rememberBarScroll()
     Scaffold(
+        Modifier.barScroll(bar),
         topBar = {
             CodexTopBar(
-                title = state.title,
+                // The chapter number stays whole when a long book name is cut short.
+                title = state.bookName,
+                titleEnd = state.position.chapter.toString().takeIf { state.bookName.isNotEmpty() },
+                scroll = bar,
                 onBack = onBack,
                 // The title opens the chapters of this book, and from there its introduction.
                 onTitleClick = { showChapters = true },

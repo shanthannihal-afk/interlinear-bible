@@ -45,6 +45,13 @@ import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.CodexPageTopBar
+import org.openinterlinear.bible.ui.theme.PageTitle
+import org.openinterlinear.bible.ui.theme.headingGone
+import androidx.compose.foundation.lazy.rememberLazyListState
+import org.openinterlinear.bible.ui.theme.SectionTitle
 
 /** "Life in Bible times": the timeline, then one card per article. Everything is stored in the app. */
 @Composable
@@ -58,7 +65,8 @@ fun GuideScreen(
 ) {
     val lang = uiLanguage()
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang) }
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.guide_title), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.guide_title), onBack, bar) }) { padding ->
         val list = articles ?: return@Scaffold Loading(padding)
         LazyColumn(
             contentPadding = PaddingValues(
@@ -92,7 +100,7 @@ fun GuideScreen(
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            item { Eyebrow(stringResource(R.string.guide_articles), Modifier.padding(top = Codex.space.m)) }
+            item { SectionTitle(stringResource(R.string.guide_articles), Modifier.padding(top = Codex.space.m)) }
             items(list, key = { it.key }) { a ->
                 InkCard(onClick = { onArticle(a.key) }) {
                     Text(a.title, style = MaterialTheme.typography.titleSmall)
@@ -121,16 +129,30 @@ fun GuideArticleScreen(
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang, family) }
     val index = articles?.indexOfFirst { it.key == key } ?: -1
     val article = articles?.getOrNull(index)
-    Scaffold(topBar = { BackTopBar(article?.title.orEmpty(), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    val listState = rememberLazyListState()
+    Scaffold(
+        Modifier.barScroll(bar),
+        topBar = {
+            CodexPageTopBar(
+                section = stringResource(if (family) R.string.family_title else R.string.guide_title),
+                title = article?.title.orEmpty(),
+                titleShown = listState.headingGone(),
+                onBack = onBack,
+                scroll = bar,
+            )
+        },
+    ) { padding ->
         val a = article ?: return@Scaffold Loading(padding)
         LazyColumn(
+            state = listState,
             contentPadding = PaddingValues(
                 start = Codex.space.l, end = Codex.space.l,
                 top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
             ),
         ) {
             item {
-                Eyebrow(stringResource(if (family) R.string.family_title else R.string.guide_title))
+                PageTitle(a.title, Modifier.padding(top = Codex.space.xs))
                 Text(a.summary, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (a.inEnglish || a.translation == "machine") TranslationNote(a.inEnglish)
@@ -159,7 +181,8 @@ fun GuideArticleScreen(
 fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -> Unit) {
     val lang = uiLanguage()
     val data by produceState<Pair<List<TimelineEra>, String>?>(null, lang) { value = container.repository.timeline(lang) }
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.timeline_title), onBack) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.timeline_title), onBack, bar) }) { padding ->
         val (eras, note) = data ?: return@Scaffold Loading(padding)
         val rail = MaterialTheme.colorScheme.outlineVariant
         val gold = Codex.colors.gold

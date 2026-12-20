@@ -53,6 +53,8 @@ import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.uiLanguage
+import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.barScroll
 
 /**
  * The Bible tab: one testament at a time, its books in their traditional groups (Law,
@@ -74,7 +76,11 @@ fun BooksScreen(
     var testament by rememberSaveable { mutableStateOf(if ((last?.book ?: 1) > 39) "NT" else "OT") }
     var sheetFor by rememberSaveable { mutableIntStateOf(0) }
 
-    Scaffold(topBar = { CodexTopBar(stringResource(R.string.tab_bible), eyebrow = stringResource(R.string.app_name)) }) { padding ->
+    val bar = rememberBarScroll()
+    Scaffold(
+        Modifier.barScroll(bar),
+        topBar = { CodexTopBar(stringResource(R.string.tab_bible), eyebrow = stringResource(R.string.app_name), scroll = bar) },
+    ) { padding ->
         if (books.isEmpty()) return@Scaffold
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 150.dp),
