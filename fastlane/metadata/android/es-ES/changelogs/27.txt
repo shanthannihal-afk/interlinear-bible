@@ -1,0 +1,4 @@
+Versión 1.5.2: arreglo del árbol familiar
+• Corregido: el árbol familiar desaparecía al arrastrarlo
+• Si un arrastre termina donde no se ve a nadie, el árbol se desliza hasta las personas más cercanas
+• Menos papel en blanco más allá de los bordes del árbol

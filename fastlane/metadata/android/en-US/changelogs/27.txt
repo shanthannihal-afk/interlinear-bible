@@ -1,0 +1,4 @@
+Version 1.5.2: family tree fix
+• Fixed: the family tree vanished after you dragged it
+• A drag or fling that stops where no one is shown now glides back to the nearest people
+• Less blank paper beyond the edges of the tree

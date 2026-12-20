@@ -2,9 +2,10 @@ package org.openinterlinear.bible.ui.family
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.FloatExponentialDecaySpec
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.animateDecay
+import androidx.compose.animation.core.exponentialDecay
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -75,6 +76,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -177,13 +179,18 @@ private class TreeState(val model: TreeModel) {
     val maxScale get() = 2.2f
 
     fun clamp() {
+        // A bad step must never lose the tree: if the zoom or position is not a number,
+        // start again from Adam rather than drawing nothing.
+        if (!scale.isFinite() || scale <= 0f) scale = 0.5f.coerceIn(minScale, maxScale)
+        if (!offset.x.isFinite() || !offset.y.isFinite()) offset = offsetFor(0, scale)
         val w = model.width * scale
         val h = model.height * scale
         val vw = view.width.toFloat()
         val vh = view.height.toFloat()
+        // The tree's edges may come only a little way in, not half a screen of blank paper.
         offset = Offset(
-            if (w < vw) (vw - w) / 2 else offset.x.coerceIn(vw / 2 - w, vw / 2),
-            if (h < vh) (vh - h) / 2 else offset.y.coerceIn(vh / 2 - h, vh / 2),
+            if (w < vw) (vw - w) / 2 else offset.x.coerceIn(vw * 0.85f - w, vw * 0.15f),
+            if (h < vh) (vh - h) / 2 else offset.y.coerceIn(vh * 0.85f - h, vh * 0.15f),
         )
     }
 
@@ -203,7 +210,13 @@ private class TreeState(val model: TreeModel) {
         clamp()
     }
 
+    /** Glides to zoom [s] and [target], then makes sure someone is in view. */
     suspend fun animateTo(s: Float, target: Offset) {
+        glide(s, target)
+        settle()
+    }
+
+    private suspend fun glide(s: Float, target: Offset) {
         val s0 = scale
         val s1 = s.coerceIn(minScale, maxScale)
         val o0 = offset
@@ -212,6 +225,37 @@ private class TreeState(val model: TreeModel) {
             offset = o0 + (target - o0) * t
         }
         clamp()
+    }
+
+    /**
+     * The tree is sparse away from the line to Jesus, so a drag or a fling can end on an
+     * empty patch, which looks as if the tree has gone. When no one is in view, glide just
+     * far enough to bring the nearest person back, a little in from the edge.
+     */
+    suspend fun settle() {
+        val vw = view.width.toFloat()
+        val vh = view.height.toFloat()
+        if (vw == 0f || vh == 0f) return
+        // Someone right at the edge does not count: their name would be cut off.
+        val edge = min(vw, vh) * 0.06f
+        // Bring them about a third of the way in, so their family around them shows too.
+        val padX = vw * 0.3f
+        val padY = vh * 0.25f
+        var best = -1
+        var bestShift = Offset.Zero
+        var bestD = Float.MAX_VALUE
+        for (i in 0 until model.size) {
+            val sx = offset.x + model.wx[i] * scale
+            val sy = offset.y + model.wy[i] * scale
+            if (sx in edge..vw - edge && sy in edge..vh - edge) return
+            val shift = Offset(
+                when { sx < padX -> padX - sx; sx > vw - padX -> vw - padX - sx; else -> 0f },
+                when { sy < padY -> padY - sy; sy > vh - padY -> vh - padY - sy; else -> 0f },
+            )
+            val d = shift.getDistanceSquared()
+            if (d < bestD) { bestD = d; best = i; bestShift = shift }
+        }
+        if (best >= 0) glide(scale, offset + bestShift)
     }
 
     suspend fun goTo(i: Int, s: Float = max(scale, 0.9f)) = animateTo(s, offsetFor(i, s.coerceIn(minScale, maxScale)))
@@ -403,7 +447,10 @@ private fun TreeCanvas(family: Family, state: TreeState, eras: List<Era>, select
                                 if (travel.getDistance() > slop || (multi && zoom != 1f)) moving = true
                             }
                             if (moving) {
-                                state.zoomAt(zoom, event.calculateCentroid(useCurrent = true))
+                                // When the last finger lifts there is no centroid (it is NaN):
+                                // zoom only while two fingers are down and actually pinching.
+                                val centroid = event.calculateCentroid(useCurrent = true)
+                                if (zoom != 1f && centroid.isSpecified) state.zoomAt(zoom, centroid)
                                 state.offset += pan
                                 state.clamp()
                                 event.changes.forEach { if (it.positionChanged()) it.consume() }
@@ -417,13 +464,20 @@ private fun TreeCanvas(family: Family, state: TreeState, eras: List<Era>, select
                                 val dir = Offset(v.x / speed, v.y / speed)
                                 val start = state.offset
                                 state.fling = scope.launch {
-                                    animateDecay(0f, speed, FloatExponentialDecaySpec()) { value, _ ->
-                                        state.offset = start + dir * value
+                                    AnimationState(0f, speed).animateDecay(exponentialDecay()) {
+                                        val want = start + dir * value
+                                        state.offset = want
                                         state.clamp()
+                                        // Stop at the edge of the tree instead of pressing on unseen,
+                                        // and once it is barely moving, so a stop is settled at once.
+                                        if ((state.offset - want).getDistance() > 1f || velocity < 40f) cancelAnimation()
                                     }
+                                    state.settle()
                                 }
+                                return@awaitEachGesture
                             }
                         }
+                        if (moving) state.fling = scope.launch { state.settle() }
                     }
                 }
             }
