@@ -35,6 +35,8 @@ its own repository).
 | Santa Biblia Reina-Valera 1909: Casiodoro de Reina (1569), revised by Cipriano de Valera (1602), 1909 revision ([eBible.org](https://ebible.org/find/details.php?id=spaRV1909)) | Spanish verse text | Public domain |
 | Book introductions, manuscript and archaeology notes, place coordinates, the timeline of eras, "the world at the time", daily life and the "Life in Bible times" guides (`data-pipeline/content/intro/`), written for this project from widely accepted historical and archaeological knowledge. The Telugu, Hindi, Tamil and Spanish versions were translated with Claude (Anthropic), spelling names as the IRV Bibles do, and are **not yet reviewed** by native speakers | "About this book": history, purpose, summary, finds and where they are kept, map places, timeline, world and daily life; "Life in Bible times"; the timeline; translations are labelled "machine translated" in the app | CC BY-SA 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, 1:10m lakes and rivers, clipped to the Bible lands and simplified | Offline map in the book introductions | Public domain |
+| [STEPBible Data](https://github.com/STEPBible/STEPBible-Data): TIPNR (Translators Individualised Proper Names with all References). Data created by www.STEPBible.org based on work at Tyndale House, Cambridge. | Adam and Eve's family: people, their parents, husbands and wives, the verses that name them, one-line notes | CC BY 4.0 |
+| Family lines, kings' reigns, ages, archaeology notes and the articles about Adam and Eve's family (`data-pipeline/content/people/`), written for this project from widely accepted scholarship (kings' dates after Edwin Thiele; ages from the Hebrew text of Genesis). The Telugu was written with Claude (Anthropic), spelling names as the IRV Bible does, and is **not yet reviewed** by native speakers | The family tree's lines and notes, "About the family" | CC BY-SA 4.0 |
 | [OpenBible.info Cross References](https://www.openbible.info/labs/cross-references/) | Related verses for each verse (links with at least 3 votes, the 30 most helpful per verse) | CC BY 4.0 |
 
 ### Downloadable Bibles
@@ -105,6 +107,20 @@ STEPBible's license asks users to note any changes. The pipeline
   dropped by the 1952 rules (á → a, fué → fue, dió → dio, destruído → destruido),
   and each chapter's first word, printed in capitals ("EN el principio"), is
   written normally ("En el principio"). Words are not changed.
+- **People (TIPNR):** the records are reduced to each person's names, sex,
+  parents, husbands or wives, verse references and one-line note, and only
+  Adam and Eve's family is kept (their descendants, and those who married into
+  the family). `data-pipeline/content/people/decisions.json` lists every other
+  change: nine "unnamed" people TIPNR infers in Matthew 1:15 are removed and the
+  link the verse gives (Matthan, father of Jacob) is used instead; Arphaxad is
+  linked to Shelah directly, with Cainan (Luke 3:36) and Heli as Mary's father
+  marked as one reading among several; families whose descent is not written
+  down hang from the founder of their tribe or nation, marked "generations not
+  recorded"; Jacob is shown under that name rather than "Israel"; and Mary is
+  placed at the end of Luke's line rather than under her mother. Names in other
+  languages are matched from each language's Bible text (with a list of
+  corrections in `names-<lang>.json`); English names follow the Berean Standard
+  Bible's spelling.
 - **Downloadable Bibles** are stored as published, except: in the **JPS Tanakh**
   the marks giving the Hebrew verse number, e.g. "(32-1)", are removed; the
   **Orthodox Jewish Bible** and **Masoretic English Tanakh** Old Testaments, which

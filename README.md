@@ -67,6 +67,17 @@ English, Telugu, Hindi, Tamil and Spanish.
   worship, purity, synagogue, life under Rome, burial, writing), each with the
   verses it explains
 - A timeline of the Bible in 12 eras, with the books and the great powers of each
+- **Adam and Eve's family:** one big family tree of everyone the Bible names who came
+  from Adam and Eve (about 1,400 people over 74 generations, from STEPBible's TIPNR).
+  The line from Adam to Jesus runs straight down the middle in red, with Luke's line
+  through Nathan beside it; each son of Noah's branch has its own colour, and kings
+  wear crowns coloured by kingdom. Pinch to zoom, search for anyone, tap a name for
+  their page: parents, husbands or wives, children, the line back to Adam, every
+  verse that names them, reigns (Thiele's dates), ages from Genesis, and finds
+  outside the Bible. Twelve family lines (Adam to Noah, the twelve tribes, the
+  kings of Judah and Israel, the priests, Matthew's and Luke's genealogies, the
+  Herods) and six short articles. Tap a name in the reader to open the person.
+  English and Telugu for now
 - Cross-references for every verse (OpenBible.info); a link mark shows how many each verse has
 - Swipe or tap the chapter title to change chapter; copy or share any verse with its reference
 - Launcher shortcuts: Continue reading, Today's plan, Search, Saved

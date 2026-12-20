@@ -27,6 +27,8 @@ class BibleApp : Application() {
 class AppContainer(context: Context) {
     private val database = BibleDatabase(context)
     val repository = BibleRepository(database)
+    /** Adam and Eve's family: the tree, people, lines. */
+    val family = org.openinterlinear.bible.data.FamilyRepository(database, repository)
     /** Bibles that are not in the APK: download, add from a file, share, remove. */
     val downloads = BibleDownloads(context, database)
     val settings = SettingsStore(context)

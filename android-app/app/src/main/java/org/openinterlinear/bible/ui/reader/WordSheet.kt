@@ -60,6 +60,9 @@ fun WordSheet(
     onSpeak: (text: String, lang: Char) -> Unit,
     onDismiss: () -> Unit,
     onFindAll: (strongs: String) -> Unit,
+    /** The person the word names, if it is a name: (id, name in the reader's language). */
+    person: Pair<Int, String>? = null,
+    onPerson: (Int) -> Unit = {},
 ) {
     val word = details.word
     val lex = details.lexicon
@@ -95,6 +98,14 @@ fun WordSheet(
                     Modifier.padding(top = Codex.space.m),
                     icon = rememberVectorPainter(Icons.Default.Search),
                     emphasized = true,
+                )
+            }
+            person?.let { (id, name) ->
+                Pill(
+                    stringResource(R.string.family_word_person, name),
+                    { onPerson(id) },
+                    Modifier.padding(top = Codex.space.s),
+                    icon = painterResource(R.drawable.ic_tree),
                 )
             }
 

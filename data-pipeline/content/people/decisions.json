@@ -1,0 +1,105 @@
+{
+  "_comment": "Changes to STEPBible TIPNR's family data. mainName: the name to show first, when TIPNR's main name is not the one readers know the person by. uncertain: [parent, child] links shown as one view among several (dashed in the app), e.g. Nahash as the mother of Jesse's sons: 2 Samuel 17:25 calls only Abigail Nahash's daughter. founders: a family whose descent from Adam is not written down, but whose tribe or nation TIPNR gives, hangs from that founder with a 'line not recorded' link. rootFounder: the same for one family, where TIPNR's nation is missing or doubtful. remove: people TIPNR infers but the Bible does not mention; link: [parent, child] links written in the Bible that replace them. treeParent: the parent a child hangs from on the tree, where TIPNR's other parent would hide the line the child is known for (Mary at the end of Luke's line, not under her mother, whom TIPNR makes a Levite to explain Luke 1:36).",
+  "mainName": {
+    "Israel@Gen.25.26-Rev": "Jacob"
+  },
+  "uncertain": [
+    [
+      "Heli@Luk.3.23",
+      "Mary@Mat.1.16-Act"
+    ],
+    [
+      "Arpachshad@Gen.10.22-Luk",
+      "Cainan@Luk.3.36"
+    ],
+    [
+      "Cainan@Luk.3.36",
+      "Shelah@Gen.10.24-Luk"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "David@Rut.4.17-Rev"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Eliab@1Sa.16.6-2Ch"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Abinadab@1Sa.16.8-1Ch"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Shimeah@1Sa.16.9-1Ch"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Zeruiah@1Sa.26.6-1Ch"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Nethanel@1Ch.2.14"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Raddai@1Ch.2.14"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Ozem@1Ch.2.15"
+    ],
+    [
+      "Nahash@2Sa.17.25",
+      "Elihu@1Ch.27.18"
+    ]
+  ],
+  "founders": {
+    "Tribe of Reuben": "Reuben@Gen.29.32-Rev",
+    "Tribe of Simeon": "Simeon@Gen.29.33-Rev",
+    "Tribe of Levi": "Levi@Gen.29.34-Rev",
+    "Tribe of Judah": "Judah@Gen.29.35-Rev",
+    "Tribe of Dan": "Dan@Gen.30.6-1Ch",
+    "Tribe of Naphtali": "Naphtali@Gen.30.8-Rev",
+    "Tribe of Gad": "Gad@Gen.30.11-Rev",
+    "Tribe of Asher": "Asher@Gen.30.13-Rev",
+    "Tribe of Issachar": "Issachar@Gen.30.18-Rev",
+    "Tribe of Zebulun": "Zebulun@Gen.30.20-Rev",
+    "Tribe of Benjamin": "Benjamin@Gen.35.18-Rev",
+    "Tribe of Ephraim": "Ephraim@Gen.41.52-Zec",
+    "Tribe of Manasseh": "Manasseh@Gen.41.51-Rev",
+    "Israel": "Israel@Gen.25.26-Rev",
+    "Edom": "Esau@Gen.25.25-Heb",
+    "Moab": "Moab@Gen.19.37a",
+    "Ammon": "Ben-ammi@Gen.19.38",
+    "Midian": "Midian@Gen.25.2-1Ch",
+    "Canaan": "Canaan@Gen.9.18-1Ch",
+    "Syria": "Aram@Gen.10.22-1Ch"
+  },
+  "rootFounder": {
+    "Herod@Mat.2.1-Act": "Esau@Gen.25.25-Heb"
+  },
+  "remove": [
+    "Unnamed#1@Mat.1.15",
+    "Unnamed#2@Mat.1.15",
+    "Unnamed#3@Mat.1.15",
+    "Unnamed#4@Mat.1.15",
+    "Unnamed#5@Mat.1.15",
+    "Unnamed#6@Mat.1.15",
+    "Unnamed#7@Mat.1.15",
+    "Unnamed#8@Mat.1.15",
+    "Unnamed#9@Mat.1.15"
+  ],
+  "link": [
+    [
+      "Matthan@Mat.1.15",
+      "Jacob@Mat.1.15-"
+    ],
+    [
+      "Arpachshad@Gen.10.22-Luk",
+      "Shelah@Gen.10.24-Luk"
+    ]
+  ],
+  "treeParent": {
+    "Mary@Mat.1.16-Act": "Heli@Luk.3.23"
+  }
+}

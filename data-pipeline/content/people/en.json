@@ -1,0 +1,113 @@
+{
+  "_comment": "Texts for the family screens, written for this project (CC BY-SA 4.0). lines: title and note of each family line in facts.json. found: notes on evidence outside the Bible, by key. articles: 'Life in Bible times'-style articles shown on the Family screen (title, summary, sections with refs).",
+  "lines": {
+    "adam-noah": { "title": "Adam to Noah", "note": "Ten generations before the Flood, each with the age at which the next was born and the years he lived (Genesis 5)." },
+    "noah-abraham": { "title": "Noah to Abraham", "note": "Ten generations after the Flood, through Shem (Genesis 11). Luke 3:36 and the Greek Old Testament add Cainan between Arphaxad and Shelah." },
+    "patriarchs": { "title": "Abraham, Isaac and Jacob", "note": "The fathers of Israel. God's promise to Abraham passed to Isaac, then to Jacob, whom God renamed Israel." },
+    "tribes": { "title": "The twelve tribes", "note": "Jacob's twelve sons by Leah, Rachel, Bilhah and Zilpah. Joseph's sons Ephraim and Manasseh became tribes in his place, and Levi received towns instead of land." },
+    "judah-david": { "title": "Judah to David", "note": "The royal line from Judah through Perez, Boaz and Ruth, and Jesse (Ruth 4, 1 Chronicles 2)." },
+    "matthew": { "title": "David to Jesus (Matthew)", "note": "Matthew traces the line through Solomon and the kings of Judah to Joseph, Jesus' legal father. He arranges it in three sets of fourteen generations." },
+    "luke": { "title": "David to Jesus (Luke)", "note": "Luke traces the line through David's son Nathan. Many read it as Mary's line, with Heli as her father; others take it as a second line of Joseph. The link from Heli to Mary is shown dashed." },
+    "priests": { "title": "Levi to the high priests", "note": "Aaron's line of high priests down to Jehozadak, who was taken to Babylon (1 Chronicles 6)." },
+    "kings-united": { "title": "Kings of all Israel", "note": "The first kings ruled all twelve tribes. Saul's dates are approximate." },
+    "kings-judah": { "title": "Kings of Judah", "note": "David's descendants reigned in Jerusalem until the Babylonians destroyed it in 586 BC. Dates follow Thiele; other scholars differ by a few years." },
+    "kings-israel": { "title": "Kings of Israel", "note": "The northern kingdom had nine dynasties in about 200 years, until Assyria took Samaria in 722 BC. Dates follow Thiele." },
+    "herods": { "title": "The Herods", "note": "Herod the Great and his family ruled under Rome in the time of Jesus and the apostles. Their dates come from Josephus." }
+  },
+  "found": {
+    "tel-dan": "The Tel Dan stele, an Aramaic victory inscription from the 9th century BC found in northern Israel in 1993, mentions the 'house of David', the earliest mention of David outside the Bible.",
+    "omri": "Moab's King Mesha names Omri as the king of Israel who oppressed Moab (Mesha Stele, about 840 BC). Assyrian records called Israel 'the house of Omri' for a century after him.",
+    "ahab": "The Kurkh Monolith of the Assyrian king Shalmaneser III lists 'Ahab the Israelite' with 2,000 chariots among the kings who fought him at Qarqar in 853 BC.",
+    "jehu": "The Black Obelisk of Shalmaneser III (about 841 BC, now in the British Museum) shows Jehu, or his envoy, bowing with tribute before the Assyrian king.",
+    "joash": "A stela of the Assyrian king Adad-nirari III found at Tell al-Rimah in Iraq lists tribute from 'Joash of Samaria'.",
+    "jeroboam2": "A jasper seal found at Megiddo reads 'Belonging to Shema, servant of Jeroboam', most likely an official of Jeroboam II.",
+    "menahem": "The annals of Tiglath-pileser III list 'Menahem of Samaria' among the kings who paid him tribute, as 2 Kings 15:19-20 says.",
+    "pekah": "Tiglath-pileser III wrote that the people of Israel overthrew their king Pekah, and that he set Hoshea over them.",
+    "hoshea": "Tiglath-pileser III claims to have made Hoshea king of Israel and to have received his tribute.",
+    "uzziah": "Seals of two of his officials, Abiyau and Shebanyau, call them 'servant of Uzziah'. A stone plaque from the time of Jesus says his bones were moved there.",
+    "ahaz": "Tiglath-pileser III lists 'Jehoahaz of Judah' (the full form of Ahaz) among his tribute payers. A clay seal impression reads 'Ahaz son of Jotham, king of Judah'.",
+    "hezekiah": "Sennacherib's prism tells how he shut 'Hezekiah the Judahite' up in Jerusalem 'like a bird in a cage' in 701 BC. A seal impression of 'Hezekiah son of Ahaz, king of Judah' was found by the Temple Mount in 2009.",
+    "manasseh": "The Assyrian king Esarhaddon lists 'Manasseh king of Judah' among the vassals who sent building materials for his palace.",
+    "jehoiachin": "Clay tablets from Babylon list oil rations for 'Jehoiachin king of Judah' and his five sons, as 2 Kings 25:27-30 describes.",
+    "hilkiah": "A clay seal impression from the City of David reads 'Azariah son of Hilkiah', most likely the high priest's son.",
+    "gemariah": "A clay seal impression found in the City of David in 1982 reads 'Gemariah son of Shaphan', the official in whose room Baruch read Jeremiah's scroll (Jeremiah 36:10).",
+    "jehucal": "A clay seal impression found in the City of David in 2005 reads 'Jehucal son of Shelemiah son of Shobi'.",
+    "gedaliah-pashhur": "A clay seal impression found in 2008, a few metres from Jehucal's, reads 'Gedaliah son of Pashhur', one of the officials who threw Jeremiah into a cistern (Jeremiah 38:1-6).",
+    "gedaliah": "A clay seal impression from Lachish reads 'Belonging to Gedaliah, who is over the house'. Many take it to be the Gedaliah whom the Babylonians made governor.",
+    "herod": "Herod is known from the historian Josephus, from his coins, and from his great buildings: the Temple Mount platform in Jerusalem, Masada, Herodium and the harbour of Caesarea.",
+    "herods": "Known from the Jewish historian Josephus and from the coins they struck.",
+    "josephus": "The Jewish historian Josephus (1st century AD) writes about this person.",
+    "salome": "Josephus names Herodias' daughter as Salome. Coins of her second husband, Aristobulus of Chalcis, show her portrait.",
+    "jesus": "The Roman historian Tacitus (about AD 116) writes that 'Christus' was executed by Pontius Pilate under Tiberius, and Josephus mentions Jesus twice.",
+    "john": "Josephus tells how Herod Antipas imprisoned and executed John, called the Baptist, at the fortress of Machaerus.",
+    "james": "Josephus writes that 'the brother of Jesus, who was called Christ, whose name was James' was stoned in AD 62.",
+    "caiaphas": "Josephus names him Joseph Caiaphas, high priest from about AD 18 to 36. An ossuary found in Jerusalem in 1990 is inscribed 'Joseph son of Caiaphas'; many think it held his bones, though this is debated."
+  },
+  "articles": {
+    "about": {
+      "title": "Reading the family tree",
+      "summary": "One tree from Adam and Eve to the people of the New Testament: who was whose child, as far as the Bible records it.",
+      "sections": [
+        { "title": "What the tree shows", "text": "Each person hangs below a parent, usually the father, and each row down is one generation. Childless children are listed in a column under their parent. Tap anyone to see their parents, wives or husbands, children and every verse that names them.", "refs": ["Gen 5:1", "Matt 1:1"] },
+        { "title": "Colours and lines", "text": "After the Flood the branches take the colour of Noah's son they come from: Shem, Ham or Japheth. The thick gold line runs from Adam to Jesus, through Solomon (Matthew) and through Nathan (Luke). Kings are marked with a crown. A dashed line is a link the Bible leaves unclear or that is one reading among several.", "refs": ["Gen 10:32", "Luke 3:23-38"] },
+        { "title": "Lines not recorded", "text": "Many families are known only by their tribe: the Bible names a king of Israel's father but not how he descends from Jacob. These families hang from the tribe's founder by a dotted line and are drawn at the generations of their own time.", "refs": ["1Kgs 11:26", "1Kgs 16:16"] },
+        { "title": "Generations are not years", "text": "Genealogies often skip generations: 'son of' can mean descendant, and Matthew leaves out three kings to keep fourteen generations in each part. So a row on the tree is a step in a family, not a fixed number of years.", "refs": ["Matt 1:8", "1Chr 3:11-12", "Matt 1:17"] },
+        { "title": "Where the data comes from", "text": "People and family links come from STEPBible's TIPNR list of every person and place in the Bible (Tyndale House, Cambridge, CC BY 4.0), which records the verses for each person and marks the uncertain links. Names are spelled as in the Bible text you read. Dates, notes and these articles were written for this app.", "refs": [] }
+      ]
+    },
+    "ages": {
+      "title": "Long lives and the years from Adam",
+      "summary": "Genesis gives the age of each father when his son was born. Added up, they count the years from Adam to Abraham.",
+      "sections": [
+        { "title": "Counting from Adam", "text": "In the Hebrew text Adam was 130 when Seth was born, Seth 105 when Enosh was born, and so on. Added together these give the Flood in year 1656 from Adam, and Abraham's birth in 1948. Jewish tradition counts its calendar years this way, 'from the creation of the world' (Anno Mundi, AM).", "refs": ["Gen 5:3-32", "Gen 7:6", "Gen 11:10-26"] },
+        { "title": "Lives that overlap", "text": "By these numbers Adam lived until Lamech, Noah's father, was 56, and Methuselah died in the year of the Flood. Shem outlived Abraham. After the Flood lives grow shorter, from Shem's 600 years to Abraham's 175, Moses' 120 and the 'seventy years, or eighty' of the psalm.", "refs": ["Gen 6:3", "Gen 25:7", "Deut 34:7", "Ps 90:10"] },
+        { "title": "Three versions of the numbers", "text": "The Samaritan Pentateuch and the Greek Septuagint give different ages. The Septuagint usually adds 100 years before a son is born (Adam 230, Seth 205), putting the Flood about 2242 years after Adam and adding a Cainan after Arphaxad, as Luke 3:36 does. The Samaritan text gives Jared, Methuselah and Lamech shorter lives. Scholars do not agree on which text is earliest.", "refs": ["Luke 3:36", "Gen 11:12"] },
+        { "title": "Numbers with meaning", "text": "Some numbers look chosen for what they say: Enoch, who 'walked with God', lived 365 years, as many as the days of a year; Lamech lived 777. Many readers take the ages literally; others read them as honour given to the first fathers, in the way old Mesopotamian king lists give their kings reigns of thousands of years.", "refs": ["Gen 5:23-24", "Gen 5:31"] },
+        { "title": "From Abraham onwards", "text": "Isaac was born when Abraham was 100 and Jacob when Isaac was 60. Jacob went to Egypt at 130, in year 2238 from Adam. Israel's stay in Egypt is given as 430 years, and Solomon began the temple 480 years after the exodus. Archaeologists usually date Abraham to about 2000–1800 BC, but how these Bible numbers map onto BC dates is debated.", "refs": ["Gen 21:5", "Gen 25:26", "Gen 47:9", "Exod 12:40", "1Kgs 6:1"] }
+      ]
+    },
+    "nations": {
+      "title": "The nations of Genesis 10",
+      "summary": "After the Flood the families of Noah's three sons spread into seventy nations. Many of the names can be matched with peoples known from ancient records.",
+      "sections": [
+        { "title": "A map of the known world", "text": "Genesis 10 lists seventy descendants of Noah 'by their clans and languages, in their lands and nations'. Seventy is a round number for all the nations, and Deuteronomy says God set their borders. The list covers the world Israel knew: from Greece and Anatolia to Mesopotamia, Arabia, Egypt and Libya. Its names are often peoples and places as much as single men.", "refs": ["Gen 10:5", "Gen 10:32", "Deut 32:8"] },
+        { "title": "Japheth: north and west", "text": "Japheth's sons are mostly peoples to the north and west. Gomer is usually matched with the Cimmerians, Madai with the Medes in Iran, and Javan with the Ionian Greeks. Tubal and Meshech match the Tabal and Mushki of eastern Anatolia (Turkey). Javan's sons point to the islands: Elishah to Alashiya (Cyprus) and Kittim to Kition on Cyprus. Where Tarshish lay, perhaps in Spain, is uncertain.", "refs": ["Gen 10:2-5", "Ezek 27:12-13"] },
+        { "title": "Ham: south and Canaan", "text": "Ham's sons are the peoples of Africa and Canaan: Cush is Kush (Nubia, now Sudan), Mizraim the Hebrew name for Egypt, Put probably Libya. Cush's sons include Sheba and Dedan in Arabia. Canaan's descendants are the peoples of the land promised to Abraham: Sidon (the Phoenicians), the Hittites, Jebusites, Amorites, and cities on the Syrian coast such as Arvad and Hamath.", "refs": ["Gen 10:6-20", "Gen 15:18-21"] },
+        { "title": "Shem: Mesopotamia and Arabia", "text": "Shem's sons are Elam (south-west Iran), Asshur (Assyria, in northern Iraq), Arphaxad, Lud and Aram (the Arameans of Syria). From Arphaxad comes Eber, whose name may lie behind the word 'Hebrew', and through Eber's son Peleg comes Abraham. Eber's other son Joktan is the father of tribes in southern Arabia, among them Hazarmaveth (Hadhramaut in Yemen), Sheba and Ophir, famous for its gold.", "refs": ["Gen 10:21-31", "1Kgs 9:28"] },
+        { "title": "What is certain and what is not", "text": "Some matches are sure, such as Mizraim for Egypt and Asshur for Assyria. Others rest on a similar-sounding name and are only possible, such as Riphath, Togarmah or Ophir. Scholars think parts of the list were put in their present form between the 10th and the 5th centuries BC. The tree shows the nations as people, as Genesis does.", "refs": ["Gen 10:1"] }
+      ]
+    },
+    "kings": {
+      "title": "Kings of Israel and Judah",
+      "summary": "From Saul to the exile: about 40 kings in two kingdoms over some 450 years, and the dates that scholars work out for them.",
+      "sections": [
+        { "title": "One kingdom, then two", "text": "Saul, David and Solomon ruled all twelve tribes. When Solomon's son Rehoboam refused to lighten the people's burden, the ten northern tribes made Jeroboam king. From then on Israel in the north and Judah in the south had their own kings.", "refs": ["1Sam 10:1", "1Kgs 12:16-20"] },
+        { "title": "Judah: one family", "text": "Every king of Judah was a descendant of David, apart from Queen Athaliah, who seized the throne for six years. Judah outlasted the north by more than a century, until Nebuchadnezzar destroyed Jerusalem and the temple in 586 BC and took its people to Babylon.", "refs": ["2Kgs 11:1-3", "2Kgs 25:8-11"] },
+        { "title": "Israel: nine dynasties", "text": "The northern kingdom often changed rulers by murder: Zimri reigned seven days. Omri built Samaria and made Israel strong; Jehu wiped out Ahab's family. In 722 BC Assyria took Samaria and carried the people away.", "refs": ["1Kgs 16:15-24", "2Kgs 10:30", "2Kgs 17:5-6"] },
+        { "title": "Working out the dates", "text": "Kings and Chronicles date each reign by the other kingdom's king. Fixed points come from Assyria and Babylon, whose records can be dated by an eclipse in 763 BC: Ahab fought at Qarqar in 853 BC, Jehu paid tribute in 841 BC. Scholars still differ on co-regencies and ways of counting years, so their dates differ by up to ten or twenty years. This app uses Edwin Thiele's dates.", "refs": ["1Kgs 15:1", "2Kgs 15:5"] },
+        { "title": "After the exile", "text": "No son of David ruled as king again, but the line went on through Jehoiachin, Shealtiel and Zerubbabel, governor of Judah under Persia. Matthew and Luke follow it to Joseph and Mary. In Jesus' time Herod the Great and his sons ruled under Rome.", "refs": ["2Kgs 25:27-30", "Hag 1:1", "Matt 1:12-16", "Matt 2:1"] }
+      ]
+    },
+    "found": {
+      "title": "Names found in stone and clay",
+      "summary": "Inscriptions, seals and other ancient writings name more than fifty people of the Old Testament, and many in the New Testament.",
+      "sections": [
+        { "title": "Kings in their neighbours' records", "text": "Assyrian and Babylonian kings recorded who fought them and who paid them tribute. Their inscriptions name Omri, Ahab, Jehu, Joash, Menahem, Pekah and Hoshea of Israel, and Uzziah, Ahaz, Hezekiah, Manasseh and Jehoiachin of Judah. The Moabite king Mesha names Omri, and the Tel Dan stele mentions the 'house of David'.", "refs": ["2Kgs 3:4-5", "2Kgs 18:13-16", "2Kgs 25:27-30"] },
+        { "title": "Seals of officials", "text": "Documents were tied with string and sealed with a lump of clay pressed with a seal. Fires baked some of these clay seal impressions hard. Excavations in Jerusalem have found ones naming officials from the book of Jeremiah: Gemariah son of Shaphan, Jehucal son of Shelemiah, and Gedaliah son of Pashhur.", "refs": ["Jer 32:10-14", "Jer 36:10", "Jer 38:1"] },
+        { "title": "The New Testament world", "text": "The Herods are known from their coins and buildings, and from the Jewish historian Josephus, who also writes about John the Baptist, James the brother of Jesus, and the high priests Annas and Caiaphas. A stone found at Caesarea in 1961 names Pontius Pilate as prefect of Judea. Tacitus, a Roman historian, mentions Christ's execution under Pilate.", "refs": ["Luke 3:1-2", "Matt 14:1-12", "Acts 12:1"] },
+        { "title": "How sure is a match?", "text": "A name alone is not enough: many people shared names. Scholars count a match as sure when the name, the father's name or title, and the time and place all agree. Some objects bought on the antiquities market have turned out to be fakes, so finds from proper excavations count most. In this app the notes follow the careful lists of Lawrence Mykytiuk.", "refs": [] }
+      ]
+    },
+    "growth": {
+      "title": "How the family grew",
+      "summary": "From one couple to seventy people, to a nation, to the church: the numbers the Bible gives, and what historians estimate.",
+      "sections": [
+        { "title": "Seventy go down to Egypt", "text": "Jacob's household that went to Egypt numbered seventy, counting Joseph and his sons. Stephen, following the Greek Old Testament, says seventy-five. There 'the Israelites were fruitful and multiplied greatly'.", "refs": ["Gen 46:27", "Acts 7:14", "Exod 1:7"] },
+        { "title": "The censuses in the wilderness", "text": "Numbers counts 603,550 men of twenty and over able to fight, and 601,730 a generation later, not counting the Levites. That suggests two million people or more. Some scholars read the Hebrew word for 'thousand' (eleph) as a clan or a fighting unit, which would make the army a few thousand. Others keep the large numbers. The text does not settle it.", "refs": ["Exod 12:37", "Num 1:46", "Num 26:51"] },
+        { "title": "Under the kings", "text": "David's census found 800,000 fighting men in Israel and 500,000 in Judah (1 Chronicles gives other figures). Archaeologists, counting the size of towns and villages, estimate about 400,000 people in Israel and Judah together in the 8th century BC, and about 100,000 in Judah before the Babylonians came.", "refs": ["2Sam 24:9", "1Chr 21:5"] },
+        { "title": "The return from exile", "text": "The whole company that returned from Babylon numbered 42,360, with 7,337 servants and 200 singers. Persian Judah (Yehud) was small: estimates run from about 12,000 to 30,000 people.", "refs": ["Ezra 2:64-65", "Neh 7:66-67"] },
+        { "title": "In Jesus' time", "text": "Estimates for the Jewish land in the 1st century AD range from under one million to about two and a half million, in a Roman Empire of about 45 million and a world of perhaps 170 to 300 million. On the day of Pentecost about 3,000 believed; soon the number of men alone came to about 5,000.", "refs": ["Luke 2:1-3", "Acts 2:41", "Acts 4:4"] }
+      ]
+    }
+  }
+}

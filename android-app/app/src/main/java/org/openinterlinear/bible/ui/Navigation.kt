@@ -35,6 +35,10 @@ import org.openinterlinear.bible.ui.about.AboutScreen
 import org.openinterlinear.bible.ui.bibles.BiblesScreen
 import org.openinterlinear.bible.ui.books.BooksScreen
 import org.openinterlinear.bible.ui.calendar.CalendarScreen
+import org.openinterlinear.bible.ui.family.FamilyScreen
+import org.openinterlinear.bible.ui.family.FamilyTreeScreen
+import org.openinterlinear.bible.ui.family.LineScreen
+import org.openinterlinear.bible.ui.family.PersonScreen
 import org.openinterlinear.bible.ui.intro.BookIntroScreen
 import org.openinterlinear.bible.ui.guide.GuideArticleScreen
 import org.openinterlinear.bible.ui.guide.GuideScreen
@@ -56,12 +60,15 @@ import org.openinterlinear.bible.ui.today.TodayScreen
  *          ├─ Hebrew date ─────► Calendar ───► Reader
  *          └─ Latest saved ────► Saved ──────► Reader
  *   Bible ──── Book ─► Chapters sheet ─┬─────► Reader
- *                                      └─────► Book introduction ─► Reader
+ *          │                           └─────► Book introduction ─► Reader
+ *          └─ Adam and Eve's family ─┬─ Tree ─► Person ─► Reader
+ *                                    ├─ Family lines ─► Person
+ *                                    └─ Articles ─► Reader
  *   Search ─── Results ──────────────────────► Reader
  *   Saved ──── Bookmarks, highlights, notes ─► Reader
  *   Settings ─ About & credits
  *
- * The reader links onward: word ► meanings ► Search (all occurrences); verse ► actions
+ * The reader links onward: word ► meanings ► Search (all occurrences), and a name ► Person; verse ► actions
  * (save, copy, share) and cross-references ► Reader; title ► chapters sheet ► intro.
  */
 
@@ -155,6 +162,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onGuide = { nav.navigate("guide") },
                     onTimeline = { nav.navigate("timeline") },
                     onCalendar = { nav.navigate("calendar") },
+                    onFamily = { nav.navigate("family") },
                 )
             }
             composable(Tab.SAVED.route) { SavedScreen(container, onOpenVerse = openVerse) }
@@ -184,6 +192,49 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onArticle = { key -> nav.navigate("guide/$key") },
                     onTimeline = { nav.navigate("timeline") },
                     onCalendar = { nav.navigate("calendar") },
+                    onFamily = { nav.navigate("family") },
+                )
+            }
+            composable("family") {
+                FamilyScreen(
+                    container,
+                    onBack = { nav.navigateUp() },
+                    onTree = { nav.navigate("family/tree") },
+                    onPerson = { id -> nav.navigate("person/$id") },
+                    onLine = { key -> nav.navigate("family/line/$key") },
+                    onArticle = { key -> nav.navigate("guide/$key") },
+                )
+            }
+            composable(
+                "family/tree?focus={focus}",
+                arguments = listOf(navArgument("focus") { type = NavType.IntType; defaultValue = 0 }),
+            ) { e ->
+                FamilyTreeScreen(
+                    container,
+                    focus = e.arguments?.getInt("focus")?.takeIf { it > 0 },
+                    onBack = { nav.navigateUp() },
+                    onPerson = { id -> nav.navigate("person/$id") },
+                )
+            }
+            composable("person/{id}", arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
+                PersonScreen(
+                    container,
+                    id = requireNotNull(e.arguments).getInt("id"),
+                    onBack = { nav.navigateUp() },
+                    onPerson = { id -> nav.navigate("person/$id") },
+                    onTree = { id -> nav.navigate("family/tree?focus=$id") },
+                    onLine = { key -> nav.navigate("family/line/$key") },
+                    onOpenVerse = openVerse,
+                )
+            }
+            composable("family/line/{key}") { e ->
+                LineScreen(
+                    container,
+                    key = requireNotNull(e.arguments?.getString("key")),
+                    onBack = { nav.navigateUp() },
+                    onPerson = { id -> nav.navigate("person/$id") },
+                    onTree = { id -> nav.navigate("family/tree?focus=$id") },
+                    onOpenVerse = openVerse,
                 )
             }
             composable("guide/{key}") { e ->
@@ -219,6 +270,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onBibles = { nav.navigate("bibles") },
                     onIntro = { book -> nav.navigate("intro/$book") },
                     onOpenVerse = openVerse,
+                    onPerson = { id -> nav.navigate("person/$id") },
                 )
             }
             composable(

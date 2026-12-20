@@ -66,6 +66,7 @@ fun BooksScreen(
     onGuide: () -> Unit,
     onTimeline: () -> Unit,
     onCalendar: () -> Unit,
+    onFamily: () -> Unit = {},
 ) {
     val lang = uiLanguage()
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
@@ -103,7 +104,8 @@ fun BooksScreen(
                     )
                 }
             }
-            // Background to every book, stored in the app: the timeline and life in Bible times.
+            // Background to every book, stored in the app: the timeline, the calendar, life in
+            // Bible times and Adam and Eve's family.
             item(key = "background", span = { GridItemSpan(maxLineSpan) }) {
                 Column(verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
@@ -118,10 +120,17 @@ fun BooksScreen(
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    InkCard(Modifier.fillMaxWidth(), onClick = onGuide) {
-                        Text(stringResource(R.string.guide_title), style = MaterialTheme.typography.titleSmall)
-                        Text(stringResource(R.string.guide_short), Modifier.padding(top = 2.dp),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onGuide) {
+                            Text(stringResource(R.string.guide_title), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.guide_short), Modifier.padding(top = 2.dp),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onFamily) {
+                            Text(stringResource(R.string.family_title), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.family_short), Modifier.padding(top = 2.dp),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }

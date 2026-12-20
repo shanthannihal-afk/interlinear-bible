@@ -54,6 +54,7 @@ fun GuideScreen(
     onArticle: (String) -> Unit,
     onTimeline: () -> Unit,
     onCalendar: () -> Unit,
+    onFamily: () -> Unit = {},
 ) {
     val lang = uiLanguage()
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang) }
@@ -84,6 +85,13 @@ fun GuideScreen(
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+            item {
+                LeafCard(Modifier.fillMaxWidth(), onClick = onFamily, accent = Codex.colors.greek) {
+                    Text(stringResource(R.string.family_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.family_short), Modifier.padding(top = 4.dp),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             item { Eyebrow(stringResource(R.string.guide_articles), Modifier.padding(top = Codex.space.m)) }
             items(list, key = { it.key }) { a ->
                 InkCard(onClick = { onArticle(a.key) }) {
@@ -109,7 +117,8 @@ fun GuideArticleScreen(
     onArticle: (String) -> Unit,
 ) {
     val lang = uiLanguage()
-    val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang) }
+    val family = key.startsWith("family-")
+    val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang, family) }
     val index = articles?.indexOfFirst { it.key == key } ?: -1
     val article = articles?.getOrNull(index)
     Scaffold(topBar = { BackTopBar(article?.title.orEmpty(), onBack) }) { padding ->
@@ -121,7 +130,7 @@ fun GuideArticleScreen(
             ),
         ) {
             item {
-                Eyebrow(stringResource(R.string.guide_title))
+                Eyebrow(stringResource(if (family) R.string.family_title else R.string.guide_title))
                 Text(a.summary, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (a.inEnglish || a.translation == "machine") TranslationNote(a.inEnglish)

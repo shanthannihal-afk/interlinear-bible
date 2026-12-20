@@ -435,9 +435,12 @@ class BibleRepository(private val db: BibleDatabase) {
     private fun eraIndex(eras: List<Era>, key: String) = eras.indexOfFirst { it.key == key }.coerceAtLeast(0)
 
     /** The references of a daily-life topic or guide section ("book.chapter[.verse[-end]]"), labelled in the reader's language. */
-    private fun introRefs(o: org.json.JSONObject, books: List<Book>): List<IntroRef> {
-        val a = o.optJSONArray("refs") ?: return emptyList()
-        return List(a.length()) { a.getString(it) }.mapNotNull { norm ->
+    private fun introRefs(o: org.json.JSONObject, books: List<Book>): List<IntroRef> =
+        o.optJSONArray("refs")?.let { refLabels(it, books) }.orEmpty()
+
+    /** References "book.chapter[.verse[-end]]", labelled with the [books]' names. */
+    fun refLabels(a: org.json.JSONArray, books: List<Book>): List<IntroRef> =
+        List(a.length()) { a.getString(it) }.mapNotNull { norm ->
             val end = norm.substringAfter('-', "").toIntOrNull()
             val parts = norm.substringBefore('-').split('.').map { it.toIntOrNull() ?: return@mapNotNull null }
             val book = books.getOrNull(parts[0] - 1) ?: return@mapNotNull null
@@ -450,7 +453,6 @@ class BibleRepository(private val db: BibleDatabase) {
             }
             IntroRef(label, Ref.id(book.id, chapter, verse ?: 1))
         }
-    }
 
     /** A label from the language pack's intro_label table, or the English one. */
     private fun introLabel(key: String, lang: String): String? {
@@ -508,14 +510,19 @@ class BibleRepository(private val db: BibleDatabase) {
         eras.mapIndexed { i, e -> TimelineEra(e, byEra[i]) } to note
     }
 
-    /** All "Life in Bible times" articles in [lang], falling back to English per article. */
-    suspend fun guide(lang: String): List<GuideArticle> = withContext(Dispatchers.IO) {
+    /**
+     * All "Life in Bible times" articles in [lang], falling back to English per article;
+     * with [family], the articles about Adam and Eve's family ("family-…") instead.
+     */
+    suspend fun guide(lang: String, family: Boolean = false): List<GuideArticle> = withContext(Dispatchers.IO) {
         val bookNames = books(lang)
         val pack = if (lang == "en") null else db.pack(lang)
         val translated = pack?.let { p ->
             runCatching { p.list("SELECT key, text FROM guide") { it.getString(0) to org.json.JSONObject(it.getString(1)) }.toMap() }.getOrNull()
         }.orEmpty()
-        db.core.list("SELECT key, text FROM guide ORDER BY ord") { it.getString(0) to org.json.JSONObject(it.getString(1)) }
+        db.core.list("SELECT key, text FROM guide WHERE key ${if (family) "" else "NOT "}LIKE 'family-%' ORDER BY ord") {
+            it.getString(0) to org.json.JSONObject(it.getString(1))
+        }
             .map { (key, en) ->
                 val enSections = en.getJSONArray("sections")
                 val tr = translated[key]?.takeIf { it.optJSONArray("sections")?.length() == enSections.length() }
@@ -566,9 +573,9 @@ class BibleRepository(private val db: BibleDatabase) {
     }
 }
 
-private inline fun <T> SQLiteDatabase.list(sql: String, vararg args: String, map: (Cursor) -> T): List<T> =
+internal inline fun <T> SQLiteDatabase.list(sql: String, vararg args: String, map: (Cursor) -> T): List<T> =
     rawQuery(sql, args).use { c ->
         buildList(c.count) { while (c.moveToNext()) add(map(c)) }
     }
 
-private fun Cursor.stringOrNull(index: Int): String? = if (isNull(index)) null else getString(index)
+internal fun Cursor.stringOrNull(index: Int): String? = if (isNull(index)) null else getString(index)

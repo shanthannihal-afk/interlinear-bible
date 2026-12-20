@@ -12,6 +12,7 @@ import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK
 import { introFacts, introTexts, checkIntro, parseRef } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
+import { buildFamily, writeFamily, writePackFamily, loadFamilyTexts } from './family.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
@@ -210,6 +211,17 @@ function buildCore() {
   writeIntro(db, new Set(verses.keys()));
   writeCrossReferences(db, new Set(verses.keys()));
 
+  console.log('people and families (TIPNR)…');
+  const translitOf = new Map(lexicon.map((e) => [e.strongs, e.translit]));
+  const family = buildFamily(src(STEPBIBLE.people), new Set(verses.keys()),
+    (s) => translitOf.get(s) ?? translitOf.get(s.slice(0, 5)), bsb);
+  inTransaction(db, () => {
+    writeFamily(db, family, loadFamilyTexts('en'), new Set(verses.keys()));
+    db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)').run('tipnr', STEPBIBLE.people.name, STEPBIBLE.license,
+      STEPBIBLE.homepage, 'People of the Bible and their families, for the family tree');
+  });
+  console.log(`  family: ${family.descendants} descendants of Adam, ${family.rows.length} people in all, ${family.kin.length} parent links`);
+
   db.exec(`
     -- The large word indexes (~13 MB) are not shipped: the app builds them on
     -- first launch (BibleDatabase.install), which keeps the APK small.
@@ -217,7 +229,7 @@ function buildCore() {
     CREATE INDEX sense_entry ON sense (entry);
   `);
   finish(db, `bible-core.db (${verses.size} verses, ${words.length} words)`);
-  return { words, senses: [...greek.senses, ...hebrew.senses] };
+  return { words, senses: [...greek.senses, ...hebrew.senses], family };
 }
 
 /**
@@ -392,7 +404,7 @@ function writeSenseTexts(db, senses, lookup, domainOf, localize = (t) => t) {
   return n;
 }
 
-function buildTranslationPack(pack, senses) {
+function buildTranslationPack(pack, senses, family) {
   const db = createPack(pack.lang, {
     name: pack.name, translation: pack.translation, abbr: pack.abbr, short: 'IRV',
     license: pack.license, copyright: pack.copyright, url: pack.homepage,
@@ -401,6 +413,7 @@ function buildTranslationPack(pack, senses) {
   const translations = loadTranslations(pack.lang);
   const domains = loadDomainTranslations(pack.lang);
   const localNames = [];
+  const texts = new Map();
   for (const b of parseUsfmBookNames(src(pack.usfm))) {
     localNames[b.bookId - 1] = pack.lang === 'te' ? shortTeluguBookName(b.name) : b.name;
     names++;
@@ -411,12 +424,13 @@ function buildTranslationPack(pack, senses) {
       referenceLocalizer(localNames));
     const st = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
     const clean = pack.lang === 'hi' ? stripCrossReferences : undefined;
-    for (const v of parseVplZip(src(pack), pack.vplEntry, clean)) { st.run(v.verseId, v.text); n++; }
+    for (const v of parseVplZip(src(pack), pack.vplEntry, clean)) { st.run(v.verseId, v.text); texts.set(v.verseId, v.text); n++; }
     const bn = db.prepare('INSERT OR REPLACE INTO book_name VALUES (?, ?)');
     localNames.forEach((name, i) => bn.run(i + 1, name));
   });
   const intros = writePackIntro(db, pack.lang);
-  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions)`);
+  const people = writePackFamily(db, pack.lang, family, texts);
+  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions, ${people} people's names)`);
 }
 
 // Spanish verse text is the Reina-Valera 1909; word glosses ship with TAGNT (from the
@@ -494,7 +508,7 @@ function buildTextPack(t) {
   finish(db, `text-${t.key}.db (${n} verses, ${t.license}${t.bundled ? ', in the APK' : ', download'})`);
 }
 
-const { words, senses } = buildCore();
-for (const pack of PACKS) buildTranslationPack(pack, senses);
+const { words, senses, family } = buildCore();
+for (const pack of PACKS) buildTranslationPack(pack, senses, family);
 for (const t of EXTRA_TEXTS) buildTextPack(t);
 buildSpanishPack(words, senses);

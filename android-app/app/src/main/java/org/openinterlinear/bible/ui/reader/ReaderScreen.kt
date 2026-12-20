@@ -100,6 +100,7 @@ fun ReaderScreen(
     onBibles: () -> Unit,
     onIntro: (book: Int) -> Unit,
     onOpenVerse: (verseId: Int) -> Unit,
+    onPerson: (id: Int) -> Unit = {},
 ) {
     val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse, container.downloads.changes) }
     val state by vm.state.collectAsStateWithLifecycle()
@@ -264,6 +265,11 @@ fun ReaderScreen(
     }
 
     selected?.let { details ->
+        val lang = uiLanguage()
+        // A name links to the person's page in Adam and Eve's family.
+        val person by produceState<Pair<Int, String>?>(null, details.word.id, lang) {
+            value = details.word.strongs?.let { s -> container.family.personFor(details.word.id, s, lang) }?.let { it.id to it.name }
+        }
         WordSheet(
             details = details,
             settings = settings,
@@ -275,6 +281,11 @@ fun ReaderScreen(
             onFindAll = { strongs ->
                 vm.dismissWord()
                 onSearch(strongs)
+            },
+            person = person,
+            onPerson = { id ->
+                vm.dismissWord()
+                onPerson(id)
             },
         )
     }

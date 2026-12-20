@@ -18,6 +18,11 @@ export const STEPBIBLE = {
   lexGreek: step('Lexicons', 'TBESG - Translators Brief lexicon of Extended Strongs for Greek - STEPBible.org CC BY.txt'),
   morphHebrew: step('Morphology codes', 'TEHMC - Translators Expansion of Hebrew Morphology Codes - STEPBible.org CC BY.txt'),
   morphGreek: step('Morphology codes', 'TEGMC - Translators Expansion of Greek Morphhology Codes - STEPBible.org CC BY.txt'),
+  // People, their families and every verse naming them; reformatted for the family tree.
+  people: {
+    ...step('Proper Nouns', 'TIPNR - Translators Individualised Proper Names with all References - STEPBible.org CC BY.txt'),
+    name: 'STEPBible TIPNR (Translators Individualised Proper Names with all References)',
+  },
 };
 
 // Semantic dictionaries with a sense for (almost) every occurrence: these give
@@ -262,6 +267,6 @@ export const OPENBIBLE_XREF = {
 export const allDownloads = () => [
   NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, OPENBIBLE_XREF,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
-  STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek,
+  STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek, STEPBIBLE.people,
   UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, SPANISH_BIBLE, ...PACKS, ...PACKS.map((p) => p.usfm), ...EXTRA_TEXTS,
 ];
