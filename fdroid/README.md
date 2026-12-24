@@ -11,8 +11,8 @@ Files here:
   goes into fdroiddata as `metadata/org.hebrewgreekbible.app.yml`.
 - [`merge-request.md`](merge-request.md): the title and text for the merge request.
 
-The recipe was checked on 2026-12-24: a fresh clone of the v1.5.3 commit, with the
-recipe's `prebuild` line applied, builds `app-release-unsigned.apk` (versionCode 28,
+The recipe was checked on 2026-12-24: a fresh clone of the v1.6.0 commit, with the
+recipe's `prebuild` line applied, builds `app-release-unsigned.apk` (versionCode 29,
 internet only for the optional Bible downloads, no dependency-info block).
 
 ## Submitting (first time)
