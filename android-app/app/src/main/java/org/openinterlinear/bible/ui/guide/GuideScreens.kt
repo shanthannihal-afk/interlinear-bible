@@ -62,6 +62,7 @@ fun GuideScreen(
     onTimeline: () -> Unit,
     onCalendar: () -> Unit,
     onFamily: () -> Unit = {},
+    onAtlas: () -> Unit = {},
 ) {
     val lang = uiLanguage()
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang) }
@@ -83,6 +84,13 @@ fun GuideScreen(
                 LeafCard(Modifier.fillMaxWidth(), onClick = onTimeline, accent = Codex.colors.gold) {
                     Text(stringResource(R.string.timeline_title), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.timeline_caption), Modifier.padding(top = 4.dp),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            item {
+                LeafCard(Modifier.fillMaxWidth(), onClick = onAtlas, accent = Codex.colors.hebrew) {
+                    Text(stringResource(R.string.atlas_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.atlas_caption), Modifier.padding(top = 4.dp),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -178,7 +186,7 @@ fun GuideArticleScreen(
 /** The whole Bible in twelve eras, each with the books whose story falls in it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -> Unit) {
+fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -> Unit, onAtlas: (String) -> Unit) {
     val lang = uiLanguage()
     val data by produceState<Pair<List<TimelineEra>, String>?>(null, lang) { value = container.repository.timeline(lang) }
     val bar = rememberBarScroll()
@@ -218,6 +226,7 @@ fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -
                             Text(stringResource(R.string.timeline_powers, era.powers), Modifier.padding(top = 4.dp),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                        LinkText(stringResource(R.string.atlas_show_era), { onAtlas(era.key) })
                         if (books.isNotEmpty()) {
                             FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 for (b in books) {

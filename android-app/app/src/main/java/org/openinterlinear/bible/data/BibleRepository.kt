@@ -546,14 +546,97 @@ class BibleRepository(private val db: BibleDatabase) {
             }
     }
 
-    @Volatile private var shapes: List<MapShape>? = null
+    @Volatile private var world: MapWorld? = null
 
-    /** Coastlines, lakes and rivers for the book maps (loaded once). */
-    suspend fun mapShapes(): List<MapShape> = shapes ?: withContext(Dispatchers.IO) {
-        db.core.list("SELECT kind, data FROM map_shape ORDER BY id") { c ->
-            val bytes = java.nio.ByteBuffer.wrap(c.getBlob(1)).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-            MapShape(c.getString(0), FloatArray(bytes.remaining()) { bytes.get(it) / 100f })
-        }.also { shapes = it }
+    /** Coastlines, lakes, rivers and today's borders for the maps (loaded once). */
+    suspend fun mapWorld(): MapWorld = world ?: withContext(Dispatchers.IO) {
+        MapWorld(
+            db.core.list("SELECT kind, data FROM map_shape ORDER BY id") { c ->
+                val bytes = java.nio.ByteBuffer.wrap(c.getBlob(1)).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                MapShape(c.getString(0), FloatArray(bytes.remaining()) { bytes.get(it) / 100f })
+            },
+        ).also { world = it }
+    }
+
+    private val atlasCache = java.util.concurrent.ConcurrentHashMap<String, Atlas>()
+
+    /** The maps of the eras, in [lang] where translated and otherwise in English. */
+    suspend fun atlas(lang: String): Atlas = atlasCache[lang] ?: withContext(Dispatchers.IO) {
+        fun texts(d: SQLiteDatabase) = d.list("SELECT key, text FROM atlas_text") { it.getString(0) to org.json.JSONObject(it.getString(1)) }.toMap()
+        val en = texts(db.core)
+        val pack = if (lang == "en") null else db.pack(lang)
+        val local = pack?.let { runCatching { texts(it) }.getOrNull() }.orEmpty()
+        val books = books(lang)
+
+        /** A name, or with [field] one text of an entry. */
+        fun text(section: String, key: String, field: String? = null): String? {
+            for (t in listOf(local[section], en[section])) {
+                val v = if (field == null) t?.optString(key) else t?.optJSONObject(key)?.optString(field)
+                if (!v.isNullOrBlank()) return v
+            }
+            return null
+        }
+        // Many places are already named on the book maps.
+        fun names(d: SQLiteDatabase) = d.list("SELECT key, name FROM intro_place") { it.getString(0) to it.getString(1) }.toMap()
+        fun Map<String, org.json.JSONObject>.name(key: String) =
+            get("places")?.optJSONObject(key)?.optString("name")?.takeIf { it.isNotBlank() }
+        val localNames = pack?.let { runCatching { names(it) }.getOrNull() }.orEmpty()
+        val enNames = names(db.core)
+
+        val places = db.core.list("SELECT key, lat, lon, country, refs FROM atlas_place") { c ->
+            val key = c.getString(0)
+            AtlasPlace(
+                key, local.name(key) ?: localNames[key] ?: en.name(key) ?: enNames[key] ?: key,
+                c.getDouble(1), c.getDouble(2), text("places", key, "today").orEmpty(), c.stringOrNull(3), text("places", key, "note"),
+                refLabels(org.json.JSONArray(c.getString(4)), books),
+            )
+        }.associateBy { it.key }
+
+        fun org.json.JSONArray.floats() = FloatArray(length()) { getDouble(it).toFloat() }
+        fun org.json.JSONArray.pairs() = FloatArray(length() * 2) { getJSONArray(it / 2).getDouble(it % 2).toFloat() }
+        fun <T> org.json.JSONArray.each(f: (org.json.JSONArray) -> T) = List(length()) { f(getJSONArray(it)) }
+        fun <T> org.json.JSONArray.eachObject(f: (org.json.JSONObject) -> T) = List(length()) { f(getJSONObject(it)) }
+        val eras = eras(lang).first.associateBy { it.key }
+        val maps = db.core.list("SELECT key, data FROM atlas_era") { it.getString(0) to org.json.JSONObject(it.getString(1)) }.toMap()
+        Atlas(
+            maps = eras.values.mapNotNull { era ->
+                val d = maps[era.key] ?: return@mapNotNull null
+                val v = d.getJSONArray("view")
+                AtlasMap(
+                    era, text("eras", era.key, "when").orEmpty(), text("eras", era.key, "caption").orEmpty(),
+                    MapBox.of(v.getDouble(0), v.getDouble(1), v.getDouble(2), v.getDouble(3)),
+                    powers = d.getJSONArray("powers").eachObject { p ->
+                        val at = p.getJSONArray("at").floats()
+                        AtlasPower(
+                            text("powers", p.getString("key")).orEmpty(), p.getString("tone"), at[0], Mercator.y(at[1].toDouble()),
+                            p.getJSONArray("rings").each { MapLine.rounded(it.pairs()) },
+                        )
+                    },
+                    peoples = d.getJSONArray("peoples").each { p ->
+                        AtlasPeople(text("peoples", p.getString(0)).orEmpty(), p.getString(1), p.getDouble(2).toFloat(), Mercator.y(p.getDouble(3)))
+                    },
+                    spots = d.getJSONArray("places").each { p -> places[p.getString(0)]?.let { AtlasSpot(it, p.length() > 1) } }.filterNotNull(),
+                    routes = d.getJSONArray("routes").eachObject { r ->
+                        val key = r.getString("key")
+                        AtlasRoute(
+                            key, text("routes", key).orEmpty(), r.getInt("tone"),
+                            refLabels(org.json.JSONArray().put(r.getString("ref")), books), MapLine.of(r.getJSONArray("stops").pairs()),
+                        )
+                    },
+                    elsewhere = d.getJSONArray("elsewhere").each { e ->
+                        val key = e.getString(0)
+                        AtlasEvent(key, text("elsewhere", key, "name").orEmpty(), text("elsewhere", key, "note").orEmpty(),
+                            e.getDouble(1).toFloat(), Mercator.y(e.getDouble(2)))
+                    },
+                )
+            },
+            places = places,
+            countries = db.core.list("SELECT code, lon, lat, rank FROM country ORDER BY rank") { c ->
+                Country(c.getString(0), c.getFloat(1), Mercator.y(c.getDouble(2)), c.getFloat(3))
+            },
+            inEnglish = lang != "en" && local.isEmpty(),
+            translation = if (local.isEmpty()) null else "machine",
+        ).also { atlasCache[lang] = it }
     }
 
     private companion object {

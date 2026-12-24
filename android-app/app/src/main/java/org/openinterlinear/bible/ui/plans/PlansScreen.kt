@@ -59,6 +59,8 @@ import org.openinterlinear.bible.data.PlanState
 import org.openinterlinear.bible.data.Position
 import org.openinterlinear.bible.data.ReadingPlan
 import org.openinterlinear.bible.data.behind
+import org.openinterlinear.bible.data.firstUnread
+import org.openinterlinear.bible.data.startFor
 import org.openinterlinear.bible.data.readingLabel
 import org.openinterlinear.bible.data.today
 import org.openinterlinear.bible.notify.Reminders
@@ -151,6 +153,9 @@ private fun ActivePlan(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        state.firstUnread(plan)?.let { day ->
+                            LinkText(stringResource(R.string.plan_move, day), { container.user.movePlan(startFor(day, date)) })
+                        }
                     }
                 }
             }

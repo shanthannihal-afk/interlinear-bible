@@ -12,6 +12,7 @@ import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK
 import { introFacts, introTexts, checkIntro, parseRef } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
+import { writeAtlas, writePackAtlas } from './atlas.mjs';
 import { buildFamily, writeFamily, writePackFamily, loadFamilyTexts } from './family.mjs';
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
@@ -209,6 +210,10 @@ function buildCore() {
   });
 
   writeIntro(db, new Set(verses.keys()));
+  inTransaction(db, () => {
+    const { eras, places } = writeAtlas(db, verseExists(new Set(verses.keys())));
+    console.log(`  maps: ${eras} eras, ${places} places`);
+  });
   writeCrossReferences(db, new Set(verses.keys()));
 
   console.log('people and families (TIPNR)…');
@@ -232,6 +237,12 @@ function buildCore() {
   return { words, senses: [...greek.senses, ...hebrew.senses], family };
 }
 
+/** Whether a reference "book.chapter[.verse[-end]]" is a real verse (or chapter) of the Bible. */
+const verseExists = (known) => (norm) => {
+  const [b, c, v] = norm.split('-')[0].split('.').map(Number);
+  return known.has(verseId(b, c, v ?? 1)) || (v == null && known.has(verseId(b, c, 0)));
+};
+
 /**
  * Book introductions (English) and the map shapes, in the core database.
  * intro.facts is language-neutral JSON; intro.text holds the English texts.
@@ -241,10 +252,7 @@ function writeIntro(db, known) {
   const en = introTexts('en');
   const problems = checkIntro(facts, en, 'en');
   // Every reference must be a real verse (or chapter) of the Bible.
-  const exists = (norm) => {
-    const [b, c, v] = norm.split('-')[0].split('.').map(Number);
-    return known.has(verseId(b, c, v ?? 1)) || (v == null && known.has(verseId(b, c, 0)));
-  };
+  const exists = verseExists(known);
   const refs = (list, bookId, where) => (list ?? []).map((r) => {
     const norm = parseRef(r, bookId);
     if (norm && !exists(norm)) problems.push(`${where}: no such verse ${r}`);
@@ -270,7 +278,8 @@ function writeIntro(db, known) {
       name TEXT NOT NULL, dates TEXT NOT NULL, summary TEXT NOT NULL, powers TEXT NOT NULL);
     -- "Life in Bible times": one JSON article per row {title, summary, sections: [{title, text, refs}]}.
     CREATE TABLE guide (key TEXT PRIMARY KEY NOT NULL, ord INTEGER NOT NULL, text TEXT NOT NULL);
-    -- Land, lakes and rivers for the maps: Int16 pairs of (longitude, latitude) × 100.
+    -- The maps: land and hole (an inland sea), lake, river, border (today's, between countries).
+    -- data: Int16 pairs of (longitude, latitude) × 100.
     CREATE TABLE map_shape (id INTEGER PRIMARY KEY NOT NULL, kind TEXT NOT NULL, name TEXT, data BLOB NOT NULL);
   `);
   inTransaction(db, () => {
@@ -296,7 +305,7 @@ function writeIntro(db, known) {
     const m = db.prepare('INSERT INTO map_shape (kind, name, data) VALUES (?, ?, ?)');
     for (const s of mapShapes()) m.run(s.kind, s.name, s.data);
     const s = db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)');
-    s.run('naturalearth', NATURAL_EARTH.name, NATURAL_EARTH.license, NATURAL_EARTH.homepage, 'Coastlines, lakes and rivers for the book maps');
+    s.run('naturalearth', NATURAL_EARTH.name, NATURAL_EARTH.license, NATURAL_EARTH.homepage, 'Coastlines, lakes, rivers and today\'s borders on the maps');
   });
 }
 
@@ -430,7 +439,8 @@ function buildTranslationPack(pack, senses, family) {
   });
   const intros = writePackIntro(db, pack.lang);
   const people = writePackFamily(db, pack.lang, family, texts);
-  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions, ${people} people's names)`);
+  const mapPlaces = writePackAtlas(db, pack.lang);
+  finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions, ${people} people's names, ${mapPlaces} map places)`);
 }
 
 // Spanish verse text is the Reina-Valera 1909; word glosses ship with TAGNT (from the

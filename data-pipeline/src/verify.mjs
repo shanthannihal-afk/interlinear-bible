@@ -98,6 +98,18 @@ for (const { lang, morph, n } of all("SELECT lang, morph, COUNT(*) n FROM word W
 const topMorph = [...missingMorph].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => `${c}×${n}`).join(', ');
 check('morph table covers ≥99% of segments', morphMissing / morphTotal < 0.01, `${morphMissing}/${morphTotal} missing; top: ${topMorph}`);
 
+// Maps, then and now: every era has one, on a map of the whole world with today's borders.
+{
+  const n = (sql) => one(sql).n;
+  const kinds = Object.fromEntries(all('SELECT kind, COUNT(*) n FROM map_shape GROUP BY kind').map((r) => [r.kind, r.n]));
+  check('map of the world and its borders', kinds.land > 150 && kinds.hole >= 1 && kinds.lake > 10 && kinds.river > 10 && kinds.border > 250, JSON.stringify(kinds));
+  check('every era has a map', n('SELECT COUNT(*) n FROM era WHERE key NOT IN (SELECT key FROM atlas_era)') === 0, `${n('SELECT COUNT(*) n FROM atlas_era')} maps`);
+  check('every place on the book maps is on the big map', n('SELECT COUNT(*) n FROM intro_place WHERE key NOT IN (SELECT key FROM atlas_place)') === 0, `${n('SELECT COUNT(*) n FROM atlas_place')} places`);
+  check('today\'s countries', n('SELECT COUNT(*) n FROM country') > 200 && n('SELECT COUNT(*) n FROM atlas_place WHERE country IS NOT NULL AND country NOT IN (SELECT code FROM country)') === 0);
+  // Jerusalem's status is disputed: the map names no country for it.
+  check('no country named for Jerusalem', one("SELECT country FROM atlas_place WHERE key = 'jerusalem'").country === null);
+}
+
 // Packs
 for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   const db = new DatabaseSync(join(OUT_DIR, `pack-${p}.db`), { readOnly: true });

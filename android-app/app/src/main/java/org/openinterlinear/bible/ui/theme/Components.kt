@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.theme
 
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.animation.Crossfade
@@ -13,12 +14,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -204,18 +208,45 @@ private fun BarTitle(
         eyebrow?.let {
             Text(it, style = MaterialTheme.typography.labelSmall, color = Codex.colors.rubric, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                title,
-                Modifier.weight(1f, fill = false),
-                style = MaterialTheme.typography.titleLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            titleEnd?.let { Text("\u00A0$it", style = MaterialTheme.typography.titleLarge, maxLines = 1, softWrap = false) }
-            if (onTitleClick != null) Icon(Icons.Default.ArrowDropDown, contentDescription = null)
+        val large = MaterialTheme.typography.titleLarge
+        if (titleEnd == null) {
+            BarName(title, large, SMALLEST_NAME)
+            return@Column
+        }
+        // The name, then a number that must never be cut (the chapter) and a mark that it opens a menu.
+        // A name too long to stand beside them even when small gets a line of its own (Tamil book names).
+        val measurer = rememberTextMeasurer()
+        BoxWithConstraints {
+            val beside = remember(title, titleEnd, constraints.maxWidth, large) {
+                measurer.measure(title, large.copy(fontSize = SMALLEST_NAME), maxLines = 1).size.width +
+                    measurer.measure("\u00A0$titleEnd", large, maxLines = 1).size.width
+            } + (if (onTitleClick != null) with(LocalDensity.current) { 24.dp.roundToPx() } else 0) <= constraints.maxWidth
+            if (beside) Row(verticalAlignment = Alignment.CenterVertically) {
+                BarName(title, large, SMALLEST_NAME, Modifier.weight(1f, fill = false))
+                BarEnd("\u00A0$titleEnd", large, onTitleClick != null)
+            } else Column {
+                BarName(title, large.copy(fontSize = SMALLEST_NAME, lineHeight = 20.sp), 10.sp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BarEnd(titleEnd, large.copy(fontSize = 18.sp, lineHeight = 22.sp), onTitleClick != null)
+                }
+            }
         }
     }
+}
+
+private val SMALLEST_NAME = 14.sp
+
+/** A name that doesn't fit gets smaller before it is cut short. */
+@Composable
+private fun BarName(name: String, style: TextStyle, smallest: TextUnit, modifier: Modifier = Modifier) = Text(
+    name, modifier, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    autoSize = TextAutoSize.StepBased(smallest, style.fontSize, 1.sp),
+)
+
+@Composable
+private fun RowScope.BarEnd(end: String, style: TextStyle, opens: Boolean) {
+    Text(end, style = style, maxLines = 1, softWrap = false)
+    if (opens) Icon(Icons.Default.ArrowDropDown, contentDescription = null)
 }
 
 /**

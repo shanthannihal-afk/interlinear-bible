@@ -277,6 +277,7 @@
     <string name="plan_progress">%1$d of %2$d days read</string>
     <string name="plan_finished">Plan finished. Well done!</string>
     <string name="plan_behind">Days not yet marked as read: %1$d. Catch up at your own pace.</string>
+    <string name="plan_move">Go on from day %1$d today</string>
     <string name="plan_today">Day %1$d · today\'s reading</string>
     <string name="plan_mark_read">Mark as read</string>
     <string name="plan_mark_unread">Mark as not read</string>
@@ -403,4 +404,32 @@
     <string name="bibles_error_damaged">The file was incomplete or damaged. Please try again.</string>
     <string name="bibles_error_file">This file is not a Bible for this app.</string>
     <string name="bibles_source_note">Downloads come from this app\'s GitHub page (github.com/shanthannihal-afk/interlinear-bible), only when you tap Download. Nothing about you is sent. Full credits: Settings → About.</string>
+
+    <!-- Maps, then and now -->
+    <string name="atlas_title">Maps, then and now</string>
+    <string name="atlas_short">From the whole world down to a village, in every era</string>
+    <string name="atlas_caption">Kingdoms, places and journeys of all twelve eras, with today’s countries over them.</string>
+    <string name="atlas_then">Then</string>
+    <string name="atlas_both">Both</string>
+    <string name="atlas_now">Now</string>
+    <string name="atlas_world">Whole world</string>
+    <string name="atlas_home">Where this era happened</string>
+    <string name="atlas_today">Today: %1$s</string>
+    <string name="atlas_distance">%1$s km from Jerusalem</string>
+    <string name="atlas_km">%1$s km</string>
+    <string name="atlas_elsewhere">Elsewhere in the world</string>
+    <string name="atlas_more">More about this map</string>
+    <string name="atlas_less">Show less</string>
+    <string name="atlas_note">Ancient borders are approximate: they show one moment, and many are debated.</string>
+    <string name="atlas_note_borders">Ancient borders are approximate. Today’s borders show who controls the land now; some are disputed.</string>
+    <string name="atlas_in_english">These notes are in English for now; a translation is coming.</string>
+    <string name="atlas_legend">What the map shows</string>
+    <string name="atlas_legend_power">A kingdom or empire of the time</string>
+    <string name="atlas_legend_border">Today’s border</string>
+    <string name="atlas_legend_place">A place in the Bible or its world; tap it</string>
+    <string name="atlas_legend_route">A journey, with arrows</string>
+    <string name="atlas_source">Coasts, rivers and today’s borders: Natural Earth (public domain).</string>
+    <string name="atlas_open">Open the big map, then and now</string>
+    <string name="atlas_show_era">Show on the map</string>
+    <string name="atlas_description">Map, %1$s: %2$s</string>
 </resources>

@@ -42,6 +42,12 @@ fun PlanState.behind(plan: ReadingPlan, now: LocalDate = LocalDate.now()): Int {
     return (1 until today).count { it !in done }
 }
 
+/** The first day not marked read, or null when the whole plan is. */
+fun PlanState.firstUnread(plan: ReadingPlan): Int? = (1..plan.days).firstOrNull { it !in done }
+
+/** The start that makes [day] today's reading, for a reader who fell behind and wants to go on from there. */
+fun startFor(day: Int, now: LocalDate = LocalDate.now()): LocalDate = now.minusDays(day - 1L)
+
 /** "Matthew 1–3", "Mark 16; Luke 1" for a day's chapters, with book names in the reader's language. */
 fun readingLabel(chapters: List<Position>, books: List<Book>): String =
     chapters.groupBy { it.book }.entries.joinToString("; ") { (book, list) ->

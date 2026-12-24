@@ -114,6 +114,12 @@ class UserStore(context: Context) {
         io.launch { helper.writableDatabase.delete("plan_day", null, null) }
     }
 
+    /** Moves the plan's dates; the days marked read stay marked. */
+    fun movePlan(start: LocalDate) {
+        _plan.value = _plan.value.copy(start = start)
+        prefs.edit().putLong("start", start.toEpochDay()).apply()
+    }
+
     fun stopPlan() {
         _plan.value = _plan.value.copy(planId = null, start = null, done = emptySet(), reminder = false)
         prefs.edit().remove("planId").remove("start").putBoolean("reminder", false).apply()

@@ -43,6 +43,7 @@ import org.openinterlinear.bible.ui.intro.BookIntroScreen
 import org.openinterlinear.bible.ui.guide.GuideArticleScreen
 import org.openinterlinear.bible.ui.guide.GuideScreen
 import org.openinterlinear.bible.ui.guide.TimelineScreen
+import org.openinterlinear.bible.ui.map.AtlasScreen
 import org.openinterlinear.bible.ui.plans.PlansScreen
 import org.openinterlinear.bible.ui.reader.ReaderScreen
 import org.openinterlinear.bible.ui.saved.SavedScreen
@@ -61,6 +62,7 @@ import org.openinterlinear.bible.ui.today.TodayScreen
  *          └─ Latest saved ────► Saved ──────► Reader
  *   Bible ──── Book ─► Chapters sheet ─┬─────► Reader
  *          │                           └─────► Book introduction ─► Reader
+ *          ├─ Maps, then and now ─► Reader (also from the timeline and a book's own map)
  *          └─ Adam and Eve's family ─┬─ Tree ─► Person ─► Reader
  *                                    ├─ Family lines ─► Person
  *                                    └─ Articles ─► Reader
@@ -112,6 +114,9 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
         val verse = container.settings.lastVerse.value
         // From the first verse, show the chapter's heading too.
         nav.navigate("reader/${pos?.book ?: 1}/${pos?.chapter ?: 1}?verse=${if (pos != null && verse > 1) verse else 0}")
+    }
+    val openAtlas = { era: String?, place: String? ->
+        nav.navigate("atlas" + listOfNotNull(era?.let { "era=$it" }, place?.let { "place=$it" }).joinToString("&", "?").removeSuffix("?"))
     }
     LaunchedEffect(openRequest) {
         when (openRequest) {
@@ -169,6 +174,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onGuide = { nav.navigate("guide") },
                     onTimeline = { nav.navigate("timeline") },
                     onCalendar = { nav.navigate("calendar") },
+                    onAtlas = { openAtlas(null, null) },
                     onFamily = { nav.navigate("family") },
                 )
             }
@@ -190,6 +196,19 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onOpenChapter = openChapter,
                     onGuide = { key -> nav.navigate(if (key == null) "guide" else "guide/$key") },
                     onTimeline = { nav.navigate("timeline") },
+                    onAtlas = openAtlas,
+                )
+            }
+            composable(
+                "atlas?era={era}&place={place}",
+                arguments = listOf("era", "place").map { navArgument(it) { type = NavType.StringType; nullable = true; defaultValue = null } },
+            ) { e ->
+                AtlasScreen(
+                    container,
+                    era = e.arguments?.getString("era"),
+                    place = e.arguments?.getString("place"),
+                    onBack = { nav.navigateUp() },
+                    onOpenVerse = openVerse,
                 )
             }
             composable("guide") {
@@ -200,6 +219,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onTimeline = { nav.navigate("timeline") },
                     onCalendar = { nav.navigate("calendar") },
                     onFamily = { nav.navigate("family") },
+                    onAtlas = { openAtlas(null, null) },
                 )
             }
             composable("family") {
@@ -255,7 +275,12 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                 )
             }
             composable("timeline") {
-                TimelineScreen(container, onBack = { nav.navigateUp() }, onIntro = { book -> nav.navigate("intro/$book") })
+                TimelineScreen(
+                    container,
+                    onBack = { nav.navigateUp() },
+                    onIntro = { book -> nav.navigate("intro/$book") },
+                    onAtlas = { era -> openAtlas(era, null) },
+                )
             }
             composable(
                 "reader/{book}/{chapter}?verse={verse}&visit={visit}",

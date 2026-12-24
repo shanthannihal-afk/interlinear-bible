@@ -253,6 +253,8 @@ export const NATURAL_EARTH = {
   land: { url: `${NE}/ne_50m_land.geojson`, file: 'naturalearth/ne_50m_land.geojson' },
   lakes: { url: `${NE}/ne_10m_lakes.geojson`, file: 'naturalearth/ne_10m_lakes.geojson' },
   rivers: { url: `${NE}/ne_10m_rivers_lake_centerlines.geojson`, file: 'naturalearth/ne_10m_rivers_lake_centerlines.geojson' },
+  // Today's countries as they are controlled on the ground (Natural Earth's default view).
+  countries: { url: `${NE}/ne_50m_admin_0_countries.geojson`, file: 'naturalearth/ne_50m_admin_0_countries.geojson' },
 };
 
 // Cross-references between verses, with votes for how helpful each link is. CC BY 4.0.
@@ -265,7 +267,7 @@ export const OPENBIBLE_XREF = {
 };
 
 export const allDownloads = () => [
-  NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, OPENBIBLE_XREF,
+  NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, NATURAL_EARTH.countries, OPENBIBLE_XREF,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,
   STEPBIBLE.lexHebrew, STEPBIBLE.lexGreek, STEPBIBLE.morphHebrew, STEPBIBLE.morphGreek, STEPBIBLE.people,
   UBS_GREEK, UBS_HEBREW, ...UBS_SPANISH, BSB, SPANISH_BIBLE, ...PACKS, ...PACKS.map((p) => p.usfm), ...EXTRA_TEXTS,

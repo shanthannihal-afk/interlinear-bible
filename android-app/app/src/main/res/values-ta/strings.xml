@@ -54,7 +54,7 @@
     <string name="source_restored">இணைப் பகுதியிலிருந்து மீட்டமைக்கப்பட்டது (லெனின்கிராட் பிரதியில் இல்லை)</string>
     <string name="source_lxx">கிரேக்க செப்துவஜிந்தில் பாதுகாக்கப்பட்ட கூடுதல் பாடம்</string>
 
-    <string name="search_hint">சொல், யோவான் 3:16 அல்லது H430</string>
+    <string name="search_hint">சொல், யோவான் 3:16, H430</string>
     <string name="search_none">வசனங்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="search_first_500">முதல் 500 வசனங்கள் காட்டப்படுகின்றன</string>
     <plurals name="search_count">
@@ -267,6 +267,7 @@
     <string name="plan_progress">%2$d நாட்களில் %1$d நாட்கள் வாசித்தீர்கள்</string>
     <string name="plan_finished">திட்டம் நிறைவடைந்தது. மிகவும் நன்று!</string>
     <string name="plan_behind">இன்னும் வாசித்ததாகக் குறிக்காத நாட்கள்: %1$d. உங்கள் வேகத்தில் முடியுங்கள்.</string>
+    <string name="plan_move">இன்று நாள் %1$d முதல் தொடருங்கள்</string>
     <string name="plan_today">நாள் %1$d · இன்றைய வாசிப்பு</string>
     <string name="plan_mark_read">வாசித்ததாகக் குறி</string>
     <string name="plan_mark_unread">வாசிக்காததாகக் குறி</string>
@@ -372,4 +373,32 @@
     <string name="bibles_error_damaged">கோப்பு முழுமையாக வரவில்லை அல்லது சேதமடைந்துள்ளது. மீண்டும் முயலுங்கள்.</string>
     <string name="bibles_error_file">இந்தக் கோப்பு இந்தச் செயலிக்கான வேதாகமம் அல்ல.</string>
     <string name="bibles_source_note">நீங்கள் பதிவிறக்கு என்பதைத் தொடும்போது மட்டுமே, இந்தச் செயலியின் GitHub பக்கத்திலிருந்து (github.com/shanthannihal-afk/interlinear-bible) வரும். உங்களைப் பற்றி எதுவும் அனுப்பப்படாது. முழு நன்றிகள்: அமைப்புகள் → பற்றி.</string>
+
+    <!-- Maps, then and now -->
+    <string name="atlas_title">வரைபடங்கள், அன்றும் இன்றும்</string>
+    <string name="atlas_short">ஒவ்வொரு காலத்திலும், முழு உலகிலிருந்து ஒரு கிராமம் வரை</string>
+    <string name="atlas_caption">பன்னிரண்டு காலங்களின் அரசுகள், இடங்கள், பயணங்கள்; அவற்றின் மேல் இன்றைய நாடுகள்.</string>
+    <string name="atlas_then">அன்று</string>
+    <string name="atlas_both">இரண்டும்</string>
+    <string name="atlas_now">இன்று</string>
+    <string name="atlas_world">முழு உலகம்</string>
+    <string name="atlas_home">இந்தக் காலம் நடந்த இடம்</string>
+    <string name="atlas_today">இன்று: %1$s</string>
+    <string name="atlas_distance">எருசலேமிலிருந்து %1$s கி.மீ.</string>
+    <string name="atlas_km">%1$s கி.மீ.</string>
+    <string name="atlas_elsewhere">உலகின் வேறிடத்தில்</string>
+    <string name="atlas_more">இந்த வரைபடம் பற்றி மேலும்</string>
+    <string name="atlas_less">குறைவாகக் காட்டு</string>
+    <string name="atlas_note">பண்டைய எல்லைகள் தோராயமானவை: அவை ஒரு காலகட்டத்தைக் காட்டுகின்றன; பலவற்றில் கருத்து வேறுபாடு உண்டு.</string>
+    <string name="atlas_note_borders">பண்டைய எல்லைகள் தோராயமானவை. இன்றைய எல்லைகள் நிலம் இப்போது யாருடைய கட்டுப்பாட்டில் உள்ளது என்பதைக் காட்டுகின்றன; சில சர்ச்சைக்குரியவை.</string>
+    <string name="atlas_in_english">இந்தக் குறிப்புகள் இப்போது ஆங்கிலத்தில் உள்ளன; மொழிபெயர்ப்பு வரும்.</string>
+    <string name="atlas_legend">வரைபடம் காட்டுவது</string>
+    <string name="atlas_legend_power">அக்கால அரசு அல்லது பேரரசு</string>
+    <string name="atlas_legend_border">இன்றைய எல்லை</string>
+    <string name="atlas_legend_place">வேதாகமம் அல்லது அதன் கால இடம்; தட்டிப் பாருங்கள்</string>
+    <string name="atlas_legend_route">பயணம், அம்புகளுடன்</string>
+    <string name="atlas_source">கரைகள், ஆறுகள், இன்றைய எல்லைகள்: Natural Earth (பொது உரிமை).</string>
+    <string name="atlas_open">பெரிய வரைபடத்தைத் திற, அன்றும் இன்றும்</string>
+    <string name="atlas_show_era">வரைபடத்தில் காட்டு</string>
+    <string name="atlas_description">வரைபடம், %1$s: %2$s</string>
 </resources>

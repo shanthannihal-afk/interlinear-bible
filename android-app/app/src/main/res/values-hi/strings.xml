@@ -267,6 +267,7 @@
     <string name="plan_progress">%2$d में से %1$d दिन पढ़े</string>
     <string name="plan_finished">योजना पूरी हुई। बहुत बढ़िया!</string>
     <string name="plan_behind">जो दिन अभी पढ़े हुए चिह्नित नहीं हैं: %1$d। अपनी गति से पूरा करें।</string>
+    <string name="plan_move">आज दिन %1$d से आगे पढ़ें</string>
     <string name="plan_today">दिन %1$d · आज का पाठ</string>
     <string name="plan_mark_read">पढ़ा हुआ चिह्नित करें</string>
     <string name="plan_mark_unread">बिना पढ़ा चिह्नित करें</string>
@@ -372,4 +373,32 @@
     <string name="bibles_error_damaged">फ़ाइल अधूरी या खराब थी। कृपया फिर कोशिश करें।</string>
     <string name="bibles_error_file">यह फ़ाइल इस ऐप की बाइबल नहीं है।</string>
     <string name="bibles_source_note">डाउनलोड केवल तब होते हैं जब आप डाउनलोड दबाते हैं, इस ऐप के GitHub पेज (github.com/shanthannihal-afk/interlinear-bible) से। आपके बारे में कुछ भी नहीं भेजा जाता। पूरा श्रेय: सेटिंग्स → जानकारी।</string>
+
+    <!-- Maps, then and now -->
+    <string name="atlas_title">नक्शे, तब और अब</string>
+    <string name="atlas_short">हर युग में, पूरी दुनिया से एक गाँव तक</string>
+    <string name="atlas_caption">बारहों युगों के राज्य, स्थान और यात्राएँ, और उन पर आज के देश।</string>
+    <string name="atlas_then">तब</string>
+    <string name="atlas_both">दोनों</string>
+    <string name="atlas_now">अब</string>
+    <string name="atlas_world">पूरी दुनिया</string>
+    <string name="atlas_home">जहाँ यह युग घटा</string>
+    <string name="atlas_today">आज: %1$s</string>
+    <string name="atlas_distance">यरूशलेम से %1$s कि.मी.</string>
+    <string name="atlas_km">%1$s कि.मी.</string>
+    <string name="atlas_elsewhere">दुनिया में कहीं और</string>
+    <string name="atlas_more">इस नक्शे के बारे में और</string>
+    <string name="atlas_less">कम दिखाएँ</string>
+    <string name="atlas_note">प्राचीन सीमाएँ अनुमानित हैं: वे एक ही समय दिखाती हैं, और बहुतों पर मतभेद है।</string>
+    <string name="atlas_note_borders">प्राचीन सीमाएँ अनुमानित हैं। आज की सीमाएँ दिखाती हैं कि भूमि अभी किसके नियंत्रण में है; कुछ विवादित हैं।</string>
+    <string name="atlas_in_english">ये विवरण अभी अंग्रेज़ी में हैं; अनुवाद आने वाला है।</string>
+    <string name="atlas_legend">नक्शा क्या दिखाता है</string>
+    <string name="atlas_legend_power">उस समय का राज्य या साम्राज्य</string>
+    <string name="atlas_legend_border">आज की सीमा</string>
+    <string name="atlas_legend_place">बाइबल या उसके समय का स्थान; छूकर देखें</string>
+    <string name="atlas_legend_route">यात्रा, तीरों के साथ</string>
+    <string name="atlas_source">तट, नदियाँ और आज की सीमाएँ: Natural Earth (सार्वजनिक डोमेन)।</string>
+    <string name="atlas_open">बड़ा नक्शा खोलें, तब और अब</string>
+    <string name="atlas_show_era">नक्शे पर दिखाएँ</string>
+    <string name="atlas_description">नक्शा, %1$s: %2$s</string>
 </resources>

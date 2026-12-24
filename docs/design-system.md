@@ -100,6 +100,12 @@ apply to every role. Hebrew and Greek words keep their own sizes in the interlin
 - **Sheets**: `surfaceContainerLow` background, content starts with an Eyebrow or a red
   serif reference.
 - **Search results**: red reference, verse text with matches on a gold-ink background.
+- **Maps** (`ui/map`): the sea is drawn over the kingdoms, so coasts are exact while ancient
+  borders stay soft and rounded, because they are approximate. A people keeps its colour in
+  every era. Lands are named in serif, places in sans, today's countries in spaced capitals;
+  a name that would cover another, a button or a card is left out until there is room.
+  `MapPicture` keeps the drawn map while it slides, so only the names are drawn each frame.
+  A map can be dragged anywhere, so when nothing named is in view it points the way back.
 
 ## Accessibility checklist for new screens
 

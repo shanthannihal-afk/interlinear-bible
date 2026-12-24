@@ -67,6 +67,13 @@ English, Telugu, Hindi, Tamil and Spanish.
   worship, purity, synagogue, life under Rome, burial, writing), each with the
   verses it explains
 - A timeline of the Bible in 12 eras, with the books and the great powers of each
+- **Maps, then and now:** a map of the world for each of the 12 eras, from the whole
+  earth down to a village, with the kingdoms and empires of the time, about 150 places,
+  20 journeys (Abraham, the Exodus, the exiles, Paul…) and what stood elsewhere in the
+  world. Switch between Then, Both and Now to see today's countries over the ancient
+  ones; tap a place for what happened there, where it is today, how far it is from
+  Jerusalem and its verses. Ancient borders are approximate; today's (Natural Earth)
+  show who controls the land. Works offline. English and Telugu for now
 - **Adam and Eve's family:** one big family tree of everyone the Bible names who came
   from Adam and Eve (about 1,400 people over 74 generations, from STEPBible's TIPNR).
   The line from Adam to Jesus runs straight down the middle in red, with Luke's line

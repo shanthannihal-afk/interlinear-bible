@@ -68,6 +68,7 @@ fun BooksScreen(
     onGuide: () -> Unit,
     onTimeline: () -> Unit,
     onCalendar: () -> Unit,
+    onAtlas: () -> Unit,
     onFamily: () -> Unit = {},
 ) {
     val lang = uiLanguage()
@@ -111,7 +112,7 @@ fun BooksScreen(
                 }
             }
             // Background to every book, stored in the app: the timeline, the calendar, life in
-            // Bible times and Adam and Eve's family.
+            // Bible times, Adam and Eve's family and the maps.
             item(key = "background", span = { GridItemSpan(maxLineSpan) }) {
                 Column(verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
@@ -137,6 +138,11 @@ fun BooksScreen(
                             Text(stringResource(R.string.family_short), Modifier.padding(top = 2.dp),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                    }
+                    InkCard(onClick = onAtlas) {
+                        Text(stringResource(R.string.atlas_title), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.atlas_short), Modifier.padding(top = 2.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

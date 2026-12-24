@@ -267,6 +267,7 @@
     <string name="plan_progress">%2$d రోజుల్లో %1$d రోజులు చదివారు</string>
     <string name="plan_finished">ప్రణాళిక పూర్తయింది. చాలా బాగుంది!</string>
     <string name="plan_behind">ఇంకా చదివినట్టు గుర్తించని రోజులు: %1$d. మీ వేగంలో పూర్తి చేయండి.</string>
+    <string name="plan_move">%1$dవ రోజు నుండి ఈరోజు కొనసాగించండి</string>
     <string name="plan_today">%1$dవ రోజు · ఈరోజు చదవవలసినది</string>
     <string name="plan_mark_read">చదివినట్టు గుర్తించు</string>
     <string name="plan_mark_unread">చదవనట్టు గుర్తించు</string>
@@ -372,4 +373,32 @@
     <string name="bibles_error_damaged">ఫైల్ పూర్తిగా రాలేదు లేదా పాడైంది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="bibles_error_file">ఈ ఫైల్ ఈ యాప్ కోసం బైబిల్ కాదు.</string>
     <string name="bibles_source_note">మీరు డౌన్‌లోడ్ నొక్కినప్పుడు మాత్రమే, ఈ యాప్ GitHub పేజీ (github.com/shanthannihal-afk/interlinear-bible) నుండి వస్తాయి. మీ గురించి ఏ సమాచారమూ పంపబడదు. పూర్తి వివరాలు: సెట్టింగ్‌లు → గురించి.</string>
+
+    <!-- Maps, then and now -->
+    <string name="atlas_title">పటాలు, అప్పుడు–ఇప్పుడు</string>
+    <string name="atlas_short">ప్రతి యుగంలో, ప్రపంచమంతటి నుండి ఒక గ్రామం వరకు</string>
+    <string name="atlas_caption">పన్నెండు యుగాల రాజ్యాలు, స్థలాలు, ప్రయాణాలు; వాటిపై నేటి దేశాలు.</string>
+    <string name="atlas_then">అప్పుడు</string>
+    <string name="atlas_both">రెండూ</string>
+    <string name="atlas_now">ఇప్పుడు</string>
+    <string name="atlas_world">ప్రపంచమంతా</string>
+    <string name="atlas_home">ఈ యుగం జరిగిన చోటు</string>
+    <string name="atlas_today">నేడు: %1$s</string>
+    <string name="atlas_distance">యెరూషలేము నుండి %1$s కి.మీ.</string>
+    <string name="atlas_km">%1$s కి.మీ.</string>
+    <string name="atlas_elsewhere">ప్రపంచంలో మరోచోట</string>
+    <string name="atlas_more">ఈ పటం గురించి మరింత</string>
+    <string name="atlas_less">తక్కువ చూపించు</string>
+    <string name="atlas_note">ప్రాచీన సరిహద్దులు ఉజ్జాయింపు మాత్రమే: అవి ఒక సమయాన్ని చూపిస్తాయి; చాలావాటిపై చర్చ ఉంది.</string>
+    <string name="atlas_note_borders">ప్రాచీన సరిహద్దులు ఉజ్జాయింపు మాత్రమే. నేటి సరిహద్దులు ఇప్పుడు ఆ భూమి ఎవరి అధీనంలో ఉందో చూపిస్తాయి; కొన్ని వివాదాస్పదమైనవి.</string>
+    <string name="atlas_in_english">ఈ వివరాలు ప్రస్తుతానికి ఇంగ్లీషులో ఉన్నాయి; అనువాదం వస్తుంది.</string>
+    <string name="atlas_legend">పటం ఏమి చూపిస్తుంది</string>
+    <string name="atlas_legend_power">ఆ కాలపు రాజ్యం లేదా సామ్రాజ్యం</string>
+    <string name="atlas_legend_border">నేటి సరిహద్దు</string>
+    <string name="atlas_legend_place">బైబిలు లేదా దాని కాలపు స్థలం; తాకి చూడండి</string>
+    <string name="atlas_legend_route">ప్రయాణం, బాణాలతో</string>
+    <string name="atlas_source">తీరాలు, నదులు, నేటి సరిహద్దులు: Natural Earth (పబ్లిక్ డొమైన్).</string>
+    <string name="atlas_open">పెద్ద పటం తెరువు, అప్పుడు–ఇప్పుడు</string>
+    <string name="atlas_show_era">పటంలో చూపించు</string>
+    <string name="atlas_description">పటం, %1$s: %2$s</string>
 </resources>

@@ -49,7 +49,7 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.BookIntro
 import org.openinterlinear.bible.data.IntroFind
-import org.openinterlinear.bible.data.MapShape
+import org.openinterlinear.bible.data.MapWorld
 import org.openinterlinear.bible.data.PlaceRole
 import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.data.LifeTopic
@@ -80,12 +80,13 @@ fun BookIntroScreen(
     onOpenChapter: (book: Int, chapter: Int) -> Unit,
     onGuide: (String?) -> Unit,
     onTimeline: () -> Unit,
+    onAtlas: (era: String?, place: String?) -> Unit,
 ) {
     val lang = uiLanguage()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val book by produceState<Book?>(null, lang) { value = container.repository.books(lang).getOrNull(bookId - 1) }
     val intro by produceState<BookIntro?>(null, lang) { value = container.repository.intro(bookId, lang) }
-    val shapes by produceState(emptyList<MapShape>()) { value = container.repository.mapShapes() }
+    val world by produceState<MapWorld?>(null) { value = container.repository.mapWorld() }
     val guideTitles by produceState(emptyMap<String, String>(), lang) {
         value = container.repository.guide(lang).associate { it.key to it.title }
     }
@@ -164,12 +165,15 @@ fun BookIntroScreen(
             item {
                 Section(stringResource(R.string.intro_map))
                 BibleMap(
-                    shapes, i.markers, selected, onSelect = { selected = it },
+                    world, i.markers, selected, onSelect = { selected = it },
                     modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(300.dp),
                 )
                 Legend(i)
                 Text(stringResource(R.string.intro_map_hint), Modifier.padding(horizontal = 16.dp),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // The same places on the map of the book's time, with today's borders.
+                val era = i.timeline?.let { t -> t.eras.getOrNull((t.events ?: t.written).first)?.key }
+                LinkText(stringResource(R.string.atlas_open), { onAtlas(era, selected) }, Modifier.padding(horizontal = 16.dp))
                 val roleNames = PlaceRole.entries.associateWith { roleName(it) }
                 selected?.let { key -> i.markers.firstOrNull { it.place.key == key } }?.let { m ->
                     Text(
