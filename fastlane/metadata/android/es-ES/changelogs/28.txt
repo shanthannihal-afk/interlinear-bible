@@ -6,3 +6,4 @@ Versión 1.5.3: correcciones en toda la aplicación
 • Hoy muestra siempre el día correcto
 • Al cambiar de idioma y volver, se conserva tu Biblia
 • El recordatorio avisa si las notificaciones están bloqueadas
+• Una actualización interrumpida ya no muestra un error de datos

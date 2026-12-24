@@ -67,7 +67,6 @@ class BibleDatabase(context: Context) {
         // update, drop the old ones so they are built again from the new data.
         val textAssets = appContext.assets.list("")?.mapNotNull { TEXT_ASSET.matchEntire(it) }.orEmpty()
         if (stale) dir.listFiles { f -> f.name.startsWith("text-") }?.forEach { it.delete() }
-        createIndexes(File(dir, CORE))
         prefs.edit().putLong(KEY_STAMP, stamp).apply()
 
         packLanguages = names.mapNotNull { PACK_NAME.matchEntire(it)?.groupValues?.get(1) }.sorted()
@@ -179,12 +178,19 @@ class BibleDatabase(context: Context) {
         Log.i("BibleDatabase", "built ${target.name} in ${System.currentTimeMillis() - started} ms")
     }
 
+    /**
+     * Unpacks a database under a temporary name and renames it when it is complete. Android
+     * may close the app at any point here; SQLite would apply a journal left by that to the
+     * next copy and ruin it, so what an earlier run left behind is deleted with the old file.
+     */
     private fun copyAsset(name: String, target: File) {
         val tmp = File(dir, "$name.tmp")
+        SQLiteDatabase.deleteDatabase(tmp)
         BrotliInputStream(appContext.assets.open("$name.br")).use { input ->
             tmp.outputStream().use { output -> input.copyTo(output, 1 shl 16) }
         }
-        target.delete()
+        if (name == CORE) createIndexes(tmp)
+        SQLiteDatabase.deleteDatabase(target)
         check(tmp.renameTo(target)) { "Could not install $name" }
     }
 
@@ -194,6 +200,7 @@ class BibleDatabase(context: Context) {
             db.execSQL("CREATE INDEX IF NOT EXISTS word_verse ON word (verse_id, pos)")
             db.execSQL("CREATE INDEX IF NOT EXISTS word_strongs ON word (strongs)")
         }
+        File("${file.path}-journal").delete()
     }
 
     private fun open(name: String): SQLiteDatabase =

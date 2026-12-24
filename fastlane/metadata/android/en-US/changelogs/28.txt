@@ -7,3 +7,4 @@ Version 1.5.3: fixes across the app
 • Changing the app language and back keeps your Bible
 • The reminder explains when notifications are blocked
 • Labels fit with very large text
+• An interrupted update no longer shows a data error
