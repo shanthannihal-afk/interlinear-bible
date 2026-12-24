@@ -51,7 +51,15 @@ Builds:
       - yes
     prebuild: sed -i -e '/signingConfig = signingConfigs.getByName("debug")/d' build.gradle.kts
 
+  - versionName: 1.5.3
+    versionCode: 28
+    commit: 3e0b78c3e7c67d8af0fd40b93468bde5a6ea0de0
+    subdir: android-app/app
+    gradle:
+      - yes
+    prebuild: sed -i -e '/signingConfig = signingConfigs.getByName("debug")/d' build.gradle.kts
+
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.5.2
-CurrentVersionCode: 27
+CurrentVersion: 1.5.3
+CurrentVersionCode: 28
