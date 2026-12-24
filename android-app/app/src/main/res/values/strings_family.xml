@@ -81,6 +81,7 @@
     <string name="family_kin_distant">generations not recorded</string>
     <string name="family_lines">Family lines</string>
     <string name="family_line_span">%1$s to %2$s · %3$d people</string>
+    <string name="family_line_count">%1$d people</string>
     <string name="family_articles">About the family</string>
     <string name="family_source">People and families from STEPBible TIPNR (Tyndale House, CC BY 4.0). Telugu names are spelled as in the Telugu Bible.</string>
     <string name="family_lifetimes">Lifetimes</string>

@@ -1,5 +1,7 @@
 package org.openinterlinear.bible.ui.reader
 
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.Lifecycle
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -112,11 +114,22 @@ fun VerseActionsSheet(
     onDismiss: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(if (startOnCrossRefs) 1 else 0) }
+    // Kept here, not in the tab, and saved however the sheet is left: a note being written
+    // must survive choosing a colour, looking at the cross-references or closing the sheet.
+    var note by rememberSaveable(reference) { mutableStateOf(mark?.note.orEmpty()) }
+    val keepNote = {
+        val written = note.trim()
+        if (written.isNotEmpty() && written != mark?.note.orEmpty()) onSaveNote(written)
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { keepNote() }
     val context = LocalContext.current
     val copied = stringResource(R.string.verse_copied)
     val shareTitle = stringResource(R.string.share)
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            keepNote()
+            onDismiss()
+        },
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
@@ -152,15 +165,24 @@ fun VerseActionsSheet(
                 })
             }
             when (tab) {
-                0 -> MarkTab(mark, onHighlight, onSaveNote)
-                else -> CrossRefTab(crossRefs, onOpenRef)
+                0 -> MarkTab(mark, note, { note = it }, onHighlight, onSaveNote)
+                else -> CrossRefTab(crossRefs) { target ->
+                    keepNote()
+                    onOpenRef(target)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun MarkTab(mark: Mark?, onHighlight: (Highlight?) -> Unit, onSaveNote: (String) -> Unit) {
+private fun MarkTab(
+    mark: Mark?,
+    note: String,
+    onNote: (String) -> Unit,
+    onHighlight: (Highlight?) -> Unit,
+    onSaveNote: (String) -> Unit,
+) {
     Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
         Text(stringResource(R.string.highlight), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -197,10 +219,9 @@ private fun MarkTab(mark: Mark?, onHighlight: (Highlight?) -> Unit, onSaveNote: 
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
         )
-        var text by rememberSaveable(mark?.verseId) { mutableStateOf(mark?.note.orEmpty()) }
         OutlinedTextField(
-            value = text,
-            onValueChange = { text = it },
+            value = note,
+            onValueChange = onNote,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             placeholder = { Text(stringResource(R.string.note_hint)) },
             minLines = 3,
@@ -208,12 +229,12 @@ private fun MarkTab(mark: Mark?, onHighlight: (Highlight?) -> Unit, onSaveNote: 
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
             if (!mark?.note.isNullOrEmpty()) {
                 TextButton(onClick = {
-                    text = ""
+                    onNote("")
                     onSaveNote("")
                 }) { Text(stringResource(R.string.delete_note)) }
                 Spacer(Modifier.size(8.dp))
             }
-            FilledTonalButton(onClick = { onSaveNote(text) }, enabled = text.trim() != mark?.note.orEmpty()) {
+            FilledTonalButton(onClick = { onSaveNote(note) }, enabled = note.trim() != mark?.note.orEmpty()) {
                 Text(stringResource(R.string.save_note))
             }
         }

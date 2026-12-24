@@ -11,9 +11,12 @@ object Display {
     private val GLOSS_SPLIT = Regex("""/\s*""")
     private val REF_TAG = Regex("""</?ref[^>]*>""")
 
-    /** Original word without morpheme ("/") and punctuation ("\") separators. */
+    /**
+     * Original word without morpheme ("/") and punctuation ("\") separators, or the "¶" that
+     * marks a new paragraph in the Greek text: the reader shows one verse at a time anyway.
+     */
     fun original(word: Word, cantillation: Boolean): String {
-        val plain = word.text.replace("/", "").replace("\\", "")
+        val plain = word.text.replace("/", "").replace("\\", "").replace("¶", "").trim()
         return if (word.isHebrew && !cantillation) plain.replace(ACCENTS, "") else plain
     }
 

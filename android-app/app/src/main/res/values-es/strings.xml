@@ -53,7 +53,7 @@
     <string name="source_restored">Restaurado a partir de un pasaje paralelo (falta en el Códice de Leningrado)</string>
     <string name="source_lxx">Texto adicional conservado en la Septuaginta griega</string>
 
-    <string name="search_hint">Palabra, número Strong (H430, G3056) o griego/hebreo</string>
+    <string name="search_hint">Palabra, Juan 3:16 o H430</string>
     <string name="search_none">No se encontraron versículos</string>
     <string name="search_first_500">Se muestran los primeros 500 versículos</string>
     <plurals name="search_count">
@@ -286,6 +286,8 @@
     <string name="reminder_daily">Recordatorio diario</string>
     <string name="reminder_at">A las %1$s · toca para cambiar</string>
     <string name="reminder_note">Una notificación al día, creada en el teléfono. La aplicación sigue sin enviar nada a ningún sitio.</string>
+    <string name="reminder_blocked">Las notificaciones de esta aplicación están desactivadas, así que no se puede mostrar el recordatorio.</string>
+    <string name="reminder_open_settings">Actívalas en los ajustes del teléfono</string>
     <string name="reminder_channel">Recordatorio de lectura</string>
     <string name="reminder_title">Lectura de hoy</string>
     <string name="reminder_text">Día %1$d de %2$d · %4$s · capítulos: %3$d</string>
@@ -328,7 +330,7 @@
     <string name="copy">Copiar</string>
     <string name="share">Compartir</string>
     <string name="verse_copied">Versículo copiado</string>
-    <string name="search_help">Busca palabras del texto bíblico, un número Strong como H430 o G26, o una palabra hebrea o griega.</string>
+    <string name="search_help">Busca palabras del texto bíblico, un pasaje como Juan 3:16, un número Strong como H430 o G26, o una palabra hebrea o griega.</string>
     <string name="search_try">Prueba</string>
     <string name="recent_searches">Búsquedas recientes</string>
     <string name="clear">Borrar</string>

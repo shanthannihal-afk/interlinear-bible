@@ -54,7 +54,7 @@
     <string name="source_restored">இணைப் பகுதியிலிருந்து மீட்டமைக்கப்பட்டது (லெனின்கிராட் பிரதியில் இல்லை)</string>
     <string name="source_lxx">கிரேக்க செப்துவஜிந்தில் பாதுகாக்கப்பட்ட கூடுதல் பாடம்</string>
 
-    <string name="search_hint">சொல், Strong\'s எண் (H430, G3056) அல்லது கிரேக்கம்/எபிரெயம்</string>
+    <string name="search_hint">சொல், யோவான் 3:16 அல்லது H430</string>
     <string name="search_none">வசனங்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="search_first_500">முதல் 500 வசனங்கள் காட்டப்படுகின்றன</string>
     <plurals name="search_count">
@@ -287,6 +287,8 @@
     <string name="reminder_daily">தினசரி நினைவூட்டல்</string>
     <string name="reminder_at">%1$s மணிக்கு · மாற்றத் தொடுங்கள்</string>
     <string name="reminder_note">நாளுக்கு ஒரு அறிவிப்பு, தொலைபேசியிலேயே உருவாகிறது. செயலி இன்னும் எங்கும் எதையும் அனுப்பாது.</string>
+    <string name="reminder_blocked">இந்தச் செயலியின் அறிவிப்புகள் முடக்கப்பட்டுள்ளன, எனவே நினைவூட்டலைக் காட்ட முடியாது.</string>
+    <string name="reminder_open_settings">தொலைபேசி அமைப்புகளில் அவற்றை இயக்குங்கள்</string>
     <string name="reminder_channel">வாசிப்பு நினைவூட்டல்</string>
     <string name="reminder_title">இன்றைய வாசிப்பு</string>
     <string name="reminder_text">%2$d இல் நாள் %1$d · %4$s · அதிகாரங்கள்: %3$d</string>
@@ -329,7 +331,7 @@
     <string name="copy">நகலெடு</string>
     <string name="share">பகிர்</string>
     <string name="verse_copied">வசனம் நகலெடுக்கப்பட்டது</string>
-    <string name="search_help">வேதாகம உரையிலுள்ள வார்த்தைகள், H430 அல்லது G26 போன்ற ஸ்ட்ராங் எண், அல்லது எபிரெய, கிரேக்க வார்த்தையைத் தேடுங்கள்.</string>
+    <string name="search_help">வேதாகம உரையிலுள்ள வார்த்தைகள், யோவான் 3:16 போன்ற வசனம், H430 அல்லது G26 போன்ற ஸ்ட்ராங் எண், அல்லது எபிரெய, கிரேக்க வார்த்தையைத் தேடுங்கள்.</string>
     <string name="search_try">இவற்றை முயலுங்கள்</string>
     <string name="recent_searches">சமீபத்திய தேடல்கள்</string>
     <string name="clear">அழி</string>

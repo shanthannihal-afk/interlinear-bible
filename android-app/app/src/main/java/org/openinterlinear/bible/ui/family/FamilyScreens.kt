@@ -147,7 +147,9 @@ fun FamilyScreen(
                     Text(line.title, style = MaterialTheme.typography.titleSmall)
                     val ends = listOf(line.people.first(), line.people.last()).map { names[f[it]] }
                     Text(
-                        stringResource(R.string.family_line_span, ends[0], ends[1], line.people.size),
+                        // "Adam to Noah" is often the line's own title.
+                        if (ends.all { it in line.title }) stringResource(R.string.family_line_count, line.people.size)
+                        else stringResource(R.string.family_line_span, ends[0], ends[1], line.people.size),
                         Modifier.padding(top = 2.dp),
                         style = MaterialTheme.typography.labelMedium,
                         color = Codex.colors.rubric,

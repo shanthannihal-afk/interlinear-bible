@@ -1,5 +1,7 @@
 package org.openinterlinear.bible.ui.theme
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -456,14 +458,16 @@ fun CodexNavBar(items: List<NavItem>) {
             Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .height(68.dp)
+                // Taller when the phone's text is large, so the labels are never cut off.
+                .heightIn(min = 68.dp)
+                .height(IntrinsicSize.Min)
                 .selectableGroup(),
         ) {
             for (item in items) {
                 Column(
                     Modifier
                         .weight(1f)
-                        .fillMaxWidth()
+                        .fillMaxHeight()
                         .selectable(selected = item.selected, role = Role.Tab, onClick = item.onClick)
                         .padding(top = 6.dp, bottom = 8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,

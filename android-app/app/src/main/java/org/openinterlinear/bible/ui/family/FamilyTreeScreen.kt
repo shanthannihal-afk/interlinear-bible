@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.family
 
+import androidx.compose.runtime.saveable.listSaver
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animate
@@ -285,6 +286,8 @@ fun FamilyTreeScreen(container: AppContainer, focus: Int?, onBack: () -> Unit, o
     val names = f?.let { rememberNames(it) }
     val density = LocalDensity.current
     val res = LocalContext.current.resources
+    // Zoom and position, so coming back from someone's page finds the tree where it was left.
+    val place = rememberSaveable(saver = TreePlace.Saver) { TreePlace(null) }
     val state = remember(f, names) {
         if (f == null || names == null) null else {
             val captions = { p: Person ->
@@ -293,6 +296,7 @@ fun FamilyTreeScreen(container: AppContainer, focus: Int?, onBack: () -> Unit, o
             TreeState(with(density) { TreeModel(f, COL.toPx(), GEN.toPx(), names, captions) })
         }
     }
+    place.state = state
     BackHandler(searching) { searching = false; query = "" }
 
     Scaffold(
@@ -361,6 +365,12 @@ fun FamilyTreeScreen(container: AppContainer, focus: Int?, onBack: () -> Unit, o
         LaunchedEffect(state, state.view) {
             if (state.view == IntSize.Zero || state.placed) return@LaunchedEffect
             state.placed = true
+            place.saved?.let { (scale, x, y) ->
+                state.scale = scale
+                state.offset = Offset(x, y)
+                state.clamp()
+                return@LaunchedEffect
+            }
             val start = focus?.let { state.model.indexOf(it) }
             if (start != null) state.jump(start, 1f) else {
                 // Adam at the top, the line to Jesus running down the middle.
@@ -370,6 +380,18 @@ fun FamilyTreeScreen(container: AppContainer, focus: Int?, onBack: () -> Unit, o
         }
     }
     if (legend) Legend(onDismiss = { legend = false })
+}
+
+/** Where the tree was left: zoom and offset, read from [state] when the screen is put away. */
+private class TreePlace(val saved: List<Float>?) {
+    var state: TreeState? = null
+
+    companion object {
+        val Saver = listSaver<TreePlace, Float>(
+            save = { p -> p.state?.takeIf { it.placed }?.let { listOf(it.scale, it.offset.x, it.offset.y) } ?: p.saved.orEmpty() },
+            restore = { TreePlace(it.takeIf { place -> place.size == 3 }) },
+        )
+    }
 }
 
 @Composable

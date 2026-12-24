@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.settings
 
+import org.openinterlinear.bible.ui.uiLanguage
 import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.BorderStroke
@@ -63,6 +64,8 @@ import org.openinterlinear.bible.ui.theme.SectionTitle
 fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onBibles: () -> Unit) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
+    val texts by produceState(emptySet<String>()) { value = container.repository.verseTextOptions().map { it.key }.toSet() }
+    val shownIn = uiLanguage()
     val update = container.settings::update
     val context = LocalContext.current
     val activity = LocalActivity.current
@@ -90,14 +93,12 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
                     AppLanguage.supported.map { it to AppLanguage.nativeName(it) },
                 selected = appLanguage,
                 onSelect = { tag ->
-                    // Someone switching the app to Telugu most likely wants Telugu verses and meanings too.
-                    update { s ->
-                        s.copy(
-                            verseText = if (s.verseText == "en" && packs.any { it.lang == tag && it.hasVerses }) tag else s.verseText,
-                            glossLang = if (s.glossLang == "en" && packs.any { it.lang == tag && it.hasGlosses }) tag else s.glossLang,
-                            meaningLang = null, // meanings follow the app language again
-                        )
-                    }
+                    // Someone switching the app to Telugu most likely wants Telugu verses and
+                    // meanings too, and their English Bible again when they switch back.
+                    val to = AppLanguage.shown(context, tag)
+                    val glosses = packs.filter { it.hasGlosses }.map { it.lang }.toSet()
+                    val last = container.settings.lastTextIn(to)
+                    update { it.followLanguage(AppLanguage.orEnglish(shownIn), to, texts, glosses, last) }
                     activity?.let { AppLanguage.set(it, tag) }
                 },
             )

@@ -45,6 +45,11 @@ class ReaderViewModel(
     chapter: Int,
     /** Verse to scroll to when the screen first opens; 0 = top. */
     val initialVerse: Int,
+    /**
+     * Opened from a link to a verse. Looking up a verse does not move the place to continue
+     * reading from; turning the page there does, as the reader has then gone on reading.
+     */
+    private val visit: Boolean,
     /** Goes up when a Bible is downloaded or removed ([org.openinterlinear.bible.data.BibleDownloads.changes]). */
     bibleChanges: kotlinx.coroutines.flow.Flow<Int>,
 ) : ViewModel() {
@@ -90,9 +95,6 @@ class ReaderViewModel(
     val selected: StateFlow<WordDetails?> = _selected.asStateFlow()
 
     init {
-        viewModelScope.launch {
-            position.collect { settingsStore.saveLastPosition(it.book, it.chapter) }
-        }
         // Listed in the app's own language order (తెలుగు, हिन्दी, தமிழ், Español), not by code.
         viewModelScope.launch {
             _packs.value = repository.packs().sortedBy { AppLanguage.supported.indexOf(it.lang).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
@@ -122,16 +124,24 @@ class ReaderViewModel(
         _selected.value = null
     }
 
-    fun next() {
-        step(position.value, +1)?.let { position.value = it }
+    private var turned = false
+
+    fun next() = turnTo(step(position.value, +1))
+
+    fun previous() = turnTo(step(position.value, -1))
+
+    fun open(book: Int, chapter: Int) = turnTo(Position(book, chapter))
+
+    private fun turnTo(to: Position?) {
+        if (to == null) return
+        turned = true
+        position.value = to
     }
 
-    fun previous() {
-        step(position.value, -1)?.let { position.value = it }
-    }
-
-    fun open(book: Int, chapter: Int) {
-        position.value = Position(book, chapter)
+    /** [verse] of [at] is at the top of the page: the place to continue from. */
+    fun readingAt(at: Position, verse: Int) {
+        if (visit && !turned && settingsStore.lastPosition.value != null) return
+        settingsStore.saveLastPosition(at.book, at.chapter, verse)
     }
 
     /** The chapter [by] steps away (±1), crossing into the next or previous book. */

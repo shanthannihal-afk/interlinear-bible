@@ -61,7 +61,7 @@
     <string name="source_lxx">Extra text preserved in the Greek Septuagint</string>
 
     <!-- Search -->
-    <string name="search_hint">Word, Strong\'s number (H430, G3056) or Greek/Hebrew</string>
+    <string name="search_hint">Word, John 3:16 or H430</string>
     <string name="search_none">No verses found</string>
     <string name="search_first_500">Showing the first 500 verses</string>
     <plurals name="search_count">
@@ -297,6 +297,8 @@
     <string name="reminder_daily">Daily reminder</string>
     <string name="reminder_at">At %1$s · tap to change</string>
     <string name="reminder_note">One notification a day, made on the phone. The app still sends nothing anywhere.</string>
+    <string name="reminder_blocked">Notifications are turned off for this app, so the reminder can\'t be shown.</string>
+    <string name="reminder_open_settings">Turn them on in the phone\'s settings</string>
     <string name="reminder_channel">Reading reminder</string>
     <string name="reminder_title">Today\'s reading</string>
     <string name="reminder_text">Day %1$d of %2$d · %4$s · chapters: %3$d</string>
@@ -339,7 +341,7 @@
     <string name="copy">Copy</string>
     <string name="share">Share</string>
     <string name="verse_copied">Verse copied</string>
-    <string name="search_help">Search for words in the Bible text, a Strong\'s number such as H430 or G26, or a Hebrew or Greek word.</string>
+    <string name="search_help">Search for words in the Bible text, a place such as John 3:16, a Strong\'s number such as H430 or G26, or a Hebrew or Greek word.</string>
     <string name="search_try">Try</string>
     <string name="recent_searches">Recent searches</string>
     <string name="clear">Clear</string>

@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.today
 
+import org.openinterlinear.bible.ui.rememberToday
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,16 +85,19 @@ fun TodayScreen(
     onPlans: () -> Unit,
     onCalendar: () -> Unit,
     onSaved: () -> Unit,
+    /** Opens the chapter being read, at the verse where the reader stopped. */
+    onContinue: () -> Unit,
 ) {
     val lang = uiLanguage()
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
     val last by container.settings.lastPosition.collectAsStateWithLifecycle()
+    val lastVerse by container.settings.lastVerse.collectAsStateWithLifecycle()
     val plan by container.user.plan.collectAsStateWithLifecycle()
     val marks by container.user.marks.collectAsStateWithLifecycle()
     val tipsDismissed by container.settings.tipsDismissed.collectAsStateWithLifecycle()
-    val today = remember { LocalDate.now() }
+    val today = rememberToday()
 
     val bar = rememberBarScroll()
     Scaffold(
@@ -124,11 +128,11 @@ fun TodayScreen(
             if (!tipsDismissed) item(key = "tips") { Tips { container.settings.setTipsDismissed(true) } }
             item(key = "continue") {
                 val pos = last ?: Position(1, 1)
-                ContinueCard(container, pos, books, settings.verseText, started = last != null) { onOpenChapter(pos.book, pos.chapter) }
+                ContinueCard(container, pos, lastVerse, books, settings.verseText, started = last != null, onOpen = onContinue)
             }
             item(key = "plan") {
                 SectionHeader(stringResource(R.string.plans_title), action = stringResource(R.string.see_all), onAction = onPlans)
-                PlanCard(container, books, onOpenChapter, onPlans)
+                PlanCard(container, today, books, onOpenChapter, onPlans)
             }
             item(key = "saved") {
                 SectionHeader(stringResource(R.string.saved_title), action = stringResource(R.string.see_all), onAction = onSaved)
@@ -153,9 +157,9 @@ private fun Tips(onDone: () -> Unit) {
 }
 
 @Composable
-private fun ContinueCard(container: AppContainer, pos: Position, books: List<Book>, verseText: String, started: Boolean, onOpen: () -> Unit) {
+private fun ContinueCard(container: AppContainer, pos: Position, verse: Int, books: List<Book>, verseText: String, started: Boolean, onOpen: () -> Unit) {
     val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
-    val first = Ref.id(pos.book, pos.chapter, 1)
+    val first = Ref.id(pos.book, pos.chapter, verse.coerceAtLeast(1))
     val snippet by produceState<String?>(null, first, verseText) {
         value = container.repository.verses(listOf(first), verseText).firstOrNull()?.text
     }
@@ -163,7 +167,7 @@ private fun ContinueCard(container: AppContainer, pos: Position, books: List<Boo
         // A first-time reader sees where Genesis sits; the button says "Start reading".
         Eyebrow(if (started) stringResource(R.string.continue_reading) else stringResource(BookSection.of(pos.book).label))
         Text(
-            stringResource(R.string.book_chapter, name, pos.chapter),
+            stringResource(R.string.book_chapter, name, pos.chapter) + if (verse > 1) ":$verse" else "",
             Modifier.padding(top = Codex.space.s),
             style = MaterialTheme.typography.headlineMedium,
         )
@@ -189,10 +193,10 @@ private fun ContinueCard(container: AppContainer, pos: Position, books: List<Boo
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PlanCard(container: AppContainer, books: List<Book>, onOpenChapter: (Int, Int) -> Unit, onPlans: () -> Unit) {
+private fun PlanCard(container: AppContainer, today: LocalDate, books: List<Book>, onOpenChapter: (Int, Int) -> Unit, onPlans: () -> Unit) {
     val state by container.user.plan.collectAsStateWithLifecycle()
     val plan = ReadingPlan.byId(state.planId)
-    val day = state.today()
+    val day = state.today(today)
     if (plan == null || day == null) {
         InkCard(onClick = onPlans) {
             Text(stringResource(R.string.plan_none_title), style = MaterialTheme.typography.titleLarge)

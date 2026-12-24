@@ -1,5 +1,11 @@
 package org.openinterlinear.bible.ui.search
 
+import androidx.compose.runtime.produceState
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import org.openinterlinear.bible.ui.theme.InkCard
+import org.openinterlinear.bible.data.TypedReference
+import org.openinterlinear.bible.data.Ref
+import org.openinterlinear.bible.data.Book
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -72,6 +78,7 @@ fun SearchScreen(
     initialQuery: String,
     onBack: (() -> Unit)?,
     onOpen: (verseId: Int) -> Unit,
+    onOpenChapter: (book: Int, chapter: Int) -> Unit,
 ) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val recent by container.settings.recentSearches.collectAsStateWithLifecycle()
@@ -82,22 +89,37 @@ fun SearchScreen(
     var results by remember { mutableStateOf<List<ResultRow>?>(null) }
     var searching by remember { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
+    // Book names in the app's language, and in English for readers who know those.
+    val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
+    val english by produceState(emptyList<Book>()) { value = container.repository.books("en") }
+    fun placeIn(text: String) = if (books.isEmpty() || english.isEmpty()) null else
+        TypedReference.parse(text, listOf(books.map { it.name }, english.map { it.name }), books.map { it.chapters })
+    fun open(place: TypedReference) =
+        if (place.verse > 0) onOpen(Ref.id(place.book, place.chapter, place.verse)) else onOpenChapter(place.book, place.chapter)
+    val place = remember(input, books, english) { placeIn(input) }
     val submit: (String) -> Unit = { q ->
         input = q
-        submitted = q
         keyboard?.hide()
+        val to = placeIn(q)
+        // "John 3:16" goes straight there; anything else is searched for.
+        if (to != null && to.exact) {
+            container.settings.addRecentSearch(q)
+            open(to)
+        } else {
+            submitted = q
+        }
     }
 
     LaunchedEffect(submitted, testament, settings.verseText, settings.ntText, lang) {
         if (submitted.isBlank()) { results = null; return@LaunchedEffect }
         searching = true
         container.settings.addRecentSearch(submitted)
-        val books = when (testament) {
+        val within = when (testament) {
             "OT" -> 1..39
             "NT" -> 40..66
             else -> 1..66
         }
-        results = container.repository.search(submitted, settings, books).map {
+        results = container.repository.search(submitted, settings, within).map {
             ResultRow(it, container.repository.reference(it.verseId, lang))
         }
         searching = false
@@ -132,9 +154,14 @@ fun SearchScreen(
                 keyboardActions = KeyboardActions(onSearch = { submit(input) }),
             )
             if (searching) LinearProgressIndicator(Modifier.fillMaxWidth(), color = Codex.colors.gold)
+            place?.let { PlaceCard(container, it, books, settings.verseText) { open(it) } }
             val rows = results
             if (rows == null) {
-                StartPage(recent, onPick = submit, onClear = container.settings::clearRecentSearches)
+                // Coming back to a search, its results load again: no start page in between.
+                if (submitted.isBlank()) {
+                    val john = books.getOrNull(42)?.name?.let { "$it 3:16" }
+                    StartPage(listOfNotNull(john) + EXAMPLES, recent, onPick = submit, onClear = container.settings::clearRecentSearches)
+                }
             } else {
                 val shown = rows
                 run {
@@ -207,10 +234,36 @@ private fun highlight(text: String, term: String?, style: SpanStyle): AnnotatedS
     }
 }
 
+/** The place in the Bible that was typed, with the start of its text; tap to read it. */
+@Composable
+private fun PlaceCard(container: AppContainer, place: TypedReference, books: List<Book>, verseText: String, onOpen: () -> Unit) {
+    val id = Ref.id(place.book, place.chapter, place.verse.coerceAtLeast(1))
+    val text by produceState<String?>(null, id, verseText) {
+        value = container.repository.verses(listOf(id), verseText).firstOrNull()?.text
+    }
+    InkCard(Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.xs), onClick = onOpen) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "${books[place.book - 1].name} ${place.chapter}" + if (place.verse > 0) ":${place.verse}" else "",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Codex.colors.rubric,
+                )
+                text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = stringResource(R.string.open),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
 /** Before a search: what can be searched, with examples, and recent searches. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StartPage(recent: List<String>, onPick: (String) -> Unit, onClear: () -> Unit) {
+private fun StartPage(examples: List<String>, recent: List<String>, onPick: (String) -> Unit, onClear: () -> Unit) {
     LazyColumn(Modifier.padding(horizontal = Codex.space.l)) {
         item {
             Text(
@@ -221,7 +274,7 @@ private fun StartPage(recent: List<String>, onPick: (String) -> Unit, onClear: (
             )
             SectionTitle(stringResource(R.string.search_try), Modifier.padding(top = Codex.space.m))
             FlowRow(Modifier.padding(top = Codex.space.s), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
-                for (e in EXAMPLES) SuggestionChip(onClick = { onPick(e) }, label = { Text(e) }, shape = Codex.pill)
+                for (e in examples) SuggestionChip(onClick = { onPick(e) }, label = { Text(e) }, shape = Codex.pill)
             }
         }
         if (recent.isNotEmpty()) {

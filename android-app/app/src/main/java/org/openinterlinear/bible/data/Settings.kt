@@ -70,6 +70,18 @@ data class Settings(
     data class DataKey(val verseText: String, val glossLang: String, val ntText: NtText)
 
     val dataKey get() = DataKey(verseText, glossLang, ntText)
+
+    /**
+     * The settings after the app's language changes [from] one [to] another. A Bible or word
+     * glosses in the old language follow to the new one, and back again; a reader who chose
+     * another language for them keeps it. [texts] are the Bibles on the phone, [glosses] the
+     * languages with word glosses, and [last] the Bible last read in the new language.
+     */
+    fun followLanguage(from: String, to: String, texts: Set<String>, glosses: Set<String>, last: String?) = copy(
+        verseText = if (verseLang == from) last?.takeIf { it in texts } ?: to.takeIf { it in texts } ?: verseText else verseText,
+        glossLang = if (glossLang == from || glossLang == "en") to.takeIf { it in glosses } ?: "en" else glossLang,
+        meaningLang = null, // meanings follow the app's language again
+    )
 }
 
 data class Position(val book: Int, val chapter: Int)
@@ -84,9 +96,19 @@ class SettingsStore(context: Context) {
     private val _lastPosition = MutableStateFlow(loadPosition())
     val lastPosition: StateFlow<Position?> = _lastPosition.asStateFlow()
 
+    private val _lastVerse = MutableStateFlow(prefs.getInt("lastVerse", 1))
+    /** The verse at the top of the page in [lastPosition], to continue from. */
+    val lastVerse: StateFlow<Int> = _lastVerse.asStateFlow()
+
+    /** The Bible last read in [lang] ("en-kjv"), or null: switching languages and back returns to it. */
+    fun lastTextIn(lang: String): String? = prefs.getString("lastText.$lang", null)
+
     fun update(transform: (Settings) -> Settings) {
+        val before = _state.value
         val s = _state.updateAndGet(transform)
         prefs.edit()
+            .putString("lastText.${before.verseLang}", before.verseText)
+            .putString("lastText.${s.verseLang}", s.verseText)
             .putString("verseText", s.verseText)
             .putString("glossLang", s.glossLang)
             .putString("meaningLang", s.meaningLang)
@@ -136,9 +158,10 @@ class SettingsStore(context: Context) {
         prefs.edit().remove("recentSearches").apply()
     }
 
-    fun saveLastPosition(book: Int, chapter: Int) {
+    fun saveLastPosition(book: Int, chapter: Int, verse: Int = 1) {
+        _lastVerse.value = verse
         _lastPosition.value = Position(book, chapter)
-        prefs.edit().putInt("lastBook", book).putInt("lastChapter", chapter).apply()
+        prefs.edit().putInt("lastBook", book).putInt("lastChapter", chapter).putInt("lastVerse", verse).apply()
     }
 
     private inline fun <reified E : Enum<E>> enumPref(key: String, default: E): E =

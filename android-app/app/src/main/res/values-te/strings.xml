@@ -54,7 +54,7 @@
     <string name="source_restored">సమాంతర భాగం నుండి పునరుద్ధరించబడింది (లెనిన్‌గ్రాడ్ ప్రతిలో లేదు)</string>
     <string name="source_lxx">గ్రీకు సెప్టువాజింట్‌లో భద్రపరచబడిన అదనపు పాఠం</string>
 
-    <string name="search_hint">పదం, Strong\'s సంఖ్య (H430, G3056) లేదా గ్రీకు/హీబ్రూ</string>
+    <string name="search_hint">పదం, యోహాను 3:16 లేదా H430</string>
     <string name="search_none">వచనాలు కనబడలేదు</string>
     <string name="search_first_500">మొదటి 500 వచనాలు చూపిస్తున్నాం</string>
     <plurals name="search_count">
@@ -287,6 +287,8 @@
     <string name="reminder_daily">రోజువారీ జ్ఞాపిక</string>
     <string name="reminder_at">%1$s కి · మార్చడానికి తాకండి</string>
     <string name="reminder_note">రోజుకు ఒక నోటిఫికేషన్, ఫోన్‌లోనే తయారవుతుంది. యాప్ ఇప్పటికీ ఎక్కడికీ ఏమీ పంపదు.</string>
+    <string name="reminder_blocked">ఈ యాప్‌కు నోటిఫికేషన్‌లు ఆపివేయబడ్డాయి, కాబట్టి జ్ఞాపికను చూపలేము.</string>
+    <string name="reminder_open_settings">ఫోన్ సెట్టింగ్‌లలో వాటిని ఆన్ చేయండి</string>
     <string name="reminder_channel">చదవడానికి జ్ఞాపిక</string>
     <string name="reminder_title">ఈరోజు చదవవలసినది</string>
     <string name="reminder_text">%2$d లో %1$dవ రోజు · %4$s · అధ్యాయాలు: %3$d</string>
@@ -329,7 +331,7 @@
     <string name="copy">కాపీ</string>
     <string name="share">పంచుకోండి</string>
     <string name="verse_copied">వచనం కాపీ అయింది</string>
-    <string name="search_help">బైబిల్ పాఠంలోని పదాలు, H430 లేదా G26 వంటి స్ట్రాంగ్స్ సంఖ్య, లేదా హీబ్రూ, గ్రీకు పదం కోసం వెతకండి.</string>
+    <string name="search_help">బైబిల్ పాఠంలోని పదాలు, యోహాను 3:16 వంటి వచనం, H430 లేదా G26 వంటి స్ట్రాంగ్స్ సంఖ్య, లేదా హీబ్రూ, గ్రీకు పదం కోసం వెతకండి.</string>
     <string name="search_try">ఇవి ప్రయత్నించండి</string>
     <string name="recent_searches">ఇటీవలి శోధనలు</string>
     <string name="clear">తుడిచివేయి</string>

@@ -1,5 +1,17 @@
 package org.openinterlinear.bible.ui.reader
 
+import org.openinterlinear.bible.ui.rememberToday
+import org.openinterlinear.bible.data.Position
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.delay
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -96,6 +108,8 @@ fun ReaderScreen(
     book: Int,
     chapter: Int,
     verse: Int,
+    /** Opened from a link to [verse], which is then marked for a moment. */
+    visit: Boolean,
     onBack: () -> Unit,
     onSearch: (String) -> Unit,
     onSettings: () -> Unit,
@@ -104,7 +118,17 @@ fun ReaderScreen(
     onOpenVerse: (verseId: Int) -> Unit,
     onPerson: (id: Int) -> Unit = {},
 ) {
-    val vm = viewModel { ReaderViewModel(container.repository, container.settings, book, chapter, verse, container.downloads.changes) }
+    // The chapter on the page (book × 1000 + chapter; 0 before the first), which outlives a
+    // visit to another screen, so coming back finds the reader's place and not the top.
+    var shown by rememberSaveable { mutableIntStateOf(0) }
+    val vm = viewModel {
+        // Android may have closed the app meanwhile: reopen the chapter the reader had turned to.
+        val at = if (shown == 0) Position(book, chapter) else Position(shown / 1000, shown % 1000)
+        ReaderViewModel(
+            container.repository, container.settings, at.book, at.chapter, verse,
+            visit = visit && at == Position(book, chapter), container.downloads.changes,
+        )
+    }
     val state by vm.state.collectAsStateWithLifecycle()
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
@@ -113,7 +137,8 @@ fun ReaderScreen(
     val meaningLang by vm.meaningLang.collectAsStateWithLifecycle()
     val marks by container.user.marks.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
-    var scrolledToInitialVerse by rememberSaveable { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val linkMark = remember { Animatable(0f) }
     var showLanguages by rememberSaveable { mutableStateOf(false) }
     var showChapters by rememberSaveable { mutableStateOf(false) }
     // The verse whose actions sheet (bookmark, highlight, note, copy, share, cross-references)
@@ -125,18 +150,27 @@ fun ReaderScreen(
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
     LaunchedEffect(lang) { vm.setLanguage(lang) }
 
-    // Jump to the requested verse once; after chapter changes, start at the top.
+    // Jump to the requested verse once, and to the top of each chapter turned to. Coming back
+    // from another screen changes neither, so the page stays where it was.
     LaunchedEffect(state.position, state.loading) {
         if (state.loading) return@LaunchedEffect
-        if (!scrolledToInitialVerse) {
-            scrolledToInitialVerse = true
-            if (state.position == vm.initialPosition && vm.initialVerse > 0) {
-                val index = state.verses.indexOfFirst { it.number == vm.initialVerse }
-                // +1 for the chapter header.
-                if (index >= 0) listState.scrollToItem(index + 1)
+        val here = state.position.book * 1000 + state.position.chapter
+        if (shown != here) {
+            val index = if (shown == 0 && vm.initialVerse > 0) state.verses.indexOfFirst { it.number == vm.initialVerse } else -1
+            // +1 for the chapter header.
+            listState.scrollToItem(index + 1)
+            if (index >= 0 && visit) scope.launch {
+                linkMark.snapTo(1f)
+                delay(1_200)
+                linkMark.animateTo(0f, tween(900))
             }
-        } else {
-            listState.scrollToItem(0)
+            shown = here
+        }
+        // Remember the verse at the top of the page, once it has been there a moment.
+        snapshotFlow { listState.firstVisibleItemIndex }.collectLatest { first ->
+            delay(400)
+            state.verses.getOrNull((first - 1).coerceIn(0, (state.verses.size - 1).coerceAtLeast(0)))
+                ?.let { vm.readingAt(state.position, it.number.coerceAtLeast(1)) }
         }
     }
 
@@ -195,6 +229,7 @@ fun ReaderScreen(
                         onSpeak = speak,
                         onActions = { actionsOnRefs = false; actionsFor = v.id },
                         onCrossRefs = { actionsOnRefs = true; actionsFor = v.id },
+                        linkMark = if (v.number == verse && state.position == Position(book, chapter)) linkMark::value else null,
                     )
                 }
                 item(key = "footer") {
@@ -259,6 +294,7 @@ fun ReaderScreen(
             meaningLang = meaningLang,
             onUpdate = container.settings::update,
             onMeaningLang = vm::setMeaningLanguage,
+            lastTextIn = container.settings::lastTextIn,
             onAllSettings = {
                 showLanguages = false
                 onSettings()
@@ -320,7 +356,7 @@ private fun ChapterHeader(book: Int, bookName: String, chapter: Int, onIntro: ()
 }
 
 /**
- * The end of the chapter: today's reading, if this chapter is part of it, and the way on
+ * The end of the chapter: its day in the reading plan, if that has come, and the way on
  * to the chapters either side.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -329,11 +365,13 @@ private fun ChapterFooter(container: AppContainer, state: ReaderState, books: Li
     val planState by container.user.plan.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxWidth().padding(Codex.space.l), verticalArrangement = Arrangement.spacedBy(Codex.space.m)) {
         val plan = ReadingPlan.byId(planState.planId)
-        val day = planState.today()
-        if (plan != null && day != null && day <= plan.days && state.position in plan.schedule[day - 1]) {
+        val today = planState.today(rememberToday())
+        // Today's reading, or an earlier day's for a reader who is catching up.
+        val day = plan?.schedule?.indexOfFirst { state.position in it }?.plus(1)?.takeIf { it > 0 }
+        if (plan != null && day != null && today != null && day <= today) {
             val done = day in planState.done
             LeafCard(accent = Codex.colors.gold) {
-                Eyebrow(stringResource(R.string.plan_today, day), color = MaterialTheme.colorScheme.secondary)
+                Eyebrow(stringResource(if (day == today) R.string.plan_today else R.string.plan_day, day), color = MaterialTheme.colorScheme.secondary)
                 Text(readingLabel(plan.schedule[day - 1], books), Modifier.padding(top = Codex.space.xs), style = MaterialTheme.typography.titleMedium)
                 Pill(
                     stringResource(if (done) R.string.plan_mark_unread else R.string.plan_mark_read),
@@ -373,6 +411,8 @@ private fun VerseItem(
     onSpeak: (text: String, lang: Char) -> Unit,
     onActions: () -> Unit,
     onCrossRefs: () -> Unit,
+    /** How strongly to mark the verse a link led to (1 to 0), or null. */
+    linkMark: (() -> Float)? = null,
 ) {
     val scale = settings.textScale
     val space = settings.spacing.factor
@@ -380,10 +420,12 @@ private fun VerseItem(
     else stringResource(R.string.verse_description, verse.number)
     val actionsLabel = stringResource(R.string.verse_actions)
     val background = mark?.highlight?.color() ?: Color.Transparent
+    val gold = Codex.colors.gold
     Column(
         Modifier
             .fillMaxWidth()
             .background(background)
+            .then(if (linkMark == null) Modifier else Modifier.drawBehind { drawRect(gold, alpha = 0.18f * linkMark()) })
             // Holding a verse also opens its actions.
             .pointerInput(verse.id) { detectTapGestures(onLongPress = { onActions() }) }
             .padding(horizontal = 16.dp, vertical = 12.dp * space),

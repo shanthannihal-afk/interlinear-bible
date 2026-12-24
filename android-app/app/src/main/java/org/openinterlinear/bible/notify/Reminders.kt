@@ -47,9 +47,10 @@ object Reminders {
 
     fun cancel(context: Context) = alarms(context).cancel(alarmIntent(context))
 
-    /** Android 13+ asks the reader before an app may post notifications. */
-    fun allowed(context: Context) = Build.VERSION.SDK_INT < 33 ||
-        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    /** Whether a reminder would be seen: Android 13+ asks the reader first, and anyone can switch them off in settings. */
+    fun allowed(context: Context) = NotificationManagerCompat.from(context).areNotificationsEnabled() &&
+        (Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
 
     private fun alarms(context: Context) = context.getSystemService(AlarmManager::class.java)
 

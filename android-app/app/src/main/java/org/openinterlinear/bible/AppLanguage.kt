@@ -41,6 +41,19 @@ object AppLanguage {
         }
     }
 
+    /** [lang] if the app is translated into it, else English, which the app falls back to. */
+    fun orEnglish(lang: String): String = lang.takeIf { it in supported } ?: "en"
+
+    /** The language the app is shown in when [tag] is chosen; "" is the phone's own language. */
+    fun shown(context: Context, tag: String): String = orEnglish(
+        when {
+            tag.isNotEmpty() -> tag
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ->
+                context.getSystemService(LocaleManager::class.java).systemLocales[0].language
+            else -> Resources.systemLocale.language
+        },
+    )
+
     /** Applies the stored language to an activity's base context (Android 12 and older). */
     fun wrap(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base

@@ -1,0 +1,8 @@
+Versión 1.5.3: correcciones en toda la aplicación
+• Las notas se guardan solas y ya no se pierden
+• Atrás vuelve al mismo versículo y al mismo lugar del árbol familiar
+• La búsqueda abre el versículo que escribas, como Juan 3:16
+• Seguir leyendo recuerda el versículo
+• Hoy muestra siempre el día correcto
+• Al cambiar de idioma y volver, se conserva tu Biblia
+• El recordatorio avisa si las notificaciones están bloqueadas

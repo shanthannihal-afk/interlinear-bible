@@ -41,6 +41,8 @@ fun LanguagesSheet(
     meaningLang: String,
     onUpdate: ((Settings) -> Settings) -> Unit,
     onMeaningLang: (String) -> Unit,
+    /** The Bible last read in a language, if any. */
+    lastTextIn: (lang: String) -> String?,
     onAllSettings: () -> Unit,
     /** Opens Settings → Bibles, to download more. */
     onMoreBibles: () -> Unit,
@@ -72,7 +74,10 @@ fun LanguagesSheet(
                         when (lang) {
                             VERSE_TEXT_OFF -> it.copy(showVerseText = false)
                             it.verseLang -> it.copy(showVerseText = true)
-                            else -> it.copy(verseText = texts.first { t -> t.lang == lang }.key, showVerseText = true)
+                            else -> {
+                                val there = texts.filter { t -> t.lang == lang }.map { t -> t.key }
+                                it.copy(verseText = lastTextIn(lang)?.takeIf { key -> key in there } ?: there.first(), showVerseText = true)
+                            }
                         }
                     }
                 },

@@ -1,0 +1,9 @@
+Version 1.5.3: fixes across the app
+• Notes save by themselves and are no longer lost
+• Back returns to the same verse, and to the same place in the family tree
+• Search opens a verse you type, such as John 3:16
+• Continue reading remembers the verse
+• Today always shows the right day
+• Changing the app language and back keeps your Bible
+• The reminder explains when notifications are blocked
+• Labels fit with very large text

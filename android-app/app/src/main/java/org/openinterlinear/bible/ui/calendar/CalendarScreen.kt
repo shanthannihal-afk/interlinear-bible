@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.calendar
 
+import org.openinterlinear.bible.ui.rememberToday
 import android.icu.util.HebrewCalendar
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
@@ -155,7 +156,7 @@ fun CalendarScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (In
     val lang = uiLanguage()
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
-    val today = remember { LocalDate.now() }
+    val today = rememberToday()
     val todayHebrew = remember(today) { HebrewDates.of(today) }
     // The month on show, as (Hebrew year, ICU month).
     var shownYear by rememberSaveable { mutableStateOf(todayHebrew.year) }

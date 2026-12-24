@@ -54,7 +54,7 @@
     <string name="source_restored">समानांतर अंश से पुनर्स्थापित (लेनिनग्राद पांडुलिपि में नहीं)</string>
     <string name="source_lxx">यूनानी सेप्टुआजिंट में सुरक्षित अतिरिक्त पाठ</string>
 
-    <string name="search_hint">शब्द, Strong\'s संख्या (H430, G3056) या यूनानी/इब्रानी</string>
+    <string name="search_hint">शब्द, यूहन्ना 3:16 या H430</string>
     <string name="search_none">कोई पद नहीं मिला</string>
     <string name="search_first_500">पहले 500 पद दिखाए जा रहे हैं</string>
     <plurals name="search_count">
@@ -287,6 +287,8 @@
     <string name="reminder_daily">रोज़ याद दिलाएँ</string>
     <string name="reminder_at">%1$s पर · बदलने के लिए टैप करें</string>
     <string name="reminder_note">दिन में एक सूचना, फ़ोन पर ही बनती है। ऐप अब भी कहीं कुछ नहीं भेजता।</string>
+    <string name="reminder_blocked">इस ऐप की सूचनाएँ बंद हैं, इसलिए याद नहीं दिलाया जा सकता।</string>
+    <string name="reminder_open_settings">फ़ोन की सेटिंग में इन्हें चालू करें</string>
     <string name="reminder_channel">पठन अनुस्मारक</string>
     <string name="reminder_title">आज का पाठ</string>
     <string name="reminder_text">%2$d में से दिन %1$d · %4$s · अध्याय: %3$d</string>
@@ -329,7 +331,7 @@
     <string name="copy">कॉपी करें</string>
     <string name="share">साझा करें</string>
     <string name="verse_copied">पद कॉपी हो गया</string>
-    <string name="search_help">बाइबल पाठ के शब्द, H430 या G26 जैसी स्ट्रॉन्ग संख्या, या कोई इब्रानी या यूनानी शब्द खोजें।</string>
+    <string name="search_help">बाइबल पाठ के शब्द, यूहन्ना 3:16 जैसा वचन, H430 या G26 जैसी स्ट्रॉन्ग संख्या, या कोई इब्रानी या यूनानी शब्द खोजें।</string>
     <string name="search_try">ये आज़माएँ</string>
     <string name="recent_searches">हाल की खोजें</string>
     <string name="clear">मिटाएँ</string>

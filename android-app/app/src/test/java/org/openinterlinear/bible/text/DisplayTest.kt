@@ -32,6 +32,12 @@ class DisplayTest {
     }
 
     @Test
+    fun greekParagraphMarksAreNotShown() {
+        assertEquals("αὐτήν.", Display.original(word('G', "αὐτήν.¶", "P-ASF"), cantillation = false)) // Mat 1:19
+        assertEquals("αυτήν", Display.speakable("αὐτήν.¶", 'G'))
+    }
+
+    @Test
     fun hebrewSeparatorsAreRemoved() {
         // הָ/אָֽרֶץ\׃  (Gen 1:1, "the earth" + sof pasuq)
         val w = word('H', "הָ/אָֽרֶץ\\׃", "HTd/Ncfsa")

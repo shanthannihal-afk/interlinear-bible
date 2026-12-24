@@ -80,6 +80,7 @@
     <string name="family_kin_distant">తరాలు నమోదు కాలేదు</string>
     <string name="family_lines">కుటుంబ వంశాలు</string>
     <string name="family_line_span">%1$s నుండి %2$s వరకూ · %3$d మంది</string>
+    <string name="family_line_count">%1$d మంది</string>
     <string name="family_articles">కుటుంబం గురించి</string>
     <string name="family_source">వ్యక్తులు, కుటుంబాలు STEPBible TIPNR (టిండేల్ హౌస్, CC BY 4.0) నుండి. తెలుగు పేర్లు తెలుగు బైబిలులో ఉన్నట్లే.</string>
     <string name="family_lifetimes">జీవిత కాలాలు</string>

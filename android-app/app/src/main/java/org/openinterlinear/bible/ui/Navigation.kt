@@ -105,14 +105,20 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
     val nav = rememberNavController()
     val openChapter = { book: Int, chapter: Int -> nav.navigate("reader/$book/$chapter") }
     val openVerse = { verseId: Int ->
-        nav.navigate("reader/${Ref.book(verseId)}/${Ref.chapter(verseId)}?verse=${Ref.verse(verseId)}")
+        nav.navigate("reader/${Ref.book(verseId)}/${Ref.chapter(verseId)}?verse=${Ref.verse(verseId)}&visit=true")
+    }
+    val openContinue = {
+        val pos = container.settings.lastPosition.value
+        val verse = container.settings.lastVerse.value
+        // From the first verse, show the chapter's heading too.
+        nav.navigate("reader/${pos?.book ?: 1}/${pos?.chapter ?: 1}?verse=${if (pos != null && verse > 1) verse else 0}")
     }
     LaunchedEffect(openRequest) {
         when (openRequest) {
             OpenRequest.PLANS -> nav.navigate("plans") { launchSingleTop = true }
             OpenRequest.SEARCH -> nav.openTab(Tab.SEARCH.route)
             OpenRequest.SAVED -> nav.openTab(Tab.SAVED.route)
-            OpenRequest.CONTINUE -> container.settings.lastPosition.value.let { openChapter(it?.book ?: 1, it?.chapter ?: 1) }
+            OpenRequest.CONTINUE -> openContinue()
         }
         if (openRequest != null) onOpened()
     }
@@ -152,6 +158,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onPlans = { nav.navigate("plans") },
                     onCalendar = { nav.navigate("calendar") },
                     onSaved = { nav.openTab(Tab.SAVED.route) },
+                    onContinue = openContinue,
                 )
             }
             composable(Tab.BIBLE.route) {
@@ -251,11 +258,13 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                 TimelineScreen(container, onBack = { nav.navigateUp() }, onIntro = { book -> nav.navigate("intro/$book") })
             }
             composable(
-                "reader/{book}/{chapter}?verse={verse}",
+                "reader/{book}/{chapter}?verse={verse}&visit={visit}",
                 arguments = listOf(
                     navArgument("book") { type = NavType.IntType },
                     navArgument("chapter") { type = NavType.IntType },
                     navArgument("verse") { type = NavType.IntType; defaultValue = 0 },
+                    // Opened from a link to a verse (a cross-reference, the calendar, a search).
+                    navArgument("visit") { type = NavType.BoolType; defaultValue = false },
                 ),
             ) { e ->
                 val args = requireNotNull(e.arguments)
@@ -264,6 +273,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     book = args.getInt("book"),
                     chapter = args.getInt("chapter"),
                     verse = args.getInt("verse"),
+                    visit = args.getBoolean("visit"),
                     onBack = { if (!nav.navigateUp()) nav.openTab(Tab.TODAY.route) },
                     onSearch = { q -> nav.navigate("search?q=${Uri.encode(q)}&back=true") },
                     onSettings = { nav.navigate("settings?back=true") },
@@ -285,6 +295,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     initialQuery = e.arguments?.getString("q").orEmpty(),
                     onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null,
                     onOpen = openVerse,
+                    onOpenChapter = openChapter,
                 )
             }
             composable(

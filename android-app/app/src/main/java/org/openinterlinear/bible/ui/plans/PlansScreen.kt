@@ -1,5 +1,11 @@
 package org.openinterlinear.bible.ui.plans
 
+import org.openinterlinear.bible.ui.theme.LinkText
+import org.openinterlinear.bible.ui.rememberToday
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.runtime.remember
+import android.provider.Settings
+import android.content.Intent
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -122,7 +128,8 @@ private fun ActivePlan(
     books: List<Book>,
     onOpenChapter: (Int, Int) -> Unit,
 ) {
-    val today = (state.today() ?: 1).coerceAtMost(plan.days)
+    val date = rememberToday()
+    val today = (state.today(date) ?: 1).coerceAtMost(plan.days)
     val listState = rememberLazyListState()
     var confirmStop by rememberSaveable { mutableStateOf(false) }
 
@@ -134,7 +141,7 @@ private fun ActivePlan(
                     val done = state.done.count { it <= plan.days }
                     GoldProgress(done / plan.days.toFloat(), Modifier.padding(vertical = 8.dp))
                     Text(stringResource(R.string.plan_progress, done, plan.days), style = MaterialTheme.typography.bodyMedium)
-                    val behind = state.behind(plan)
+                    val behind = state.behind(plan, date)
                     if (done == plan.days) {
                         Text(stringResource(R.string.plan_finished), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall)
                     } else if (behind > 0) {
@@ -230,8 +237,22 @@ private fun chapterName(p: Position, books: List<Book>) = "${books.getOrNull(p.b
 private fun ReminderRow(container: AppContainer, state: PlanState) {
     val context = LocalContext.current
     var pickTime by rememberSaveable { mutableStateOf(false) }
+    var allowed by remember { mutableStateOf(Reminders.allowed(context)) }
+    // The reader wants the reminder, but Android blocks this app's notifications.
+    var blocked by rememberSaveable { mutableStateOf(false) }
     val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        allowed = granted
+        blocked = !granted
         if (granted) container.user.setReminder(true)
+    }
+    LifecycleResumeEffect(Unit) {
+        allowed = Reminders.allowed(context)
+        // Back from the phone's settings with notifications on: do what was asked for.
+        if (blocked && allowed) {
+            blocked = false
+            container.user.setReminder(true)
+        }
+        onPauseOrDispose { }
     }
     val time = LocalTime.of(state.reminderAt / 60, state.reminderAt % 60)
         .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
@@ -251,15 +272,27 @@ private fun ReminderRow(container: AppContainer, state: PlanState) {
                 )
             }
             Switch(
-                checked = state.reminder,
+                checked = state.reminder && allowed,
                 onCheckedChange = { on ->
-                    if (on && Build.VERSION.SDK_INT >= 33 && !Reminders.allowed(context)) {
-                        askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    } else {
-                        container.user.setReminder(on)
+                    when {
+                        !on || Reminders.allowed(context) -> container.user.setReminder(on)
+                        Build.VERSION.SDK_INT >= 33 -> askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        else -> blocked = true
                     }
                 },
             )
+        }
+        // Android asks only twice; after that the switch would do nothing without saying why.
+        if (!allowed && (blocked || state.reminder)) {
+            Text(
+                stringResource(R.string.reminder_blocked),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Codex.colors.rubric,
+            )
+            LinkText(stringResource(R.string.reminder_open_settings), {
+                val open = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                runCatching { context.startActivity(open) }
+            })
         }
         Text(
             stringResource(R.string.reminder_note),
