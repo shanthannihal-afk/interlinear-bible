@@ -446,7 +446,7 @@ function buildTranslationPack(pack, senses, family) {
 // Spanish verse text is the Reina-Valera 1909; word glosses ship with TAGNT (from the
 // OpenGNT project, CC BY-SA, credited in the core source table).
 // Word ids tie the pack to the core build with the same data_version.
-function buildSpanishPack(words, senses) {
+function buildSpanishPack(words, senses, family) {
   const db = createPack('es', {
     name: 'Español', translation: SPANISH_BIBLE.translation, abbr: SPANISH_BIBLE.abbr, short: SPANISH_BIBLE.abbr,
     license: SPANISH_BIBLE.license, copyright: SPANISH_BIBLE.copyright, url: SPANISH_BIBLE.homepage,
@@ -454,6 +454,7 @@ function buildSpanishPack(words, senses) {
   let n = 0, verses = 0, meanings = 0;
   // Official UBS Spanish editions share sense keys with the English ones.
   const spanish = new Map();
+  const texts = new Map();
   for (const e of UBS_SPANISH) for (const [k, v] of loadUbsEdition(src(e), e.lang, 'es')) spanish.set(k, { ...v, source: 'ubs' });
   inTransaction(db, () => {
     meanings = writeSenseTexts(db, senses, (key) => spanish.get(key), () => null, referenceLocalizer(SPANISH_BOOK_NAMES));
@@ -461,12 +462,14 @@ function buildSpanishPack(words, senses) {
     for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
     const vt = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
     const clean = rv1909Cleaner(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry);
-    for (const v of parseVplZip(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry, clean)) { vt.run(v.verseId, v.text); verses++; }
+    for (const v of parseVplZip(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry, clean)) { vt.run(v.verseId, v.text); texts.set(v.verseId, v.text); verses++; }
     const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');
     SPANISH_BOOK_NAMES.forEach((name, i) => bn.run(i + 1, name));
   });
   const intros = writePackIntro(db, 'es');
-  finish(db, `pack-es.db (${verses} verses, ${n} word glosses, ${meanings} meanings from the UBS Spanish editions, ${intros} introductions)`);
+  const people = writePackFamily(db, 'es', family, texts);
+  const mapPlaces = writePackAtlas(db, 'es');
+  finish(db, `pack-es.db (${verses} verses, ${n} word glosses, ${meanings} meanings from the UBS Spanish editions, ${intros} introductions, ${people} people's names, ${mapPlaces} map places)`);
 }
 
 /**
@@ -521,4 +524,4 @@ function buildTextPack(t) {
 const { words, senses, family } = buildCore();
 for (const pack of PACKS) buildTranslationPack(pack, senses, family);
 for (const t of EXTRA_TEXTS) buildTextPack(t);
-buildSpanishPack(words, senses);
+buildSpanishPack(words, senses, family);

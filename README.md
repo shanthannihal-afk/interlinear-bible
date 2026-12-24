@@ -73,7 +73,7 @@ English, Telugu, Hindi, Tamil and Spanish.
   world. Switch between Then, Both and Now to see today's countries over the ancient
   ones; tap a place for what happened there, where it is today, how far it is from
   Jerusalem and its verses. Ancient borders are approximate; today's (Natural Earth)
-  show who controls the land. Works offline. English and Telugu for now
+  show who controls the land. Works offline, in all five languages
 - **Adam and Eve's family:** one big family tree of everyone the Bible names who came
   from Adam and Eve (about 1,400 people over 74 generations, from STEPBible's TIPNR).
   The line from Adam to Jesus runs straight down the middle in red, with Luke's line
@@ -84,7 +84,7 @@ English, Telugu, Hindi, Tamil and Spanish.
   outside the Bible. Twelve family lines (Adam to Noah, the twelve tribes, the
   kings of Judah and Israel, the priests, Matthew's and Luke's genealogies, the
   Herods) and six short articles. Tap a name in the reader to open the person.
-  English and Telugu for now
+  Names are spelled as in the Bible you read, in all five languages
 - Cross-references for every verse (OpenBible.info); a link mark shows how many each verse has
 - Swipe or tap the chapter title to change chapter; copy or share any verse with its reference
 - Launcher shortcuts: Continue reading, Today's plan, Search, Saved

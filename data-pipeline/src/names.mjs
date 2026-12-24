@@ -25,6 +25,7 @@ const SIGNS = {
   0x49: 'o', 0x4a: 'o', 0x4b: 'o', 0x4c: 'au', 0x57: 'au',
 };
 const VIRAMA = 0x4d, NUKTA = 0x3c;
+const TAMIL_VIRAMA = String.fromCodePoint(0x0b80 + VIRAMA);
 
 const offset = (cp) => {
   for (const b of BLOCKS) if (cp >= b && cp < b + 0x80) return cp - b;
@@ -92,6 +93,8 @@ export function distance(a, b) {
 }
 
 const WORD = /[\p{L}\p{M}]+/gu;
+/** Spanish names keep their hyphens (Obed-edom). */
+const HYPHENATED = /[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu;
 const INDIC = /[\u0900-\u097f\u0b80-\u0bff\u0c00-\u0c7f]/;
 
 /**
@@ -108,10 +111,23 @@ function syllablePrefixes(word, tamil) {
     const cut = cps.slice(0, i).join('');
     out.push(cut);
     if (tamil && SIGNS[before] && CONSONANTS[offset(cps[i - 2].codePointAt(0))]) {
-      out.push(cps.slice(0, i - 1).join('') + String.fromCodePoint(0x0b80 + VIRAMA));
+      const bare = tamilEnding(cps.slice(0, i - 1));
+      if (bare) out.push(bare);
     }
   }
   return out;
+}
+
+/**
+ * A Tamil name without the vowel its ending brought: ரூத்து → ரூத் (the doubled letter goes
+ * too), பினெகாசு → பினெகாஸ் (s is written ச between vowels). Null after ய or வ, which only
+ * join the ending on (ஏசாவின் "of Esau" is ஏசா, a cut of its own).
+ */
+function tamilEnding(cps) {
+  const last = cps.at(-1);
+  if (last === 'ய' || last === 'வ') return null;
+  if (cps.at(-2) === TAMIL_VIRAMA && cps.at(-3) === last) return cps.slice(0, -1).join('');
+  return [...cps.slice(0, -1), last === 'ச' ? 'ஸ' : last, TAMIL_VIRAMA].join('');
 }
 
 /**
@@ -128,9 +144,13 @@ export function mineNames(people, texts, lang) {
     if (k === undefined) { k = soundKey(indic ? romanize(w, lang === 'hi') : w); keyCache.set(w, k); }
     return k;
   };
+  const words = lang === 'es' ? HYPHENATED : WORD;
+  // The 1909 Spanish Bible spells one name in several ways (Tiras, Thiras), and Tamil
+  // endings change a name's last letter: spellings that sound the same are counted together.
+  const together = lang === 'es' || lang === 'ta';
   // Words that stand alone somewhere in the text: a name cut out of a longer word must be one of them.
-  const whole = new Set();
-  for (const text of texts.values()) for (const m of text.matchAll(WORD)) whole.add(m[0]);
+  const whole = new Map();
+  for (const text of texts.values()) for (const m of text.matchAll(words)) whole.set(m[0], (whole.get(m[0]) ?? 0) + 1);
   const result = new Map();
   for (const p of people) {
     const refs = [...new Set(p.refs.map(soundKey).filter((k) => k.length >= 2))];
@@ -146,7 +166,7 @@ export function mineNames(people, texts, lang) {
       if (!text) continue;
       counted++;
       let best = null;
-      for (const m of text.matchAll(WORD)) {
+      for (const m of text.matchAll(words)) {
         const word = m[0];
         if (indic ? !INDIC.test(word) : !/^\p{Lu}/u.test(word)) continue;
         for (const cand of indic && lang !== 'hi' ? syllablePrefixes(word, lang === 'ta') : [word]) {
@@ -166,13 +186,30 @@ export function mineNames(people, texts, lang) {
         votes.set(best.cand, v);
       }
     }
-    const [name, v] = [...votes].sort((a, b) => b[1].score - a[1].score)[0] ?? [];
+    let [name, v] = [...votes].sort((a, b) => b[1].score - a[1].score)[0] ?? [];
     if (!name) continue;
+    if (together) {
+      const groups = new Map();
+      for (const [cand, x] of votes) {
+        const g = groups.get(keyOf(cand)) ?? { score: 0, best: 0, name: null, words: new Map() };
+        g.score += x.score;
+        // Of these, the spelling found most; in Tamil one that stands alone in the text first.
+        const rank = x.score + (lang === 'ta' && whole.has(cand) ? 100 : 0);
+        if (rank > g.best) { g.best = rank; g.name = cand; }
+        for (const [w, n] of x.words) g.words.set(w, (g.words.get(w) ?? 0) + n);
+        groups.set(keyOf(cand), g);
+      }
+      v = [...groups.values()].sort((a, b) => b.score - a.score)[0];
+      name = v.name;
+      // Some Tamil names keep the ending on their own: யோசேப்பு (122 times), not யோசேப்.
+      const full = lang === 'ta' && name.endsWith(TAMIL_VIRAMA) ? `${name}${name.at(-2)}ு` : null;
+      if (full && (whole.get(full) ?? 0) > (whole.get(name) ?? 0)) name = full;
+    }
     // A nation is named in full ("అమోరీయులు"), not by the part that sounds like its founder.
     // Telugu: the plural itself (అమోరీయులు), not the form before a noun (అమోరీయుల దేశం).
-    const words = [...v.words].sort((a, b) => b[1] - a[1]).map((w) => w[0]);
-    const plural = lang === 'te' ? words.find((w) => w.endsWith('ులు')) ?? (words[0].endsWith('ుల') ? `${words[0]}ు` : null) : null;
-    const shown = p.group ? plural ?? words[0] : name;
+    const forms = [...v.words].sort((a, b) => b[1] - a[1]).map((w) => w[0]);
+    const plural = lang === 'te' ? forms.find((w) => w.endsWith('ులు')) ?? (forms[0].endsWith('ుల') ? `${forms[0]}ు` : null) : null;
+    const shown = p.group ? plural ?? forms[0] : name;
     result.set(p.key, { name: shown, score: v.score / Math.max(1, counted), verses: counted });
   }
   return result;

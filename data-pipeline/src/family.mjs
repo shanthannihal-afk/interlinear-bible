@@ -4,7 +4,8 @@
 //
 // People and links come from STEPBible's TIPNR (CC BY 4.0), changed only as
 // content/people/decisions.json says. Names are shown as the reader's Bible spells them:
-// English from the BSB, Telugu from the IRV (see names.mjs), with overrides in
+// English from the BSB, Telugu, Hindi and Tamil from the IRV, Spanish from the
+// Reina-Valera 1909 (see names.mjs), with overrides in
 // content/people/names-<lang>.json where the spelling cannot be found reliably.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,13 +20,17 @@ const load = (file) => JSON.parse(readFileSync(join(PEOPLE_DIR, file), 'utf8'));
 export const loadFamilyTexts = (lang) => (existsSync(join(PEOPLE_DIR, `${lang}.json`)) ? load(`${lang}.json`) : null);
 
 /** Languages with family texts and mined names; others show the English. */
-export const FAMILY_LANGS = ['te'];
+export const FAMILY_LANGS = ['te', 'hi', 'ta', 'es'];
 /**
  * Whether a mined spelling can be trusted: a name found in many verses may score lower
  * (tribe and clan words like రూబేనీయులు pull the average down) than one found once in
- * a list of names, where a neighbour's name can win.
+ * a list of names, where a neighbour's name can win. In the languages added later the names
+ * found in two verses were read through one by one (the mistakes are corrected in
+ * names-<lang>.json), so there one good match in two is enough: the 1909 Spanish Bible
+ * often spells a name differently in Chronicles, and Tamil adds endings.
  */
-const trusted = (m) => m && m.score >= (m.verses >= 5 ? 0.35 : m.verses >= 3 ? 0.45 : 0.6);
+const PAIRS = { hi: 0.45, ta: 0.38, es: 0.38 };
+const trusted = (m, lang) => m && m.score >= (m.verses >= 5 ? 0.35 : m.verses >= 3 ? 0.45 : m.verses === 2 ? PAIRS[lang] ?? 0.6 : 0.6);
 /** An English spelling from the BSB is used only when it is clearly the same name (Arphaxad for Arpachshad). */
 const sameName = (a, b) => !/[-_ ]/.test(b) && /ites?$/.test(a) === /ites?$/.test(b) && distance(soundKey(a), soundKey(b)) / Math.max(3, soundKey(b).length) <= 0.34;
 
@@ -223,7 +228,7 @@ export function names(people, texts, lang, translit) {
     p.names.forEach((n, i) => {
       const m = mined.get(`${p.tag}#${i}`);
       // Other names ("Abram") are shown only when found with confidence.
-      const ok = trusted(m) && (i === 0 || m.score >= (m.verses >= 5 ? 0.5 : 0.75)) && (lang !== 'en' || sameName(m.name, n.name));
+      const ok = trusted(m, lang) && (i === 0 || m.score >= (m.verses >= 5 ? 0.5 : 0.75)) && (lang !== 'en' || sameName(m.name, n.name));
       const name = overrides[`${p.tag}#${n.name}`] ?? (i === 0 ? overrides[p.tag] : undefined)
         ?? (ok ? m.name : lang === 'en' ? n.name : null);
       if (name && !forms.includes(name)) forms.push(name);

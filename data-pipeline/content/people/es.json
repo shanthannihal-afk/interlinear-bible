@@ -1,0 +1,113 @@
+{
+  "_comment": "Spanish texts for the family screens (see en.json). The texts use today's usual names (Acab, Cam); the tree itself spells names as the Reina-Valera 1909 does (Achâb, Châm).",
+  "lines": {
+    "adam-noah": { "title": "De Adán a Noé", "note": "Diez generaciones antes del Diluvio, con la edad que tenía cada uno cuando nació el siguiente y los años que vivió (Génesis 5)." },
+    "noah-abraham": { "title": "De Noé a Abraham", "note": "Diez generaciones después del Diluvio, por la línea de Sem (Génesis 11). Lucas 3:36 y el Antiguo Testamento griego añaden a Cainán entre Arfaxad y Sala." },
+    "patriarchs": { "title": "Abraham, Isaac y Jacob", "note": "Los padres de Israel. La promesa de Dios a Abraham pasó a Isaac y luego a Jacob, a quien Dios dio el nombre de Israel." },
+    "tribes": { "title": "Las doce tribus", "note": "Los doce hijos que Jacob tuvo con Lea, Raquel, Bilha y Zilpa. Efraín y Manasés, hijos de José, fueron tribus en su lugar, y Leví recibió ciudades en vez de tierra." },
+    "judah-david": { "title": "De Judá a David", "note": "La línea real desde Judá, por Fares, Booz y Rut, e Isaí (Rut 4, 1 Crónicas 2)." },
+    "matthew": { "title": "De David a Jesús (Mateo)", "note": "Mateo sigue la línea por Salomón y los reyes de Judá hasta José, padre legal de Jesús. La ordena en tres grupos de catorce generaciones." },
+    "luke": { "title": "De David a Jesús (Lucas)", "note": "Lucas sigue la línea por Natán, hijo de David. Muchos la leen como la línea de María, con Elí como su padre; otros, como una segunda línea de José. El enlace de Elí a María se muestra con línea discontinua." },
+    "priests": { "title": "De Leví a los sumos sacerdotes", "note": "La línea de sumos sacerdotes de Aarón hasta Josadac, que fue llevado a Babilonia (1 Crónicas 6)." },
+    "kings-united": { "title": "Reyes de todo Israel", "note": "Los primeros reyes gobernaron las doce tribus. Las fechas de Saúl son aproximadas." },
+    "kings-judah": { "title": "Reyes de Judá", "note": "Los descendientes de David reinaron en Jerusalén hasta que los babilonios la destruyeron en 586 a. C. Las fechas siguen a Thiele; las de otros estudiosos difieren en unos pocos años." },
+    "kings-israel": { "title": "Reyes de Israel", "note": "El reino del norte tuvo nueve dinastías en unos 200 años, hasta que Asiria tomó Samaria en 722 a. C. Las fechas siguen a Thiele." },
+    "herods": { "title": "Los Herodes", "note": "Herodes el Grande y su familia gobernaron bajo Roma en tiempos de Jesús y los apóstoles. Sus fechas vienen de Josefo." }
+  },
+  "found": {
+    "tel-dan": "La estela de Tel Dan, una inscripción aramea de victoria del siglo IX a. C. hallada en el norte de Israel en 1993, menciona la «casa de David»: es la mención más antigua de David fuera de la Biblia.",
+    "omri": "Mesa, rey de Moab, nombra a Omri como el rey de Israel que oprimió a Moab (estela de Mesa, hacia 840 a. C.). Durante un siglo después de él, los textos asirios llamaron a Israel «la casa de Omri».",
+    "ahab": "El monolito de Kurkh, del rey asirio Salmanasar III, incluye a «Acab el israelita», con 2.000 carros, entre los reyes que lucharon contra él en Qarqar en 853 a. C.",
+    "jehu": "El Obelisco Negro de Salmanasar III (hacia 841 a. C., hoy en el Museo Británico) muestra a Jehú, o a su enviado, inclinado con tributo ante el rey asirio.",
+    "joash": "Una estela del rey asirio Adad-nirari III hallada en Tell al-Rimah, Irak, registra el tributo de «Joás de Samaria».",
+    "jeroboam2": "Un sello de jaspe hallado en Meguido dice: «De Sema, siervo de Jeroboam», muy probablemente un funcionario de Jeroboam II.",
+    "menahem": "Los anales de Tiglat-pileser III incluyen a «Manahem de Samaria» entre los reyes que le pagaron tributo, como dice 2 Reyes 15:19-20.",
+    "pekah": "Tiglat-pileser III escribió que el pueblo de Israel derrocó a su rey Peka y que él puso a Oseas sobre ellos.",
+    "hoshea": "Tiglat-pileser III afirma que hizo a Oseas rey de Israel y que recibió su tributo.",
+    "uzziah": "Los sellos de dos de sus funcionarios, Abiyau y Sebanyau, los llaman «siervo de Uzías». Una placa de piedra de tiempos de Jesús dice que sus huesos fueron trasladados allí.",
+    "ahaz": "Tiglat-pileser III incluye a «Joacaz de Judá» (la forma completa de Acaz) entre quienes le pagaban tributo. Una impresión de sello en arcilla dice: «Acaz, hijo de Jotam, rey de Judá».",
+    "hezekiah": "El prisma de Senaquerib cuenta que en 701 a. C. encerró a «Ezequías el judío» en Jerusalén «como a un pájaro en su jaula». En 2009 se halló junto al Monte del Templo una impresión del sello de «Ezequías, hijo de Acaz, rey de Judá».",
+    "manasseh": "El rey asirio Asarhadón incluye a «Manasés, rey de Judá» entre los vasallos que enviaron materiales para construir su palacio.",
+    "jehoiachin": "Unas tablillas de arcilla de Babilonia registran raciones de aceite para «Joaquín, rey de Judá» y sus cinco hijos, como describe 2 Reyes 25:27-30.",
+    "hilkiah": "Una impresión de sello en arcilla de la Ciudad de David dice: «Azarías, hijo de Hilcías», muy probablemente el hijo del sumo sacerdote.",
+    "gemariah": "Una impresión de sello en arcilla hallada en la Ciudad de David en 1982 dice: «Gemarías, hijo de Safán», el funcionario en cuya sala leyó Baruc el rollo de Jeremías (Jeremías 36:10).",
+    "jehucal": "Una impresión de sello en arcilla hallada en la Ciudad de David en 2005 dice: «Jucal, hijo de Selemías, hijo de Sobi».",
+    "gedaliah-pashhur": "Una impresión de sello en arcilla hallada en 2008, a pocos metros de la de Jucal, dice: «Gedalías, hijo de Pasur», uno de los funcionarios que echaron a Jeremías en una cisterna (Jeremías 38:1-6).",
+    "gedaliah": "Una impresión de sello en arcilla de Laquis dice: «De Gedalías, que está sobre la casa». Muchos creen que es el Gedalías a quien los babilonios hicieron gobernador.",
+    "herod": "Conocemos a Herodes por el historiador Josefo, por sus monedas y por sus grandes construcciones: la explanada del Templo en Jerusalén, Masada, el Herodión y el puerto de Cesarea.",
+    "herods": "Conocidos por el historiador judío Josefo y por las monedas que acuñaron.",
+    "josephus": "El historiador judío Josefo (siglo I d. C.) escribe sobre esta persona.",
+    "salome": "Josefo dice que la hija de Herodías se llamaba Salomé. Las monedas de su segundo marido, Aristóbulo de Calcis, muestran su retrato.",
+    "jesus": "El historiador romano Tácito (hacia 116 d. C.) escribe que Poncio Pilato ejecutó a «Christus» en tiempos de Tiberio, y Josefo menciona a Jesús dos veces.",
+    "john": "Josefo cuenta que Herodes Antipas encarceló y ejecutó a Juan, llamado el Bautista, en la fortaleza de Maqueronte.",
+    "james": "Josefo escribe que «el hermano de Jesús, llamado Cristo, cuyo nombre era Jacobo» fue apedreado en 62 d. C.",
+    "caiaphas": "Josefo lo llama José Caifás, sumo sacerdote desde hacia 18 hasta 36 d. C. Un osario hallado en Jerusalén en 1990 lleva la inscripción «José, hijo de Caifás»; muchos creen que guardaba sus huesos, aunque se discute."
+  },
+  "articles": {
+    "about": {
+      "title": "Cómo leer el árbol genealógico",
+      "summary": "Un solo árbol desde Adán y Eva hasta las personas del Nuevo Testamento: quién fue hijo de quién, hasta donde la Biblia lo registra.",
+      "sections": [
+        { "title": "Qué muestra el árbol", "text": "Cada persona cuelga de uno de sus padres, normalmente el padre, y cada fila hacia abajo es una generación. Los hijos que no tuvieron hijos aparecen en una columna bajo su padre. Toca a cualquiera para ver a sus padres, sus esposas o su esposo, sus hijos y todos los versículos que lo nombran.", "refs": ["Gen 5:1", "Matt 1:1"] },
+        { "title": "Colores y líneas", "text": "Después del Diluvio, las ramas toman el color del hijo de Noé del que vienen: Sem, Cam o Jafet. La línea roja gruesa va de Adán a Jesús, por Salomón (Mateo). La línea dorada es la de Lucas, por Natán. Los reyes llevan una corona. Una línea discontinua es un enlace que la Biblia no deja claro o que es una lectura entre varias.", "refs": ["Gen 10:32", "Luke 3:23-38"] },
+        { "title": "Líneas no registradas", "text": "De muchas familias solo se conoce la tribu: la Biblia nombra al padre de un rey de Israel, pero no cómo desciende de Jacob. Estas familias cuelgan del fundador de la tribu con una línea de puntos y se dibujan a la altura de las generaciones de su tiempo.", "refs": ["1Kgs 11:26", "1Kgs 16:16"] },
+        { "title": "Las generaciones no son años", "text": "Las genealogías a menudo saltan generaciones: «hijo de» puede significar descendiente, y Mateo omite a tres reyes para mantener catorce generaciones en cada parte. Por eso una fila del árbol es un paso en una familia, no un número fijo de años.", "refs": ["Matt 1:8", "1Chr 3:11-12", "Matt 1:17"] },
+        { "title": "De dónde vienen los datos", "text": "Las personas y los lazos familiares vienen de TIPNR, la lista de STEPBible con todas las personas y lugares de la Biblia (Tyndale House, Cambridge, CC BY 4.0), que registra los versículos de cada persona y señala los enlaces inciertos. Los nombres se escriben como en la Biblia que lees. Las fechas, las notas y estos artículos se escribieron para esta aplicación.", "refs": [] }
+      ]
+    },
+    "ages": {
+      "title": "Vidas largas y los años desde Adán",
+      "summary": "El Génesis da la edad de cada padre cuando nació su hijo. Sumadas, cuentan los años de Adán a Abraham.",
+      "sections": [
+        { "title": "Contar desde Adán", "text": "En el texto hebreo, Adán tenía 130 años cuando nació Set, Set 105 cuando nació Enós, y así sucesivamente. Sumadas, estas edades sitúan el Diluvio en el año 1656 desde Adán y el nacimiento de Abraham en 1948. La tradición judía cuenta así los años de su calendario, «desde la creación del mundo» (Anno Mundi, AM).", "refs": ["Gen 5:3-32", "Gen 7:6", "Gen 11:10-26"] },
+        { "title": "Vidas que coinciden", "text": "Según estos números, Adán vivió hasta que Lamec, padre de Noé, tenía 56 años, y Matusalén murió el año del Diluvio. Sem vivió más que Abraham. Después del Diluvio las vidas se acortan: de los 600 años de Sem a los 175 de Abraham, los 120 de Moisés y los «setenta años, u ochenta» del salmo.", "refs": ["Gen 6:3", "Gen 25:7", "Deut 34:7", "Ps 90:10"] },
+        { "title": "Tres versiones de los números", "text": "El Pentateuco samaritano y la Septuaginta griega dan edades distintas. La Septuaginta suele añadir 100 años antes del nacimiento de un hijo (Adán 230, Set 205), lo que pone el Diluvio unos 2242 años después de Adán, y añade un Cainán después de Arfaxad, como Lucas 3:36. El texto samaritano da vidas más cortas a Jared, Matusalén y Lamec. Los estudiosos no coinciden en cuál es el texto más antiguo.", "refs": ["Luke 3:36", "Gen 11:12"] },
+        { "title": "Números con significado", "text": "Algunos números parecen elegidos por lo que dicen: Enoc, que «caminó con Dios», vivió 365 años, tantos como los días del año; Lamec vivió 777. Muchos lectores toman las edades al pie de la letra; otros las leen como un honor dado a los primeros padres, igual que las antiguas listas de reyes de Mesopotamia dan a los suyos reinados de miles de años.", "refs": ["Gen 5:23-24", "Gen 5:31"] },
+        { "title": "Desde Abraham en adelante", "text": "Isaac nació cuando Abraham tenía 100 años, y Jacob cuando Isaac tenía 60. Jacob fue a Egipto a los 130, en el año 2238 desde Adán. La estancia de Israel en Egipto se da como 430 años, y Salomón empezó el templo 480 años después del éxodo. Los arqueólogos suelen situar a Abraham hacia 2000–1800 a. C., pero se discute cómo encajan estos números de la Biblia con las fechas a. C.", "refs": ["Gen 21:5", "Gen 25:26", "Gen 47:9", "Exod 12:40", "1Kgs 6:1"] }
+      ]
+    },
+    "nations": {
+      "title": "Las naciones de Génesis 10",
+      "summary": "Después del Diluvio, las familias de los tres hijos de Noé se extendieron en setenta naciones. Muchos de los nombres pueden identificarse con pueblos conocidos por textos antiguos.",
+      "sections": [
+        { "title": "Un mapa del mundo conocido", "text": "Génesis 10 enumera a setenta descendientes de Noé «por sus clanes y lenguas, en sus tierras y naciones». Setenta es un número redondo para todas las naciones, y Deuteronomio dice que Dios fijó sus límites. La lista abarca el mundo que Israel conocía: de Grecia y Anatolia a Mesopotamia, Arabia, Egipto y Libia. Sus nombres son a menudo tanto pueblos y lugares como hombres concretos.", "refs": ["Gen 10:5", "Gen 10:32", "Deut 32:8"] },
+        { "title": "Jafet: norte y oeste", "text": "Los hijos de Jafet son sobre todo pueblos del norte y del oeste. Gomer suele identificarse con los cimerios, Madai con los medos de Irán y Javán con los griegos jonios. Tubal y Mesec corresponden a los tabal y los mushki del este de Anatolia (Turquía). Los hijos de Javán apuntan a las islas: Elisa a Alasiya (Chipre) y Quitim a Kition, en Chipre. No se sabe con certeza dónde estaba Tarsis, quizá en España.", "refs": ["Gen 10:2-5", "Ezek 27:12-13"] },
+        { "title": "Cam: el sur y Canaán", "text": "Los hijos de Cam son los pueblos de África y Canaán: Cus es Kush (Nubia, hoy Sudán), Mizraim es el nombre hebreo de Egipto, y Fut probablemente Libia. Entre los hijos de Cus están Seba y Dedán, en Arabia. Los descendientes de Canaán son los pueblos de la tierra prometida a Abraham: Sidón (los fenicios), los heteos, jebuseos y amorreos, y ciudades de Siria como Arvad y Hamat.", "refs": ["Gen 10:6-20", "Gen 15:18-21"] },
+        { "title": "Sem: Mesopotamia y Arabia", "text": "Los hijos de Sem son Elam (suroeste de Irán), Asur (Asiria, en el norte de Irak), Arfaxad, Lud y Aram (los arameos de Siria). De Arfaxad viene Heber, cuyo nombre puede estar detrás de la palabra «hebreo», y por Peleg, hijo de Heber, viene Abraham. Joctán, el otro hijo de Heber, es el padre de tribus del sur de Arabia, entre ellas Hazar-mavet (Hadramaut, en Yemen), Seba y Ofir, famosa por su oro.", "refs": ["Gen 10:21-31", "1Kgs 9:28"] },
+        { "title": "Qué es seguro y qué no", "text": "Algunas identificaciones son seguras, como Mizraim con Egipto y Asur con Asiria. Otras se apoyan en un nombre parecido y son solo posibles, como Rifat, Togarma u Ofir. Los estudiosos creen que partes de la lista tomaron su forma actual entre los siglos X y V a. C. El árbol muestra las naciones como personas, igual que el Génesis.", "refs": ["Gen 10:1"] }
+      ]
+    },
+    "kings": {
+      "title": "Reyes de Israel y de Judá",
+      "summary": "De Saúl al exilio: unos 40 reyes en dos reinos a lo largo de unos 450 años, y las fechas que los estudiosos calculan para ellos.",
+      "sections": [
+        { "title": "Un reino, luego dos", "text": "Saúl, David y Salomón gobernaron las doce tribus. Cuando Roboam, hijo de Salomón, se negó a aliviar la carga del pueblo, las diez tribus del norte hicieron rey a Jeroboam. Desde entonces, Israel en el norte y Judá en el sur tuvieron sus propios reyes.", "refs": ["1Sam 10:1", "1Kgs 12:16-20"] },
+        { "title": "Judá: una sola familia", "text": "Todos los reyes de Judá fueron descendientes de David, salvo la reina Atalía, que ocupó el trono seis años. Judá duró más de un siglo más que el norte, hasta que Nabucodonosor destruyó Jerusalén y el templo en 586 a. C. y llevó a su gente a Babilonia.", "refs": ["2Kgs 11:1-3", "2Kgs 25:8-11"] },
+        { "title": "Israel: nueve dinastías", "text": "El reino del norte cambió a menudo de rey por asesinato: Zimri reinó siete días. Omri construyó Samaria e hizo fuerte a Israel; Jehú acabó con la familia de Acab. En 722 a. C. Asiria tomó Samaria y se llevó cautivo al pueblo.", "refs": ["1Kgs 16:15-24", "2Kgs 10:30", "2Kgs 17:5-6"] },
+        { "title": "Cómo se calculan las fechas", "text": "Reyes y Crónicas fechan cada reinado por el rey del otro reino. Los puntos fijos vienen de Asiria y Babilonia, cuyos registros pueden fecharse por un eclipse de 763 a. C.: Acab luchó en Qarqar en 853 a. C. y Jehú pagó tributo en 841 a. C. Los estudiosos aún difieren sobre las corregencias y las formas de contar los años, así que sus fechas varían hasta diez o veinte años. Esta aplicación usa las fechas de Edwin Thiele.", "refs": ["1Kgs 15:1", "2Kgs 15:5"] },
+        { "title": "Después del exilio", "text": "Ningún hijo de David volvió a reinar, pero la línea siguió por Joaquín, Salatiel y Zorobabel, gobernador de Judá bajo Persia. Mateo y Lucas la siguen hasta José y María. En tiempos de Jesús, Herodes el Grande y sus hijos gobernaron bajo Roma.", "refs": ["2Kgs 25:27-30", "Hag 1:1", "Matt 1:12-16", "Matt 2:1"] }
+      ]
+    },
+    "found": {
+      "title": "Nombres hallados en piedra y arcilla",
+      "summary": "Inscripciones, sellos y otros escritos antiguos nombran a más de cincuenta personas del Antiguo Testamento y a muchas del Nuevo.",
+      "sections": [
+        { "title": "Reyes en los registros de sus vecinos", "text": "Los reyes asirios y babilonios anotaban quién luchaba contra ellos y quién les pagaba tributo. Sus inscripciones nombran a Omri, Acab, Jehú, Joás, Manahem, Peka y Oseas de Israel, y a Uzías, Acaz, Ezequías, Manasés y Joaquín de Judá. El rey moabita Mesa nombra a Omri, y la estela de Tel Dan menciona la «casa de David».", "refs": ["2Kgs 3:4-5", "2Kgs 18:13-16", "2Kgs 25:27-30"] },
+        { "title": "Sellos de funcionarios", "text": "Los documentos se ataban con una cuerda y se cerraban con un trozo de arcilla marcado con un sello. Los incendios cocieron y endurecieron algunas de estas impresiones. En excavaciones de Jerusalén se han hallado varias con nombres de funcionarios del libro de Jeremías: Gemarías, hijo de Safán; Jucal, hijo de Selemías; y Gedalías, hijo de Pasur.", "refs": ["Jer 32:10-14", "Jer 36:10", "Jer 38:1"] },
+        { "title": "El mundo del Nuevo Testamento", "text": "Los Herodes son conocidos por sus monedas y edificios, y por el historiador judío Josefo, que también escribe sobre Juan el Bautista, Jacobo el hermano de Jesús y los sumos sacerdotes Anás y Caifás. Una piedra hallada en Cesarea en 1961 nombra a Poncio Pilato como prefecto de Judea. El historiador romano Tácito menciona la ejecución de Cristo bajo Pilato.", "refs": ["Luke 3:1-2", "Matt 14:1-12", "Acts 12:1"] },
+        { "title": "¿Qué tan segura es una identificación?", "text": "Un nombre solo no basta: muchas personas se llamaban igual. Los estudiosos dan por segura una identificación cuando coinciden el nombre, el nombre del padre o el cargo, y la época y el lugar. Algunos objetos comprados en el mercado de antigüedades resultaron ser falsos, así que valen más los hallados en excavaciones formales. Las notas de esta aplicación siguen las cuidadosas listas de Lawrence Mykytiuk.", "refs": [] }
+      ]
+    },
+    "growth": {
+      "title": "Cómo creció la familia",
+      "summary": "De una pareja a setenta personas, a una nación y a la iglesia: los números que da la Biblia y lo que calculan los historiadores.",
+      "sections": [
+        { "title": "Setenta bajan a Egipto", "text": "La familia de Jacob que fue a Egipto sumaba setenta personas, contando a José y a sus hijos. Esteban, siguiendo el Antiguo Testamento griego, dice setenta y cinco. Allí los israelitas fueron fecundos y se multiplicaron mucho.", "refs": ["Gen 46:27", "Acts 7:14", "Exod 1:7"] },
+        { "title": "Los censos en el desierto", "text": "Números cuenta 603.550 hombres de veinte años o más, aptos para la guerra, y 601.730 una generación después, sin contar a los levitas. Eso supone dos millones de personas o más. Algunos estudiosos leen la palabra hebrea para «mil» (élef) como un clan o una unidad militar, con lo que el ejército sería de unos pocos miles. Otros mantienen los números grandes. El texto no lo resuelve.", "refs": ["Exod 12:37", "Num 1:46", "Num 26:51"] },
+        { "title": "Bajo los reyes", "text": "El censo de David halló 800.000 hombres de guerra en Israel y 500.000 en Judá (1 Crónicas da otras cifras). Los arqueólogos, a partir del tamaño de ciudades y aldeas, calculan unas 400.000 personas entre Israel y Judá en el siglo VIII a. C., y unas 100.000 en Judá antes de la llegada de los babilonios.", "refs": ["2Sam 24:9", "1Chr 21:5"] },
+        { "title": "El regreso del exilio", "text": "Toda la congregación que volvió de Babilonia sumaba 42.360 personas, con 7.337 siervos y 200 cantores. La Judá persa (Yehud) era pequeña: los cálculos van de unas 12.000 a 30.000 personas.", "refs": ["Ezra 2:64-65", "Neh 7:66-67"] },
+        { "title": "En tiempos de Jesús", "text": "Los cálculos para la tierra judía en el siglo I d. C. van de menos de un millón a unos dos millones y medio, en un Imperio romano de unos 45 millones y un mundo de quizá 170 a 300 millones. El día de Pentecostés creyeron unas 3.000 personas; pronto los hombres solos llegaron a unos 5.000.", "refs": ["Luke 2:1-3", "Acts 2:41", "Acts 4:4"] }
+      ]
+    }
+  }
+}

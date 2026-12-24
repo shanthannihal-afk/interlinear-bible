@@ -147,8 +147,8 @@ fun FamilyScreen(
                     Text(line.title, style = MaterialTheme.typography.titleSmall)
                     val ends = listOf(line.people.first(), line.people.last()).map { names[f[it]] }
                     Text(
-                        // "Adam to Noah" is often the line's own title.
-                        if (ends.all { it in line.title }) stringResource(R.string.family_line_count, line.people.size)
+                        // "Adam to Noah" is often the line's own title (in Spanish spelled Adán, on the tree Adam).
+                        if (ends.all { name -> line.title.split(' ').any { it.startsWith(name.take(2)) } }) stringResource(R.string.family_line_count, line.people.size)
                         else stringResource(R.string.family_line_span, ends[0], ends[1], line.people.size),
                         Modifier.padding(top = 2.dp),
                         style = MaterialTheme.typography.labelMedium,

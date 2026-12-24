@@ -15,7 +15,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { brotliCompressSync, constants } from 'node:zlib';
+import { promisify } from 'node:util';
+import { brotliCompress, constants } from 'node:zlib';
 import { OUT_DIR as OUT, ROOT } from './paths.mjs';
 import { DOWNLOADS, EXTRA_TEXTS } from './sources.mjs';
 
@@ -30,7 +31,8 @@ rmSync(DOWNLOAD_DIR, { recursive: true, force: true });
 mkdirSync(APP, { recursive: true });
 mkdirSync(DOWNLOAD_DIR, { recursive: true });
 
-const brotli = (data) => brotliCompressSync(data, {
+const compress = promisify(brotliCompress);
+const brotli = (data) => compress(data, {
   params: {
     [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY,
     [constants.BROTLI_PARAM_LGWIN]: 24, // 16 MiB window, the most the standard decoder accepts
@@ -40,13 +42,20 @@ const brotli = (data) => brotliCompressSync(data, {
 
 const texts = new Map(EXTRA_TEXTS.map((t) => [t.key, t]));
 const catalog = [];
-let raw = 0, packed = 0, downloads = 0;
-for (const name of readdirSync(OUT).filter((f) => f.endsWith('.db')).sort()) {
+const files = readdirSync(OUT).filter((f) => f.endsWith('.db')).sort().flatMap((name) => {
   const data = readFileSync(join(OUT, name));
   const key = /^text-(.+)\.db$/.exec(name)?.[1];
   const text = key && texts.get(key);
-  if (key && !text) continue; // left over from a Bible no longer in the list
-  const [file, out] = text ? [`text-${key}.txt.br`, brotli(textLines(join(OUT, name)))] : [`${name}.br`, brotli(data)];
+  if (key && !text) return []; // left over from a Bible no longer in the list
+  return [{ name, key, text, data, file: text ? `text-${key}.txt.br` : `${name}.br` }];
+});
+// Node compresses four at a time; the largest start first, so none is left waiting at the end.
+await Promise.all([...files].sort((a, b) => b.data.length - a.data.length).map(async (f) => {
+  f.out = await brotli(f.text ? textLines(join(OUT, f.name)) : f.data);
+}));
+
+let raw = 0, packed = 0, downloads = 0;
+for (const { name, key, text, data, file, out } of files) {
   if (text && !text.bundled) {
     writeFileSync(join(DOWNLOAD_DIR, file), out);
     const verses = new DatabaseSync(join(OUT, name), { readOnly: true }).prepare('SELECT COUNT(*) n FROM verse_text').get().n;

@@ -106,6 +106,7 @@ import androidx.compose.ui.unit.sp
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.atan2
+import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.log2
@@ -408,7 +409,11 @@ private fun AtlasCanvas(
         /** The width at which a name goes on to a second line, which grows with the reader's text size. */
         fun ems(style: TextStyle, n: Float) = (style.fontSize.toPx() * n).roundToInt()
         fun text(key: String, value: String, style: TextStyle, width: Int = Constraints.Infinity) = texts.getOrPut(key) {
-            measurer.measure(value, style, overflow = TextOverflow.Clip, constraints = Constraints(maxWidth = width))
+            fun lines(within: Int) = measurer.measure(value, style, overflow = TextOverflow.Clip, constraints = Constraints(maxWidth = within))
+            val t = lines(width)
+            // A long word (Tamil has many) makes the name wider; it is never broken in two.
+            val word = ceil(t.multiParagraph.intrinsics.minIntrinsicWidth).toInt()
+            if (word <= width) t else lines(word)
         }
         picture.draw(this, cam, listOf(map, mode, selectedRoute, colors, world), restingScale) { f ->
             drawRect(colors.land)

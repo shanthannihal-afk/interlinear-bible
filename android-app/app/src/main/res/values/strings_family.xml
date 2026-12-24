@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adam and Eve's family: the tree, people, family lines. English and Telugu for now;
-     the other languages show English until they are translated. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+<!-- Adam and Eve's family: the tree, people, family lines. -->
+<resources>
     <string name="family_title">Adam and Eve\'s family</string>
     <string name="family_short">Everyone the Bible names who came from Adam and Eve, in one big tree</string>
     <string name="family_intro">Everyone the Bible names who came from Adam and Eve: %1$,d people over %2$d generations. The names and families come from STEPBible\'s list of the people in the Bible; the kings\' dates follow Edwin Thiele, and the ages in Genesis follow the Hebrew text.</string>
@@ -83,7 +82,7 @@
     <string name="family_line_span">%1$s to %2$s · %3$d people</string>
     <string name="family_line_count">%1$d people</string>
     <string name="family_articles">About the family</string>
-    <string name="family_source">People and families from STEPBible TIPNR (Tyndale House, CC BY 4.0). Telugu names are spelled as in the Telugu Bible.</string>
+    <string name="family_source">People and families from STEPBible TIPNR (Tyndale House, CC BY 4.0). Names are spelled as in the Bible you read.</string>
     <string name="family_lifetimes">Lifetimes</string>
     <string name="family_lifetimes_note">Years counted from Adam, from the ages in the Hebrew text of Genesis. By these numbers Methuselah died in the year of the Flood, and Shem outlived Abraham.</string>
     <string name="family_people_in_order">In order (%1$d)</string>

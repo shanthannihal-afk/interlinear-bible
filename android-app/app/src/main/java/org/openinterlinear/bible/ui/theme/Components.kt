@@ -424,6 +424,8 @@ fun <T> SegmentedToggle(options: List<Pair<T, String>>, selected: T, onSelect: (
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    // With large text a long label gets smaller before it is cut short.
+                    autoSize = TextAutoSize.StepBased(9.sp, MaterialTheme.typography.labelLarge.fontSize, 1.sp),
                 )
             }
         }

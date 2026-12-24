@@ -117,6 +117,13 @@ for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   const g = db.prepare('SELECT COUNT(*) n FROM word_gloss').get().n;
   const sample = db.prepare('SELECT text FROM verse_text WHERE verse_id = 43003016').get()?.text ?? '';
   check(`pack-${p}`, v > 30_000 && (p !== 'es' || g > 130_000), `${v} verses, ${g} glosses ${sample.slice(0, 40)}`);
+  // The family tree and the maps are complete in every language.
+  const named = new Set(db.prepare("SELECT id FROM person_name WHERE name <> ''").all().map((r) => r.id));
+  const nameless = all('SELECT id, name FROM person WHERE unnamed = 0').filter((r) => !named.has(r.id));
+  const keys = (table, d = db) => d.prepare(`SELECT key FROM ${table} ORDER BY key`).all().map((r) => r.key).join();
+  const same = ['family_text', 'atlas_text', 'guide'].filter((t) => keys(t) !== keys(t, core));
+  check(`pack-${p} family tree and maps`, nameless.length === 0 && same.length === 0,
+    `${named.size} names${nameless.length ? `, none for ${nameless.slice(0, 8).map((r) => r.name).join(', ')}` : ''}${same.length ? `, incomplete: ${same.join(', ')}` : ''}`);
   db.close();
 }
 
