@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,13 +25,10 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -64,9 +60,16 @@ import java.time.temporal.ChronoUnit
 import java.util.Locale
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
+import org.openinterlinear.bible.ui.feastLook
+import org.openinterlinear.bible.ui.seasonScene
+import org.openinterlinear.bible.ui.guide.BANNER
+import org.openinterlinear.bible.ui.theme.EmblemTile
+import org.openinterlinear.bible.ui.theme.Scene
+import org.openinterlinear.bible.ui.theme.SceneCard
+import org.openinterlinear.bible.ui.theme.TintCard
+import org.openinterlinear.bible.ui.theme.onScene
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
-import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.languageAccent
 import org.openinterlinear.bible.calendar.FEASTS
 import org.openinterlinear.bible.calendar.Feast
@@ -215,30 +218,24 @@ fun CalendarScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (In
 
 @Composable
 private fun TodayCard(today: LocalDate, hebrew: HebrewDate, next: Pair<Feast, ClosedRange<LocalDate>>?, locale: Locale) {
-    Card(
-        Modifier.fillMaxWidth().padding(16.dp),
-        shape = Codex.leaf,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Eyebrow(stringResource(R.string.calendar_today))
-            Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineMedium, color = languageAccent(true))
-            Text("${hebrew.day} ${monthName(hebrew)} ${hebrew.year}", style = MaterialTheme.typography.titleMedium)
+    SceneCard(Scene.CALENDAR, Modifier.padding(16.dp), picture = BANNER) {
+        Text(stringResource(R.string.calendar_today), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge,
+            color = onScene(Codex.colors.rubric))
+        Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineMedium, color = onScene(languageAccent(true)))
+        Text("${hebrew.day} ${monthName(hebrew)} ${hebrew.year}", style = MaterialTheme.typography.titleMedium)
+        Text(
+            today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        next?.let { (feast, range) ->
+            val days = ChronoUnit.DAYS.between(today, range.start).toInt()
+            val whenText = if (days <= 0) stringResource(R.string.calendar_today) else pluralStringResource(R.plurals.calendar_in_days, days, days)
             Text(
-                today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)),
+                stringResource(R.string.calendar_next, "${stringResource(feast.name)} · $whenText"),
+                Modifier.padding(top = 8.dp),
                 style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
             )
-            next?.let { (feast, range) ->
-                val days = ChronoUnit.DAYS.between(today, range.start).toInt()
-                val whenText = if (days <= 0) stringResource(R.string.calendar_today) else pluralStringResource(R.plurals.calendar_in_days, days, days)
-                Text(
-                    stringResource(R.string.calendar_next, "${stringResource(feast.name)} · $whenText"),
-                    Modifier.padding(top = 8.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
         }
     }
 }
@@ -357,17 +354,20 @@ private fun MonthView(
 
         // Season, weather, farm work and feasts in this month.
         MONTH_LIFE[month]?.let { life ->
-            OutlinedCard(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-                Column(Modifier.padding(16.dp)) {
-                    Text(stringResource(R.string.calendar_life), Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(life.season), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelLarge,
-                        color = Codex.colors.rubric)
-                    Text(stringResource(life.text), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium)
+            SceneCard(
+                seasonScene(month),
+                Modifier.padding(top = 12.dp),
+                picture = 80.dp,
+                below = {
+                    Text(stringResource(life.text), style = MaterialTheme.typography.bodyMedium)
                     if (life.passages.isNotEmpty()) PassageChips(life.passages, books, onOpenVerse)
                     Text(stringResource(R.string.calendar_life_note), Modifier.padding(top = 4.dp),
                         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                }
+                },
+            ) {
+                Text(stringResource(R.string.calendar_life), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(life.season), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelLarge,
+                    color = onScene(Codex.colors.rubric))
             }
         }
     }
@@ -430,15 +430,19 @@ private fun FeastCard(
 ) {
     val colors = MaterialTheme.colorScheme
     val dateFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
-    OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-        Column(Modifier.padding(16.dp)) {
+    val look = feastLook(feast.id)
+    TintCard(look.color, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+        Column {
             val name = stringResource(feast.name)
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                EmblemTile(look)
+                Column(Modifier.weight(1f)) {
+                    Text(name, style = MaterialTheme.typography.titleMedium)
+                    if (!name.startsWith(feast.translit, ignoreCase = true)) {
+                        Text(feast.translit, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    }
+                }
                 Text(feast.hebrew, style = MaterialTheme.typography.titleMedium, color = colors.onSurfaceVariant)
-            }
-            if (!name.startsWith(feast.translit, ignoreCase = true)) {
-                Text(feast.translit, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
 
             val r = feast.recurrence

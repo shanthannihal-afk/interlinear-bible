@@ -44,6 +44,7 @@ import org.openinterlinear.bible.ui.guide.GuideArticleScreen
 import org.openinterlinear.bible.ui.guide.GuideScreen
 import org.openinterlinear.bible.ui.guide.TimelineScreen
 import org.openinterlinear.bible.ui.map.AtlasScreen
+import org.openinterlinear.bible.ui.map.MapsScreen
 import org.openinterlinear.bible.ui.plans.PlansScreen
 import org.openinterlinear.bible.ui.reader.ReaderScreen
 import org.openinterlinear.bible.ui.saved.SavedScreen
@@ -118,6 +119,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
     val openAtlas = { era: String?, place: String? ->
         nav.navigate("atlas" + listOfNotNull(era?.let { "era=$it" }, place?.let { "place=$it" }).joinToString("&", "?").removeSuffix("?"))
     }
+    val openMaps = { nav.navigate("maps") }
     LaunchedEffect(openRequest) {
         when (openRequest) {
             OpenRequest.PLANS -> nav.navigate("plans") { launchSingleTop = true }
@@ -174,7 +176,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onGuide = { nav.navigate("guide") },
                     onTimeline = { nav.navigate("timeline") },
                     onCalendar = { nav.navigate("calendar") },
-                    onAtlas = { openAtlas(null, null) },
+                    onAtlas = openMaps,
                     onFamily = { nav.navigate("family") },
                 )
             }
@@ -199,14 +201,22 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onAtlas = openAtlas,
                 )
             }
+            composable("maps") {
+                MapsScreen(
+                    container,
+                    onBack = { nav.navigateUp() },
+                    onMap = { era, route -> nav.navigate("atlas?era=$era" + route?.let { "&route=$it" }.orEmpty()) },
+                )
+            }
             composable(
-                "atlas?era={era}&place={place}",
-                arguments = listOf("era", "place").map { navArgument(it) { type = NavType.StringType; nullable = true; defaultValue = null } },
+                "atlas?era={era}&place={place}&route={route}",
+                arguments = listOf("era", "place", "route").map { navArgument(it) { type = NavType.StringType; nullable = true; defaultValue = null } },
             ) { e ->
                 AtlasScreen(
                     container,
                     era = e.arguments?.getString("era"),
                     place = e.arguments?.getString("place"),
+                    route = e.arguments?.getString("route"),
                     onBack = { nav.navigateUp() },
                     onOpenVerse = openVerse,
                 )
@@ -219,7 +229,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onTimeline = { nav.navigate("timeline") },
                     onCalendar = { nav.navigate("calendar") },
                     onFamily = { nav.navigate("family") },
-                    onAtlas = { openAtlas(null, null) },
+                    onAtlas = openMaps,
                 )
             }
             composable("family") {

@@ -54,6 +54,8 @@ data class Settings(
     /** Android 12+ colours taken from the wallpaper instead of the app's own (Codex) colours. */
     val dynamicColor: Boolean = false,
     val highContrast: Boolean = false,
+    /** On a journey, the card tells the story of each stop; otherwise it is one line, and the map has the room. */
+    val journeyStory: Boolean = false,
     // Reading & accessibility
     val textScale: Float = 1f,
     val boldText: Boolean = false,
@@ -121,6 +123,7 @@ class SettingsStore(context: Context) {
             .putString("themeMode", s.themeMode.name)
             .putBoolean("dynamicColor", s.dynamicColor)
             .putBoolean("highContrast", s.highContrast)
+            .putBoolean("journeyStory", s.journeyStory)
             .putFloat("textScale", s.textScale)
             .putBoolean("boldText", s.boldText)
             .putString("readingFont", s.readingFont.name)
@@ -189,6 +192,7 @@ class SettingsStore(context: Context) {
             themeMode = enumPref("themeMode", d.themeMode),
             dynamicColor = prefs.getBoolean("dynamicColor", d.dynamicColor),
             highContrast = prefs.getBoolean("highContrast", d.highContrast),
+            journeyStory = prefs.getBoolean("journeyStory", d.journeyStory),
             textScale = prefs.getFloat("textScale", d.textScale),
             boldText = prefs.getBoolean("boldText", d.boldText),
             readingFont = enumPref("readingFont", d.readingFont),

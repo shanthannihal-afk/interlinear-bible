@@ -168,6 +168,10 @@ data class CodexColors(
     val greek: Color,
     /** Hairline rules between sections. */
     val rule: Color,
+    /** The dark theme: pictures are toned down. */
+    val night: Boolean = false,
+    /** High contrast: no pictures and no coloured cards, only black and white. */
+    val plain: Boolean = false,
 )
 
 private val ParchmentExtras = CodexColors(
@@ -184,11 +188,12 @@ private val NightExtras = CodexColors(
     hebrew = Color(0xFFB8C77A),
     greek = Color(0xFF8CC8E3),
     rule = Color(0x26EDE4D3),
+    night = true,
 )
 
 /** Codex accents; with wallpaper colours the rubric follows the wallpaper's tertiary. */
 private fun extrasFor(scheme: ColorScheme, dark: Boolean, highContrast: Boolean, custom: Boolean) = when {
-    highContrast -> CodexColors(scheme.tertiary, scheme.secondary, scheme.onSurface, scheme.onSurface, scheme.outline)
+    highContrast -> CodexColors(scheme.tertiary, scheme.secondary, scheme.onSurface, scheme.onSurface, scheme.outline, night = dark, plain = true)
     dark -> if (custom) NightExtras else NightExtras.copy(rubric = scheme.tertiary, gold = scheme.secondary)
     else -> if (custom) ParchmentExtras else ParchmentExtras.copy(rubric = scheme.tertiary, gold = scheme.secondary)
 }

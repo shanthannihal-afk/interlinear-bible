@@ -59,6 +59,10 @@ import org.openinterlinear.bible.data.readingLabel
 import org.openinterlinear.bible.data.today
 import org.openinterlinear.bible.ui.calendar.monthName
 import org.openinterlinear.bible.ui.reader.color
+import org.openinterlinear.bible.ui.seasonScene
+import org.openinterlinear.bible.ui.theme.SceneCard
+import org.openinterlinear.bible.ui.theme.onScene
+import org.openinterlinear.bible.ui.theme.tint
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
 import org.openinterlinear.bible.ui.theme.Eyebrow
@@ -163,7 +167,7 @@ private fun ContinueCard(container: AppContainer, pos: Position, verse: Int, boo
     val snippet by produceState<String?>(null, first, verseText) {
         value = container.repository.verses(listOf(first), verseText).firstOrNull()?.text
     }
-    LeafCard(onClick = onOpen, accent = bookAccent(pos.book)) {
+    LeafCard(onClick = onOpen, container = tint(bookAccent(pos.book)), accent = bookAccent(pos.book)) {
         // A first-time reader sees where Genesis sits; the button says "Start reading".
         Eyebrow(if (started) stringResource(R.string.continue_reading) else stringResource(BookSection.of(pos.book).label))
         Text(
@@ -218,7 +222,11 @@ private fun PlanCard(container: AppContainer, today: LocalDate, books: List<Book
     }
     val chapters = plan.schedule[day - 1]
     val isDone = day in state.done
-    LeafCard(onClick = { onOpenChapter(chapters.first().book, chapters.first().chapter) }, accent = Codex.colors.gold) {
+    LeafCard(
+        onClick = { onOpenChapter(chapters.first().book, chapters.first().chapter) },
+        container = tint(Codex.colors.gold),
+        accent = Codex.colors.gold,
+    ) {
         Eyebrow(stringResource(R.string.plan_today, day), color = MaterialTheme.colorScheme.secondary)
         Text(readingLabel(chapters, books), Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(plan.title), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -247,68 +255,75 @@ private fun CalendarCard(today: LocalDate, locale: Locale, onOpen: () -> Unit) {
     }
     val gold = languageAccent(true)
     val colors = MaterialTheme.colorScheme
-    InkCard(onClick = onOpen) {
-        Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineSmall, color = gold)
-        Text("${hebrew.day} ${monthName(hebrew)} ${hebrew.year}", style = MaterialTheme.typography.titleMedium)
-        MONTH_LIFE[hebrew.month]?.let { life ->
-            Text(stringResource(life.season), style = MaterialTheme.typography.labelLarge, color = Codex.colors.rubric)
-        }
-
-        Row(Modifier.fillMaxWidth().padding(top = Codex.space.s)) {
-            for (day in week) {
-                val h = HebrewDates.of(day)
-                val isToday = day == today
-                val sabbath = day.dayOfWeek == DayOfWeek.SATURDAY
-                val holy = feastsOn(day).isNotEmpty() || h.day == 1
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .padding(horizontal = 1.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (isToday) gold.copy(alpha = 0.16f) else Color.Transparent)
-                        .padding(vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (sabbath) colors.primary else colors.onSurfaceVariant,
-                        maxLines = 1,
-                    )
-                    Text(
-                        day.dayOfMonth.toString(),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-                    )
-                    Text(h.day.toString(), style = MaterialTheme.typography.labelMedium, color = gold)
-                    Box(
-                        Modifier.padding(top = 2.dp).size(5.dp).clip(CircleShape)
-                            .background(if (holy) Codex.colors.rubric else Color.Transparent),
-                    )
+    // The land as it looks this month, under tonight's moon; below it the week.
+    SceneCard(
+        seasonScene(hebrew.month),
+        picture = 84.dp,
+        moon = hebrew.day,
+        onClick = onOpen,
+        below = {
+            Row(Modifier.fillMaxWidth()) {
+                for (day in week) {
+                    val h = HebrewDates.of(day)
+                    val isToday = day == today
+                    val sabbath = day.dayOfWeek == DayOfWeek.SATURDAY
+                    val holy = feastsOn(day).isNotEmpty() || h.day == 1
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .padding(horizontal = 1.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (isToday) gold.copy(alpha = 0.16f) else Color.Transparent)
+                            .padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (sabbath) colors.primary else colors.onSurfaceVariant,
+                            maxLines = 1,
+                        )
+                        Text(
+                            day.dayOfMonth.toString(),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                        )
+                        Text(h.day.toString(), style = MaterialTheme.typography.labelMedium, color = gold)
+                        Box(
+                            Modifier.padding(top = 2.dp).size(5.dp).clip(CircleShape)
+                                .background(if (holy) Codex.colors.rubric else Color.Transparent),
+                        )
+                    }
                 }
             }
-        }
-        // Feasts and new moons this week, by name.
-        val names = week.flatMap { day ->
-            val label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
-            feastsOn(day).filter { it.recurrence is Recurrence.Yearly }.map { "${stringResource(it.name)} ($label)" } +
-                (if (HebrewDates.of(day).day == 1) listOf("${stringResource(R.string.feast_newmoon)} ($label)") else emptyList())
-        }.distinct()
-        if (names.isNotEmpty()) {
-            Text(stringResource(R.string.calendar_this_week, names.joinToString(", ")), Modifier.padding(top = Codex.space.xs),
-                style = MaterialTheme.typography.bodyMedium)
-        }
-        Text(stringResource(R.string.calendar_week_legend), Modifier.padding(top = Codex.space.xs),
-            style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-        next?.let { (feast, range) ->
-            val days = ChronoUnit.DAYS.between(today, range.start).toInt()
-            val whenText = if (days <= 0) stringResource(R.string.calendar_today) else pluralStringResource(R.plurals.calendar_in_days, days, days)
-            Text(
-                stringResource(R.string.calendar_next, "${stringResource(feast.name)} · $whenText"),
-                Modifier.padding(top = Codex.space.xs),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.secondary,
-            )
+            // Feasts and new moons this week, by name.
+            val names = week.flatMap { day ->
+                val label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+                feastsOn(day).filter { it.recurrence is Recurrence.Yearly }.map { "${stringResource(it.name)} ($label)" } +
+                    (if (HebrewDates.of(day).day == 1) listOf("${stringResource(R.string.feast_newmoon)} ($label)") else emptyList())
+            }.distinct()
+            if (names.isNotEmpty()) {
+                Text(stringResource(R.string.calendar_this_week, names.joinToString(", ")), Modifier.padding(top = Codex.space.xs),
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(stringResource(R.string.calendar_week_legend), Modifier.padding(top = Codex.space.xs),
+                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            next?.let { (feast, range) ->
+                val days = ChronoUnit.DAYS.between(today, range.start).toInt()
+                val whenText = if (days <= 0) stringResource(R.string.calendar_today) else pluralStringResource(R.plurals.calendar_in_days, days, days)
+                Text(
+                    stringResource(R.string.calendar_next, "${stringResource(feast.name)} · $whenText"),
+                    Modifier.padding(top = Codex.space.xs),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.secondary,
+                )
+            }
+        },
+    ) {
+        Text(HebrewDates.hebrewText(hebrew), style = MaterialTheme.typography.headlineSmall, color = onScene(gold))
+        Text("${hebrew.day} ${monthName(hebrew)} ${hebrew.year}", style = MaterialTheme.typography.titleMedium)
+        MONTH_LIFE[hebrew.month]?.let { life ->
+            Text(stringResource(life.season), style = MaterialTheme.typography.labelLarge, color = onScene(Codex.colors.rubric))
         }
     }
 }

@@ -38,10 +38,15 @@ import org.openinterlinear.bible.data.GuideArticle
 import org.openinterlinear.bible.data.IntroRef
 import org.openinterlinear.bible.data.TimelineEra
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.Topic
+import org.openinterlinear.bible.ui.TopicCards
+import org.openinterlinear.bible.ui.articleLook
+import org.openinterlinear.bible.ui.eraLook
+import org.openinterlinear.bible.ui.theme.EmblemCard
+import org.openinterlinear.bible.ui.theme.EmblemTile
+import org.openinterlinear.bible.ui.theme.SceneCard
+import org.openinterlinear.bible.ui.theme.TintCard
 import org.openinterlinear.bible.ui.theme.Codex
-import org.openinterlinear.bible.ui.theme.Eyebrow
-import org.openinterlinear.bible.ui.theme.InkCard
-import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.uiLanguage
@@ -77,40 +82,18 @@ fun GuideScreen(
             verticalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
             item {
-                Text(stringResource(R.string.guide_intro), Modifier.padding(bottom = Codex.space.s),
-                    style = MaterialTheme.typography.bodyLarge)
-            }
-            item {
-                LeafCard(Modifier.fillMaxWidth(), onClick = onTimeline, accent = Codex.colors.gold) {
-                    Text(stringResource(R.string.timeline_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.timeline_caption), Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SceneCard(Topic.LIFE.scene, picture = BANNER) {
+                    Text(stringResource(R.string.guide_intro), style = MaterialTheme.typography.bodyMedium)
                 }
             }
             item {
-                LeafCard(Modifier.fillMaxWidth(), onClick = onAtlas, accent = Codex.colors.hebrew) {
-                    Text(stringResource(R.string.atlas_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.atlas_caption), Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            item {
-                LeafCard(Modifier.fillMaxWidth(), onClick = onCalendar, accent = Codex.colors.rubric) {
-                    Text(stringResource(R.string.calendar_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.calendar_short), Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            item {
-                LeafCard(Modifier.fillMaxWidth(), onClick = onFamily, accent = Codex.colors.greek) {
-                    Text(stringResource(R.string.family_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.family_short), Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                TopicCards(
+                    listOf(Topic.TIMELINE to onTimeline, Topic.CALENDAR to onCalendar, Topic.FAMILY to onFamily, Topic.MAPS to onAtlas),
+                )
             }
             item { SectionTitle(stringResource(R.string.guide_articles), Modifier.padding(top = Codex.space.m)) }
             items(list, key = { it.key }) { a ->
-                InkCard(onClick = { onArticle(a.key) }) {
+                EmblemCard(articleLook(a.key), onClick = { onArticle(a.key) }) {
                     Text(a.title, style = MaterialTheme.typography.titleSmall)
                     Text(a.summary, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -122,6 +105,12 @@ fun GuideScreen(
         }
     }
 }
+
+/** The height of the picture that opens a topic's own screen. */
+internal val BANNER = 96.dp
+
+/** An article's emblem and the first line of its title. */
+private val ARTICLE_HEADING = 92.dp
 
 /** One article: its sections, each with the verses it explains. */
 @Composable
@@ -145,7 +134,7 @@ fun GuideArticleScreen(
             CodexPageTopBar(
                 section = stringResource(if (family) R.string.family_title else R.string.guide_title),
                 title = article?.title.orEmpty(),
-                titleShown = listState.headingGone(),
+                titleShown = listState.headingGone(ARTICLE_HEADING),
                 onBack = onBack,
                 scroll = bar,
             )
@@ -160,7 +149,8 @@ fun GuideArticleScreen(
             ),
         ) {
             item {
-                PageTitle(a.title, Modifier.padding(top = Codex.space.xs))
+                EmblemTile(articleLook(a.key), Modifier.padding(top = Codex.space.xs, bottom = Codex.space.s), size = 56.dp)
+                PageTitle(a.title)
                 Text(a.summary, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (a.inEnglish || a.translation == "machine") TranslationNote(a.inEnglish)
@@ -193,7 +183,6 @@ fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -
     Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.timeline_title), onBack, bar) }) { padding ->
         val (eras, note) = data ?: return@Scaffold Loading(padding)
         val rail = MaterialTheme.colorScheme.outlineVariant
-        val gold = Codex.colors.gold
         LazyColumn(
             contentPadding = PaddingValues(
                 start = Codex.space.l, end = Codex.space.l,
@@ -201,25 +190,25 @@ fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -
             ),
         ) {
             item {
-                Text(stringResource(R.string.timeline_intro), Modifier.padding(bottom = Codex.space.m),
-                    style = MaterialTheme.typography.bodyLarge)
+                SceneCard(Topic.TIMELINE.scene, Modifier.padding(bottom = Codex.space.m), picture = BANNER) {
+                    Text(stringResource(R.string.timeline_intro), style = MaterialTheme.typography.bodyMedium)
+                }
             }
             items(eras.size) { n ->
                 val (era, books) = eras[n]
-                // A continuous rail with a gold dot for each era.
+                val look = eraLook(era.key)
+                // A continuous rail through the emblem of each era.
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                     Box(
-                        Modifier.width(20.dp).fillMaxHeight().drawBehind {
+                        Modifier.width(44.dp).fillMaxHeight().drawBehind {
                             val cx = size.width / 2
-                            val dotY = 22.dp.toPx()
-                            drawLine(rail, Offset(cx, if (n == 0) dotY else 0f), Offset(cx, if (n == eras.lastIndex) dotY else size.height),
-                                strokeWidth = 2.dp.toPx())
-                            drawCircle(gold, radius = 6.dp.toPx(), center = Offset(cx, dotY))
+                            val middle = 34.dp.toPx()
+                            drawLine(rail, Offset(cx, if (n == 0) middle else 0f), Offset(cx, if (n == eras.lastIndex) middle else size.height),
+                                strokeWidth = 3.dp.toPx())
                         },
-                    )
-                    Column(Modifier.weight(1f).padding(start = Codex.space.s, bottom = Codex.space.l)) {
-                        Text(era.dates, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.labelMedium,
-                            color = Codex.colors.rubric)
+                    ) { EmblemTile(look, Modifier.padding(top = 12.dp)) }
+                    TintCard(look.color, Modifier.weight(1f).padding(start = Codex.space.s, bottom = Codex.space.m)) {
+                        Text(era.dates, style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
                         Text(era.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                         Text(era.summary, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
                         if (era.powers.isNotBlank()) {

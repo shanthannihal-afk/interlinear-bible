@@ -1,6 +1,5 @@
 package org.openinterlinear.bible.ui.books
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -48,14 +47,14 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.ui.theme.Codex
-import org.openinterlinear.bible.ui.theme.CardPair
 import org.openinterlinear.bible.ui.theme.CodexTopBar
-import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.scaledTo
 import org.openinterlinear.bible.ui.theme.widestWord
+import org.openinterlinear.bible.ui.Topic
+import org.openinterlinear.bible.ui.TopicCards
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -90,10 +89,6 @@ fun BooksScreen(
         // Side by side only where no word has to be broken in two: large text or long words (Tamil) get the whole width.
         val type = MaterialTheme.typography
         val tileWidth = max(widestWord(books.map { it.name }, type.titleSmall) * SMALLEST_NAME + TILE_INSETS, 150.dp)
-        val cardWidth = max(
-            widestWord(CARD_TITLES.map { stringResource(it) }, type.titleSmall),
-            widestWord(CARD_NOTES.map { stringResource(it) }, type.bodySmall),
-        ) + Codex.space.l * 2
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = tileWidth),
             modifier = Modifier.fillMaxSize(),
@@ -125,19 +120,13 @@ fun BooksScreen(
             // Background to every book, stored in the app: the timeline, the calendar, life in
             // Bible times, Adam and Eve's family and the maps.
             item(key = "background", span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
-                    CardPair(
-                        cardWidth,
-                        { TopicCard(R.string.timeline_title, R.string.timeline_short, onTimeline, it) },
-                        { TopicCard(R.string.calendar_title, R.string.calendar_short, onCalendar, it) },
-                    )
-                    CardPair(
-                        cardWidth,
-                        { TopicCard(R.string.guide_title, R.string.guide_short, onGuide, it) },
-                        { TopicCard(R.string.family_title, R.string.family_short, onFamily, it) },
-                    )
-                    TopicCard(R.string.atlas_title, R.string.atlas_short, onAtlas)
-                }
+                TopicCards(
+                    listOf(
+                        Topic.TIMELINE to onTimeline, Topic.CALENDAR to onCalendar,
+                        Topic.LIFE to onGuide, Topic.FAMILY to onFamily,
+                        Topic.MAPS to onAtlas,
+                    ),
+                )
             }
             for (section in BookSection.entries.filter { it.testament == testament }) {
                 item(key = section.name, span = { GridItemSpan(maxLineSpan) }) {
@@ -168,24 +157,11 @@ fun BooksScreen(
     }
 }
 
-private val CARD_TITLES = listOf(R.string.timeline_title, R.string.calendar_title, R.string.guide_title, R.string.family_title)
-private val CARD_NOTES = listOf(R.string.timeline_short, R.string.calendar_short, R.string.guide_short, R.string.family_short)
-
 /** What a book tile has beside its name: the accent bar and the padding. */
 private val TILE_INSETS = 36.dp
 
 /** How far a long name may shrink to stay beside another book before each gets a line of its own. */
 private const val SMALLEST_NAME = 0.8f
-
-/** A way into one of the background topics. */
-@Composable
-private fun TopicCard(@StringRes title: Int, @StringRes note: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    InkCard(modifier, onClick = onClick) {
-        Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
-        Text(stringResource(note), Modifier.padding(top = 2.dp),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
 
 /** A book: its name, how many chapters, and a gold dot when it is the one being read. */
 @Composable

@@ -4,10 +4,12 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
@@ -16,16 +18,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -48,12 +51,15 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
@@ -70,6 +76,7 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.AtlasPlace
 import org.openinterlinear.bible.data.AtlasRoute
 import org.openinterlinear.bible.data.MapFrame
+import org.openinterlinear.bible.ui.guide.RefChips
 import org.openinterlinear.bible.ui.theme.Codex
 
 /** A place on a journey, and at which of its stops the traveller is there: some are visited twice. */
@@ -95,6 +102,8 @@ class JourneyPlayer(val route: AtlasRoute, private val camera: MapCamera, startA
     /** Whether the traveller is on the move just now. */
     var moving by mutableStateOf(false)
         private set
+    /** Whether the card tells each stop's story, which then needs time to be read. */
+    var telling = true
     /** Which way the traveller last faced. */
     var west = false
 
@@ -213,70 +222,76 @@ class JourneyPlayer(val route: AtlasRoute, private val camera: MapCamera, startA
         return HEAD_START + time
     }
 
-    /** Waits until the text of this stop can have been read, [spent] ms of which have gone by. */
-    private suspend fun read(spent: Long) = delay((1500L + 55L * steps[step].text.length - spent).coerceAtLeast(1600L))
+    /** Waits until the text of this stop can have been read, [spent] ms of which have gone by. The card may be opened meanwhile. */
+    private suspend fun read(spent: Long) {
+        val story = (1500L + 55L * steps[step].text.length - spent).coerceAtLeast(PASSING)
+        var waited = 0L
+        while (waited < if (telling) story else PASSING) {
+            delay(100)
+            waited += 100
+        }
+    }
 
     companion object {
         const val WHOLE = -1
         private const val HEAD_START = 450L
         private const val MS_PER_DP = 11f
+        /** How long the traveller stays at a stop whose story is not shown (ms). */
+        private const val PASSING = 1600L
         private val PACE = CubicBezierEasing(0.35f, 0f, 0.45f, 1f)
 
         fun saver(route: AtlasRoute, camera: MapCamera) = Saver<JourneyPlayer, Int>(save = { it.step }, restore = { JourneyPlayer(route, camera, it) })
     }
 }
 
-/** The journey as a whole, or the stop the traveller is at: what happened there, where it is, and the way on. */
+/**
+ * The journey as a whole, or the stop the traveller is at. It is one line, so the map has the
+ * room; [open] adds what happened there, where it is, and its verses. A drag up or down does the same.
+ */
 @Composable
-internal fun JourneyCard(player: JourneyPlayer, lang: String, scope: CoroutineScope, maxText: Dp, onClose: () -> Unit, onOpenVerse: (Int) -> Unit) {
+internal fun JourneyCard(player: JourneyPlayer, lang: String, scope: CoroutineScope, maxText: Dp, open: Boolean, onOpen: (Boolean) -> Unit, onOpenVerse: (Int) -> Unit) {
     val route = player.route
     val step = route.steps.getOrNull(player.step)
     val numbers = NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang))
     @Composable fun about(km: Int) = km.takeIf { it > 0 }?.let { stringResource(R.string.atlas_about_km, numbers.format(it)) }
+    val sea = step != null && player.step > 0 && route.way.mostlySea(route.steps[player.step - 1].at, step.at)
+    SideEffect { player.telling = open }
     MapCard {
-        Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 8.dp)) {
-            if (step == null) {
-                CardTitle(route.name, listOfNotNull(stringResource(R.string.atlas_stops, numbers.format(route.steps.size)), about(route.km)).joinToString(" · "), onClose)
-                Text(
-                    stringResource(R.string.atlas_way_note),
-                    Modifier.weight(1f, fill = false).padding(top = 4.dp, end = 12.dp).heightIn(max = maxText).verticalScroll(rememberScrollState()),
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Button(onClick = { player.play(scope) }, Modifier.padding(top = 10.dp, bottom = 4.dp)) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = null, Modifier.size(20.dp))
-                    Text(stringResource(R.string.atlas_travel), Modifier.padding(start = 8.dp))
+        Column(
+            Modifier
+                .pointerInput(Unit) {
+                    var moved = 0f
+                    detectVerticalDragGestures(onDragStart = { moved = 0f }, onDragEnd = { if (abs(moved) > 24.dp.toPx()) onOpen(moved < 0) }) { _, d -> moved += d }
                 }
-                return@Column
-            }
-            CardTitle(step.name, "${numbers.format(player.step + 1)} / ${numbers.format(route.steps.size)} · ${route.name}", onClose, labelLines = 1)
-            // Each stop starts at the top of its text. Where room is short the text gives way, never the buttons.
-            key(player.step) {
-                Column(Modifier.weight(1f, fill = false).heightIn(max = maxText).verticalScroll(rememberScrollState()).padding(end = 12.dp)) {
-                    Text(
-                        step.text,
-                        Modifier.padding(top = 2.dp).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "${step.name}. ${step.text}" },
-                        style = MaterialTheme.typography.bodyMedium, minLines = 2,
-                    )
-                    val way = about(step.km)
-                    val today = step.place?.let { stringResource(R.string.atlas_today, it.todayIn(lang)) }
-                    if (way != null || today != null) Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (way != null) {
-                            val sea = route.way.mostlySea(route.steps[player.step - 1].at, step.at)
-                            Icon(
-                                painterResource(if (sea) R.drawable.ic_ship else R.drawable.ic_walk),
-                                contentDescription = stringResource(if (sea) R.string.atlas_by_sea else R.string.atlas_by_land),
-                                Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Text(listOfNotNull(way, today).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                .padding(start = 6.dp, end = 2.dp, bottom = 6.dp),
+        ) {
+            // With large text the name needs the width: the open card gives it a line of its own,
+            // and the closed one leaves out the buttons from stop to stop.
+            val large = LocalDensity.current.fontScale >= LARGE_TEXT
+            val toggle = stringResource(if (open) R.string.atlas_less else R.string.atlas_more)
+            val name: @Composable (Modifier) -> Unit = { modifier ->
+                Column(modifier.clickable(onClickLabel = toggle) { onOpen(!open) }.padding(horizontal = 10.dp)) {
+                    val label = if (step == null) listOfNotNull(stringResource(R.string.atlas_stops, numbers.format(route.steps.size)), about(route.km))
+                    else listOfNotNull("${numbers.format(player.step + 1)} / ${numbers.format(route.steps.size)}", about(step.km))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(label.joinToString(" · "), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (step != null && step.km > 0) Icon(
+                            painterResource(if (sea) R.drawable.ic_ship else R.drawable.ic_walk),
+                            contentDescription = stringResource(if (sea) R.string.atlas_by_sea else R.string.atlas_by_land),
+                            Modifier.size(14.dp), tint = Codex.colors.rubric,
+                        )
                     }
+                    Text(
+                        step?.name ?: stringResource(R.string.atlas_travel),
+                        // A screen reader tells the story even where only the name is seen.
+                        if (step == null) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite; contentDescription = "${step.name}. ${step.text}" },
+                        style = MaterialTheme.typography.titleMedium, maxLines = if (open) 3 else 1, overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
-            Progress(player, Modifier.padding(top = 10.dp, end = 12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { player.back(scope) }) {
-                    Icon(painterResource(R.drawable.ic_previous), contentDescription = stringResource(R.string.atlas_previous_stop))
-                }
+            if (large && open) name(Modifier.fillMaxWidth().padding(top = 8.dp))
+            Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FilledIconButton(onClick = { if (player.playing) player.pause() else player.play(scope) }, Modifier.size(48.dp)) {
                     when {
                         player.playing -> Icon(painterResource(R.drawable.ic_pause), contentDescription = stringResource(R.string.atlas_pause))
@@ -284,19 +299,47 @@ internal fun JourneyCard(player: JourneyPlayer, lang: String, scope: CoroutineSc
                         else -> Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.atlas_travel))
                     }
                 }
-                IconButton(onClick = { player.next(scope) }, enabled = player.hasNext) {
-                    Icon(painterResource(R.drawable.ic_next), contentDescription = stringResource(R.string.atlas_next_stop))
+                if (large && open) Spacer(Modifier.weight(1f)) else name(Modifier.weight(1f))
+                if (!large || open) {
+                    IconButton(onClick = { player.back(scope) }, Modifier.size(40.dp, 48.dp), enabled = player.started) {
+                        Icon(painterResource(R.drawable.ic_previous), contentDescription = stringResource(R.string.atlas_previous_stop))
+                    }
+                    IconButton(onClick = { player.next(scope) }, Modifier.size(40.dp, 48.dp), enabled = player.hasNext) {
+                        Icon(painterResource(R.drawable.ic_next), contentDescription = stringResource(R.string.atlas_next_stop))
+                    }
                 }
-                Row(
-                    Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                IconButton(onClick = { onOpen(!open) }, Modifier.size(40.dp, 48.dp)) {
+                    Icon(
+                        if (open) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                        contentDescription = toggle, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Progress(player, Modifier.padding(start = 12.dp, top = 4.dp, end = 14.dp))
+            // Each stop starts at the top of its text. Where room is short the text gives way, never the buttons.
+            if (open) key(player.step) {
+                Column(
+                    Modifier.weight(1f, fill = false).heightIn(max = maxText).verticalScroll(rememberScrollState())
+                        .padding(start = 12.dp, top = 6.dp, end = 14.dp, bottom = 4.dp),
                 ) {
-                    for (r in step.refs) AssistChip(onClick = { onOpenVerse(r.verseId) }, label = { Text(r.label, maxLines = 1) })
+                    if (step == null) {
+                        Text(stringResource(R.string.atlas_way_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        return@Column
+                    }
+                    Text(step.text, style = MaterialTheme.typography.bodyMedium, minLines = 2)
+                    step.place?.let {
+                        Text(stringResource(R.string.atlas_today, it.todayIn(lang)), Modifier.padding(top = 4.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    RefChips(step.refs, onOpenVerse)
                 }
             }
         }
     }
 }
+
+/** From this text size on, the map's cards and buttons give names the room of what can be left out. */
+internal const val LARGE_TEXT = 1.5f
 
 /** The stops as points on a line, filled as far as the traveller has come. */
 @Composable

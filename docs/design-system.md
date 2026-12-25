@@ -14,7 +14,8 @@ The code is in
 ## Principles
 
 1. **The text comes first.** No shadows, gradients or decoration on reading screens;
-   hairline rules separate verses.
+   hairline rules separate verses. Pictures belong to the background topics (timeline,
+   calendar, daily life, family, maps), and say what a card leads to.
 2. **One meaning per colour.** Red labels and numbers, blue can be tapped, gold shows
    progress, olive is Hebrew, Aegean blue is Greek. Colour is never the only signal: links
    also have "›", progress has a number, accents sit beside a name.
@@ -83,6 +84,9 @@ apply to every role. Hebrew and Greek words keep their own sizes in the interlin
 | `LinkText(text, onClick)` | Lapis text with "›" | Going to another screen |
 | `LeafCard(onClick, accent)` | Leaf-shaped card with an accent bar on the left | Feature cards |
 | `InkCard(onClick, selected)` | Plain bordered card | Lists of choices |
+| `SceneCard(scene, picture, moon, below)` | A scene with words on its ground | Background topics, the calendar |
+| `TopicCards(topics)` | Scene cards, two side by side where the words fit | Bible tab, Life in Bible times |
+| `EmblemCard(look)`, `TintCard(color)`, `EmblemTile(look)` | A card washed with a colour, an emblem on a leaf | Eras, articles, feasts, family lines, plans |
 | `Pill(text, icon, emphasized)` | Pill button; emphasized = filled lapis | Actions; one emphasized per card |
 | `SegmentedToggle(options, selected)` | Two or three options in a pill track | Old/New Testament, search filters |
 | `Rule()` | Hairline | Between verses and list rows |
@@ -106,6 +110,42 @@ apply to every role. Hebrew and Greek words keep their own sizes in the interlin
   a name that would cover another, a button or a card is left out until there is room.
   `MapPicture` keeps the drawn map while it slides, so only the names are drawn each frame.
   A map can be dragged anywhere, so when nothing named is in view it points the way back.
+
+## Pictures
+
+Every background topic has one colour and one scene, on its card and at the top of its own
+screen, so a reader knows it before reading a word (`Topic` in `ui/Looks.kt`).
+
+- **Scenes** (`ui/theme/Scenes.kt`) are flat shapes on a 320 × 80 grid, drawn in code: they
+  add a few kilobytes, not photographs. Five are topics, four are the seasons of the land.
+  The middle 240 units hold what matters, because narrow cards show only those.
+- **Words never lie on the drawing.** A scene ends in its ground, and the text is ivory on
+  that ground (6.8:1 or better in both themes). `SceneCard` does this; `below` adds an
+  ordinary card surface underneath.
+- **Emblems** (`ui/theme/Emblems.kt`) are one-colour signs on a 24 × 24 grid for each era,
+  article, feast, family line and plan. `EmblemCard` puts one beside the title on a card
+  washed with 9% of its colour (30% at night).
+- **They follow what was found or written**, not modern habits: the lyre has the uneven arms
+  of the Megiddo ivory, the lamp is an open saucer with a pinched rim, houses have flat roofs
+  and an upper room, the altar has four horns, the breastpiece twelve stones in four rows,
+  the Temple its two pillars. They are drawn for this app; nothing is traced or copied.
+- **Pictures only repeat the words beside them**, so TalkBack passes over them.
+- **Dark theme** lays 30% of dusk over them. **High contrast** leaves scenes and washes out and
+  shows emblems in black and white.
+- The moon on Today is the moon of that night: its shape follows the day of the Hebrew month.
+
+## Maps
+
+- **Choose first, then look.** `MapsScreen` lists the eras with their journeys; the map that
+  opens has the whole screen (about 85% of it free, where a header and a card once left half).
+- **What floats over the map** is round or a leaf, on `surfaceContainerLow` with a small shadow:
+  Back, the era or journey in a pill (a tap changes the era), the layers button (Then / Both /
+  Now, the whole world, the legend), + and −. Names on the map keep clear of all of them.
+- **Cards at the foot are one line** until they are opened by a tap or a drag. A journey's card
+  remembers which way the reader left it, and the traveller waits at each stop for as long as
+  its text takes to read, or only a moment while it is closed.
+- `MapCamera.cover` knows what is covered at the top, foot and side, so a place or journey is
+  always framed in the open part.
 
 ## Accessibility checklist for new screens
 

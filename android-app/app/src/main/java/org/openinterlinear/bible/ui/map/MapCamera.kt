@@ -37,6 +37,9 @@ class MapCamera(private val density: Float) {
     /** Height at the bottom that a card covers; [x], [y] is the middle of the rest. */
     var covered by mutableIntStateOf(0)
         private set
+    /** Height at the top that the clock and the buttons cover. */
+    var above by mutableIntStateOf(0)
+        private set
     /** Width at the left that a card covers, when the map has to be seen beside it. */
     private var side by mutableIntStateOf(0)
     /** Whether the reader has moved the map since it last began to follow a journey. */
@@ -53,7 +56,9 @@ class MapCamera(private val density: Float) {
     val zoom get() = scale / density
 
     private val midX get() = (view.width + side) / 2f
-    private val midY get() = (view.height - covered) / 2f
+    private val midY get() = (view.height - covered + above) / 2f
+    /** The height that nothing covers. */
+    private val openHeight get() = (view.height - covered - above).toFloat()
 
     fun screen(mx: Float, my: Float) = Offset((mx - x) * scale + midX, (my - y) * scale + midY)
     fun screenX(mx: Float) = (mx - x) * scale + midX
@@ -65,7 +70,7 @@ class MapCamera(private val density: Float) {
     /** The part of the map in the open, where a name has room: not under the card or right at the edge. */
     val open: MapBox get() {
         val w = max((view.width - side) / 2f - 40 * density, 1f) / scale
-        val h = max(midY - 12 * density, 1f) / scale
+        val h = max(openHeight / 2 - 12 * density, 1f) / scale
         return MapBox(x - w, y - h, x + w, y + h)
     }
 
@@ -79,18 +84,24 @@ class MapCamera(private val density: Float) {
         if (!x.isFinite() || !y.isFinite()) { x = 35.2f; y = -34f }
         scale = scale.coerceIn(minScale, maxScale)
         val halfW = (view.width - side) / 2f / scale
-        val halfH = (view.height - covered) / 2f / scale
         x = if (2 * halfW >= WORLD.width) WORLD.centerX else x.coerceIn(WORLD.left + halfW, WORLD.right - halfW)
-        y = if (2 * halfH >= WORLD.height) WORLD.centerY else y.coerceIn(WORLD.top + halfH, WORLD.bottom - halfH)
+        // The map fills the screen up to the top edge, behind the buttons as well.
+        val up = midY / scale
+        val down = (view.height - covered - midY) / scale
+        y = if (up + down >= WORLD.height) WORLD.centerY else y.coerceIn(WORLD.top + up, WORLD.bottom - down)
     }
 
-    /** A card of this height now covers the bottom of the map, or one of this width its [left]. The map itself does not move. */
-    fun cover(height: Int, left: Int = 0) {
-        if (height == covered && left == side) return
+    /**
+     * A card of this height now covers the bottom of the map, or one of this width its [left],
+     * and the buttons this much of its [top]. The map itself does not move.
+     */
+    fun cover(height: Int = covered, left: Int = side, top: Int = above) {
+        if (height == covered && left == side && top == above) return
         val beforeX = midX
         val before = midY
         covered = height
         side = left
+        above = top
         if (placed) {
             x += (midX - beforeX) / scale
             y += (midY - before) / scale
@@ -120,7 +131,7 @@ class MapCamera(private val density: Float) {
     private fun scaleFor(box: MapBox): Float {
         val margin = 28 * density
         val w = max(view.width - side - 2 * margin, 1f)
-        val h = max(view.height - covered - 2 * margin, 1f)
+        val h = max(openHeight - 2 * margin, 1f)
         return min(w / max(box.width, 0.01f), h / max(box.height, 0.01f)).coerceIn(minScale, maxScale)
     }
 
@@ -146,15 +157,15 @@ class MapCamera(private val density: Float) {
         if (free) return scale
         val open = view.width - side
         val left = min(44 * density, open * 0.15f)
-        val right = min(76 * density, open * 0.25f)
-        val top = min(60 * density, (view.height - covered) * 0.25f) // the traveller stands above the way
-        val bottom = min(40 * density, (view.height - covered) * 0.15f)
+        val right = min(68 * density, open * 0.25f)
+        val top = min(60 * density, openHeight * 0.25f) // the traveller stands above the way
+        val bottom = min(40 * density, openHeight * 0.15f)
         val w = max(open - left - right, 1f)
-        val h = max(view.height - covered - top - bottom, 1f)
+        val h = max(openHeight - top - bottom, 1f)
         val goal = min(w / max(box.width, 0.01f), h / max(box.height, 0.01f)).coerceIn(minScale, FOLLOW_ZOOM * density)
         val a = screen(box.left, box.top)
         val z = screen(box.right, box.bottom)
-        val seen = a.x >= side + left && z.x <= view.width - right && a.y >= top && z.y <= view.height - covered - bottom
+        val seen = a.x >= side + left && z.x <= view.width - right && a.y >= above + top && z.y <= view.height - covered - bottom
         if (seen && scale in goal * 0.5f..goal * 1.5f) return scale
         flyTo(scope, goal, box.centerX + (right - left) / 2 / goal, box.centerY - (top - bottom) / 2 / goal, 900)
         return goal
@@ -188,7 +199,7 @@ class MapCamera(private val density: Float) {
         val pad = 48 * density
         val open = view.height - covered.toFloat()
         val dx = p.x - p.x.coerceIn(min(side + pad, midX), max(view.width - pad, midX))
-        val dy = p.y - p.y.coerceIn(min(pad, midY), max(open - pad, midY))
+        val dy = p.y - p.y.coerceIn(min(above + pad, midY), max(open - pad, midY))
         if (dx != 0f || dy != 0f) flyTo(scope, scale, x + dx / scale, y + dy / scale)
     }
 

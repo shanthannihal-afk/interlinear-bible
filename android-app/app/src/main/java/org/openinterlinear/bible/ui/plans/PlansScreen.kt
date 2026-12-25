@@ -65,9 +65,11 @@ import org.openinterlinear.bible.data.readingLabel
 import org.openinterlinear.bible.data.today
 import org.openinterlinear.bible.notify.Reminders
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.planLook
+import org.openinterlinear.bible.ui.theme.EmblemCard
+import org.openinterlinear.bible.ui.theme.tint
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.GoldProgress
-import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.uiLanguage
@@ -103,18 +105,16 @@ private fun ChoosePlan(modifier: Modifier, onStart: (ReadingPlan) -> Unit) {
             )
         }
         items(ReadingPlan.entries) { plan ->
-            InkCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Column {
-                    Text(stringResource(plan.title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(plan.about), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        stringResource(R.string.plan_size, plan.chapters, plan.days),
-                        Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Pill(stringResource(R.string.plan_start), { onStart(plan) }, Modifier.padding(top = 12.dp), emphasized = true)
-                }
+            EmblemCard(planLook(plan), Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                Text(stringResource(plan.title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(plan.about), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(R.string.plan_size, plan.chapters, plan.days),
+                    Modifier.padding(top = 4.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Pill(stringResource(R.string.plan_start), { onStart(plan) }, Modifier.padding(top = 12.dp), emphasized = true)
             }
         }
     }
@@ -137,7 +137,7 @@ private fun ActivePlan(
 
     LazyColumn(modifier, state = listState) {
         item {
-            LeafCard(Modifier.fillMaxWidth().padding(16.dp), accent = Codex.colors.gold) {
+            LeafCard(Modifier.fillMaxWidth().padding(16.dp), container = tint(Codex.colors.gold), accent = Codex.colors.gold) {
                 Column {
                     Text(stringResource(plan.title), style = MaterialTheme.typography.titleLarge)
                     val done = state.done.count { it <= plan.days }

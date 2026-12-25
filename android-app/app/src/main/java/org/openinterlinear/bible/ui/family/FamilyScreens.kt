@@ -66,9 +66,14 @@ import org.openinterlinear.bible.data.Kin
 import org.openinterlinear.bible.data.Person
 import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.Topic
+import org.openinterlinear.bible.ui.articleLook
+import org.openinterlinear.bible.ui.lineLook
+import org.openinterlinear.bible.ui.guide.BANNER
+import org.openinterlinear.bible.ui.theme.EmblemCard
+import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.guide.RefChips
 import org.openinterlinear.bible.ui.theme.Codex
-import org.openinterlinear.bible.ui.theme.CodexTopBar
 import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.LeafCard
@@ -120,11 +125,9 @@ fun FamilyScreen(
             item {
                 val placed = f.people.count { it.placed }
                 val generations = f.people.filter { it.placed }.maxOfOrNull { it.generation } ?: 0
-                Text(
-                    stringResource(R.string.family_intro, placed, generations),
-                    Modifier.padding(bottom = Codex.space.s),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                SceneCard(Topic.FAMILY.scene, picture = BANNER) {
+                    Text(stringResource(R.string.family_intro, placed, generations), style = MaterialTheme.typography.bodyMedium)
+                }
             }
             item {
                 LeafCard(Modifier.fillMaxWidth(), onClick = onTree, accent = Codex.colors.rubric) {
@@ -155,7 +158,7 @@ fun FamilyScreen(
             if (query.isNotBlank()) item { SearchResults(f, names, query) { onPerson(it.id) } }
             item { SectionTitle(stringResource(R.string.family_lines), Modifier.padding(top = Codex.space.m)) }
             items(f.lines, key = { it.key }) { line ->
-                InkCard(onClick = { onLine(line.key) }) {
+                EmblemCard(lineLook(line.key), onClick = { onLine(line.key) }) {
                     Text(line.title, style = MaterialTheme.typography.titleSmall)
                     val ends = listOf(line.people.first(), line.people.last()).map { names[f[it]] }
                     Text(
@@ -175,7 +178,7 @@ fun FamilyScreen(
             if (articles.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.family_articles), Modifier.padding(top = Codex.space.m)) }
                 items(articles, key = { it.key }) { a ->
-                    InkCard(onClick = { onArticle(a.key) }) {
+                    EmblemCard(articleLook(a.key), onClick = { onArticle(a.key) }) {
                         Text(a.title, style = MaterialTheme.typography.titleSmall)
                         Text(a.summary, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
