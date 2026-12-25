@@ -1,0 +1,6 @@
+Versión 1.9.0: tarjetas a color y mapas más grandes
+• La cronología, el calendario hebreo, la vida diaria, la familia y los mapas tienen cada uno su color y su dibujo
+• Cada época, fiesta, artículo, línea familiar y plan de lectura tiene un pequeño emblema
+• El calendario de Hoy muestra la estación en las tierras bíblicas y la luna de esta noche
+• Mapas: elija una época o un viaje en la lista y el mapa llena la pantalla
+• La tarjeta de un viaje ocupa una línea; tóquela para leer la historia

@@ -1,0 +1,6 @@
+Version 1.9.0: colourful cards and bigger maps
+• The timeline, Hebrew calendar, daily life, family and maps each have their own colour and picture
+• Every era, feast, article, family line and reading plan has a small emblem
+• Today's calendar shows the season in the Bible lands and tonight's moon
+• Maps: choose an era or a journey from a list, then the map fills the screen
+• A journey's card is one line; tap it for the story and the verses

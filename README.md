@@ -9,9 +9,9 @@ English, Telugu, Hindi, Tamil and Spanish.
   (see [DATA_LICENSE.md](DATA_LICENSE.md)).
 - **Open:** code under GPL-3.0-or-later, data under CC BY-SA 4.0.
 
-## Features (1.1)
+## Features (1.9)
 
-<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Bible"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Reader"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Word meaning"></p>
+<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Bible"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Reader"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Word meaning"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Timeline"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="A journey on the map"></p>
 
 - **Five tabs:** Today (carry on reading, today's plan, the Hebrew date, your latest
   note), Bible (books grouped as Law, History, Wisdom, Prophets, Gospels, Paul's letters…
@@ -19,6 +19,9 @@ English, Telugu, Hindi, Tamil and Spanish.
   [UX study](docs/ux-study.md) for how the app is organised and why.
 - **Codex design:** parchment and ink, red rubrics, lapis links and gold progress, in light
   and dark ([design system](docs/design-system.md)). Wallpaper colours are optional.
+  The timeline, calendar, daily life, family and maps each have their own colour and
+  scene, and every era, feast, article, family line and reading plan its own emblem, all
+  drawn in code for this app
 - Interlinear view: original word → transliteration → gloss → Strong's number
 - Tap a word for its **meaning in that verse**: UBS semantic dictionaries give
   the specific sense of each occurrence (e.g. ἀγαπάω "love based on high regard"
@@ -70,7 +73,7 @@ English, Telugu, Hindi, Tamil and Spanish.
 - **Maps, then and now:** a map of the world for each of the 12 eras, from the whole
   earth down to a village, with the kingdoms and empires of the time, about 150 places,
   20 journeys (Abraham, the Exodus, the exiles, Paul…) and what stood elsewhere in the
-  world. Switch between Then, Both and Now to see today's countries over the ancient
+  world. Choose an era or a journey from a list and the map fills the screen. Switch between Then, Both and Now to see today's countries over the ancient
   ones; tap a place for what happened there, where it is today, how far it is from
   Jerusalem and its verses. The journeys are animated: a traveller walks or sails from
   stop to stop with the map following, and a card tells what happened at each of the
