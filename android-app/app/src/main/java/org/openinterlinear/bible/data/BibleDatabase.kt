@@ -25,7 +25,8 @@ class BibleDatabase(context: Context) {
     private var bundledTextKeys: List<String> = emptyList()
 
     @Volatile
-    private var installed = false
+    var installed = false
+        private set
 
     /** Languages with a bundled pack-<lang>.db. Valid after [install]. */
     var packLanguages: List<String> = emptyList()

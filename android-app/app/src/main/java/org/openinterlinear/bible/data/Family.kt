@@ -27,8 +27,9 @@ data class Person(
     val era: String?,
     /** Person id of the tribe's founder (Judah, Levi…). */
     val tribe: Int?,
-    /** One line about them, in English. */
+    /** One line about them, in the reader's language where there is one, else in English. */
     val brief: String?,
+    val briefInEnglish: Boolean,
     val verses: Int,
     val firstVerse: Int?,
     val parent: Int?,
@@ -156,6 +157,7 @@ class FamilyRepository(private val db: BibleDatabase, private val bible: BibleRe
         val pack = if (lang == "en") null else db.pack(lang)
         fun <T> fromPack(block: (android.database.sqlite.SQLiteDatabase) -> T): T? = pack?.let { p -> runCatching { block(p) }.getOrNull() }
         val local = fromPack { p -> p.list("SELECT id, name, aka FROM person_name") { it.getInt(0) to (it.getString(1) to it.stringOrNull(2)) }.toMap() }.orEmpty()
+        val briefs = fromPack { p -> p.list("SELECT id, brief FROM person_brief") { it.getInt(0) to it.getString(1) }.toMap() }.orEmpty()
         val texts = db.core.list("SELECT key, text FROM family_text") { it.getString(0) to it.getString(1) }.toMap() +
             fromPack { p -> p.list("SELECT key, text FROM family_text") { it.getString(0) to it.getString(1) }.toMap() }.orEmpty()
         val people = db.core.list(
@@ -175,7 +177,8 @@ class FamilyRepository(private val db: BibleDatabase, private val bible: BibleRe
                 role = c.stringOrNull(5),
                 era = c.stringOrNull(6),
                 tribe = c.intOrNull(7),
-                brief = c.stringOrNull(8),
+                brief = briefs[id] ?: c.stringOrNull(8),
+                briefInEnglish = lang != "en" && id !in briefs,
                 verses = c.getInt(9),
                 firstVerse = c.intOrNull(10),
                 parent = c.intOrNull(11),

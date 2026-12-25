@@ -7,7 +7,7 @@
 // people keep theirs from era to era. at is where the name goes.
 //
 // places: keys of places.mjs, the most important first ("*" is named when zoomed out).
-// routes: stops are place keys or bare points that only bend the line.
+// routes: the way itself is in journeys.mjs.
 
 const EGYPT = [[27.0, 31.7], [32.6, 31.7], [33.6, 31.3], [32.5, 29.9], [33.4, 28.2], [34.8, 26.2], [35.7, 24.0], [33.6, 23.4], [32.4, 23.5], [31.6, 24.4], [31.0, 26.4], [29.2, 28.6], [27.2, 30.4]];
 const ELAM = [[46.7, 33.1], [48.0, 33.6], [50.0, 32.6], [52.0, 31.4], [53.6, 29.8], [52.6, 28.0], [50.2, 29.4], [48.5, 30.3], [47.5, 31.6]];
@@ -64,8 +64,8 @@ export const ERAS = {
     ],
     places: ['ur*', 'haran*', 'shechem*', 'hebron*', 'beersheba*', 'jerusalem', 'bethel', 'damascus', 'mari', 'babylon', 'nineveh', 'dothan', 'memphis', 'piramesses'],
     routes: [
-      { key: 'abraham', tone: 1, stops: ['ur', 'babylon', 'mari', 'haran', [37.2, 36.2], 'damascus', 'shechem', 'bethel', 'beersheba', 'piramesses', 'beersheba', 'hebron'] },
-      { key: 'joseph', tone: 2, stops: ['hebron', 'shechem', 'dothan', [34.75, 31.95], [34.2, 31.25], 'piramesses', 'memphis'] },
+      { key: 'abraham', tone: 1 },
+      { key: 'joseph', tone: 2 },
     ],
     elsewhere: [['harappa', 72.86, 30.63], ['stonehenge', -1.83, 51.18], ['erlitou', 112.69, 34.70], ['kerma', 30.41, 19.60]],
   },
@@ -82,7 +82,7 @@ export const ERAS = {
     ],
     places: ['piramesses*', 'sinai*', 'kadesh*', 'nebo*', 'jericho*', 'memphis', 'thebes', 'succoth', 'elim', 'ezion-geber', 'hattusa', 'mycenae', 'troy', 'babylon', 'nineveh'],
     routes: [
-      { key: 'exodus', tone: 1, stops: ['piramesses', 'succoth', [32.45, 30.25], [32.75, 29.75], 'elim', [33.25, 28.85], 'sinai', [34.45, 28.9], [34.75, 29.6], 'kadesh', [35.0, 30.0], 'ezion-geber', [35.75, 29.9], [36.1, 30.9], [36.05, 31.5], 'nebo', 'jericho'] },
+      { key: 'exodus', tone: 1 },
     ],
     elsewhere: [['anyang', 114.32, 36.13], ['san-lorenzo', -94.77, 17.75], ['vedic', 75.5, 30.6]],
   },
@@ -104,7 +104,7 @@ export const ERAS = {
       { key: 'elam', tone: 'persia', at: [50.6, 31.0], rings: [ELAM] },
     ],
     places: ['jericho*', 'shiloh*', 'shechem*', 'hazor*', 'gaza*', 'bethlehem*', 'dan*', 'beersheba*', 'ai', 'gibeon', 'tabor', 'megiddo', 'ashdod', 'ashkelon', 'ekron', 'gath', 'hebron', 'ramah', 'tyre'],
-    routes: [{ key: 'joshua', tone: 1, stops: ['nebo', 'jericho', 'ai', 'shechem', 'gibeon', 'lachish', 'hebron', 'gibeon', 'hazor'] }],
+    routes: [{ key: 'joshua', tone: 1 }],
     elsewhere: [['anyang', 114.32, 36.13], ['san-lorenzo', -94.77, 17.75], ['vedic', 75.5, 30.6]],
   },
   kingdom: {
@@ -122,7 +122,7 @@ export const ERAS = {
       { key: 'sheba-kingdom', tone: 'sheba', at: [45.0, 15.2], rings: [SHEBA] },
     ],
     places: ['jerusalem*', 'hebron*', 'bethlehem', 'tyre*', 'damascus*', 'gath', 'khirbet-qeiyafa', 'gibeon', 'ramah', 'engedi', 'rabbah', 'megiddo', 'hazor', 'gezer', 'ezion-geber*', 'marib*'],
-    routes: [{ key: 'queen-sheba', tone: 1, stops: ['marib', [44.0, 17.6], [41.6, 20.6], [39.6, 24.5], 'dedan', [36.4, 28.6], 'ezion-geber', 'jerusalem'] }],
+    routes: [{ key: 'queen-sheba', tone: 1 }],
     elsewhere: [['zhou', 108.75, 34.2], ['vedic', 77.0, 29.4], ['la-venta', -94.03, 18.10]],
   },
   divided: {
@@ -145,8 +145,8 @@ export const ERAS = {
     ],
     places: ['samaria*', 'jerusalem*', 'damascus*', 'tyre*', 'bethel*', 'dan*', 'carmel*', 'nineveh*', 'nimrud', 'joppa', 'jezreel', 'zarephath', 'ramoth-gilead', 'dibon', 'gath-hepher', 'tekoa', 'hamath', 'bozrah', 'beersheba', 'sinai', 'kurkh', 'tarshish'],
     routes: [
-      { key: 'elijah', tone: 1, stops: ['zarephath', 'carmel', 'jezreel', 'beersheba', [34.3, 30.0], 'sinai'] },
-      { key: 'jonah', tone: 2, stops: ['joppa', [34.0, 32.4], [32.9, 33.6], 'joppa', 'damascus', 'hamath', 'haran', 'nineveh'] },
+      { key: 'elijah', tone: 1 },
+      { key: 'jonah', tone: 2 },
     ],
     elsewhere: [['olympia', 21.63, 37.64], ['carthage-founded', 10.32, 36.85], ['zhou', 108.75, 34.2], ['chavin', -77.18, -9.59]],
   },
@@ -168,8 +168,8 @@ export const ERAS = {
     ],
     places: ['jerusalem*', 'lachish*', 'nineveh*', 'babylon*', 'samaria', 'thebes*', 'memphis', 'carchemish*', 'megiddo', 'anathoth', 'moresheth', 'haran', 'gozan', 'sidon', 'joppa', 'arad', 'ecbatana'],
     routes: [
-      { key: 'israel-exiled', tone: 1, stops: ['samaria', 'damascus', 'hamath', 'haran', 'gozan', 'nineveh', [45.6, 35.4], 'ecbatana'] },
-      { key: 'sennacherib', tone: 2, stops: ['nineveh', 'gozan', 'carchemish', [36.2, 35.4], [35.8, 34.3], 'sidon', 'tyre', 'joppa', 'lachish', 'jerusalem'] },
+      { key: 'israel-exiled', tone: 1 },
+      { key: 'sennacherib', tone: 2 },
     ],
     elsewhere: [['rome-founded', 12.48, 41.89], ['zhou-east', 112.45, 34.67], ['chavin', -77.18, -9.59], ['mahajanapadas', 83.0, 26.0]],
   },
@@ -185,8 +185,8 @@ export const ERAS = {
     ],
     places: ['babylon*', 'jerusalem*', 'nippur*', 'riblah*', 'tahpanhes*', 'susa*', 'ecbatana', 'carchemish', 'lachish', 'sardis', 'memphis', 'elephantine', 'haran', 'persepolis'],
     routes: [
-      { key: 'to-babylon', tone: 1, stops: ['jerusalem', 'damascus', 'riblah', 'hamath', [38.2, 35.9], 'mari', 'babylon', 'nippur'] },
-      { key: 'jeremiah', tone: 2, stops: ['jerusalem', 'bethlehem', 'gaza', [33.4, 31.05], 'tahpanhes', 'memphis'] },
+      { key: 'to-babylon', tone: 1 },
+      { key: 'jeremiah', tone: 2 },
     ],
     elsewhere: [['miletus-thales', 27.28, 37.53], ['confucius', 116.99, 35.60], ['mahajanapadas', 83.0, 26.0]],
   },
@@ -202,8 +202,8 @@ export const ERAS = {
     ],
     places: ['susa*', 'babylon*', 'jerusalem*', 'persepolis*', 'ecbatana*', 'sardis*', 'athens*', 'samaria', 'elephantine', 'memphis', 'behistun', 'damascus'],
     routes: [
-      { key: 'return', tone: 1, stops: ['babylon', 'mari', [38.4, 35.9], 'hamath', 'damascus', 'jerusalem'] },
-      { key: 'nehemiah', tone: 2, stops: ['susa', [44.6, 33.6], [42.0, 34.9], [38.6, 36.1], 'riblah', 'damascus', 'jerusalem'] },
+      { key: 'return', tone: 1 },
+      { key: 'nehemiah', tone: 2 },
     ],
     elsewhere: [['buddha', 84.99, 24.70], ['confucius', 116.99, 35.60], ['rome-republic', 12.48, 41.89]],
   },
@@ -222,7 +222,7 @@ export const ERAS = {
       { key: 'han-early', tone: 'media', at: [112.0, 34.0], rings: [[[103.5, 36.0], [108.0, 38.5], [112.0, 40.5], [118.0, 41.2], [123.6, 41.0], [123.0, 37.0], [122.8, 31.0], [119.4, 27.0], [112.0, 26.5], [107.0, 27.5], [103.0, 30.0], [102.5, 33.0]]] },
     ],
     places: ['jerusalem*', 'alexandria*', 'antioch*', 'rome*', 'athens', 'modein', 'qumran', 'petra', 'pergamum', 'pella', 'issus', 'gaugamela', 'babylon', 'susa', 'persepolis', 'ecbatana', 'bactra', 'taxila', 'carthage'],
-    routes: [{ key: 'alexander', tone: 1, stops: ['pella', 'troy', 'sardis', [30.7, 36.95], [32.8, 39.9], 'tarsus', 'issus', 'tyre', 'gaza', 'memphis', 'alexandria', 'tyre', [38.6, 35.9], 'gaugamela', 'babylon', 'susa', 'persepolis', 'ecbatana', [54.4, 36.2], [62.2, 34.3], [65.7, 31.6], [69.2, 34.5], 'bactra', [67.0, 39.65], 'bactra', 'taxila', [73.5, 31.5], [68.2, 25.4], [62.0, 26.6], 'persepolis', 'susa', 'babylon'] }],
+    routes: [{ key: 'alexander', tone: 1 }],
     elsewhere: [['great-wall', 109.5, 40.6], ['ashoka', 85.14, 25.61], ['rosetta', 30.42, 31.40]],
   },
   jesus: {
@@ -245,8 +245,8 @@ export const ERAS = {
     ],
     places: ['bethlehem*', 'nazareth*', 'jerusalem*', 'capernaum*', 'cana', 'jericho*', 'caesarea-philippi*', 'caesarea*', 'bethany', 'bethsaida', 'tiberias', 'nain', 'sychar', 'samaria', 'machaerus', 'masada', 'qumran', 'tyre', 'sidon', 'damascus', 'petra', 'alexandria', 'rome*'],
     routes: [
-      { key: 'flight-egypt', tone: 2, stops: ['bethlehem', 'gaza', [33.4, 31.05], [32.4, 30.9], [31.26, 29.96]] },
-      { key: 'last-journey', tone: 1, stops: ['capernaum', [35.56, 32.6], [35.6, 32.2], 'jericho', 'bethany', 'jerusalem'] },
+      { key: 'flight-egypt', tone: 2 },
+      { key: 'last-journey', tone: 1 },
     ],
     elsewhere: [['han-census', 108.94, 34.31], ['muziris', 76.21, 10.16], ['teotihuacan', -98.84, 19.69]],
   },
@@ -265,10 +265,10 @@ export const ERAS = {
     ],
     places: ['jerusalem*', 'antioch*', 'damascus*', 'ephesus*', 'corinth*', 'rome*', 'philippi*', 'athens*', 'thessalonica', 'berea', 'tarsus*', 'antioch-pisidia', 'iconium', 'lystra', 'derbe', 'perga', 'attalia', 'paphos', 'salamis', 'troas', 'neapolis', 'miletus', 'colossae', 'laodicea', 'smyrna', 'pergamum', 'thyatira', 'sardis', 'philadelphia', 'patmos', 'caesarea', 'joppa', 'samaria', 'cenchreae', 'crete', 'fair-havens', 'malta*', 'syracuse', 'rhegium', 'puteoli', 'myra', 'patara', 'rhodes', 'ptolemais', 'tyre', 'sidon', 'alexandria', 'nicopolis', 'meroe'],
     routes: [
-      { key: 'paul-1', tone: 1, stops: ['antioch', [35.93, 36.12], 'salamis', 'paphos', [31.4, 35.9], 'perga', 'antioch-pisidia', 'iconium', 'lystra', 'derbe', 'lystra', 'iconium', 'antioch-pisidia', 'perga', 'attalia', [31.6, 36.0], [34.6, 35.95], 'antioch'] },
-      { key: 'paul-2', tone: 2, stops: ['antioch', 'tarsus', 'derbe', 'lystra', 'iconium', [30.6, 39.2], 'troas', [25.53, 40.4], 'neapolis', 'philippi', 'thessalonica', 'berea', [22.9, 39.6], [23.9, 38.6], [24.15, 37.7], 'athens', 'corinth', 'cenchreae', [24.6, 37.6], 'ephesus', [27.0, 36.6], [29.6, 35.8], [32.0, 34.2], 'caesarea', 'jerusalem', 'antioch'] },
-      { key: 'paul-3', tone: 3, stops: ['antioch', 'tarsus', 'derbe', 'iconium', [31.4, 39.0], 'ephesus', 'troas', 'philippi', 'thessalonica', 'corinth', 'thessalonica', 'philippi', 'neapolis', 'troas', [26.5, 39.0], [26.4, 38.0], 'miletus', [27.29, 36.95], 'rhodes', 'patara', [31.4, 35.2], [32.3, 34.4], 'tyre', 'ptolemais', 'caesarea', 'jerusalem'] },
-      { key: 'paul-rome', tone: 4, stops: ['caesarea', 'sidon', [34.95, 35.75], [32.6, 36.0], 'myra', [27.37, 36.6], [26.5, 35.1], 'fair-havens', [23.6, 34.6], [19.0, 35.2], 'malta', 'syracuse', 'rhegium', 'puteoli', 'rome'] },
+      { key: 'paul-1', tone: 1 },
+      { key: 'paul-2', tone: 2 },
+      { key: 'paul-3', tone: 3 },
+      { key: 'paul-rome', tone: 4 },
     ],
     elsewhere: [['luoyang', 112.63, 34.73], ['muziris', 76.21, 10.16], ['amaravati', 80.36, 16.57], ['pompeii', 14.49, 40.75], ['teotihuacan', -98.84, 19.69]],
   },

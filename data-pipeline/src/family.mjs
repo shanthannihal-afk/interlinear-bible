@@ -67,6 +67,7 @@ export function buildFamily(tipnrPath, known, translit, english) {
   // parents, officials whose seals were found): they get a page but no place on the tree.
   const people = [...family.people];
   const inFamily = new Set(people.map((p) => p.tag));
+  for (const tag of Object.keys(decisions.briefs)) if (!byTag.has(tag)) throw new Error(`content/people/decisions.json briefs: no person ${tag} in TIPNR`);
   const named = [...facts.extra, ...Object.keys(facts.found), ...Object.keys(facts.reigns), ...facts.lines.flatMap((l) => l.people)];
   for (const tag of named) if (!inFamily.has(need(tag, 'people'))) { inFamily.add(tag); people.push(byTag.get(tag)); }
   const id = new Map(people.map((p, i) => [p.tag, i + 1]));
@@ -172,7 +173,7 @@ export function buildFamily(tipnrPath, known, translit, english) {
       role: p.role,
       era: eraOf(p, reign),
       tribe: id.get(tribeOf(p.tag)) ?? null,
-      brief: p.brief,
+      brief: decisions.briefs[p.tag] ?? p.brief,
       strongs: [...new Set(p.strongs)].join(',') || null,
       verses: p.verses,
       parent: at?.parent ? id.get(at.parent) : null,
@@ -324,15 +325,19 @@ function checkTexts(texts, lang, complete) {
   return problems;
 }
 
-/** A language pack's family tables: names as its Bible spells them, and translated texts. */
+/** A language pack's family tables: names as its Bible spells them, one-line descriptions, and translated texts. */
 export function writePackFamily(db, lang, family, verseTexts) {
   const texts = loadFamilyTexts(lang);
   if (!FAMILY_LANGS.includes(lang) || !texts) return 0;
   const problems = checkTexts(texts, lang, true);
+  const { _comment, ...briefs } = load(`briefs-${lang}.json`);
+  const tags = new Set(family.rows.map((r) => r.tag));
+  for (const tag of Object.keys(briefs)) if (!tags.has(tag)) problems.push(`briefs-${lang}.json: no person ${tag}`);
   if (problems.length) throw new Error(`family (${lang}):\n  ${problems.join('\n  ')}`);
   const local = names(family.people, verseTexts, lang, family.translit);
   db.exec(`
     CREATE TABLE person_name (id INTEGER PRIMARY KEY NOT NULL, name TEXT NOT NULL, aka TEXT);
+    CREATE TABLE person_brief (id INTEGER PRIMARY KEY NOT NULL, brief TEXT NOT NULL);
     CREATE TABLE family_text (key TEXT PRIMARY KEY NOT NULL, text TEXT NOT NULL);
   `);
   const st = db.prepare('INSERT INTO person_name VALUES (?, ?, ?)');
@@ -340,6 +345,8 @@ export function writePackFamily(db, lang, family, verseTexts) {
     const n = local.get(r.tag);
     if (n) st.run(r.id, n[0], n.slice(1).join(', ') || null);
   }
+  const b = db.prepare('INSERT INTO person_brief VALUES (?, ?)');
+  for (const r of family.rows) if (briefs[r.tag]) b.run(r.id, briefs[r.tag]);
   writeTexts(db, texts);
   const g = db.prepare('INSERT INTO guide VALUES (?, ?)');
   for (const [key, a] of Object.entries(texts.articles)) g.run(`family-${key}`, JSON.stringify(a));

@@ -1,5 +1,5 @@
 {
-  "_comment": "Changes to STEPBible TIPNR's family data. mainName: the name to show first, when TIPNR's main name is not the one readers know the person by. uncertain: [parent, child] links shown as one view among several (dashed in the app), e.g. Nahash as the mother of Jesse's sons: 2 Samuel 17:25 calls only Abigail Nahash's daughter. founders: a family whose descent from Adam is not written down, but whose tribe or nation TIPNR gives, hangs from that founder with a 'line not recorded' link. rootFounder: the same for one family, where TIPNR's nation is missing or doubtful. remove: people TIPNR infers but the Bible does not mention; link: [parent, child] links written in the Bible that replace them. treeParent: the parent a child hangs from on the tree, where TIPNR's other parent would hide the line the child is known for (Mary at the end of Luke's line, not under her mother, whom TIPNR makes a Levite to explain Luke 1:36).",
+  "_comment": "Changes to STEPBible TIPNR's family data. mainName: the name to show first, when TIPNR's main name is not the one readers know the person by. uncertain: [parent, child] links shown as one view among several (dashed in the app), e.g. Nahash as the mother of Jesse's sons: 2 Samuel 17:25 calls only Abigail Nahash's daughter. founders: a family whose descent from Adam is not written down, but whose tribe or nation TIPNR gives, hangs from that founder with a 'line not recorded' link. rootFounder: the same for one family, where TIPNR's nation is missing or doubtful. remove: people TIPNR infers but the Bible does not mention; link: [parent, child] links written in the Bible that replace them. treeParent: the parent a child hangs from on the tree, where TIPNR's other parent would hide the line the child is known for (Mary at the end of Luke's line, not under her mother, whom TIPNR makes a Levite to explain Luke 1:36). briefs: one-line descriptions that disagree with the verse naming the person (a son called a concubine, two men named Obadiah with each other's father), rewritten from that verse.",
   "mainName": {
     "Israel@Gen.25.26-Rev": "Jacob"
   },
@@ -101,5 +101,39 @@
   ],
   "treeParent": {
     "Mary@Mat.1.16-Act": "Heli@Luk.3.23"
+  },
+  "briefs": {
+    "Maacah@Gen.22.24": "Son of Nahor and his concubine Reumah.",
+    "Dishon@Gen.36.21-1Ch": "Horite chief, son of Seir.",
+    "Aher@1Ch.7.12": "Descendant of Benjamin; father of Hushim.",
+    "Hushim@1Ch.8.8-": "Wife of Shaharaim, a Benjamite; mother of Abitub and Elpaal.",
+    "Jeroham@1Ch.8.27": "Benjamite, father of Jaareshiah, Elijah, and Zichri.",
+    "Shimei@1Ch.8.21": "Benjamite, father of Adaiah, Beraiah, and Shimrath.",
+    "Buz@1Ch.5.14": "Descendant of Gad, father of Jahdo.",
+    "Amaziah@1Ch.4.34": "Simeonite, father of Joshah.",
+    "father_of_Elizabeth@Luk.1.5": "Descendant of Aaron, father of Elizabeth.",
+    "Ezrah@1Ch.4.17": "Father of Jether, Mered, Epher, and Jalon, from the tribe of Judah.",
+    "Ishi@1Ch.4.20": "Descendant of Judah, father of Zoheth and Ben-zoheth.",
+    "Jahdai@1Ch.2.47": "Of the clan of Caleb, from the tribe of Judah.",
+    "Shimon@1Ch.4.20": "Descendant of Judah, father of Amnon, Rinnah, Ben-hanan, and Tilon.",
+    "Mikloth@1Ch.8.32-": "Benjamite, son of Jeiel.",
+    "Shimrath@1Ch.8.21": "Benjamite, son of Shimei.",
+    "Shimri@1Ch.4.37": "Simeonite, son of Shemaiah.",
+    "Jerimoth@2Ch.11.18": "Son of David; husband of Abihail.",
+    "Shemariah@2Ch.11.19": "Son of Rehoboam and Mahalath.",
+    "Gog@1Ch.5.4": "Descendant of Reuben, son of Shemaiah.",
+    "Mibsam@1Ch.4.25": "Simeonite, descendant of Shaul.",
+    "Isshiah@1Ch.23.20-": "Levite, son of Uzziel, during David's reign.",
+    "Libni@1Ch.6.29": "Son of Mahli, descendant of Merari.",
+    "Achsah@1Ch.2.49": "Daughter of Caleb, from the tribe of Judah.",
+    "Michael@1Ch.5.14": "Gadite, ancestor of Abihail.",
+    "Michael@1Ch.7.3": "Son of Izrahiah, descendant of Issachar.",
+    "Obadiah@1Ch.7.3": "Son of Izrahiah, descendant of Issachar.",
+    "Obadiah@1Ch.8.38-": "Son of Azel.",
+    "Zichri@1Ch.8.23": "Benjamite, son of Shashak.",
+    "Shiphi@1Ch.4.37": "Simeonite, father of Ziza, in Hezekiah's time.",
+    "Eleadah@1Ch.7.20": "Son of Tahath, from the tribe of Ephraim.",
+    "Shelomith@1Ch.3.19": "Daughter of Zerubbabel.",
+    "Jeshaiah@1Ch.3.21": "Son of Hananiah, descendant of David."
   }
 }

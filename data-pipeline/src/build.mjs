@@ -211,8 +211,8 @@ function buildCore() {
 
   writeIntro(db, new Set(verses.keys()));
   inTransaction(db, () => {
-    const { eras, places } = writeAtlas(db, verseExists(new Set(verses.keys())));
-    console.log(`  maps: ${eras} eras, ${places} places`);
+    const { eras, places, steps } = writeAtlas(db, verseExists(new Set(verses.keys())));
+    console.log(`  maps: ${eras} eras, ${places} places, ${steps} stops on journeys`);
   });
   writeCrossReferences(db, new Set(verses.keys()));
 

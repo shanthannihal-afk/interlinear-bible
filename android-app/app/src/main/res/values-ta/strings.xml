@@ -396,9 +396,20 @@
     <string name="atlas_legend_power">அக்கால அரசு அல்லது பேரரசு</string>
     <string name="atlas_legend_border">இன்றைய எல்லை</string>
     <string name="atlas_legend_place">வேதாகமம் அல்லது அதன் கால இடம்; தட்டிப் பாருங்கள்</string>
-    <string name="atlas_legend_route">பயணம், அம்புகளுடன்</string>
+    <string name="atlas_legend_route">பயணம்; காண அதன் பெயரைத் தட்டுங்கள்</string>
     <string name="atlas_source">கரைகள், ஆறுகள், இன்றைய எல்லைகள்: Natural Earth (பொது உரிமை).</string>
     <string name="atlas_open">பெரிய வரைபடத்தைத் திற, அன்றும் இன்றும்</string>
     <string name="atlas_show_era">வரைபடத்தில் காட்டு</string>
     <string name="atlas_description">வரைபடம், %1$s: %2$s</string>
+    <string name="atlas_travel">பயணத்தைக் காண்க</string>
+    <string name="atlas_travel_again">மீண்டும் காண்க</string>
+    <string name="atlas_pause">நிறுத்து</string>
+    <string name="atlas_next_stop">அடுத்த இடம்</string>
+    <string name="atlas_previous_stop">முந்தைய இடம்</string>
+    <string name="atlas_about_km">சுமார் %1$s கி.மீ.</string>
+    <string name="atlas_by_land">தரைவழி</string>
+    <string name="atlas_by_sea">கடல்வழி</string>
+    <string name="atlas_stops">%1$s இடங்கள்</string>
+    <string name="atlas_way_note">இடங்களுக்கு இடையிலான வழி அக்காலத்தில் அறியப்பட்ட சாலைகளையும் கடல்வழிகளையும் பின்பற்றுகிறது; அது தோராயமானது.</string>
+    <string name="atlas_legend_sea">பயணத்தின் கடல்வழிப் பகுதி</string>
 </resources>

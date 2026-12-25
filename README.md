@@ -72,7 +72,9 @@ English, Telugu, Hindi, Tamil and Spanish.
   20 journeys (Abraham, the Exodus, the exiles, Paul…) and what stood elsewhere in the
   world. Switch between Then, Both and Now to see today's countries over the ancient
   ones; tap a place for what happened there, where it is today, how far it is from
-  Jerusalem and its verses. Ancient borders are approximate; today's (Natural Earth)
+  Jerusalem and its verses. The journeys are animated: a traveller walks or sails from
+  stop to stop with the map following, and a card tells what happened at each of the
+  135 stops, with its verses and the distance. Ancient borders are approximate; today's (Natural Earth)
   show who controls the land. Works offline, in all five languages
 - **Adam and Eve's family:** one big family tree of everyone the Bible names who came
   from Adam and Eve (about 1,400 people over 74 generations, from STEPBible's TIPNR).
@@ -83,7 +85,8 @@ English, Telugu, Hindi, Tamil and Spanish.
   verse that names them, reigns (Thiele's dates), ages from Genesis, and finds
   outside the Bible. Twelve family lines (Adam to Noah, the twelve tribes, the
   kings of Judah and Israel, the priests, Matthew's and Luke's genealogies, the
-  Herods) and six short articles. Tap a name in the reader to open the person.
+  Herods) and six short articles. A line on who each person was, in all five
+  languages. Tap a name in the reader to open the person.
   Names are spelled as in the Bible you read, in all five languages
 - Cross-references for every verse (OpenBible.info); a link mark shows how many each verse has
 - Swipe or tap the chapter title to change chapter; copy or share any verse with its reference

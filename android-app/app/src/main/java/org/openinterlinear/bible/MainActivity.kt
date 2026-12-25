@@ -86,8 +86,8 @@ class MainActivity : ComponentActivity() {
 /** Copies the bundled databases on first launch, then shows the app. */
 @Composable
 private fun InstallGate(container: AppContainer, content: @Composable () -> Unit) {
-    var result by remember { mutableStateOf<Result<Unit>?>(null) }
-    LaunchedEffect(Unit) { result = runCatching { container.repository.install() } }
+    var result by remember { mutableStateOf(if (container.repository.installed) Result.success(Unit) else null) }
+    LaunchedEffect(Unit) { if (result == null) result = runCatching { container.repository.install() } }
 
     val r = result
     when {

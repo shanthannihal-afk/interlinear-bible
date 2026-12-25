@@ -8,7 +8,7 @@ import org.junit.Test
 class FamilyTest {
     private fun person(id: Int, name: String, parent: Int?, y: Int, line: Int = 0, sex: Char = 'm', english: String = name, verses: Int = 1) = Person(
         id = id, name = name, englishName = english, aka = null, sex = sex, unnamed = false, role = null, era = null, tribe = null,
-        brief = null, verses = verses, firstVerse = null, parent = parent, link = 0, x = 0f, y = y.toFloat(), placed = true,
+        brief = null, briefInEnglish = false, verses = verses, firstVerse = null, parent = parent, link = 0, x = 0f, y = y.toFloat(), placed = true,
         branch = 0, line = line, lived = null, fatherAt = null, bornAm = null, kingdom = null, reignFrom = null, reignTo = null,
         reignApprox = false, found = null,
     )

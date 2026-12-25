@@ -98,4 +98,58 @@ class MapGeometryTest {
         assertEquals(moved.screenY(-33f), drawn.topOn(moved) + drawn.screenY(-33f) * k, 0.01f)
         assertFalse(drawn.covers(MapFrame(41f, -34f, 100f, 300f, 400f, 600f, 800f)))
     }
+
+    /** Three steps east by land, four south by sea, then back north by land. */
+    private val way = Way(MapLine(floatArrayOf(0f, 0f, 3f, 0f, 3f, 4f, 3f, 2f)), listOf(1..2))
+
+    @Test
+    fun aWayIsMeasuredAlongItsLine() {
+        assertEquals(9f, way.length, 0f)
+        assertEquals(listOf(0f, 3f, 7f, 9f), List(4) { way.at(it) })
+        assertEquals(1.5f to 0f, way.x(1.5f) to way.y(1.5f))
+        assertEquals(3f to 3f, way.x(6f) to way.y(6f))
+        assertEquals("on the way back", 3f to 3f, way.x(8f) to way.y(8f))
+        assertTrue(way.dy(6f) > 0 && way.dy(8f) < 0)
+        // Its ends, and beyond them.
+        assertEquals(0f to 0f, way.x(-1f) to way.y(-1f))
+        assertEquals(3f to 2f, way.x(99f) to way.y(99f))
+    }
+
+    @Test
+    fun aWayGoesByLandAndBySea() {
+        assertEquals(listOf(false, true, false), way.stretches.map { it.sea })
+        assertEquals(listOf(0f to 3f, 3f to 7f, 7f to 9f), way.stretches.map { it.from to it.to })
+        assertFalse(way.bySea(2.9f)); assertTrue(way.bySea(3f)); assertFalse(way.bySea(9f))
+        assertTrue(way.mostlySea(2f, 6f)); assertFalse(way.mostlySea(0f, 4f))
+        // A voyage right from the start, to the end.
+        val voyage = Way(MapLine(floatArrayOf(0f, 0f, 1f, 0f, 2f, 0f)), listOf(0..2))
+        assertEquals(listOf(true), voyage.stretches.map { it.sea })
+        assertTrue(voyage.bySea(2f))
+    }
+
+    @Test
+    fun partOfAWay() {
+        assertEquals(listOf(1f, 0f, 3f, 0f, 3f, 1f), way.part(1f, 4f).points.toList())
+        assertEquals(MapBox(3f, 1f, 3f, 4f), way.part(4f, 8f).box)
+        assertEquals("all of it", 9f, Way(way.part(0f, 9f), emptyList()).length, 0.001f)
+        assertEquals(MapBox(1f, 0f, 1f, 0f), way.part(1f, 1f).box)
+    }
+
+    @Test
+    fun theMapFollowsAJourneyUntilItIsMoved() {
+        val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined)
+        val camera = MapCamera(2f).apply { view = IntSize(800, 1200); placed = true }
+        camera.show(MapBox(30f, -36f, 40f, -30f))
+        val before = camera.scale
+        // Comfortably in view already: the map stays.
+        assertEquals(before, camera.follow(scope, MapBox(32f, -35f, 38f, -31f)), 0f)
+        assertEquals(before, camera.scale, 0f)
+        camera.free = true
+        assertEquals("the reader has moved it", before, camera.follow(scope, MapBox(0f, -36f, 5f, -30f)), 0f)
+        // A card at the left moves the middle, not the map.
+        val x = camera.screenX(35f)
+        camera.cover(0, 300)
+        assertEquals(x, camera.screenX(35f), 0.01f)
+        assertEquals("between the card and the edge", 550f, camera.screenX(camera.x), 0.01f)
+    }
 }

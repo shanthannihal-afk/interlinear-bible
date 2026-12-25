@@ -132,6 +132,183 @@
     "paul-3": "Tercer viaje de Pablo, hacia 52–57 d. C.",
     "paul-rome": "El viaje de Pablo a Roma, hacia 59–60 d. C."
   },
+  "steps": {
+    "abraham": [
+      {"text": "Taré sale de la ciudad de Ur con Abram, Sarai y Lot, rumbo a Canaán."},
+      {"text": "La familia se queda aquí, y Taré muere. Dios llama a Abram a seguir adelante; tiene 75 años."},
+      {"text": "Dios promete esta tierra a la descendencia de Abram, y él edifica un altar."},
+      {"text": "Acampa entre Betel y Hai y edifica otro altar."},
+      {"name": "Egipto", "text": "El hambre los lleva a Egipto. Temiendo por su vida, Abram dice que Sarai es su hermana."},
+      {"text": "De nuevo en Betel, la tierra no basta para sus rebaños. Lot escoge la llanura del Jordán, y se separan."},
+      {"text": "Abram se establece junto al encinar de Mamre, en Hebrón, y edifica un altar."}
+    ],
+    "joseph": [
+      {"text": "Jacob envía a José, de 17 años, a ver cómo están sus hermanos y los rebaños."},
+      {"text": "No están aquí. Un hombre le dice que se han ido a Dotán."},
+      {"text": "Sus hermanos lo echan en una cisterna y luego lo venden a unos mercaderes por 20 piezas de plata."},
+      {"name": "Egipto", "text": "Potifar, oficial de Faraón, lo compra. Acusado en falso por su esposa, José va a la cárcel."},
+      {"text": "A los 30 años, tras explicar los sueños de Faraón, José gobierna Egipto en su nombre. La Biblia no nombra la ciudad."}
+    ],
+    "exodus": [
+      {"text": "La noche de la Pascua, Faraón deja ir a Israel, y el pueblo parte de Ramesés."},
+      {"text": "Desde aquí el SEÑOR va delante de ellos, de día en una columna de nube y de noche en una de fuego."},
+      {"name": "El cruce del mar", "text": "Las aguas se dividen, e Israel cruza en seco. No se sabe el lugar exacto."},
+      {"name": "Mara", "text": "El agua es amarga. El SEÑOR muestra a Moisés un árbol; lo echa en ella, y el agua se endulza."},
+      {"text": "Acampan aquí, junto a doce fuentes y setenta palmeras."},
+      {"name": "Refidim", "text": "Brota agua de la peña. Amalec ataca y es vencido mientras Moisés mantiene las manos en alto."},
+      {"text": "En el tercer mes Dios hace aquí su pacto con Israel y le da los Diez Mandamientos."},
+      {"text": "Doce exploradores vuelven de Canaán. El pueblo teme entrar y vaga durante cuarenta años."},
+      {"text": "Se apartan de Edom, la tierra de los hijos de Esaú, y la rodean camino de Moab."},
+      {"text": "Moisés ve desde el monte la tierra prometida, y muere."},
+      {"text": "Con Josué al frente, Israel cruza en seco el Jordán, frente a Jericó."}
+    ],
+    "joshua": [
+      {"name": "Sitim", "text": "Israel deja su campamento. Cuando los sacerdotes pisan el Jordán crecido, el agua se detiene."},
+      {"text": "Al séptimo día le dan siete vueltas. Al grito del pueblo, el muro cae."},
+      {"text": "El primer ataque fracasa por el robo de Acán. La segunda vez, una emboscada toma la ciudad."},
+      {"text": "Josué edifica un altar en el monte Ebal, junto a Siquem, y lee toda la ley al pueblo."},
+      {"text": "Tras marchar toda la noche, salva a Gabaón de cinco reyes. Aquel día el sol y la luna se detuvieron."},
+      {"text": "Laquis cae al segundo día del asedio."},
+      {"text": "Josué toma Hebrón y los pueblos de alrededor."},
+      {"text": "Derrota a los reyes del norte junto a las aguas de Merom y quema Hazor, su ciudad principal."}
+    ],
+    "queen-sheba": [
+      {"text": "La reina oye de la fama de Salomón y parte con camellos, especias, oro y piedras preciosas."},
+      {"text": "Ciudad de caravanas en la ruta del incienso. La Biblia no cuenta su camino; esta era la ruta principal desde Arabia."},
+      {"text": "El puerto de Salomón en el mar Rojo, donde construyó sus barcos."},
+      {"text": "Lo pone a prueba con preguntas difíciles, y él las responde todas. Ella le da 120 talentos de oro."}
+    ],
+    "elijah": [
+      {"text": "En la sequía, una viuda comparte su último pan con Elías. Su harina y su aceite no se acaban."},
+      {"text": "El fuego del SEÑOR cae sobre su altar, y el pueblo dice: «¡El SEÑOR es Dios!»"},
+      {"text": "Por fin llueve, y Elías llega corriendo delante del carro de Acab. Jezabel jura matarlo."},
+      {"text": "Sigue solo hacia el desierto y pide morir. Un ángel le da pan y agua dos veces."},
+      {"text": "Tras cuarenta días y noches llega a Horeb. No en el viento, ni en el terremoto, ni en el fuego: Dios habla en un susurro."}
+    ],
+    "jonah": [
+      {"text": "Dios envía a Jonás a Nínive, pero él sube a un barco que va a Tarsis, en dirección contraria."},
+      {"name": "En el mar", "text": "En una gran tempestad los marineros echan a Jonás al mar, como él pide. Un gran pez lo traga."},
+      {"text": "A los tres días el pez lo deja en tierra. La Biblia no dice dónde."},
+      {"text": "«¡Dentro de cuarenta días Nínive será destruida!» Toda la ciudad deja el mal, y Dios la perdona."}
+    ],
+    "israel-exiled": [
+      {"text": "Tras un asedio de tres años, Asiria toma Samaria. Termina el reino del norte."},
+      {"text": "A algunos cautivos los asientan aquí, junto al Habor, el río de Gozán."},
+      {"text": "A otros los envían hasta las ciudades de los medos, a unos 1.250 km de su tierra en línea recta."}
+    ],
+    "sennacherib": [
+      {"text": "El rey Senaquerib marcha al oeste contra los reyes que le niegan tributo, entre ellos Ezequías."},
+      {"text": "Sus propias inscripciones cuentan que el rey de Sidón huyó de él por mar."},
+      {"text": "Asedia Laquis. Ezequías envía plata y oro, pero el ejército no se retira."},
+      {"text": "Sus oficiales exigen que Jerusalén se rinda. El ejército es herido en una noche, y él se vuelve sin tomar la ciudad."}
+    ],
+    "to-babylon": [
+      {"text": "El ejército de Nabucodonosor quema el templo, derriba los muros y se lleva cautivo al pueblo."},
+      {"text": "Aquí reúnen a los cautivos encadenados. Jeremías está entre ellos, y lo dejan libre."},
+      {"text": "Cuartel general de Nabucodonosor. Aquí condena al rey Sedequías y a los jefes de Judá."},
+      {"text": "Junto a los ríos de Babilonia se sientan a llorar. Jeremías les había escrito: edifiquen casas, planten huertos, busquen la paz de la ciudad."},
+      {"text": "Cerca de aquí, en Tel-abib, junto al canal de Quebar, viven los desterrados; allí tuvo Ezequiel sus visiones."}
+    ],
+    "jeremiah": [
+      {"name": "Mizpa", "text": "Jeremías se queda con Gedalías, gobernador de los que quedan en Judá. A Gedalías lo asesinan."},
+      {"text": "Por miedo a Babilonia, el pueblo se detiene aquí camino de Egipto. Jeremías les dice: quédense en esta tierra."},
+      {"text": "Se van y se llevan a Jeremías. Aquí él entierra unas piedras, señal de que Babilonia llegará también a Egipto."},
+      {"text": "Jeremías habla a los judíos que viven en Egipto, en Menfis y otras ciudades: dejen los ídolos."}
+    ],
+    "return": [
+      {"text": "El rey Ciro deja que los desterrados vuelvan y reedifiquen el templo. Parten más de 42.000."},
+      {"text": "El camino recto es desierto, así que la ruta sigue el Éufrates. Años después, Esdras tardó cuatro meses en el viaje."},
+      {"text": "Levantan el altar y luego echan los cimientos del templo. Unos gritan de alegría; los ancianos lloran."}
+    ],
+    "nehemiah": [
+      {"text": "Nehemías, copero del rey, oye que los muros de Jerusalén están en ruinas. El rey Artajerjes lo deja ir a reconstruirlos."},
+      {"name": "Al otro lado del Éufrates", "text": "Entrega las cartas del rey a los gobernadores de más allá del río. Lo acompañan jinetes."},
+      {"text": "Inspecciona los muros de noche y llama al pueblo a edificar. Terminan en 52 días."}
+    ],
+    "alexander": [
+      {"text": "334 a. C.: Alejandro, de 21 años, parte contra Persia. Daniel había visto un macho cabrío que venía del oeste."},
+      {"name": "El río Gránico", "text": "Cruza a Asia y gana aquí su primera batalla contra los persas."},
+      {"text": "333 a. C.: derrota al rey Darío III, que huye."},
+      {"text": "332 a. C.: construye un terraplén hasta la ciudad isleña y la toma a los siete meses."},
+      {"text": "331 a. C.: funda la ciudad que lleva su nombre. Tendrá una gran comunidad judía."},
+      {"text": "331 a. C.: la batalla que acaba con el imperio persa."},
+      {"text": "Babilonia le abre las puertas."},
+      {"text": "330 a. C.: los palacios de los reyes persas arden en llamas."},
+      {"text": "Tres duros años de guerra en Bactriana y Sogdiana, hoy Afganistán y Uzbekistán."},
+      {"text": "326 a. C.: entra en la India. Más adelante, su ejército agotado se niega a seguir, y él da la vuelta."},
+      {"text": "323 a. C.: muere aquí a los 32 años. Sus generales se reparten el imperio, como había visto Daniel."}
+    ],
+    "flight-egypt": [
+      {"text": "Un ángel avisa a José de que Herodes quiere matar al niño. Salen de noche."},
+      {"name": "Egipto", "text": "Se quedan hasta que muere Herodes. Mateo no dice dónde; la tradición recuerda lugares cerca del Cairo actual."},
+      {"text": "Muerto Herodes, regresan y se establecen en Nazaret de Galilea."}
+    ],
+    "last-journey": [
+      {"text": "Jesús emprende el camino a Jerusalén, sabiendo lo que le espera allí."},
+      {"name": "Entre Samaria y Galilea", "text": "Diez leprosos quedan sanos. Uno, samaritano, vuelve a darle gracias."},
+      {"name": "Al otro lado del Jordán", "text": "Se reúne la multitud, y él les enseña. Toma a los niños en brazos y los bendice."},
+      {"text": "El ciego Bartimeo recobra la vista, y Zaqueo, el cobrador de impuestos, recibe a Jesús en su casa."},
+      {"text": "Seis días antes de la Pascua, María derrama un perfume costoso sobre sus pies."},
+      {"text": "Entra montado en un pollino, y la multitud tiende sus mantos en el camino."}
+    ],
+    "paul-1": [
+      {"text": "Mientras la iglesia ayuna y ora, el Espíritu Santo aparta a Bernabé y a Saulo (Pablo)."},
+      {"name": "Seleucia", "text": "El puerto de Antioquía. Navegan a Chipre, la tierra de Bernabé."},
+      {"text": "Predican en las sinagogas. Juan Marcos va con ellos como ayudante."},
+      {"text": "El mago Elimas se les opone y queda ciego. El gobernador, Sergio Paulo, cree."},
+      {"text": "Juan Marcos los deja aquí y vuelve a Jerusalén."},
+      {"text": "Pablo predica en la sinagoga. A la semana acude casi toda la ciudad; después los expulsan."},
+      {"text": "Muchos creen, pero la ciudad se divide. Se enteran de que quieren apedrearlos, y se van."},
+      {"text": "Pablo sana a un cojo, y la multitud los toma por dioses. Luego lo apedrean y lo dejan por muerto."},
+      {"text": "Hacen muchos discípulos. Desde aquí regresan por donde vinieron."},
+      {"text": "De regreso, en cada ciudad animan a los creyentes y nombran ancianos."},
+      {"text": "Tras predicar en Perge, toman aquí un barco."},
+      {"text": "Cuentan a la iglesia todo lo que Dios ha hecho, y cómo abrió a los gentiles la puerta de la fe."}
+    ],
+    "paul-2": [
+      {"text": "Pablo y Bernabé no se ponen de acuerdo sobre llevar a Marcos y se separan. Pablo parte con Silas."},
+      {"text": "El joven Timoteo se une a ellos."},
+      {"text": "De noche Pablo ve a un hombre de Macedonia que le ruega: «Ven y ayúdanos»."},
+      {"text": "Navegan pasando por la isla de Samotracia y desembarcan en Europa."},
+      {"text": "Lidia, vendedora de púrpura, cree. A medianoche un terremoto abre la cárcel, y el carcelero también cree."},
+      {"text": "Pablo enseña en la sinagoga tres sábados. Se forma un tumulto, y salen de noche."},
+      {"text": "La gente de aquí examina las Escrituras cada día para ver si es cierto lo que Pablo dice."},
+      {"text": "En el Areópago Pablo habla del «Dios no conocido», que hizo el mundo."},
+      {"text": "Hace tiendas con Aquila y Priscila, y se queda año y medio."},
+      {"text": "El puerto oriental de Corinto. Pablo se corta aquí el cabello por un voto."},
+      {"text": "Una visita corta. Pablo deja aquí a Aquila y Priscila y promete volver, si Dios quiere."},
+      {"text": "Desembarca en Cesarea, sube y saluda a la iglesia."},
+      {"text": "De nuevo en Antioquía, después de unos tres años."}
+    ],
+    "paul-3": [
+      {"text": "Pablo parte de nuevo desde Antioquía."},
+      {"text": "Recorre Galacia y Frigia de lugar en lugar, fortaleciendo a los discípulos."},
+      {"text": "Enseña aquí más de dos años. Los plateros provocan un tumulto por su diosa Diana (Artemisa)."},
+      {"text": "Hay una puerta abierta para el evangelio, pero Pablo no encuentra a Tito y sigue a Macedonia."},
+      {"text": "Recorre Macedonia animando a los creyentes con muchas palabras."},
+      {"text": "Tres meses en Grecia. Aquí escribió probablemente la carta a los Romanos."},
+      {"text": "Por un complot contra él, no se embarca y vuelve por tierra. Después de la Pascua, zarpa."},
+      {"text": "Pablo habla hasta medianoche. Eutico se duerme, cae de una ventana y muere; Pablo le devuelve la vida."},
+      {"text": "Manda llamar a los ancianos de Éfeso y se despide. Lloran, porque no volverán a verlo."},
+      {"text": "Aquí encuentran un barco que cruza a Fenicia."},
+      {"text": "Siete días con los discípulos. Las familias los acompañan a la playa, y todos oran de rodillas."},
+      {"text": "Un día con los creyentes de aquí."},
+      {"text": "En casa de Felipe, el profeta Agabo se ata con el cinto de Pablo: así atarán a Pablo en Jerusalén."},
+      {"text": "Los creyentes lo reciben con alegría. Días después una turba lo agarra en el templo, y los soldados romanos lo arrestan."}
+    ],
+    "paul-rome": [
+      {"text": "Pablo ha apelado a César. El centurión Julio lo embarca con otros presos."},
+      {"text": "Julio trata a Pablo con bondad y lo deja visitar a sus amigos."},
+      {"text": "Cambian a un barco de Alejandría que va a Italia."},
+      {"text": "Se acerca el invierno. Pablo les advierte que no sigan, pero el barco zarpa."},
+      {"name": "A la deriva", "text": "Un viento violento arrastra el barco catorce días. Un ángel dice a Pablo que nadie morirá."},
+      {"text": "El barco se rompe, pero las 276 personas llegan a tierra. Una víbora muerde a Pablo, y no sufre daño."},
+      {"text": "Tras tres meses en Malta, otro barco los trae aquí por tres días."},
+      {"text": "Al día siguiente se levanta un viento del sur que los lleva al norte."},
+      {"text": "Dejan el barco aquí y pasan una semana con creyentes."},
+      {"text": "Durante dos años, vigilado en su casa alquilada, Pablo predica a todos los que vienen."}
+    ]
+  },
   "elsewhere": {
     "harappa": {"name": "Ciudades del Indo", "note": "Las ciudades de ladrillo del valle del Indo, como Harappa, se abandonan después de 700 años."},
     "stonehenge": {"name": "Stonehenge", "note": "El gran círculo de piedras de Gran Bretaña ya tiene unos 700 años."},

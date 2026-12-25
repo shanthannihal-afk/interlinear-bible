@@ -201,3 +201,33 @@ export function countryAt(lat, lon) {
 
 let cached;
 const countryFeaturesCached = () => (cached ??= countryFeatures());
+
+let shore;
+/** The land of the whole world in full detail, without its lakes: whether a point [lon, lat] is on it, and how far (in degrees) the shore is. */
+export function coast() {
+  if (shore) return shore;
+  const lakes = read(NATURAL_EARTH.lakes).features.filter((f) => f.properties.featurecla !== 'Reservoir');
+  const rings = [...read(NATURAL_EARTH.land).features, ...lakes].flatMap((f) => polygons(f.geometry)).flat().map((ring) => {
+    const box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of ring) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
+    return { ring, box };
+  });
+  const near = ([x, y], [l, b, r, t], m) => x >= l - m && x <= r + m && y >= b - m && y <= t + m;
+  return (shore = {
+    // Inside an odd number of outlines: on land, but not in a hole in it or a lake.
+    onLand: (p) => rings.reduce((odd, { ring, box }) => (near(p, box, 0) && contains(ring, p) ? !odd : odd), false),
+    toCoast: (p) => {
+      let best = Infinity;
+      for (const { ring, box } of rings) {
+        if (!near(p, box, 0.5)) continue;
+        for (let i = 1; i < ring.length; i++) {
+          const [ax, ay] = ring[i - 1], [bx, by] = ring[i];
+          const [dx, dy] = [bx - ax, by - ay];
+          const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy || 1)));
+          best = Math.min(best, Math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy));
+        }
+      }
+      return best;
+    },
+  });
+}

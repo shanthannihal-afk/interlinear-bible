@@ -11,6 +11,9 @@ class BibleRepository(private val db: BibleDatabase) {
 
     private val bookCache = java.util.concurrent.ConcurrentHashMap<String, List<Book>>()
 
+    /** Whether the databases are in place already, as when the phone is only turned. */
+    val installed get() = db.installed
+
     suspend fun install() = withContext(Dispatchers.IO) { db.install() }
 
     /** The 66 books, named in [lang] when a language pack has book names for it. */
@@ -618,10 +621,19 @@ class BibleRepository(private val db: BibleDatabase) {
                     spots = d.getJSONArray("places").each { p -> places[p.getString(0)]?.let { AtlasSpot(it, p.length() > 1) } }.filterNotNull(),
                     routes = d.getJSONArray("routes").eachObject { r ->
                         val key = r.getString("key")
-                        AtlasRoute(
-                            key, text("routes", key).orEmpty(), r.getInt("tone"),
-                            refLabels(org.json.JSONArray().put(r.getString("ref")), books), MapLine.of(r.getJSONArray("stops").pairs()),
-                        )
+                        val way = Way(MapLine.of(r.getJSONArray("line").pairs()), r.getJSONArray("sea").each { it.getInt(0)..it.getInt(1) })
+                        val told = listOf(local["steps"], en["steps"]).firstNotNullOf { it?.optJSONArray(key) }
+                        val steps = r.getJSONArray("steps")
+                        AtlasRoute(key, text("routes", key).orEmpty(), r.getInt("tone"), way, r.getInt("km"), List(steps.length()) { i ->
+                            val s = steps.getJSONArray(i)
+                            val t = told.getJSONObject(i)
+                            val place = if (s.isNull(1)) null else places[s.getString(1)]
+                            val at = way.at(s.getInt(0))
+                            AtlasStep(
+                                place?.name ?: t.optString("name"), t.getString("text"), place, at, s.getInt(2),
+                                refLabels(s.getJSONArray(3), books), way.x(at), way.y(at),
+                            )
+                        })
                     },
                     elsewhere = d.getJSONArray("elsewhere").each { e ->
                         val key = e.getString(0)

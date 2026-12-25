@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import org.openinterlinear.bible.data.AtlasRoute
 import org.openinterlinear.bible.data.MapBox
 import org.openinterlinear.bible.data.MapClipper
 import org.openinterlinear.bible.data.MapFrame
@@ -38,6 +40,8 @@ class MapColors(val dark: Boolean, val sea: Color, val land: Color, val coast: C
 
     /** The colour of a people's lands, the same in every era. */
     fun tone(name: String) = tones[name] ?: tones.getValue("neighbour")
+
+    fun route(r: AtlasRoute) = routes[(r.tone - 1).coerceIn(0, routes.lastIndex)]
 
     /** [color] as ink for a name on the land. */
     fun ink(color: Color) = lerp(color, if (dark) Color.White else Color.Black, if (dark) 0.45f else 0.38f)
@@ -178,11 +182,13 @@ class MapPainter {
     }
 
     /** Open lines, [width] in dp. */
-    fun lines(scope: DrawScope, lines: List<MapLine>, cam: MapFrame, color: Color, width: Float, alpha: Float = 1f) = with(scope) {
+    fun lines(scope: DrawScope, lines: List<MapLine>, cam: MapFrame, color: Color, width: Float, alpha: Float = 1f, dashed: Boolean = false) = with(scope) {
         val seen = cam.visible
         path.rewind()
         for (l in lines) if (l.box.overlaps(seen)) path.addLine(l, cam, seen)
-        drawPath(path, color, alpha, Stroke(width.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        // The round ends of the dashes reach into the gaps.
+        val dashes = if (dashed) PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), (4 + width).dp.toPx())) else null
+        drawPath(path, color, alpha, Stroke(width.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = dashes))
     }
 
     /** The parts of a line near the screen; pieces off it are left out, and points closer than a pixel. */

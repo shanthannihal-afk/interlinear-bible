@@ -3,19 +3,21 @@
 // (CC BY-SA 4.0 with the rest of the data).
 //
 //   content/atlas/eras.mjs     outlines, places and journeys of every era
-//   content/atlas/places.json  coordinates and verses of every place, a verse for every journey
+//   content/atlas/journeys.mjs the way of every journey, and the verses of its stops
+//   content/atlas/places.json  coordinates and verses of every place
 //   content/atlas/<lang>.json  names, captions and notes
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ERAS } from '../content/atlas/eras.mjs';
 import { introFacts, introTexts, parseRef } from './intro.mjs';
+import { journey, journeyKeys, strays } from './journeys.mjs';
 import { countries, countryAt } from './map.mjs';
 import { ROOT } from './paths.mjs';
 
 const DIR = join(ROOT, 'content', 'atlas');
 const read = (f) => JSON.parse(readFileSync(join(DIR, f), 'utf8'));
 const TONES = new Set(['egypt', 'assyria', 'babylon', 'persia', 'media', 'israel', 'judah', 'aram', 'phoenicia', 'greece', 'rome', 'anatolia', 'neighbour', 'sheba']);
-const SECTIONS = ['eras', 'powers', 'peoples', 'routes', 'elsewhere', 'places'];
+const SECTIONS = ['eras', 'powers', 'peoples', 'routes', 'steps', 'elsewhere', 'places'];
 
 export function atlasTexts(lang) {
   if (!existsSync(join(DIR, `${lang}.json`))) return null;
@@ -29,7 +31,7 @@ export function atlasFacts(exists) {
   const en = atlasTexts('en');
   const enNames = introTexts('en').places;
   const problems = [];
-  const { places: content, routes: routeRefs } = read('places.json');
+  const { places: content } = read('places.json');
   const ref = (r, where) => {
     const norm = /^[1-3]?[A-Z]/.test(r) ? parseRef(r, 0) : null;
     if (!norm || !exists(norm)) problems.push(`${where}: no such verse ${r}`);
@@ -76,18 +78,24 @@ export function atlasFacts(exists) {
       places: list.map((p) => (p.main ? [p.key, 1] : [p.key])),
       routes: e.routes.map((r) => {
         named('routes', r.key, `era ${key}`);
-        return {
-          key: r.key, tone: r.tone, ref: ref(routeRefs[r.key] ?? '', `route ${r.key}`),
-          stops: r.stops.map((s) => {
-            if (typeof s !== 'string') return s;
-            if (!places[s]) { problems.push(`route ${r.key}: unknown stop ${s}`); return [0, 0]; }
-            return [places[s].lon, places[s].lat];
-          }),
-        };
+        if (!journeyKeys.includes(r.key)) { problems.push(`route ${r.key}: no such journey`); return null; }
+        const way = journey(r.key, places, problems);
+        // Israel walked through the sea.
+        const off = strays(way, ([lon, lat]) => r.key === 'exodus' && Math.abs(lon - 32.55) < 0.1 && Math.abs(lat - 29.9) < 0.1);
+        if (off.length) problems.push(`route ${r.key}: a ship on land or a road in the sea at ${off.map((p) => p.join(',')).join(' ')}`);
+        const texts = en.steps[r.key] ?? [];
+        if (texts.length !== way.steps.length) problems.push(`route ${r.key}: ${way.steps.length} stops, ${texts.length} texts`);
+        const steps = way.steps.map((s, i) => {
+          if (Boolean(texts[i]?.name) !== !s.place) problems.push(`route ${r.key}: stop ${i + 1} (${s.place ?? texts[i]?.name}) needs either a place or a name`);
+          return [s.at, s.place, s.km, s.refs.map((x) => ref(x, `route ${r.key}`))];
+        });
+        return { key: r.key, tone: r.tone, line: way.line, sea: way.sea, km: way.km, steps };
       }),
     };
   }
   for (const key of Object.keys(ERAS)) if (!eras[key]) problems.push(`era ${key}: not in intro/eras.json`);
+  for (const key of journeyKeys) if (!used.routes.has(key)) problems.push(`journey ${key} is on no map`);
+  used.steps = used.routes;
   for (const [section, keys] of Object.entries(used)) {
     for (const key of Object.keys(en[section])) if (!keys.has(key)) problems.push(`${section} text ${key} is not used`);
   }
@@ -102,6 +110,10 @@ export function checkAtlasTexts(lang) {
   for (const s of SECTIONS) {
     for (const [key, v] of Object.entries(t[s])) {
       if (!(key in en[s])) problems.push(`${lang} ${s} ${key}: not in en.json`);
+      else if (Array.isArray(v)) {
+        const fields = (list) => list.map((x) => Object.keys(x).filter((f) => x[f]).sort().join('+')).join();
+        if (fields(v) !== fields(en[s][key])) problems.push(`${lang} ${s} ${key}: the stops do not match the English ones`);
+      }
       else if (typeof v === 'object') for (const f of Object.keys(en[s][key])) if (!v[f]) problems.push(`${lang} ${s} ${key}: no ${f}`);
     }
     for (const key of Object.keys(en[s])) if (!(key in t[s])) problems.push(`${lang} ${s} ${key}: missing`);
@@ -113,6 +125,8 @@ export function writeAtlas(db, exists) {
   const { eras, places } = atlasFacts(exists);
   db.exec(`
     -- Maps, then and now. data: {view, powers, peoples, places, routes, elsewhere}, points as [longitude, latitude].
+    -- A route has its line, the stretches of it that go by sea [from point, to point], how far it is (km), and its
+    -- steps [point, place or null, km from the step before, refs]; 0 km if nobody knows.
     CREATE TABLE atlas_era (key TEXT PRIMARY KEY NOT NULL, data TEXT NOT NULL);
     -- country: ISO code of the country the place is in today; null if none is named. refs: JSON list.
     CREATE TABLE atlas_place (key TEXT PRIMARY KEY NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, country TEXT, refs TEXT NOT NULL);
@@ -127,7 +141,8 @@ export function writeAtlas(db, exists) {
   const c = db.prepare('INSERT INTO country VALUES (?, ?, ?, ?)');
   for (const x of countries()) c.run(x.code, x.lon, x.lat, x.rank);
   writeTexts(db, atlasTexts('en'));
-  return { eras: Object.keys(eras).length, places: Object.keys(places).length };
+  const steps = Object.values(eras).flatMap((x) => x.routes).reduce((n, r) => n + r.steps.length, 0);
+  return { eras: Object.keys(eras).length, places: Object.keys(places).length, steps };
 }
 
 export function writePackAtlas(db, lang) {

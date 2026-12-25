@@ -395,9 +395,20 @@
     <string name="atlas_legend_power">Un reino o imperio de la época</string>
     <string name="atlas_legend_border">Frontera de hoy</string>
     <string name="atlas_legend_place">Un lugar de la Biblia o de su mundo; tóquelo</string>
-    <string name="atlas_legend_route">Un viaje, con flechas</string>
+    <string name="atlas_legend_route">Un viaje; toque su nombre para recorrerlo</string>
     <string name="atlas_source">Costas, ríos y fronteras de hoy: Natural Earth (dominio público).</string>
     <string name="atlas_open">Abrir el mapa grande, antes y ahora</string>
     <string name="atlas_show_era">Ver en el mapa</string>
     <string name="atlas_description">Mapa, %1$s: %2$s</string>
+    <string name="atlas_travel">Recorrer el viaje</string>
+    <string name="atlas_travel_again">Recorrer otra vez</string>
+    <string name="atlas_pause">Pausar</string>
+    <string name="atlas_next_stop">Siguiente parada</string>
+    <string name="atlas_previous_stop">Parada anterior</string>
+    <string name="atlas_about_km">unos %1$s km</string>
+    <string name="atlas_by_land">por tierra</string>
+    <string name="atlas_by_sea">por mar</string>
+    <string name="atlas_stops">%1$s paradas</string>
+    <string name="atlas_way_note">El camino entre las paradas sigue las rutas y vías marítimas conocidas de la época, y es aproximado.</string>
+    <string name="atlas_legend_sea">La parte de un viaje por mar</string>
 </resources>

@@ -1,0 +1,4 @@
+Versión 1.8.0: viaje por los mapas
+• Los 20 viajes de los mapas ahora se mueven: siga a Abraham, el éxodo o a Pablo parada por parada, a pie o en barco, con lo que pasó en cada una, sus versículos y la distancia
+• La nota sobre cada una de las 1.465 personas de la familia de Adán y Eva está ahora en español; unas 30 corregidas
+• Con letra grande, los nombres de las pestañas ya no se cortan

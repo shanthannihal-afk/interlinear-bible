@@ -396,9 +396,20 @@
     <string name="atlas_legend_power">ఆ కాలపు రాజ్యం లేదా సామ్రాజ్యం</string>
     <string name="atlas_legend_border">నేటి సరిహద్దు</string>
     <string name="atlas_legend_place">బైబిలు లేదా దాని కాలపు స్థలం; తాకి చూడండి</string>
-    <string name="atlas_legend_route">ప్రయాణం, బాణాలతో</string>
+    <string name="atlas_legend_route">ప్రయాణం; చూడడానికి దాని పేరు తాకండి</string>
     <string name="atlas_source">తీరాలు, నదులు, నేటి సరిహద్దులు: Natural Earth (పబ్లిక్ డొమైన్).</string>
     <string name="atlas_open">పెద్ద పటం తెరువు, అప్పుడు–ఇప్పుడు</string>
     <string name="atlas_show_era">పటంలో చూపించు</string>
     <string name="atlas_description">పటం, %1$s: %2$s</string>
+    <string name="atlas_travel">ప్రయాణం చూడండి</string>
+    <string name="atlas_travel_again">మళ్లీ చూడండి</string>
+    <string name="atlas_pause">ఆపండి</string>
+    <string name="atlas_next_stop">తరువాతి మజిలీ</string>
+    <string name="atlas_previous_stop">ముందటి మజిలీ</string>
+    <string name="atlas_about_km">సుమారు %1$s కి.మీ.</string>
+    <string name="atlas_by_land">భూమార్గం</string>
+    <string name="atlas_by_sea">సముద్ర మార్గం</string>
+    <string name="atlas_stops">%1$s మజిలీలు</string>
+    <string name="atlas_way_note">మజిలీల మధ్య దారి ఆ కాలపు తెలిసిన రహదారులను, సముద్ర మార్గాలను అనుసరిస్తుంది; అది ఉజ్జాయింపు మాత్రమే.</string>
+    <string name="atlas_legend_sea">ప్రయాణంలో సముద్ర మార్గం</string>
 </resources>

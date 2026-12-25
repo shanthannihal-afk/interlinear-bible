@@ -142,6 +142,71 @@ class MapLine(val points: FloatArray) {
     }
 }
 
+/**
+ * The way of a journey: a line that can be followed step by step. Distances along it are in map
+ * units, so a traveller keeps one pace on the screen. [sea]: from which point to which it goes by ship.
+ */
+class Way(val line: MapLine, sea: List<IntRange>) {
+    private val p = line.points
+    private val run = FloatArray(p.size / 2).also { for (i in 1 until it.size) it[i] = it[i - 1] + hypot(p[2 * i] - p[2 * i - 2], p[2 * i + 1] - p[2 * i - 1]) }
+    val length = run.last()
+
+    /** A stretch all by land or all by sea, between two distances along the way. */
+    class Stretch(val from: Float, val to: Float, val sea: Boolean, val line: MapLine)
+
+    val stretches: List<Stretch> = buildList {
+        val last = run.size - 1
+        var i = 0
+        while (i < last) {
+            val ship = sea.firstOrNull { i >= it.first && i < it.last }
+            val end = ship?.last ?: sea.filter { it.first > i }.minOfOrNull { it.first } ?: last
+            add(Stretch(run[i], run[end], ship != null, MapLine(p.copyOfRange(2 * i, 2 * end + 2))))
+            i = end
+        }
+    }
+
+    /** How far along the way its [point] is. */
+    fun at(point: Int) = run[point]
+
+    fun bySea(d: Float) = stretches.firstOrNull { d < it.to }?.sea ?: stretches.last().sea
+
+    /** Whether most of the way between two distances goes by ship. */
+    fun mostlySea(from: Float, to: Float) =
+        stretches.sumOf { if (it.sea) (min(to, it.to) - max(from, it.from)).coerceAtLeast(0f).toDouble() else 0.0 } > (to - from) / 2
+
+    /** The point before [d], or the first. */
+    private fun before(d: Float): Int {
+        var lo = 0
+        var hi = run.size - 2
+        while (lo < hi) { val m = (lo + hi + 1) / 2; if (run[m] <= d) lo = m else hi = m - 1 }
+        return lo
+    }
+
+    private inline fun <T> between(d: Float, f: (i: Int, t: Float) -> T): T {
+        val i = before(d)
+        val step = run[i + 1] - run[i]
+        return f(i, if (step <= 0f) 0f else ((d - run[i]) / step).coerceIn(0f, 1f))
+    }
+
+    fun x(d: Float) = between(d) { i, t -> p[2 * i] + (p[2 * i + 2] - p[2 * i]) * t }
+    fun y(d: Float) = between(d) { i, t -> p[2 * i + 1] + (p[2 * i + 3] - p[2 * i + 1]) * t }
+
+    /** Which way the traveller faces at [d], in map units along the way. */
+    fun dx(d: Float) = between(d) { i, _ -> p[2 * i + 2] - p[2 * i] }
+    fun dy(d: Float) = between(d) { i, _ -> p[2 * i + 3] - p[2 * i + 1] }
+
+    /** The line from one distance to another. */
+    fun part(from: Float, to: Float): MapLine {
+        val a = before(from)
+        val z = before(to)
+        val out = FloatArray(2 * (z - a) + 4)
+        out[0] = x(from); out[1] = y(from)
+        p.copyInto(out, 2, 2 * a + 2, 2 * z + 2)
+        out[out.size - 2] = x(to); out[out.size - 1] = y(to)
+        return MapLine(out)
+    }
+}
+
 /** The coasts, lakes and rivers of the whole world, and today's borders. */
 class MapWorld(shapes: List<MapShape>) {
     /** Outlines whose inside is land; [seas] are the seas within them (the Caspian). */

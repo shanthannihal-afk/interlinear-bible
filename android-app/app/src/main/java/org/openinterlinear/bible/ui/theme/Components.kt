@@ -70,7 +70,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
+import kotlin.math.ceil
 import org.openinterlinear.bible.R
 
 /*
@@ -397,36 +399,35 @@ fun Pill(
 @Composable
 fun <T> SegmentedToggle(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    Row(
-        modifier
-            .clip(Codex.pill)
-            .background(colors.surfaceContainer)
-            .padding(Codex.space.xs)
-            .selectableGroup(),
-    ) {
-        for ((value, label) in options) {
-            val on = value == selected
-            Box(
-                Modifier
-                    .weight(1f)
-                    .clip(Codex.pill)
-                    .background(if (on) colors.surfaceContainerLowest else Color.Transparent)
-                    .then(if (on) Modifier.border(1.dp, colors.outlineVariant, Codex.pill) else Modifier)
-                    .selectable(selected = on, role = Role.Tab, onClick = { onSelect(value) })
-                    .heightIn(min = 40.dp)
-                    .padding(horizontal = Codex.space.s),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    label,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (on) colors.primary else colors.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    // With large text a long label gets smaller before it is cut short.
-                    autoSize = TextAutoSize.StepBased(9.sp, MaterialTheme.typography.labelLarge.fontSize, 1.sp),
-                )
+    BoxWithConstraints(modifier.clip(Codex.pill).background(colors.surfaceContainer).padding(Codex.space.xs)) {
+        // With large text all the labels get smaller, to one size, before any is cut short.
+        val style = MaterialTheme.typography.labelLarge
+        val longest = options.map { textWidth(it.second, style) }.reduce { a, b -> max(a, b) }
+        val fit = (maxWidth / options.size - Codex.space.s * 2 - 1.dp) / longest
+        val labelStyle = style.scaledTo(fit)
+        Row(Modifier.selectableGroup()) {
+            for ((value, label) in options) {
+                val on = value == selected
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .clip(Codex.pill)
+                        .background(if (on) colors.surfaceContainerLowest else Color.Transparent)
+                        .then(if (on) Modifier.border(1.dp, colors.outlineVariant, Codex.pill) else Modifier)
+                        .selectable(selected = on, role = Role.Tab, onClick = { onSelect(value) })
+                        .heightIn(min = 40.dp)
+                        .padding(horizontal = Codex.space.s),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        label,
+                        style = labelStyle,
+                        color = if (on) colors.primary else colors.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
@@ -475,6 +476,62 @@ fun EmptyState(icon: Painter, title: String, body: String, modifier: Modifier = 
     }
 }
 
+/** The width of the longest single word in [texts]: in anything narrower it would be broken in two. */
+@Composable
+fun widestWord(texts: List<String>, style: TextStyle): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(texts, style, density) {
+        with(density) { ceil(texts.maxOfOrNull { measurer.measure(it, style).multiParagraph.intrinsics.minIntrinsicWidth } ?: 0f).toDp() }
+    }
+}
+
+/**
+ * This style with letters [scale] times as large on the screen. Android enlarges small text
+ * more than large, so a size in sp cannot simply be multiplied: it would shrink too little.
+ */
+@Composable
+fun TextStyle.scaledTo(scale: Float): TextStyle {
+    if (scale >= 1f) return this
+    val density = LocalDensity.current
+    return with(density) {
+        fun TextUnit.scaled() = if (isSp) (toDp() * scale).toSp() else this
+        copy(fontSize = fontSize.scaled(), lineHeight = lineHeight.scaled(), letterSpacing = letterSpacing.scaled())
+    }
+}
+
+/** Two cards side by side, equally tall; one above the other where half the width is less than [minWidth] each. */
+@Composable
+fun CardPair(minWidth: Dp, first: @Composable (Modifier) -> Unit, second: @Composable (Modifier) -> Unit) {
+    BoxWithConstraints {
+        if (minWidth * 2 + Codex.space.s <= maxWidth) {
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                first(Modifier.weight(1f).fillMaxHeight())
+                second(Modifier.weight(1f).fillMaxHeight())
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                first(Modifier)
+                second(Modifier)
+            }
+        }
+    }
+}
+
+/** The width of [text] on one line. */
+@Composable
+private fun textWidth(text: String, style: TextStyle): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(text, style, density) { with(density) { measurer.measure(text, style, maxLines = 1).size.width.toDp() } }
+}
+
+/** The least space between the labels of two tabs. */
+private val TAB_GAP = 14.dp
+
+/** Android's least size for something to tap. */
+private val SMALLEST_TAB = 48.dp
+
 /** One destination of [CodexNavBar]. */
 data class NavItem(val label: String, val icon: Painter, val selected: Boolean, val onClick: () -> Unit)
 
@@ -485,21 +542,35 @@ data class NavItem(val label: String, val icon: Painter, val selected: Boolean, 
 @Composable
 fun CodexNavBar(items: List<NavItem>) {
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.background(colors.background)) {
+    BoxWithConstraints(Modifier.background(colors.background).windowInsetsPadding(WindowInsets.navigationBars)) {
+        // Five equal tabs, unless a label is wider than its tab (large text; Tamil's "Settings" is
+        // one long word): then the tabs share the bar by the width of their labels, and the labels
+        // stop growing, all at the same size, where they fill it. None is ever cut short, and
+        // none gets a tab too narrow to tap.
+        val label = MaterialTheme.typography.labelSmall
+        val bold = label.copy(fontWeight = FontWeight.Bold)
+        val widths = items.map { textWidth(it.label, bold) }
+        val equal = widths.all { it + TAB_GAP <= maxWidth / items.size }
+        fun tabs(fit: Float) = widths.map { max(it * fit + TAB_GAP, SMALLEST_TAB) }
+        fun List<Dp>.total() = fold(0.dp) { a, b -> a + b }
+        var fit = 1f
+        while (!equal && fit > 0.4f && tabs(fit).total() > maxWidth) fit -= 0.01f
+        val labelStyle = label.scaledTo(fit)
+        val spare = ((maxWidth - tabs(fit).total()) / items.size).coerceAtLeast(0.dp)
+        val shares = tabs(fit).map { (it + spare).value }
         Rule()
         Row(
             Modifier
                 .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.navigationBars)
                 // Taller when the phone's text is large, so the labels are never cut off.
                 .heightIn(min = 68.dp)
                 .height(IntrinsicSize.Min)
                 .selectableGroup(),
         ) {
-            for (item in items) {
+            items.forEachIndexed { i, item ->
                 Column(
                     Modifier
-                        .weight(1f)
+                        .weight(if (equal) 1f else shares[i])
                         .fillMaxHeight()
                         .selectable(selected = item.selected, role = Role.Tab, onClick = item.onClick)
                         .padding(top = 6.dp, bottom = 8.dp),
@@ -521,7 +592,7 @@ fun CodexNavBar(items: List<NavItem>) {
                     Text(
                         item.label,
                         Modifier.padding(top = 2.dp),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = labelStyle,
                         fontWeight = if (item.selected) FontWeight.Bold else FontWeight.Medium,
                         color = if (item.selected) colors.primary else colors.onSurfaceVariant,
                         maxLines = 1,

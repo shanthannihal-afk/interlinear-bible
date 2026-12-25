@@ -427,9 +427,20 @@
     <string name="atlas_legend_power">A kingdom or empire of the time</string>
     <string name="atlas_legend_border">Today’s border</string>
     <string name="atlas_legend_place">A place in the Bible or its world; tap it</string>
-    <string name="atlas_legend_route">A journey, with arrows</string>
+    <string name="atlas_legend_route">A journey; tap its name to travel along</string>
     <string name="atlas_source">Coasts, rivers and today’s borders: Natural Earth (public domain).</string>
     <string name="atlas_open">Open the big map, then and now</string>
     <string name="atlas_show_era">Show on the map</string>
     <string name="atlas_description">Map, %1$s: %2$s</string>
+    <string name="atlas_travel">Travel along</string>
+    <string name="atlas_travel_again">Travel again</string>
+    <string name="atlas_pause">Pause</string>
+    <string name="atlas_next_stop">Next stop</string>
+    <string name="atlas_previous_stop">Previous stop</string>
+    <string name="atlas_about_km">about %1$s km</string>
+    <string name="atlas_by_land">by land</string>
+    <string name="atlas_by_sea">by sea</string>
+    <string name="atlas_stops">%1$s stops</string>
+    <string name="atlas_way_note">The way between the stops follows the roads and sea lanes known from the time, and is approximate.</string>
+    <string name="atlas_legend_sea">The part of a journey by sea</string>
 </resources>

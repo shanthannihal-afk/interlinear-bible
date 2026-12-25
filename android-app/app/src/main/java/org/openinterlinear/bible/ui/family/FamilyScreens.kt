@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -80,6 +83,9 @@ import org.openinterlinear.bible.ui.theme.headingGone
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.openinterlinear.bible.ui.theme.SectionTitle
 
+/** The search box's place in the family page's list: after the introduction and the tree. */
+private const val SEARCH_BOX = 2
+
 /** Adam and Eve's family: the tree, finding someone, the family lines and articles. */
 @Composable
 fun FamilyScreen(
@@ -98,7 +104,13 @@ fun FamilyScreen(
     Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.family_title), onBack, bar) }) { padding ->
         val f = family ?: return@Scaffold Loading(padding)
         val names = rememberNames(f)
+        val list = rememberLazyListState()
+        // The keyboard would cover the search box and what it finds: while typing, the box is at the top.
+        var searching by remember { mutableStateOf(false) }
+        LaunchedEffect(searching) { if (searching) list.animateScrollToItem(SEARCH_BOX) }
         LazyColumn(
+            Modifier.imePadding(),
+            state = list,
             contentPadding = PaddingValues(
                 start = Codex.space.l, end = Codex.space.l,
                 top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
@@ -130,7 +142,7 @@ fun FamilyScreen(
                 OutlinedTextField(
                     query,
                     { query = it },
-                    Modifier.fillMaxWidth().padding(top = Codex.space.s),
+                    Modifier.fillMaxWidth().padding(top = Codex.space.s).onFocusChanged { searching = it.isFocused },
                     placeholder = { Text(stringResource(R.string.family_search_hint)) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     trailingIcon = if (query.isEmpty()) null else ({
@@ -303,7 +315,7 @@ fun PersonScreen(
                     }
                     p.brief?.let {
                         Text(it, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.bodyLarge)
-                        if (lang != "en") {
+                        if (p.briefInEnglish) {
                             Text(stringResource(R.string.family_brief_english), style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.tertiary)
                         }

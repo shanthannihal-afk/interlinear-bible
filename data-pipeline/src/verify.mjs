@@ -106,6 +106,13 @@ check('morph table covers ≥99% of segments', morphMissing / morphTotal < 0.01,
   check('every era has a map', n('SELECT COUNT(*) n FROM era WHERE key NOT IN (SELECT key FROM atlas_era)') === 0, `${n('SELECT COUNT(*) n FROM atlas_era')} maps`);
   check('every place on the book maps is on the big map', n('SELECT COUNT(*) n FROM intro_place WHERE key NOT IN (SELECT key FROM atlas_place)') === 0, `${n('SELECT COUNT(*) n FROM atlas_place')} places`);
   check('today\'s countries', n('SELECT COUNT(*) n FROM country') > 200 && n('SELECT COUNT(*) n FROM atlas_place WHERE country IS NOT NULL AND country NOT IN (SELECT code FROM country)') === 0);
+  const routes = all('SELECT data FROM atlas_era').flatMap((r) => JSON.parse(r.data).routes);
+  const told = JSON.parse(one("SELECT text FROM atlas_text WHERE key = 'steps'").text);
+  const lost = routes.filter((r) => r.steps.length < 2 || r.steps.length !== told[r.key]?.length || r.steps[0][0] !== 0
+    || r.steps.at(-1)[0] !== r.line.length - 1 || r.steps.some((s, i) => i && s[0] <= r.steps[i - 1][0])
+    || r.sea.some(([a, z]) => a >= z || z >= r.line.length));
+  check('journeys stop by stop', routes.length >= 20 && lost.length === 0,
+    `${routes.length} journeys, ${routes.reduce((k, r) => k + r.steps.length, 0)} stops${lost.length ? `, broken: ${lost.map((r) => r.key).join(', ')}` : ''}`);
   // Jerusalem's status is disputed: the map names no country for it.
   check('no country named for Jerusalem', one("SELECT country FROM atlas_place WHERE key = 'jerusalem'").country === null);
 }
@@ -120,7 +127,14 @@ for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   // The family tree and the maps are complete in every language.
   const named = new Set(db.prepare("SELECT id FROM person_name WHERE name <> ''").all().map((r) => r.id));
   const nameless = all('SELECT id, name FROM person WHERE unnamed = 0').filter((r) => !named.has(r.id));
+  const described = new Map(db.prepare('SELECT id, brief FROM person_brief').all().map((r) => [r.id, r.brief]));
+  const undescribed = all('SELECT id, name, brief FROM person WHERE brief IS NOT NULL').filter((r) => !described.get(r.id));
+  const untranslated = [...described.values()].filter((t) => /[{}]/.test(t) || (p !== 'es' && /[a-z]/i.test(t)));
+  check(`pack-${p} descriptions of people`, undescribed.length === 0 && untranslated.length === 0,
+    `${described.size}${undescribed.length ? `, none for ${undescribed.slice(0, 8).map((r) => r.name).join(', ')}` : ''}${untranslated.length ? `, not translated: ${untranslated.slice(0, 3).join(' / ')}` : ''}`);
   const keys = (table, d = db) => d.prepare(`SELECT key FROM ${table} ORDER BY key`).all().map((r) => r.key).join();
+  const stops = (d) => Object.values(JSON.parse(d.prepare("SELECT text FROM atlas_text WHERE key = 'steps'").get().text)).map((l) => l.filter((s) => s.text).length).join();
+  check(`pack-${p} journeys`, stops(db) === stops(core));
   const same = ['family_text', 'atlas_text', 'guide'].filter((t) => keys(t) !== keys(t, core));
   check(`pack-${p} family tree and maps`, nameless.length === 0 && same.length === 0,
     `${named.size} names${nameless.length ? `, none for ${nameless.slice(0, 8).map((r) => r.name).join(', ')}` : ''}${same.length ? `, incomplete: ${same.join(', ')}` : ''}`);

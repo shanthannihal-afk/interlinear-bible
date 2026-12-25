@@ -396,9 +396,20 @@
     <string name="atlas_legend_power">उस समय का राज्य या साम्राज्य</string>
     <string name="atlas_legend_border">आज की सीमा</string>
     <string name="atlas_legend_place">बाइबल या उसके समय का स्थान; छूकर देखें</string>
-    <string name="atlas_legend_route">यात्रा, तीरों के साथ</string>
+    <string name="atlas_legend_route">यात्रा; देखने के लिए उसके नाम को छुएँ</string>
     <string name="atlas_source">तट, नदियाँ और आज की सीमाएँ: Natural Earth (सार्वजनिक डोमेन)।</string>
     <string name="atlas_open">बड़ा नक्शा खोलें, तब और अब</string>
     <string name="atlas_show_era">नक्शे पर दिखाएँ</string>
     <string name="atlas_description">नक्शा, %1$s: %2$s</string>
+    <string name="atlas_travel">यात्रा देखें</string>
+    <string name="atlas_travel_again">फिर से देखें</string>
+    <string name="atlas_pause">रोकें</string>
+    <string name="atlas_next_stop">अगला पड़ाव</string>
+    <string name="atlas_previous_stop">पिछला पड़ाव</string>
+    <string name="atlas_about_km">लगभग %1$s कि.मी.</string>
+    <string name="atlas_by_land">स्थल-मार्ग से</string>
+    <string name="atlas_by_sea">समुद्र-मार्ग से</string>
+    <string name="atlas_stops">%1$s पड़ाव</string>
+    <string name="atlas_way_note">पड़ावों के बीच का मार्ग उस समय की ज्ञात सड़कों और समुद्री मार्गों पर चलता है, और अनुमानित है।</string>
+    <string name="atlas_legend_sea">यात्रा का समुद्री भाग</string>
 </resources>

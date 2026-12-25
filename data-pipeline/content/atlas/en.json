@@ -132,6 +132,183 @@
     "paul-3": "Paul's third journey, about AD 52–57",
     "paul-rome": "Paul's voyage to Rome, about AD 59–60"
   },
+  "steps": {
+    "abraham": [
+      {"text": "Terah leaves the city of Ur with Abram, Sarai and Lot, bound for Canaan."},
+      {"text": "The family settles here, and Terah dies. God calls Abram to go on; he is 75."},
+      {"text": "God promises this land to Abram’s descendants, and he builds an altar."},
+      {"text": "He camps between Bethel and Ai and builds another altar."},
+      {"name": "Egypt", "text": "Famine drives them to Egypt. Afraid for his life, Abram says Sarai is his sister."},
+      {"text": "Back at Bethel, their herds are too many for the land. Lot chooses the Jordan valley, and they part."},
+      {"text": "Abram settles by the oaks of Mamre at Hebron and builds an altar."}
+    ],
+    "joseph": [
+      {"text": "Jacob sends Joseph, 17 years old, to see how his brothers and the flocks are doing."},
+      {"text": "They are not here. A man tells him they have gone on to Dothan."},
+      {"text": "His brothers throw him into a pit, then sell him to traders for 20 pieces of silver."},
+      {"name": "Egypt", "text": "Potiphar, an officer of Pharaoh, buys him. Falsely accused by his wife, Joseph is put in prison."},
+      {"text": "At 30, after explaining Pharaoh’s dreams, Joseph rules Egypt for him. The Bible does not name the city."}
+    ],
+    "exodus": [
+      {"text": "On the night of the Passover, Pharaoh lets Israel go, and the people set out from Rameses."},
+      {"text": "From here the LORD goes before them, in a pillar of cloud by day and of fire by night."},
+      {"name": "Crossing the sea", "text": "The waters part, and Israel crosses on dry ground. The exact place is not known."},
+      {"name": "Marah", "text": "The water is bitter. The LORD shows Moses a piece of wood; he throws it in, and the water turns sweet."},
+      {"text": "They camp here by twelve springs and seventy palm trees."},
+      {"name": "Rephidim", "text": "Water flows from the rock. Amalek attacks and is beaten while Moses holds up his hands."},
+      {"text": "In the third month God makes his covenant with Israel here and gives the Ten Commandments."},
+      {"text": "Twelve scouts return from Canaan. The people are afraid to go in, and wander for forty years."},
+      {"text": "They keep away from Edom, the land of Esau’s children, and go round it towards Moab."},
+      {"text": "Moses sees the promised land from the mountain, and dies."},
+      {"text": "With Joshua leading, Israel crosses the Jordan on dry ground opposite Jericho."}
+    ],
+    "joshua": [
+      {"name": "Shittim", "text": "Israel leaves its camp. When the priests step into the flooded Jordan, the water stops."},
+      {"text": "On the seventh day they march round it seven times. At the shout, the wall falls."},
+      {"text": "The first attack fails because of Achan’s theft. The second time, an ambush takes the city."},
+      {"text": "Joshua builds an altar on Mount Ebal, beside Shechem, and reads the whole law to the people."},
+      {"text": "After a night march he saves Gibeon from five kings. “The sun stood still, and the moon stopped.”"},
+      {"text": "Lachish falls on the second day of the siege."},
+      {"text": "Joshua takes Hebron and the towns around it."},
+      {"text": "He defeats the kings of the north by the waters of Merom and burns Hazor, their chief city."}
+    ],
+    "queen-sheba": [
+      {"text": "The queen hears of Solomon’s fame and sets out with camels, spices, gold and precious stones."},
+      {"text": "A caravan town on the incense road. The Bible does not tell her route; this was the main road from Arabia."},
+      {"text": "Solomon’s port on the Red Sea, where he built his ships."},
+      {"text": "She tests him with hard questions, and he answers them all. She gives him 120 talents of gold."}
+    ],
+    "elijah": [
+      {"text": "In the drought a widow shares her last bread with Elijah. Her flour and oil do not run out."},
+      {"text": "Fire from the LORD falls on his altar, and the people say, “The LORD, he is God!”"},
+      {"text": "Rain comes at last, and Elijah runs here ahead of Ahab’s chariot. Jezebel vows to kill him."},
+      {"text": "He goes on alone into the desert and asks to die. An angel gives him bread and water, twice."},
+      {"text": "After forty days and nights he reaches Horeb. Not in the wind, the earthquake or the fire, but in a low whisper, God speaks."}
+    ],
+    "jonah": [
+      {"text": "God sends Jonah to Nineveh, but he boards a ship for Tarshish, the other way."},
+      {"name": "At sea", "text": "In a great storm the sailors throw Jonah overboard, as he asks. A great fish swallows him."},
+      {"text": "After three days the fish leaves him on dry land. The Bible does not say where."},
+      {"text": "“Forty more days, and Nineveh will be overthrown!” The whole city turns from evil, and God spares it."}
+    ],
+    "israel-exiled": [
+      {"text": "After a siege of three years, Assyria takes Samaria. The northern kingdom ends."},
+      {"text": "Some of the captives are settled here, by the Habor, the river of Gozan."},
+      {"text": "Others are sent as far as the towns of the Medes, about 1,250 km from home in a straight line."}
+    ],
+    "sennacherib": [
+      {"text": "King Sennacherib marches west against the kings who refuse him tribute, Hezekiah among them."},
+      {"text": "His own records tell that the king of Sidon fled from him overseas."},
+      {"text": "He besieges Lachish. Hezekiah sends silver and gold, but the army does not turn back."},
+      {"text": "His officers call on Jerusalem to surrender. The army is struck in one night, and he goes home without taking the city."}
+    ],
+    "to-babylon": [
+      {"text": "Nebuchadnezzar’s army burns the temple, breaks down the walls and takes the people captive."},
+      {"text": "The captives are gathered here in chains. Jeremiah is among them, and is set free."},
+      {"text": "Nebuchadnezzar’s headquarters. He sentences King Zedekiah and the leaders of Judah here."},
+      {"text": "“By the rivers of Babylon we sat and wept.” Jeremiah had written: build houses, plant gardens, seek the city’s peace."},
+      {"text": "Exiles live near here at Tel-abib, by the Chebar canal, where Ezekiel saw his visions."}
+    ],
+    "jeremiah": [
+      {"name": "Mizpah", "text": "Jeremiah stays with Gedaliah, the governor of those left in Judah. Gedaliah is murdered."},
+      {"text": "Afraid of Babylon, the people stop here on the way to Egypt. Jeremiah tells them: stay in this land."},
+      {"text": "They go, and take Jeremiah with them. He buries stones here as a sign that Babylon will come to Egypt too."},
+      {"text": "Jeremiah speaks to the Jews living in Egypt, in Memphis and other towns: turn from idols."}
+    ],
+    "return": [
+      {"text": "King Cyrus lets the exiles go home and rebuild the temple. More than 42,000 set out."},
+      {"text": "The straight way is desert, so the road follows the Euphrates. Years later, Ezra took four months for the journey."},
+      {"text": "They build the altar, then lay the foundation of the temple. Some shout for joy; the old weep."}
+    ],
+    "nehemiah": [
+      {"text": "Nehemiah, the king’s cupbearer, hears that Jerusalem’s walls are in ruins. King Artaxerxes lets him go and rebuild."},
+      {"name": "Across the Euphrates", "text": "He shows the king’s letters to the governors beyond the river. Soldiers ride with him."},
+      {"text": "He inspects the walls by night, then calls the people to build. They finish in 52 days."}
+    ],
+    "alexander": [
+      {"text": "334 BC: Alexander, 21, sets out against Persia. Daniel had seen a goat charging from the west."},
+      {"name": "The river Granicus", "text": "He crosses into Asia and wins his first battle against the Persians here."},
+      {"text": "333 BC: he defeats King Darius III, who flees."},
+      {"text": "332 BC: he builds a causeway out to the island city and takes it after seven months."},
+      {"text": "331 BC: he founds a city that bears his name. It will have a large Jewish community."},
+      {"text": "331 BC: the battle that ends the Persian empire."},
+      {"text": "Babylon opens its gates to him."},
+      {"text": "330 BC: the palaces of the Persian kings go up in flames."},
+      {"text": "Three hard years of war in Bactria and Sogdiana, today’s Afghanistan and Uzbekistan."},
+      {"text": "326 BC: he enters India. Farther on, his tired army refuses to go on, and he turns back."},
+      {"text": "323 BC: he dies here, aged 32. His generals divide the empire, as Daniel had seen."}
+    ],
+    "flight-egypt": [
+      {"text": "An angel warns Joseph that Herod wants to kill the child. They leave by night."},
+      {"name": "Egypt", "text": "They stay until Herod dies. Matthew does not say where; tradition remembers places near today’s Cairo."},
+      {"text": "After Herod’s death they return, and settle in Nazareth in Galilee."}
+    ],
+    "last-journey": [
+      {"text": "Jesus sets out for Jerusalem, knowing what waits for him there."},
+      {"name": "Between Samaria and Galilee", "text": "Ten men with leprosy are healed. One, a Samaritan, comes back to thank him."},
+      {"name": "Beyond the Jordan", "text": "Crowds gather, and he teaches them. He takes little children in his arms and blesses them."},
+      {"text": "Blind Bartimaeus receives his sight, and Zacchaeus the tax collector welcomes Jesus into his house."},
+      {"text": "Six days before the Passover, Mary pours costly perfume on his feet."},
+      {"text": "He rides in on a young donkey, and the crowd spreads cloaks on the road before him."}
+    ],
+    "paul-1": [
+      {"text": "While the church fasts and prays, the Holy Spirit sets apart Barnabas and Saul (Paul)."},
+      {"name": "Seleucia", "text": "The port of Antioch. They sail for Cyprus, where Barnabas comes from."},
+      {"text": "They preach in the synagogues. John Mark is with them as a helper."},
+      {"text": "The sorcerer Elymas opposes them and is struck blind. The governor, Sergius Paulus, believes."},
+      {"text": "John Mark leaves them here and goes back to Jerusalem."},
+      {"text": "Paul preaches in the synagogue. A week later almost the whole city comes; then they are driven out."},
+      {"text": "Many believe, but the city is divided. They learn of a plan to stone them, and leave."},
+      {"text": "Paul heals a lame man, and the crowd takes them for gods. Later they stone him and leave him for dead."},
+      {"text": "They make many disciples. From here they turn back the way they came."},
+      {"text": "In each town on the way back they encourage the believers and appoint elders."},
+      {"text": "After preaching in Perga, they take a ship from here."},
+      {"text": "They tell the church all that God has done, and how he opened the door of faith to the Gentiles."}
+    ],
+    "paul-2": [
+      {"text": "Paul and Barnabas disagree about taking Mark, and part. Paul leaves with Silas."},
+      {"text": "Young Timothy joins them."},
+      {"text": "At night Paul sees a man of Macedonia, who begs him, “Come over and help us.”"},
+      {"text": "They sail by the island of Samothrace and land in Europe."},
+      {"text": "Lydia, a seller of purple cloth, believes. At midnight an earthquake opens the prison, and the jailer believes too."},
+      {"text": "Paul teaches in the synagogue on three Sabbaths. A mob forms, and they leave by night."},
+      {"text": "People here search the Scriptures every day to see whether Paul’s message is true."},
+      {"text": "On the Areopagus Paul speaks of the “unknown God”, who made the world."},
+      {"text": "He makes tents with Aquila and Priscilla, and stays a year and a half."},
+      {"text": "The eastern port of Corinth. Paul has his hair cut here because of a vow."},
+      {"text": "A short visit. Paul leaves Aquila and Priscilla here and promises to return, if God wills."},
+      {"text": "He lands at Caesarea, then goes up and greets the church."},
+      {"text": "Back in Antioch, after about three years."}
+    ],
+    "paul-3": [
+      {"text": "Paul sets out again from Antioch."},
+      {"text": "He goes from place to place through Galatia and Phrygia, strengthening the disciples."},
+      {"text": "He teaches here for more than two years. The silversmiths start a riot over their goddess Artemis."},
+      {"text": "A door is open for the gospel, but Paul does not find Titus here and goes on to Macedonia."},
+      {"text": "He travels through Macedonia, encouraging the believers with many words."},
+      {"text": "Three months in Greece. He probably wrote the letter to the Romans here."},
+      {"text": "Because of a plot against him at sea, he goes back by land. After the Passover he sails."},
+      {"text": "Paul talks until midnight. Eutychus falls asleep, falls from a window and dies; Paul brings him back alive."},
+      {"text": "He sends for the elders of Ephesus and says goodbye. They weep, for they will not see him again."},
+      {"text": "Here they find a ship crossing to Phoenicia."},
+      {"text": "Seven days with the disciples. The families walk with them to the beach, and all kneel and pray."},
+      {"text": "One day with the believers here."},
+      {"text": "At Philip’s house the prophet Agabus ties himself with Paul’s belt: so will Paul be bound in Jerusalem."},
+      {"text": "The believers welcome him gladly. Days later a mob seizes him in the temple, and Roman soldiers arrest him."}
+    ],
+    "paul-rome": [
+      {"text": "Paul has appealed to Caesar. The centurion Julius takes him and other prisoners aboard."},
+      {"text": "Julius treats Paul kindly and lets him visit his friends."},
+      {"text": "They change to a ship from Alexandria bound for Italy."},
+      {"text": "Winter is near. Paul warns them not to go on, but the ship sails."},
+      {"name": "Adrift", "text": "A violent wind drives the ship for fourteen days. An angel tells Paul that no one will be lost."},
+      {"text": "The ship breaks up, but all 276 reach land. A snake bites Paul, and he is not harmed."},
+      {"text": "After three months on Malta, another ship brings them here for three days."},
+      {"text": "A south wind rises the next day and carries them north."},
+      {"text": "They leave the ship here and stay a week with believers."},
+      {"text": "For two years, under guard in his own rented house, Paul preaches to all who come."}
+    ]
+  },
   "elsewhere": {
     "harappa": {"name": "Indus cities", "note": "The brick cities of the Indus valley, such as Harappa, are being abandoned after 700 years."},
     "stonehenge": {"name": "Stonehenge", "note": "The great stone circle in Britain is already about 700 years old."},

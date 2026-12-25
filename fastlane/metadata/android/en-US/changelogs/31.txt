@@ -1,0 +1,4 @@
+Version 1.8.0: travel along on the maps
+• All 20 journeys on the maps now move: follow Abraham, the Exodus or Paul stop by stop, on foot or by ship, with what happened at each stop, its verses and the distance
+• The line about each of the 1,465 people in Adam and Eve's family is now in Telugu, Hindi, Tamil and Spanish too, and about 30 are corrected
+• Large text: tab names and long words are no longer cut

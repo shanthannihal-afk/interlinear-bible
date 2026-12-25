@@ -1,12 +1,12 @@
 package org.openinterlinear.bible.ui.books
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -41,17 +41,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.CardPair
 import org.openinterlinear.bible.ui.theme.CodexTopBar
 import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.theme.bookAccent
+import org.openinterlinear.bible.ui.theme.scaledTo
+import org.openinterlinear.bible.ui.theme.widestWord
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -83,8 +87,15 @@ fun BooksScreen(
         topBar = { CodexTopBar(stringResource(R.string.tab_bible), eyebrow = stringResource(R.string.app_name), scroll = bar) },
     ) { padding ->
         if (books.isEmpty()) return@Scaffold
+        // Side by side only where no word has to be broken in two: large text or long words (Tamil) get the whole width.
+        val type = MaterialTheme.typography
+        val tileWidth = max(widestWord(books.map { it.name }, type.titleSmall) * SMALLEST_NAME + TILE_INSETS, 150.dp)
+        val cardWidth = max(
+            widestWord(CARD_TITLES.map { stringResource(it) }, type.titleSmall),
+            widestWord(CARD_NOTES.map { stringResource(it) }, type.bodySmall),
+        ) + Codex.space.l * 2
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 150.dp),
+            columns = GridCells.Adaptive(minSize = tileWidth),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 start = Codex.space.l,
@@ -115,35 +126,17 @@ fun BooksScreen(
             // Bible times, Adam and Eve's family and the maps.
             item(key = "background", span = { GridItemSpan(maxLineSpan) }) {
                 Column(verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
-                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
-                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onTimeline) {
-                            Text(stringResource(R.string.timeline_title), style = MaterialTheme.typography.titleSmall)
-                            Text(stringResource(R.string.timeline_short), Modifier.padding(top = 2.dp),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onCalendar) {
-                            Text(stringResource(R.string.calendar_title), style = MaterialTheme.typography.titleSmall)
-                            Text(stringResource(R.string.calendar_short), Modifier.padding(top = 2.dp),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Codex.space.s)) {
-                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onGuide) {
-                            Text(stringResource(R.string.guide_title), style = MaterialTheme.typography.titleSmall)
-                            Text(stringResource(R.string.guide_short), Modifier.padding(top = 2.dp),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        InkCard(Modifier.weight(1f).fillMaxHeight(), onClick = onFamily) {
-                            Text(stringResource(R.string.family_title), style = MaterialTheme.typography.titleSmall)
-                            Text(stringResource(R.string.family_short), Modifier.padding(top = 2.dp),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                    InkCard(onClick = onAtlas) {
-                        Text(stringResource(R.string.atlas_title), style = MaterialTheme.typography.titleSmall)
-                        Text(stringResource(R.string.atlas_short), Modifier.padding(top = 2.dp),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    CardPair(
+                        cardWidth,
+                        { TopicCard(R.string.timeline_title, R.string.timeline_short, onTimeline, it) },
+                        { TopicCard(R.string.calendar_title, R.string.calendar_short, onCalendar, it) },
+                    )
+                    CardPair(
+                        cardWidth,
+                        { TopicCard(R.string.guide_title, R.string.guide_short, onGuide, it) },
+                        { TopicCard(R.string.family_title, R.string.family_short, onFamily, it) },
+                    )
+                    TopicCard(R.string.atlas_title, R.string.atlas_short, onAtlas)
                 }
             }
             for (section in BookSection.entries.filter { it.testament == testament }) {
@@ -175,6 +168,25 @@ fun BooksScreen(
     }
 }
 
+private val CARD_TITLES = listOf(R.string.timeline_title, R.string.calendar_title, R.string.guide_title, R.string.family_title)
+private val CARD_NOTES = listOf(R.string.timeline_short, R.string.calendar_short, R.string.guide_short, R.string.family_short)
+
+/** What a book tile has beside its name: the accent bar and the padding. */
+private val TILE_INSETS = 36.dp
+
+/** How far a long name may shrink to stay beside another book before each gets a line of its own. */
+private const val SMALLEST_NAME = 0.8f
+
+/** A way into one of the background topics. */
+@Composable
+private fun TopicCard(@StringRes title: Int, @StringRes note: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    InkCard(modifier, onClick = onClick) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(note), Modifier.padding(top = 2.dp),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
 /** A book: its name, how many chapters, and a gold dot when it is the one being read. */
 @Composable
 private fun BookTile(book: Book, reading: Boolean, onClick: () -> Unit) {
@@ -197,7 +209,11 @@ private fun BookTile(book: Book, reading: Boolean, onClick: () -> Unit) {
     ) {
         Box(Modifier.padding(start = Codex.space.s).width(4.dp).height(32.dp).background(bookAccent(book.id), CircleShape))
         Column(Modifier.weight(1f).padding(horizontal = Codex.space.m, vertical = Codex.space.s)) {
-            Text(book.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            BoxWithConstraints {
+                val style = MaterialTheme.typography.titleSmall
+                val fit = (maxWidth - 1.dp) / widestWord(listOf(book.name), style)
+                Text(book.name, style = style.scaledTo(fit), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
             Text(chapters, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
         }
         if (reading) {
