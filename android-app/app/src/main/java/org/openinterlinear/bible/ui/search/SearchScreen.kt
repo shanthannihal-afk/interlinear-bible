@@ -1,6 +1,15 @@
 package org.openinterlinear.bible.ui.search
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.produceState
+import androidx.compose.ui.res.painterResource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.openinterlinear.bible.data.Page
+import org.openinterlinear.bible.ui.Topic
+import org.openinterlinear.bible.ui.map.RecordKind
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.data.TypedReference
@@ -79,6 +88,7 @@ fun SearchScreen(
     onBack: (() -> Unit)?,
     onOpen: (verseId: Int) -> Unit,
     onOpenChapter: (book: Int, chapter: Int) -> Unit,
+    onPage: (route: String) -> Unit,
 ) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val recent by container.settings.recentSearches.collectAsStateWithLifecycle()
@@ -97,6 +107,20 @@ fun SearchScreen(
     fun open(place: TypedReference) =
         if (place.verse > 0) onOpen(Ref.id(place.book, place.chapter, place.verse)) else onOpenChapter(place.book, place.chapter)
     val place = remember(input, books, english) { placeIn(input) }
+    // What the app itself has about it, already while it is typed: the screens by their titles, and all their pages.
+    val topics = Topic.entries.map { Page(it.route, Page.Kind.TOPIC, stringResource(it.title), stringResource(it.note)) } +
+        RecordKind.entries.map { Page("records/${it.key}", Page.Kind.TOPIC, stringResource(it.title), stringResource(it.short)) } +
+        Page("landmarks", Page.Kind.TOPIC, stringResource(R.string.landmarks_title), stringResource(R.string.landmarks_short)) +
+        Page("plans", Page.Kind.TOPIC, stringResource(R.string.plans_title), "")
+    val pages by produceState(emptyList<Page>(), input, lang) {
+        value = if (input.isBlank()) emptyList() else withContext(Dispatchers.Default) { Page.find(topics + container.pages.pages(lang), input) }
+    }
+    var allPages by rememberSaveable(input) { mutableStateOf(false) }
+    val openPage = { p: Page ->
+        container.settings.addRecentSearch(input)
+        keyboard?.hide()
+        onPage(p.route)
+    }
     val submit: (String) -> Unit = { q ->
         input = q
         keyboard?.hide()
@@ -158,13 +182,20 @@ fun SearchScreen(
             val rows = results
             if (rows == null) {
                 // Coming back to a search, its results load again: no start page in between.
-                if (submitted.isBlank()) {
+                if (pages.isNotEmpty()) LazyColumn { pages(pages, allPages, { allPages = true }, openPage) }
+                else if (submitted.isBlank()) {
                     val john = books.getOrNull(42)?.name?.let { "$it 3:16" }
                     StartPage(listOfNotNull(john, stringResource(R.string.search_word)) + EXAMPLES, recent, onPick = submit, onClear = container.settings::clearRecentSearches)
                 }
             } else {
                 val shown = rows
-                run {
+                // Word searches mark the word in each verse; Strong's and Hebrew/Greek searches
+                // find verses by their original words, so there is nothing to mark.
+                val mark = submitted.trim().takeIf { q -> q.none { it in 'Ͱ'..'Ͽ' || it in 'ἀ'..'῿' || it in '֐'..'׿' } && !STRONGS_LIKE.matches(q) }
+                val markStyle = SpanStyle(fontWeight = FontWeight.Bold, background = MaterialTheme.colorScheme.secondaryContainer)
+                LazyColumn {
+                pages(pages, allPages, { allPages = true }, openPage)
+                item {
                     // Filtering happens in the search itself, so a common word still finds
                     // New Testament verses beyond the first 500 of the whole Bible.
                     SegmentedToggle(
@@ -178,7 +209,7 @@ fun SearchScreen(
                         Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.xs),
                     )
                 }
-                Text(
+                item { Text(
                     when {
                         shown.isEmpty() -> stringResource(R.string.search_none)
                         rows.size >= 500 -> stringResource(R.string.search_first_500)
@@ -187,12 +218,7 @@ fun SearchScreen(
                     Modifier.padding(horizontal = Codex.space.l, vertical = Codex.space.s),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                // Word searches mark the word in each verse; Strong's and Hebrew/Greek searches
-                // find verses by their original words, so there is nothing to mark.
-                val mark = submitted.trim().takeIf { q -> q.none { it in 'Ͱ'..'Ͽ' || it in 'ἀ'..'῿' || it in '֐'..'׿' } && !STRONGS_LIKE.matches(q) }
-                val markStyle = SpanStyle(fontWeight = FontWeight.Bold, background = MaterialTheme.colorScheme.secondaryContainer)
-                LazyColumn {
+                ) }
                     items(shown, key = { it.hit.verseId }) { row ->
                         Column(
                             Modifier
@@ -214,6 +240,44 @@ fun SearchScreen(
             }
         }
     }
+}
+
+/** How many pages are listed before "See all". */
+private const val FEW_PAGES = 3
+
+@get:DrawableRes
+private val Page.Kind.icon get() = when (this) {
+    Page.Kind.TOPIC -> R.drawable.ic_layers
+    Page.Kind.PERSON -> R.drawable.ic_person
+    Page.Kind.OBJECT -> R.drawable.ic_model
+    Page.Kind.RECORD, Page.Kind.PLACE -> R.drawable.ic_globe
+    Page.Kind.JOURNEY -> R.drawable.ic_walk
+    Page.Kind.LAW -> R.drawable.ic_checklist
+    Page.Kind.FIND -> R.drawable.ic_picture
+    Page.Kind.EVIDENCE, Page.Kind.GUIDE -> R.drawable.ic_book
+}
+
+/** The pages of the app about what is looked for, above the verses. */
+private fun LazyListScope.pages(found: List<Page>, all: Boolean, onAll: () -> Unit, onOpen: (Page) -> Unit) {
+    if (found.isEmpty()) return
+    item(key = "pages") { Eyebrow(stringResource(R.string.search_pages), Modifier.padding(horizontal = Codex.space.l, vertical = Codex.space.xs)) }
+    items(if (all) found.take(100) else found.take(FEW_PAGES)) { p ->
+        Row(
+            Modifier.fillMaxWidth().clickable { onOpen(p) }.heightIn(min = 56.dp).padding(horizontal = Codex.space.l, vertical = Codex.space.s),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(p.kind.icon), contentDescription = null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+            Column(Modifier.weight(1f).padding(horizontal = Codex.space.m)) {
+                Text(p.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (p.about.isNotEmpty()) Text(p.about, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        }
+    }
+    if (!all && found.size > FEW_PAGES) item(key = "all pages") {
+        LinkText("${stringResource(R.string.see_all)} (${minOf(found.size, 100)})", onAll, Modifier.padding(horizontal = Codex.space.l))
+    }
+    item(key = "after pages") { Rule(Modifier.padding(horizontal = Codex.space.l, vertical = Codex.space.s)) }
 }
 
 private val STRONGS_LIKE = Regex("""^[GHgh]\d+[A-Za-z]?$""")

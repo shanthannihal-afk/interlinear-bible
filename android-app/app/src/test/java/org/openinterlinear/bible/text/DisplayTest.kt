@@ -57,6 +57,8 @@ class DisplayTest {
         assertEquals("in beginning", Display.gloss("in/ beginning"))
         assertEquals("sons his", Display.gloss("sons/ his"))
         assertEquals("[The] book", Display.gloss("[The] book"))
+        assertEquals("rest(s)", Display.gloss("rest<s>"))
+        assertEquals("and (obj.)", Display.gloss("and/ <obj.>"))
     }
 
     @Test

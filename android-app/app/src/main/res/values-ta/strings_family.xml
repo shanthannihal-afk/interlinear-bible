@@ -71,6 +71,8 @@
     <string name="family_parents">பெற்றோர்</string>
     <string name="family_spouses">திருமணம்</string>
     <string name="family_children">பிள்ளைகள் (%1$d)</string>
+    <string name="family_ancestor">மூதாதையர்</string>
+    <string name="family_descendants">சந்ததியார் (%1$d)</string>
     <string name="family_siblings">சகோதர சகோதரிகள் (%1$d)</string>
     <string name="family_from_adam">ஆதாம் வரை (%1$d)</string>
     <string name="family_in_lines">வம்சவரிசைகளில்</string>

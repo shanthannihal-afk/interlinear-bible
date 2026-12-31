@@ -1,7 +1,8 @@
 """python tools/quotes.py [en te hi ta es]  - every quotation in the app's own texts, looked up in the Bible texts of the app
 
 Needs data-pipeline/out (npm run build). Prints quotations that stand in no version; those are either from
-another source (named in the text) or have to be corrected."""
+another source (named in the text) or have to be corrected. Then those that stand only in another version than the one
+that opens when the reader taps the verse: correct them too, unless they explain a name."""
 import glob, json, os, re, sqlite3, sys, unicodedata
 sys.stdout.reconfigure(encoding='utf-8')
 R = os.path.abspath(os.path.dirname(__file__) + '/..') + '/'; OUT = R + 'data-pipeline/out/'
@@ -26,12 +27,14 @@ def texts(lang):
     for f in ('compare', 'tribes'):  # all five languages in one file
         for p, s in strings(json.load(open(R + f'android-app/app/src/main/assets/three/{f}.json', encoding='utf-8'))[lang]): yield f + p, s
 for lang in sys.argv[1:] or list(VERSIONS):
-    B = list(bible(lang)); n = 0; bad = []
+    B = list(bible(lang)); n = 0; bad = []; other = []
     for where, s in texts(lang):
         for q in re.findall(r'“([^”]+)”|«([^»]+)»|‘([^’]+)’|' + r"(?<!\w)'((?:[^']|(?<=\w)'(?=\w)|(?<=s)'(?= ))+)'(?!\w)", s):
             q = ''.join(q); parts = [plain(x) for x in re.split(r'…|\.\.\.|\[[^\]]*\]', q) if len(plain(x).split()) > (2 if lang in ('en', 'es') else 1)]
             if not parts: continue
             n += 1; hit = [name for name, t in B if all(x in t for x in parts)]
             if not hit: bad.append((where, q))
-    print(f'== {lang}: {n} quotations, {len(bad)} not in {len(B)} versions')
+            elif hit[0] != B[0][0]: other.append((where, q, hit[0]))
+    print(f'== {lang}: {n} quotations, {len(bad)} not in {len(B)} versions, {len(other)} not in the version that the app opens')
     for w, q in bad: print('  ', w, '|', q)
+    for w, q, v in other: print('   other version:', w, '|', q, '|', v)

@@ -90,6 +90,12 @@ fun WordSheet(
             word.translit?.let { Text(it, style = type.titleMedium, fontStyle = FontStyle.Italic, color = colors.onSurfaceVariant) }
             word.pron?.let { Text(stringResource(R.string.say_it, it), style = type.bodyMedium, color = colors.onSurfaceVariant) }
             Text("“${Display.gloss(word.gloss)}”", style = type.titleMedium, color = colors.primary)
+            // What the signs in it mean, as the makers of the word list explain them.
+            for ((sign, says) in listOf("<obj.>" to R.string.word_sign_object, "<" to R.string.word_sign_round, "[" to R.string.word_sign_square)) {
+                if (sign in if (sign == "<") word.gloss.replace("<obj.>", "") else word.gloss) {
+                    Text(stringResource(says), style = type.bodySmall, color = colors.onSurfaceVariant)
+                }
+            }
             // Every place this word is used: the main way on from a word, so it comes first.
             val strongs = word.strongs
             if (strongs != null && details.occurrences > 1) {

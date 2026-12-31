@@ -71,6 +71,8 @@
     <string name="family_parents">తల్లిదండ్రులు</string>
     <string name="family_spouses">జీవిత భాగస్వామి</string>
     <string name="family_children">పిల్లలు (%1$d)</string>
+    <string name="family_ancestor">పూర్వీకుడు</string>
+    <string name="family_descendants">సంతతివారు (%1$d)</string>
     <string name="family_siblings">సోదరులు, సోదరీలు (%1$d)</string>
     <string name="family_from_adam">ఆదాము వరకూ (%1$d)</string>
     <string name="family_in_lines">కుటుంబ వంశాలలో</string>

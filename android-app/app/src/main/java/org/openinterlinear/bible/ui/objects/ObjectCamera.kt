@@ -40,6 +40,15 @@ class ObjectCamera(private val homeYaw: Float, private val homePitch: Float, pri
     var touched by mutableStateOf(false)
         private set
 
+    /** While someone stands before something great, the view stays on their side of it: from behind it would be inside the walls. */
+    var before = false
+
+    private fun kept(yaw: Float): Float {
+        if (!before) return yaw
+        val home = homeYaw + 360 * kotlin.math.round((this.yaw - homeYaw) / 360)
+        return yaw.coerceIn(home - 45, home + 35)
+    }
+
     fun stop() {
         moving?.cancel()
     }
@@ -48,7 +57,7 @@ class ObjectCamera(private val homeYaw: Float, private val homePitch: Float, pri
     fun turn(d: Offset, height: Float) {
         if (!d.x.isFinite() || !d.y.isFinite() || height <= 0) return
         touched = true
-        yaw -= d.x / height * 260
+        yaw = kept(yaw - d.x / height * 260)
         pitch = (pitch + d.y / height * 160).coerceIn(LOWEST, HIGHEST)
     }
 
@@ -74,7 +83,7 @@ class ObjectCamera(private val homeYaw: Float, private val homePitch: Float, pri
     }
 
     fun zoomBy(scope: CoroutineScope, by: Float) = move(scope, to = (zoom * by).coerceIn(NEAR_ENOUGH, NEAREST))
-    fun turnBy(scope: CoroutineScope, degrees: Float) = move(scope, yaw + degrees)
+    fun turnBy(scope: CoroutineScope, degrees: Float) = move(scope, kept(yaw + degrees))
 
     /** Back to how it was first shown. */
     fun home(scope: CoroutineScope) {
@@ -113,15 +122,19 @@ class ObjectCamera(private val homeYaw: Float, private val homePitch: Float, pri
     /**
      * Where the eye stands to see [mesh] on a picture [width] by [height], of which the lowest
      * [covered] pixels are under a card and the highest [above] ones under a title, or in a low window the first [beside] ones. [raised] is how much higher the object is when opened;
-     * [person] is the place of someone standing beside it.
+     * [person] is the place of someone standing beside it, and [near] how far the view has gone from the whole object (0) to that person (1).
      */
-    fun eye(mesh: Mesh, width: Int, height: Int, covered: Int, raised: Float, person: FloatArray?, beside: Int = 0, above: Int = 0): Eye {
+    fun eye(mesh: Mesh, width: Int, height: Int, covered: Int, raised: Float, person: FloatArray?, near: Float = 0f, beside: Int = 0, above: Int = 0): Eye {
         val low = mesh.low.copyOf()
         val high = mesh.high.copyOf()
         high[1] += raised
         if (person != null) {
             low[0] = min(low[0], person[0] - 0.35f)
             high[1] = max(high[1], 1.72f)
+            for (i in 0..2) {
+                low[i] += (person[i] + ROUND_PERSON[i] - low[i]) * near
+                high[i] += (person[i] + ROUND_PERSON[i + 3] - high[i]) * near
+            }
         }
         return eye(low, high, width, height, covered, beside, above)
     }
@@ -146,6 +159,9 @@ class ObjectCamera(private val homeYaw: Float, private val homePitch: Float, pri
         )
     }
 
+    /** Whether a person beside [mesh] is hard to see when all of it is shown. */
+    fun isGreat(mesh: Mesh) = radius(mesh.low, mesh.high) > GREAT
+
     /** Half the way from corner to corner, from the ground up. */
     private fun radius(low: FloatArray, high: FloatArray): Float {
         val w = high[0] - low[0]
@@ -154,6 +170,10 @@ class ObjectCamera(private val homeYaw: Float, private val homePitch: Float, pri
     }
 
     companion object {
+        /** What is seen around a person who stands before something great, in metres from the feet: the low corner and the high one. */
+        private val ROUND_PERSON = floatArrayOf(-5f, 0f, -7f, 5f, 8f, 1f)
+        /** Beside something larger than this, half the way from corner to corner, a person would be a speck. */
+        private const val GREAT = 14f
         const val FOV = 30f
         const val LOWEST = -4f
         const val HIGHEST = 88f

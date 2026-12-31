@@ -350,13 +350,18 @@ fun PersonScreen(
             }
 
             // Family.
-            val parents = f.parents(p.id)
+            // Someone whose line is not recorded is no parent and no child, though the tree joins them.
+            val (distant, parents) = f.parents(p.id).partition { it.distant }
             val spouses = f.spouses(p.id)
-            val children = f.children(p.id)
+            val (descendants, children) = f.children(p.id).partition { it.distant }
             val siblings = f.siblings(p.id)
             if (parents.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.family_parents), Modifier.padding(top = Codex.space.m)) }
                 items(parents, key = { "p" + it.parent }) { k -> PersonRow(f[k.parent], names, onPerson, kinNote(k)) }
+            }
+            if (distant.isNotEmpty()) {
+                item { SectionTitle(stringResource(R.string.family_ancestor), Modifier.padding(top = Codex.space.m)) }
+                items(distant, key = { "a" + it.parent }) { k -> PersonRow(f[k.parent], names, onPerson, kinNote(k)) }
             }
             if (spouses.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.family_spouses), Modifier.padding(top = Codex.space.m)) }
@@ -365,6 +370,13 @@ fun PersonScreen(
             if (children.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.family_children, children.size), Modifier.padding(top = Codex.space.m)) }
                 item { PeopleChips(children.map { f[it.child] }, names, onPerson) }
+            }
+            if (descendants.isNotEmpty()) {
+                item {
+                    SectionTitle(stringResource(R.string.family_descendants, descendants.size), Modifier.padding(top = Codex.space.m))
+                    Text(stringResource(R.string.family_kin_distant), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                item { PeopleChips(descendants.map { f[it.child] }, names, onPerson) }
             }
             if (siblings.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.family_siblings, siblings.size), Modifier.padding(top = Codex.space.m)) }

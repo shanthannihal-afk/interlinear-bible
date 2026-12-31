@@ -47,6 +47,9 @@
     <string name="variant">பாடபேதம்: %1$s</string>
     <string name="definition">வரையறை</string>
     <string name="find_all">அனைத்து %1$d இடங்களையும் தேடு</string>
+    <string name="word_sign_object">(obj.) வினை யார்மேல் அல்லது எதன்மேல் நடக்கிறது என்பதைக் காட்டும் சிறு சொல்.</string>
+    <string name="word_sign_round">(…) மூல மொழியில் உள்ளது, ஆனால் ஆங்கிலத்தில் தேவையில்லை.</string>
+    <string name="word_sign_square">[…] மூல மொழியில் இல்லை, ஆனால் ஆங்கிலத்தில் தேவை.</string>
     <string name="pronounce_word">இந்தச் சொல்லைக் கேளுங்கள்</string>
     <string name="pronounce_lemma">அகராதி வடிவத்தைக் கேளுங்கள்</string>
     <string name="source_found_in">இவற்றில் உள்ளது: %1$s</string>
@@ -256,7 +259,7 @@
     <string name="saved_bookmarks">புத்தகக்குறிகள்</string>
     <string name="saved_highlights">வண்ணக் குறிகள்</string>
     <string name="saved_notes">குறிப்புகள்</string>
-    <string name="saved_empty">இன்னும் எதுவும் சேமிக்கப்படவில்லை. வாசிக்கும்போது வசன எண்ணைத் தொட்டு புத்தகக்குறி இடலாம், வண்ணக் குறியிடலாம், குறிப்பு எழுதலாம்.</string>
+    <string name="saved_empty">இன்னும் எதுவும் சேமிக்கப்படவில்லை. வாசிக்கும்போது வசனத்தைத் தொட்டு புத்தகக்குறி இடலாம், வண்ணக் குறியிடலாம், குறிப்பு எழுதலாம்.</string>
     <string name="saved_removed">நீக்கப்பட்டது</string>
     <string name="undo">செயல்தவிர்</string>
     <string name="saved_remove">நீக்கு</string>
@@ -323,7 +326,7 @@
     <string name="plan_read">வாசிக்கவும்</string>
     <string name="tips_title">இங்கே எப்படிப் படிப்பது</string>
     <string name="tip_word">எந்த எபிரெய அல்லது கிரேக்க வார்த்தையையும் தொட்டு அதன் பொருள், இலக்கணம், உச்சரிப்பைக் காணுங்கள்.</string>
-    <string name="tip_verse">ஒரு வசனத்திற்குப் புத்தகக்குறி இட, வண்ணக் குறியிட, குறிப்பு எழுத, நகலெடுக்க அல்லது பகிர, வசன எண்ணைத் தொடுங்கள் அல்லது வசனத்தை அழுத்திப் பிடியுங்கள்.</string>
+    <string name="tip_verse">ஒரு வசனத்திற்குப் புத்தகக்குறி இட, வண்ணக் குறியிட, குறிப்பு எழுத, நகலெடுக்க அல்லது பகிர, வசனத்தை அல்லது அதன் எண்ணைத் தொடுங்கள்.</string>
     <string name="tip_links">வசன எண்ணின் அருகிலுள்ள இணைப்புக் குறி, வேதாகமத்தின் வேறு இடங்களிலுள்ள தொடர்புடைய வசனங்களைத் திறக்கும்.</string>
     <string name="tip_languages">வாசிக்கும்போது வேதாகம உரை, பொருள் ஆகியவற்றின் மொழிகளை மாற்ற 文A பொத்தானைப் பயன்படுத்துங்கள்.</string>
     <string name="tips_done">சரி</string>
@@ -332,13 +335,14 @@
     <string name="copy">நகலெடு</string>
     <string name="share">பகிர்</string>
     <string name="verse_copied">வசனம் நகலெடுக்கப்பட்டது</string>
-    <string name="search_help">வேதாகம உரையிலுள்ள வார்த்தைகள், யோவான் 3:16 போன்ற வசனம், H430 அல்லது G26 போன்ற ஸ்ட்ராங் எண், அல்லது எபிரெய, கிரேக்க வார்த்தையைத் தேடுங்கள்.</string>
+    <string name="search_help">ஒரு நபர், இடம், பொருள் அல்லது தலைப்பு, வேதாகம உரையிலுள்ள வார்த்தைகள், யோவான் 3:16 போன்ற வசனம், H430 அல்லது G26 போன்ற ஸ்ட்ராங் எண், அல்லது எபிரெய, கிரேக்க வார்த்தையைத் தேடுங்கள்.</string>
+    <string name="search_pages">இந்தச் செயலியில்</string>
     <string name="search_try">இவற்றை முயலுங்கள்</string>
     <string name="search_word">அன்பு</string>
     <string name="recent_searches">சமீபத்திய தேடல்கள்</string>
     <string name="clear">அழி</string>
     <string name="saved_empty_title">இன்னும் எதுவும் சேமிக்கப்படவில்லை</string>
-    <string name="saved_empty_body">வாசிக்கும்போது வசன எண்ணைத் தொட்டு புத்தகக்குறி இடலாம், வண்ணக் குறியிடலாம், குறிப்பு எழுதலாம்.</string>
+    <string name="saved_empty_body">வாசிக்கும்போது வசனத்தைத் தொட்டு புத்தகக்குறி இடலாம், வண்ணக் குறியிடலாம், குறிப்பு எழுதலாம்.</string>
     <string name="about_credits">செயலியைப் பற்றியும் நன்றிகளும்</string>
     <string name="about_credits_link">மூலங்கள், உரிமங்கள், நன்றிகள்</string>
     <string name="app_version">பதிப்பு %1$s</string>

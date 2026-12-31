@@ -20,10 +20,10 @@ find('shishak', 'kings', 'Karnak Tempel Bubastis-Portal 03.jpg', '11.14.25-26 14
 find('sargon', 'kings', 'Sargon II and a crown prince, possibly Sennacherib, from Khorsabad, Iraq. The British Museum.jpg', '23.20.1 12.17.5-6', '', 'Sargon_II',
      ('King Sargon of Assyria', 'For a long time his name was known from one verse of Isaiah only', 'About 710 BC',
       'In the 1840s, in his palace at Khorsabad, Iraq', 'British Museum, London',
-      'Sargon stands on the left with his staff; facing him is a prince. Isaiah 20 names “Sargon, the king of Assyria”, but no other book of the time then known did, and some doubted that he had ever lived. Then his whole palace was dug up. In its writings he tells that he took Ashdod, just as Isaiah says, and that he carried away 27,290 people from Samaria.'),
+      'Sargon stands on the left with his staff; facing him is a prince. Isaiah 20 names “Sargon king of Assyria”, but no other book of the time then known did, and some doubted that he had ever lived. Then his whole palace was dug up. In its writings he tells that he took Ashdod, just as Isaiah says, and that he carried away 27,290 people from Samaria.'),
      ('అష్షూరు రాజు సర్గోను', 'చాలాకాలం అతని పేరు యెషయాలోని ఒక్క వచనం నుండే తెలుసు', 'సుమారు క్రీ.పూ. 710',
       '1840లలో, ఇరాక్‌లోని ఖోర్సాబాద్‌లో అతని రాజభవనంలో', 'బ్రిటిష్ మ్యూజియం, లండన్',
-      'ఎడమవైపు చేతికర్రతో సర్గోను నిలబడ్డాడు; అతనికి ఎదురుగా ఒక రాజకుమారుడు ఉన్నాడు. యెషయా 20 “అష్షూరు రాజైన సర్గోను” పేరు చెబుతుంది; కానీ అప్పటికి తెలిసిన వేరే ఏ పాత పుస్తకంలోనూ ఆ పేరు లేదు. అతడు అసలు ఉన్నాడా అని కొందరు సందేహించారు. తర్వాత అతని రాజభవనమంతా తవ్వకాల్లో బయటపడింది. యెషయా చెప్పినట్లే తాను అష్డోదును పట్టుకున్నానని, సమరయ నుండి 27,290 మందిని చెరగా తీసుకుపోయానని అక్కడి రాతల్లో అతడు చెబుతాడు.'))
+      'ఎడమవైపు చేతికర్రతో సర్గోను నిలబడ్డాడు; అతనికి ఎదురుగా ఒక రాజకుమారుడు ఉన్నాడు. యెషయా 20 “అష్షూరు రాజు సర్గోను” పేరు చెబుతుంది; కానీ అప్పటికి తెలిసిన వేరే ఏ పాత పుస్తకంలోనూ ఆ పేరు లేదు. అతడు అసలు ఉన్నాడా అని కొందరు సందేహించారు. తర్వాత అతని రాజభవనమంతా తవ్వకాల్లో బయటపడింది. యెషయా చెప్పినట్లే తాను అష్డోదును పట్టుకున్నానని, సమరయ నుండి 27,290 మందిని చెరగా తీసుకుపోయానని అక్కడి రాతల్లో అతడు చెబుతాడు.'))
 
 find('letter', 'kings', 'Lachish letter No. 3 LOC matpc.00257.jpg', '24.34.6-7', '', 'Lachish_letters',
      ('A letter from Lachish', 'Written with ink on a broken pot in the last days of Judah', 'About 588 BC',
@@ -82,9 +82,9 @@ find('boat', 'jesus', 'JesusBoat.jpg', '41.4.35-39 41.1.16-20', 'boat', 'Sea_of_
       'పడవ పొడవు ఎనిమిది మీటర్లకు కొంచెం పైగా, వెడల్పు రెండు మీటర్లకు పైగా ఉంటుంది. దొరికిన చెక్కతో దీన్ని మళ్లీ మళ్లీ బాగుచేశారు. దానిలో సుమారు పదిహేను మందికి చోటు ఉండేది. ఇందులో ఎవరు ప్రయాణించారో ఎవరూ చెప్పలేరు. కానీ ఇలాంటి పడవలే గలిలయ జాలరులను, శిష్యులతో పాటు యేసును తీసుకువెళ్లాయి.'))
 
 find('denarius', 'jesus', 'Denarius of Tiberius (YORYM 2000 1953) obverse.jpg|Denarius of Tiberius (YORYM 2000 1953) reverse.jpg', '40.22.17-21 40.20.2', 'coins', 'Tribute_penny',
-     ('A denarius of Tiberius', 'The face on the coin: “Whose is this image?”', 'AD 14 to 37',
+     ('A denarius of Tiberius', 'The face on the coin: “Whose image is this?”', 'AD 14 to 37',
       'Coins like this were struck in great numbers, most of them at Lyon in France', 'Yorkshire Museum, York, England',
-      'On the front is the emperor Tiberius, with his name and the words “son of the divine Augustus”. On the back a woman sits with a branch. A denarius was the wage of a day’s work. Jesus asked for a denarius and said, “Give to Caesar the things that are Caesar’s, and to God the things that are God’s.”'),
+      'On the front is the emperor Tiberius, with his name and the words “son of the divine Augustus”. On the back a woman sits with a branch. A denarius was the wage of a day’s work. Jesus asked for a denarius and said, “Give to Caesar what is Caesar’s, and to God what is God’s.”'),
      ('తిబెరియస్ దేనారం', 'నాణెంపై ఉన్న ముఖం: “దీనిపై ఉన్న బొమ్మ, అక్షరాలు ఎవరివి?”', 'క్రీ.శ. 14 నుండి 37',
       'ఇలాంటి నాణేలను పెద్ద సంఖ్యలో ముద్రించారు; ఎక్కువగా ఫ్రాన్స్‌లోని లియోన్‌లో', 'యార్క్‌షైర్ మ్యూజియం, యార్క్, ఇంగ్లండ్',
       'ముందు వైపు తిబెరియస్ చక్రవర్తి ముఖం, అతని పేరు, “దివ్యుడైన అగస్టస్ కుమారుడు” అనే మాటలు ఉన్నాయి. వెనుక వైపు కొమ్మ పట్టుకుని కూర్చున్న స్త్రీ ఉంది. ఒక దేనారం ఒక రోజు కూలి. “సీజరువి సీజరుకూ, దేవునివి దేవునికీ చెల్లించండి” అని యేసు ఒక దేనారం తెమ్మని అడిగి చెప్పాడు.'))
@@ -130,9 +130,9 @@ find('trumpet', 'jesus', 'Trumpeting place Zeigarnik.jpg', '4.10.10 40.24.1-2', 
       'దీనిపై “… కోసం బాకా ఊదే చోటికి” అని హీబ్రూలో ఉంది; మిగతా భాగం విరిగిపోయింది. ఈ రాయి గోడ పై అంచున ఉండేది. విశ్రాంతి దినం ఎప్పుడు మొదలవుతుందో, ఎప్పుడు ముగుస్తుందో తెలపడానికి ఒక యాజకుడు అక్కడ నిలబడి బాకా ఊదేవాడని జోసెఫస్ చెబుతాడు. క్రీ.శ. 70లో రోమీయులు ఈ రాయిని కింద వీధిలోకి పడదోశారు; పందొమ్మిది వందల సంవత్సరాలు అది అక్కడే పడి ఉంది.'))
 
 find('stones', 'jesus', 'NinthAvStonesWesternWall.JPG', '41.13.1-2 42.19.43-44', 'temple', 'Robinson%27s_Arch',
-     ('The stones that were thrown down', '“There will not be left here one stone on another”', 'AD 70',
+     ('The stones that were thrown down', '“Not one stone here will be left on another”', 'AD 70',
       'Dug out in the 1990s in the street beside the Western Wall, Jerusalem', 'Still lying where they fell, in the Jerusalem Archaeological Park',
-      'These are great blocks from the top of the wall round the Temple of God that Herod built. When the Romans destroyed Jerusalem in AD 70 they pushed them over the edge, and they broke the paving of the street below. About forty years earlier a disciple had said to Jesus, “Teacher, see what kind of stones and what kind of buildings!” The Temple itself is gone; the lower part of the wall round its courts still stands.'),
+      'These are great blocks from the top of the wall round the Temple of God that Herod built. When the Romans destroyed Jerusalem in AD 70 they pushed them over the edge, and they broke the paving of the street below. About forty years earlier a disciple had said to Jesus, “Teacher, look at the magnificent stones and buildings!” The Temple itself is gone; the lower part of the wall round its courts still stands.'),
      ('కింద పడవేసిన రాళ్లు', '“రాయి మీద రాయి నిలవకుండా ఈ రాళ్ళన్నీ కూలిపోతాయి”', 'క్రీ.శ. 70',
       '1990లలో, యెరూషలేములో పడమటి గోడ పక్కన వీధిలో తవ్వి బయటపెట్టారు', 'పడిన చోటే ఉన్నాయి, యెరూషలేము పురావస్తు ఉద్యానంలో',
       'హేరోదు కట్టించిన దేవుని ఆలయం చుట్టూ ఉన్న గోడ పైభాగంలోని పెద్ద రాళ్లు ఇవి. క్రీ.శ. 70లో రోమీయులు యెరూషలేమును నాశనం చేసినప్పుడు వీటిని అంచు నుండి కిందికి తోశారు; అవి పడి కింద వీధి రాళ్లు పగిలాయి. అంతకు సుమారు నలభై సంవత్సరాల ముందు ఒక శిష్యుడు యేసుతో, “బోధకా! ఈ రాళ్ళు, కట్టడాలు ఎంత అద్భుతంగా ఉన్నాయో చూశావా!” అన్నాడు. దేవాలయం ఇప్పుడు లేదు; దాని ఆవరణ చుట్టూ ఉన్న గోడ కింది భాగం ఇంకా నిలిచి ఉంది.'))

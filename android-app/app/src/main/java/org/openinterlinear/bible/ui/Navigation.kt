@@ -428,6 +428,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null,
                     onOpen = openVerse,
                     onOpenChapter = openChapter,
+                    onPage = { nav.navigate(it) },
                 )
             }
             composable(

@@ -71,6 +71,8 @@
     <string name="family_parents">माता-पिता</string>
     <string name="family_spouses">विवाह</string>
     <string name="family_children">संतान (%1$d)</string>
+    <string name="family_ancestor">पूर्वज</string>
+    <string name="family_descendants">वंशज (%1$d)</string>
     <string name="family_siblings">भाई-बहन (%1$d)</string>
     <string name="family_from_adam">आदम तक (%1$d)</string>
     <string name="family_in_lines">वंशावलियों में</string>

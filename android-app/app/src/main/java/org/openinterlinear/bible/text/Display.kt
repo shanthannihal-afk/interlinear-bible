@@ -20,8 +20,8 @@ object Display {
         return if (word.isHebrew && !cantillation) plain.replace(ACCENTS, "") else plain
     }
 
-    /** "in/ beginning" -> "in beginning" */
-    fun gloss(gloss: String): String = gloss.replace(GLOSS_SPLIT, " ").trim()
+    /** "in/ beginning" -> "in beginning", and what English does without in round brackets: "rest<s>" -> "rest(s)". */
+    fun gloss(gloss: String): String = gloss.replace(GLOSS_SPLIT, " ").replace('<', '(').replace('>', ')').trim()
 
     /**
      * Morphology codes for each element of the word, as keys of the morph table.

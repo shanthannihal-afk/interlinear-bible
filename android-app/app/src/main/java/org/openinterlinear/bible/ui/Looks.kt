@@ -24,17 +24,17 @@ import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.theme.onSceneQuiet
 import org.openinterlinear.bible.ui.theme.widestWord
 
-/** The background topics of the Today tab, each with the picture and colour it keeps everywhere. */
-enum class Topic(val scene: Scene, @StringRes val title: Int, @StringRes val note: Int) {
-    LAW(Scene.LAW, R.string.law_title, R.string.law_short),
-    TIMELINE(Scene.TIMELINE, R.string.timeline_title, R.string.timeline_short),
-    CALENDAR(Scene.CALENDAR, R.string.calendar_title, R.string.calendar_short),
-    LIFE(Scene.LIFE, R.string.guide_title, R.string.guide_short),
-    FAMILY(Scene.FAMILY, R.string.family_title, R.string.family_short),
-    MAPS(Scene.MAPS, R.string.atlas_title, R.string.atlas_short),
-    OBJECTS(Scene.OBJECTS, R.string.objects_title, R.string.objects_short),
-    FINDS(Scene.FINDS, R.string.finds_title, R.string.finds_short),
-    EVIDENCE(Scene.EVIDENCE, R.string.evidence_title, R.string.evidence_short),
+/** The background topics of the Today tab, each with its screen and the picture and colour it keeps everywhere. */
+enum class Topic(val route: String, val scene: Scene, @StringRes val title: Int, @StringRes val note: Int) {
+    LAW("law", Scene.LAW, R.string.law_title, R.string.law_short),
+    TIMELINE("timeline", Scene.TIMELINE, R.string.timeline_title, R.string.timeline_short),
+    CALENDAR("calendar", Scene.CALENDAR, R.string.calendar_title, R.string.calendar_short),
+    LIFE("guide", Scene.LIFE, R.string.guide_title, R.string.guide_short),
+    FAMILY("family", Scene.FAMILY, R.string.family_title, R.string.family_short),
+    MAPS("maps", Scene.MAPS, R.string.atlas_title, R.string.atlas_short),
+    OBJECTS("objects", Scene.OBJECTS, R.string.objects_title, R.string.objects_short),
+    FINDS("finds", Scene.FINDS, R.string.finds_title, R.string.finds_short),
+    EVIDENCE("evidence", Scene.EVIDENCE, R.string.evidence_title, R.string.evidence_short),
 }
 
 /** [topics] as picture cards, two side by side where their words have room; an odd last one is wide. */

@@ -46,6 +46,9 @@
     <string name="variant">Variante: %1$s</string>
     <string name="definition">Definición</string>
     <string name="find_all">Buscar las %1$d apariciones</string>
+    <string name="word_sign_object">(obj.) es una palabra breve que indica sobre quién o qué recae el verbo.</string>
+    <string name="word_sign_round">(…) está en el original, pero en inglés no hace falta.</string>
+    <string name="word_sign_square">[…] no está en el original, pero en inglés hace falta.</string>
     <string name="pronounce_word">Pronunciar esta palabra</string>
     <string name="pronounce_lemma">Pronunciar la forma de diccionario</string>
     <string name="source_found_in">Aparece en: %1$s</string>
@@ -255,7 +258,7 @@
     <string name="saved_bookmarks">Marcadores</string>
     <string name="saved_highlights">Resaltados</string>
     <string name="saved_notes">Notas</string>
-    <string name="saved_empty">Aún no hay nada guardado. Mientras lees, toca el número de un versículo para marcarlo, resaltarlo o escribir una nota.</string>
+    <string name="saved_empty">Aún no hay nada guardado. Mientras lees, toca un versículo para marcarlo, resaltarlo o escribir una nota.</string>
     <string name="saved_removed">Eliminado</string>
     <string name="undo">Deshacer</string>
     <string name="saved_remove">Quitar</string>
@@ -322,7 +325,7 @@
     <string name="plan_read">Leer</string>
     <string name="tips_title">Cómo estudiar aquí</string>
     <string name="tip_word">Toca cualquier palabra hebrea o griega para ver su significado, su gramática y su pronunciación.</string>
-    <string name="tip_verse">Toca el número de un versículo, o mantén pulsado el versículo, para marcarlo, resaltarlo, añadir una nota, copiarlo o compartirlo.</string>
+    <string name="tip_verse">Toca un versículo o su número para marcarlo, resaltarlo, añadir una nota, copiarlo o compartirlo.</string>
     <string name="tip_links">La marca de enlace junto al número de versículo abre versículos relacionados de otras partes de la Biblia.</string>
     <string name="tip_languages">Usa el botón 文A mientras lees para cambiar los idiomas del texto bíblico y de los significados.</string>
     <string name="tips_done">Entendido</string>
@@ -331,13 +334,14 @@
     <string name="copy">Copiar</string>
     <string name="share">Compartir</string>
     <string name="verse_copied">Versículo copiado</string>
-    <string name="search_help">Busca palabras del texto bíblico, un pasaje como Juan 3:16, un número Strong como H430 o G26, o una palabra hebrea o griega.</string>
+    <string name="search_help">Busca una persona, un lugar, un objeto o un tema, palabras del texto bíblico, un pasaje como Juan 3:16, un número Strong como H430 o G26, o una palabra hebrea o griega.</string>
+    <string name="search_pages">En esta app</string>
     <string name="search_try">Prueba</string>
     <string name="search_word">amor</string>
     <string name="recent_searches">Búsquedas recientes</string>
     <string name="clear">Borrar</string>
     <string name="saved_empty_title">Aún no hay nada guardado</string>
-    <string name="saved_empty_body">Mientras lees, toca el número de un versículo para marcarlo, resaltarlo o escribir una nota.</string>
+    <string name="saved_empty_body">Mientras lees, toca un versículo para marcarlo, resaltarlo o escribir una nota.</string>
     <string name="about_credits">Acerca de y créditos</string>
     <string name="about_credits_link">Fuentes, licencias y créditos</string>
     <string name="app_version">Versión %1$s</string>

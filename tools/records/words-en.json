@@ -71,7 +71,7 @@
    },
    "naboth": {
     "name": "The vineyard that was not for sale",
-    "text": "King Ahab wants the vineyard beside his palace for a vegetable garden. Naboth says no: it is the inheritance of his fathers, and the law says that the land belongs to God and must not be sold for ever. Queen Jezebel has him killed through false witnesses. When Ahab goes to take the vineyard, Elijah is waiting for him there.",
+    "text": "King Ahab wants the vineyard beside his palace for a vegetable garden. Naboth says no: it is the inheritance of his fathers, and the law says that the land belongs to God and must not be sold for ever. Queen Jezebel has him killed through false witnesses. When Ahab goes to take the vineyard, God sends Elijah to meet him there.",
     "place": "",
     "today": "",
     "facts": {
@@ -118,12 +118,12 @@
     }
    },
    "haran": {
-    "name": "The well where Rebekah and Rachel came",
-    "text": "Here Abraham’s servant prays, and Rebekah gives water to him and to his ten camels. Here Jacob later rolls the heavy stone from the mouth of a well for Rachel and her sheep.",
+    "name": "The wells of Rebekah and Rachel",
+    "text": "At the well outside the city of Nahor Abraham’s servant prays, and Rebekah gives water to him and to his ten camels. At a well in the field Jacob later meets shepherds from Haran, and rolls the heavy stone from its mouth for Rachel and her sheep.",
     "place": "",
     "today": "",
     "facts": {
-     "depth": "Rebekah goes down to it with her jar"
+     "depth": "Rebekah goes down to hers with her jar"
     }
    },
    "rehoboth": {
@@ -524,7 +524,7 @@
    },
    "zacchaeus": {
     "name": "The house of Zacchaeus",
-    "text": "The rich tax collector has climbed a sycamore tree to see him. “I must stay at your house today,” says Jesus. Zacchaeus gives half of his goods to the poor, and pays back four times what he took wrongly.",
+    "text": "The rich tax collector has climbed a sycamore tree to see him. “I must stay at your house today,” says Jesus. Zacchaeus gives half of his goods to the poor, and promises to pay back four times whatever he took wrongly.",
     "place": "",
     "today": ""
    },

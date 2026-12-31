@@ -44,7 +44,7 @@ find('p52', 'scripture', 'JRL19060215.jpg', '43.18.31-33 43.18.37-38', '', 'Ryla
 find('sinaiticus', 'scripture', 'Codex Sinaiticus.jpg', '55.4.13 66.22.18-21', '', 'Codex_Sinaiticus',
      ('Codex Sinaiticus', 'The oldest complete New Testament', 'About AD 330 to 360',
       'Saint Catherine’s Monastery at Mount Sinai, where Constantin Tischendorf saw it in 1844 and 1859', 'Most of it in the British Library, London; other parts in Leipzig, Saint Petersburg and at Sinai',
-      'This is a book of parchment, written by hand in Greek with four columns on a page. It once held the whole Bible. The New Testament is complete, from Matthew to Revelation, and about half of the Old Testament is left. Paul too asks for his “books, especially the parchments”. The photo shows the book lying open in the British Library.'),
+      'This is a book of parchment, written by hand in Greek with four columns on a page. It once held the whole Bible. The New Testament is complete, from Matthew to Revelation, and about half of the Old Testament is left. Paul too asks for his “scrolls, especially the parchments”. The photo shows the book lying open in the British Library.'),
      ('కోడెక్స్ సినాయిటికస్', 'పూర్తిగా మిగిలిన అతి పాత కొత్త నిబంధన', 'సుమారు క్రీ.శ. 330 నుండి 360',
       'సీనాయి కొండ దగ్గర సెయింట్ కేథరీన్ మఠంలో; కాన్‌స్టాంటిన్ టిషెండార్ఫ్ 1844లో, 1859లో దీన్ని చూశారు', 'ఎక్కువ భాగం లండన్‌లోని బ్రిటిష్ లైబ్రరీలో; మిగతా భాగాలు లైప్‌జిగ్, సెయింట్ పీటర్స్‌బర్గ్, సీనాయిలో',
       'ఇది తోలు కాగితంపై గ్రీకులో చేతితో రాసిన పుస్తకం; ఒక్కో పేజీలో నాలుగు నిలువు వరుసలు ఉంటాయి. ఒకప్పుడు ఇందులో బైబిలు మొత్తం ఉండేది. మత్తయి నుండి ప్రకటన వరకు కొత్త నిబంధన పూర్తిగా ఉంది; పాత నిబంధనలో సుమారు సగం మిగిలింది. పౌలు కూడా తన “పుస్తకాలనూ, ముఖ్యంగా చర్మపు కాగితాలను” తెమ్మని అడుగుతాడు. ఈ ఫోటోలో ఆ పుస్తకం బ్రిటిష్ లైబ్రరీలో తెరిచి ఉంది.'))
@@ -60,10 +60,10 @@ find('aleppo', 'scripture', 'Aleppo Deut 1910 Photo.jpg', '5.6.4-9 40.5.18', '',
 find('flood', 'kings', 'British Museum Flood Tablet 1.jpg', '1.6.14-16 1.8.6-12', 'noah', 'Gilgamesh_flood_myth',
      ('The Flood Tablet of Nineveh', 'A flood, a boat and birds in a story of Babylon', 'About 650 BC; the story itself is much older',
       'In the 1850s, in the library of King Ashurbanipal at Nineveh, Iraq', 'British Museum, London',
-      'A man is warned of a flood. He builds a great boat, takes his family and the animals on board, lands on a mountain and sends out a dove, a swallow and a raven. When George Smith read these lines in London in 1872, the news went round the world. The gods in this story and their reasons are very different from Genesis. But it shows how widely the memory of a great flood was told.'),
+      'A man is warned of a flood. He builds a great boat, takes his family and the animals on board, lands on a mountain and sends out a dove, a swallow and a raven. When George Smith read these lines in London in 1872, the news went round the world. The gods in this story and their reasons are very different from Genesis.'),
      ('నీనెవె జలప్రళయ పలక', 'బబులోను కథలో జలప్రళయం, ఓడ, పక్షులు', 'సుమారు క్రీ.పూ. 650; కథ మాత్రం ఇంకా చాలా పాతది',
       '1850లలో, ఇరాక్‌లోని నీనెవెలో అషుర్‌బనిపాల్ రాజు గ్రంథాలయంలో', 'బ్రిటిష్ మ్యూజియం, లండన్',
-      'జలప్రళయం వస్తుందని ఒక మనిషికి హెచ్చరిక వస్తుంది. అతడు పెద్ద ఓడ కట్టి, కుటుంబాన్ని, జంతువులను ఎక్కిస్తాడు; ఓడ ఒక కొండపై ఆగుతుంది; అతడు పావురాన్ని, వానకోవెలను, కాకిని బయటికి పంపుతాడు. 1872లో లండన్‌లో జార్జ్ స్మిత్ ఈ వాక్యాలు చదివినప్పుడు ఆ వార్త లోకమంతా పాకింది. ఈ కథలోని దేవుళ్లు, వారి కారణాలు ఆదికాండముకు చాలా వేరుగా ఉంటాయి. కానీ ఒక గొప్ప జలప్రళయపు జ్ఞాపకం ఎంత విస్తారంగా చెప్పుకునేవారో ఇది చూపిస్తుంది.'))
+      'జలప్రళయం వస్తుందని ఒక మనిషికి హెచ్చరిక వస్తుంది. అతడు పెద్ద ఓడ కట్టి, కుటుంబాన్ని, జంతువులను ఎక్కిస్తాడు; ఓడ ఒక కొండపై ఆగుతుంది; అతడు పావురాన్ని, వానకోవెలను, కాకిని బయటికి పంపుతాడు. 1872లో లండన్‌లో జార్జ్ స్మిత్ ఈ వాక్యాలు చదివినప్పుడు ఆ వార్త లోకమంతా పాకింది. ఈ కథలోని దేవుళ్లు, వారి కారణాలు ఆదికాండముకు చాలా వేరుగా ఉంటాయి.'))
 
 find('ur', 'kings', 'Ziggarat of Ur 001.jpg', '1.11.3-4 1.11.31', 'babel', 'Ziggurat_of_Ur',
      ('The ziggurat of Ur', 'A stepped temple tower of burnt brick and bitumen', 'About 2100 BC',

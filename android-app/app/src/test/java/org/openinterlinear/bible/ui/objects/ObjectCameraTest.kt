@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.objects
 
+import androidx.compose.ui.geometry.Offset
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -32,6 +33,18 @@ class ObjectCameraTest {
     }
 
     /** An eye [away] metres from the point ([x], [y], [z]), like orbit(), whose matrices come from Android. */
+    @Test fun `stays on the side of someone who stands before something great`() {
+        val camera = ObjectCamera(homeYaw = 28f, homePitch = 16f)
+        camera.before = true
+        repeat(20) { camera.turn(Offset(300f, 0f), 1000f) }
+        assertEquals(-17f, camera.yaw, 0.01f)
+        repeat(20) { camera.turn(Offset(-300f, 0f), 1000f) }
+        assertEquals(63f, camera.yaw, 0.01f)
+        camera.before = false
+        camera.turn(Offset(-1000f, 0f), 1000f)
+        assertEquals(323f, camera.yaw, 0.01f)
+    }
+
     private fun eye(x: Float, y: Float, z: Float, away: Float, yaw: Float, pitch: Float): Eye {
         val a = Math.toRadians(yaw.toDouble()).toFloat()
         val b = Math.toRadians(pitch.toDouble()).toFloat()

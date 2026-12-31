@@ -277,6 +277,12 @@ private fun Viewer(
     val lid = remember { Animatable(if (opened) 1f else 0f) }
     LaunchedEffect(opened) { lid.animateTo(if (opened) 1f else 0f, tween(1200)) }
     val mesh = loaded.mesh
+    /** How far the view has gone to the person who stands before something great. */
+    val near = remember { Animatable(0f) }
+    LaunchedEffect(beside, mesh, camera) {
+        camera.before = beside && mesh?.let(camera::isGreat) == true
+        near.animateTo(if (camera.before) 1f else 0f, tween(900))
+    }
     val builder = remember(mesh) { mesh?.let { Builder(it.steps) } }
     val walker = remember(mesh) { mesh?.let { WalkCamera(it, item.enter) } }
     var card by remember { mutableStateOf(IntSize.Zero) }
@@ -320,13 +326,13 @@ private fun Viewer(
         val maxText = maxHeight * if (low) 0.42f else 0.34f
         val covered = if (low || outside) 0 else card.height
         val aside = if (low && !outside) card.width else 0
-        fun eye(m: Mesh, person: FloatArray?) = camera.eye(m, loaded.width, loaded.height, covered, raised(m) * lid.value, person, aside, if (low || outside) 0 else title)
+        fun eye(m: Mesh, person: FloatArray?) = camera.eye(m, loaded.width, loaded.height, covered, raised(m) * lid.value, person, near.value, aside, if (low || outside) 0 else title)
         val shot: () -> Shot? = {
             val m = loaded.mesh
             if (m == null || walker == null || builder == null) null
             else if (outside) Shot(walker.eye(if (way == Way.HEADSET) 88f else 62f), backdrop, lid.value, outdoors = true, stereo = way == Way.HEADSET, night = dusk.value)
             else {
-                val person = if (beside && loaded.person != null && way == Way.LOOK) personBeside(m) else null
+                val person = if ((beside || near.value > 0) && loaded.person != null && way == Way.LOOK) personBeside(m, camera.isGreat(m)) else null
                 Shot(
                     eye(m, person), backdrop, lid.value,
                     built = if (way == Way.BUILD) builder.built else 1000f, person = person, lamps = camera.yaw, night = dusk.value, veil = veil.value,
@@ -398,6 +404,11 @@ private fun Viewer(
                     item, other, finds, mesh, opened, beside, dark, reading, maxText,
                     onOpened = {
                         opened = !opened
+                        // The walls of something great rise far above a person: to see inside, all of it comes into view.
+                        if (opened && beside && mesh?.let(camera::isGreat) == true) {
+                            beside = false
+                            camera.home(scope)
+                        }
                         val best = item.inside
                         if (!opened) camera.home(scope)
                         else if (best != null) camera.move(scope, best[0], best[1], best[2], Offset(best[3], best[4]), 1600)
@@ -411,7 +422,14 @@ private fun Viewer(
                         opened = false
                         if (!context.wantsStillness()) builder?.play(scope) { s -> readingTime(item, s) } else builder?.show(0)
                     },
-                    onBeside = { beside = !beside }, onStand = { way = Way.STAND; reading = false },
+                    onBeside = {
+                        beside = !beside
+                        // The view goes to them, or back to all of it: not from where the reader had turned it.
+                        if (mesh?.let(camera::isGreat) == true) {
+                            opened = false
+                            camera.home(scope)
+                        }
+                    }, onStand = { way = Way.STAND; reading = false },
                     onReading = { reading = !reading }, onOpenVerse = onOpenVerse, onFind = onFind, onCompare = onCompare, onOther = onOther, onMark = choose, onDark = { dark = !dark },
                 )
             }
@@ -442,8 +460,10 @@ private fun readingTime(item: BibleObject, s: Int) = (1200L + (item.steps.getOrN
 /** How far an opened object reaches above itself. */
 internal fun raised(mesh: Mesh) = mesh.parts.maxOf { it.lift?.get(1) ?: 0f }
 
-/** A person at the left, a step away from [mesh] and a little before its middle. */
-private fun personBeside(mesh: Mesh) = floatArrayOf(mesh.low[0] - 0.75f, 0f, (mesh.high[2] * 0.6f).coerceAtMost(3f), 12f)
+/** A person at the left, a step away from [mesh] and a little before its middle; before a [great] one near the middle of its front, where nothing hides them. */
+private fun personBeside(mesh: Mesh, great: Boolean) =
+    if (great) floatArrayOf((mesh.low[0] + mesh.high[0]) / 2 + ((mesh.high[0] - mesh.low[0]) * 0.15f).coerceAtMost(7f), 0f, mesh.high[2] + 0.75f, 12f)
+    else floatArrayOf(mesh.low[0] - 0.75f, 0f, (mesh.high[2] * 0.6f).coerceAtMost(3f), 12f)
 
 internal fun Modifier.turnByHand(camera: ObjectCamera, scope: CoroutineScope) = pointerInput(camera) {
     var lastTap = 0L

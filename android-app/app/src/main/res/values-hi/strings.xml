@@ -47,6 +47,9 @@
     <string name="variant">पाठभेद: %1$s</string>
     <string name="definition">परिभाषा</string>
     <string name="find_all">सभी %1$d स्थान खोजें</string>
+    <string name="word_sign_object">(obj.) एक छोटा शब्द है जो दिखाता है कि क्रिया किस पर होती है।</string>
+    <string name="word_sign_round">(…) मूल भाषा में है, पर अंग्रेज़ी में ज़रूरी नहीं।</string>
+    <string name="word_sign_square">[…] मूल भाषा में नहीं है, पर अंग्रेज़ी में ज़रूरी है।</string>
     <string name="pronounce_word">यह शब्द सुनें</string>
     <string name="pronounce_lemma">शब्दकोश रूप सुनें</string>
     <string name="source_found_in">इनमें मिलता है: %1$s</string>
@@ -256,7 +259,7 @@
     <string name="saved_bookmarks">बुकमार्क</string>
     <string name="saved_highlights">रंग</string>
     <string name="saved_notes">नोट</string>
-    <string name="saved_empty">अभी कुछ सहेजा नहीं गया। पढ़ते समय पद संख्या पर टैप करके बुकमार्क करें, रंग लगाएँ या नोट लिखें।</string>
+    <string name="saved_empty">अभी कुछ सहेजा नहीं गया। पढ़ते समय पद पर टैप करके बुकमार्क करें, रंग लगाएँ या नोट लिखें।</string>
     <string name="saved_removed">हटाया गया</string>
     <string name="undo">पूर्ववत करें</string>
     <string name="saved_remove">हटाएँ</string>
@@ -323,7 +326,7 @@
     <string name="plan_read">पढ़ें</string>
     <string name="tips_title">यहाँ अध्ययन कैसे करें</string>
     <string name="tip_word">किसी भी इब्रानी या यूनानी शब्द पर टैप करके उसका अर्थ, व्याकरण और उच्चारण देखें।</string>
-    <string name="tip_verse">पद को बुकमार्क करने, रंग लगाने, नोट लिखने, कॉपी या साझा करने के लिए पद संख्या पर टैप करें या पद को दबाकर रखें।</string>
+    <string name="tip_verse">पद को बुकमार्क करने, रंग लगाने, नोट लिखने, कॉपी या साझा करने के लिए पद या उसकी संख्या पर टैप करें।</string>
     <string name="tip_links">पद संख्या के पास का लिंक चिह्न बाइबल में दूसरी जगहों के संबंधित पद खोलता है।</string>
     <string name="tip_languages">पढ़ते समय बाइबल पाठ और अर्थों की भाषा बदलने के लिए 文A बटन का उपयोग करें।</string>
     <string name="tips_done">समझ गया</string>
@@ -332,13 +335,14 @@
     <string name="copy">कॉपी करें</string>
     <string name="share">साझा करें</string>
     <string name="verse_copied">पद कॉपी हो गया</string>
-    <string name="search_help">बाइबल पाठ के शब्द, यूहन्ना 3:16 जैसा वचन, H430 या G26 जैसी स्ट्रॉन्ग संख्या, या कोई इब्रानी या यूनानी शब्द खोजें।</string>
+    <string name="search_help">किसी व्यक्ति, स्थान, वस्तु या विषय का नाम, बाइबल पाठ के शब्द, यूहन्ना 3:16 जैसा वचन, H430 या G26 जैसी स्ट्रॉन्ग संख्या, या कोई इब्रानी या यूनानी शब्द खोजें।</string>
+    <string name="search_pages">इस ऐप में</string>
     <string name="search_try">ये आज़माएँ</string>
     <string name="search_word">प्रेम</string>
     <string name="recent_searches">हाल की खोजें</string>
     <string name="clear">मिटाएँ</string>
     <string name="saved_empty_title">अभी कुछ सहेजा नहीं गया</string>
-    <string name="saved_empty_body">पढ़ते समय पद संख्या पर टैप करके बुकमार्क करें, रंग लगाएँ या नोट लिखें।</string>
+    <string name="saved_empty_body">पढ़ते समय पद पर टैप करके बुकमार्क करें, रंग लगाएँ या नोट लिखें।</string>
     <string name="about_credits">ऐप के बारे में और आभार</string>
     <string name="about_credits_link">स्रोत, लाइसेंस और आभार</string>
     <string name="app_version">संस्करण %1$s</string>

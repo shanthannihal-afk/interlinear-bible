@@ -71,6 +71,8 @@
     <string name="family_parents">Parents</string>
     <string name="family_spouses">Married to</string>
     <string name="family_children">Children (%1$d)</string>
+    <string name="family_ancestor">Ancestor</string>
+    <string name="family_descendants">Descendants (%1$d)</string>
     <string name="family_siblings">Brothers and sisters (%1$d)</string>
     <string name="family_from_adam">Back to Adam (%1$d)</string>
     <string name="family_in_lines">In the family lines</string>

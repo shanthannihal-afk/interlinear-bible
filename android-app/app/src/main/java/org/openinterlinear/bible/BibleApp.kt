@@ -33,6 +33,8 @@ class AppContainer(context: Context) {
     val downloads = BibleDownloads(context, database)
     /** The objects of the Bible in 3D: their words, and the models kept on the phone. */
     val objects = org.openinterlinear.bible.data.ObjectStore(context, repository)
+    /** The pages of the app by their names, for the search. */
+    val pages = org.openinterlinear.bible.data.PageStore(repository, objects, family)
     /** The hills, land names and old roads of the maps. */
     val land = org.openinterlinear.bible.data.LandStore(context)
     val settings = SettingsStore(context)

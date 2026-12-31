@@ -14,6 +14,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -532,7 +533,11 @@ private fun VerseItem(
         if (settings.showVerseText && verse.text != null) {
             Text(
                 verse.text,
-                Modifier.padding(top = 4.dp, bottom = 8.dp * space),
+                // The verse itself opens its actions too: that is where most readers try first.
+                Modifier
+                    .clip(MaterialTheme.shapes.small)
+                    .combinedClickable(onClickLabel = actionsLabel, onLongClick = onActions, onClick = onActions)
+                    .padding(top = 4.dp, bottom = 8.dp * space),
                 style = MaterialTheme.typography.bodyLarge,
                 fontSize = 16.sp * scale,
                 lineHeight = 24.sp * scale * (1f + (space - 1f) / 3f),

@@ -71,7 +71,7 @@
    },
    "naboth": {
     "name": "La viña que no estaba en venta",
-    "text": "El rey Acab quiere la viña que está junto a su palacio para hacer un huerto. Nabot dice que no: es la heredad de sus padres, y la ley dice que la tierra es de Dios y no se vende para siempre. La reina Jezabel lo hace matar con testigos falsos. Cuando Acab va a tomar la viña, Elías lo espera allí.",
+    "text": "El rey Acab quiere la viña que está junto a su palacio para hacer un huerto. Nabot dice que no: es la heredad de sus padres, y la ley dice que la tierra es de Dios y no se vende para siempre. La reina Jezabel lo hace matar con testigos falsos. Cuando Acab va a tomar la viña, Dios envía a Elías a su encuentro.",
     "place": "",
     "today": "",
     "facts": {
@@ -118,12 +118,12 @@
     }
    },
    "haran": {
-    "name": "El pozo adonde vinieron Rebeca y Raquel",
-    "text": "Aquí ora el siervo de Abraham, y Rebeca le da agua a él y a sus diez camellos. Aquí Jacob aparta después la pesada piedra de la boca de un pozo para Raquel y sus ovejas.",
+    "name": "Los pozos de Rebeca y Raquel",
+    "text": "En el pozo de las afueras de la ciudad de Nacor ora el siervo de Abraham, y Rebeca le da agua a él y a sus diez camellos. Más tarde, en un pozo del campo, Jacob encuentra a pastores de Harán y aparta la pesada piedra de la boca del pozo para Raquel y sus ovejas.",
     "place": "",
     "today": "",
     "facts": {
-     "depth": "Rebeca baja a él con su cántaro"
+     "depth": "Rebeca baja al suyo con su cántaro"
     }
    },
    "rehoboth": {
@@ -524,7 +524,7 @@
    },
    "zacchaeus": {
     "name": "La casa de Zaqueo",
-    "text": "El rico cobrador de impuestos se ha subido a un sicómoro para verlo. «Hoy es necesario que pose en tu casa», dice Jesús. Zaqueo da la mitad de sus bienes a los pobres y devuelve cuatro veces lo que tomó mal.",
+    "text": "El rico cobrador de impuestos se ha subido a un sicómoro para verlo. «Hoy es necesario que pose en tu casa», dice Jesús. Zaqueo da la mitad de sus bienes a los pobres y promete devolver cuatro veces lo que haya tomado mal.",
     "place": "",
     "today": ""
    },
