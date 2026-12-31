@@ -37,11 +37,11 @@ class BibleRepository(private val db: BibleDatabase) {
         val lo = Ref.id(book, chapter, 0)
         val hi = lo + 999
         val words = db.core.list(
-            """SELECT id, verse_id, lang, text, translit, gloss, strongs, morph, editions, type, note, pron, sense, sense2
-               FROM word
-               WHERE verse_id BETWEEN $lo AND $hi AND text <> ''
+            """SELECT w.id, v.verse_id, lang, text, translit, gloss, strongs, morph, editions, type, note, pron, sense, sense2
+               FROM verse_words v CROSS JOIN word w ON w.id BETWEEN v.first AND v.last
+               WHERE v.verse_id BETWEEN $lo AND $hi AND text <> ''
                  AND (editions IS NULL OR (editions & ${settings.ntText.mask}) <> 0)
-               ORDER BY verse_id, pos"""
+               ORDER BY w.id"""
         ) { c ->
             c.getInt(1) to Word(
                 id = c.getLong(0),
@@ -248,6 +248,11 @@ class BibleRepository(private val db: BibleDatabase) {
         )
     }
 
+    /** The words of a short passage in the Bible [textKey]; empty where that Bible does not have it. */
+    suspend fun passage(ref: IntroRef, textKey: String): String = withContext(Dispatchers.IO) {
+        withoutLoneMarks(verseTexts(textKey, ref.verseId, ref.end).toSortedMap().values.joinToString(" "))
+    }
+
     /** Text of the given verses in the Bible [textKey] (for the Saved list), in the order given. */
     suspend fun verses(ids: List<Int>, textKey: String): List<SearchHit> = withContext(Dispatchers.IO) { hitsFor(ids, textKey) }
 
@@ -311,7 +316,10 @@ class BibleRepository(private val db: BibleDatabase) {
     }
 
     private fun verseIdsWhere(condition: String, limit: Int, vararg args: String): List<Int> =
-        db.core.list("SELECT DISTINCT verse_id FROM word WHERE $condition ORDER BY verse_id LIMIT $limit", *args) {
+        db.core.list(
+            """SELECT DISTINCT (SELECT v.verse_id FROM verse_words v WHERE v.first <= word.id ORDER BY v.first DESC LIMIT 1) AS verse
+               FROM word WHERE $condition ORDER BY verse LIMIT $limit""", *args,
+        ) {
             it.getInt(0)
         }
 
@@ -407,7 +415,7 @@ class BibleRepository(private val db: BibleDatabase) {
         val (eras, eraNote) = eras(lang)
         val timeline = facts.optJSONObject("when")?.let { w ->
             fun range(name: String) = w.optJSONArray(name)?.let { a -> eraIndex(eras, a.getString(0))..eraIndex(eras, a.getString(1)) }
-            range("written")?.let { BookTimeline(eras, range("events"), it, range("alt"), eraNote) }
+            range("events")?.let { BookTimeline(eras, it, eraNote) }
         }
 
         BookIntro(
@@ -454,7 +462,7 @@ class BibleRepository(private val db: BibleDatabase) {
                 if (verse != null) append(':').append(verse)
                 if (end != null) append('–').append(end)
             }
-            IntroRef(label, Ref.id(book.id, chapter, verse ?: 1))
+            IntroRef(label, Ref.id(book.id, chapter, verse ?: 1), Ref.id(book.id, chapter, end ?: verse ?: 1))
         }
 
     /** A label from the language pack's intro_label table, or the English one. */
@@ -506,7 +514,7 @@ class BibleRepository(private val db: BibleDatabase) {
                 if (overview != null) {
                     for (i in 0 until overview.length()) byEra[eraIndex(eras, overview.getString(i))] += book
                 } else {
-                    val a = w.optJSONArray("events") ?: w.optJSONArray("written") ?: return@forEach
+                    val a = w.optJSONArray("events") ?: return@forEach
                     for (i in eraIndex(eras, a.getString(0))..eraIndex(eras, a.getString(1))) byEra[i] += book
                 }
             }
@@ -591,7 +599,7 @@ class BibleRepository(private val db: BibleDatabase) {
             AtlasPlace(
                 key, local.name(key) ?: localNames[key] ?: en.name(key) ?: enNames[key] ?: key,
                 c.getDouble(1), c.getDouble(2), text("places", key, "today").orEmpty(), c.stringOrNull(3), text("places", key, "note"),
-                refLabels(org.json.JSONArray(c.getString(4)), books),
+                refLabels(org.json.JSONArray(c.getString(4)), books), text("names", key, "mean"), text("names", key, "story"),
             )
         }.associateBy { it.key }
 
@@ -619,11 +627,16 @@ class BibleRepository(private val db: BibleDatabase) {
                         AtlasPeople(text("peoples", p.getString(0)).orEmpty(), p.getString(1), p.getDouble(2).toFloat(), Mercator.y(p.getDouble(3)))
                     },
                     spots = d.getJSONArray("places").each { p -> places[p.getString(0)]?.let { AtlasSpot(it, p.length() > 1) } }.filterNotNull(),
+                    landmarks = d.optJSONArray("landmarks")?.each { p ->
+                        val kind = when (p.optString(1)) { "mountain" -> AtlasLandmark.Kind.MOUNTAIN; "water" -> AtlasLandmark.Kind.WATER; else -> AtlasLandmark.Kind.OTHER }
+                        places[p.getString(0)]?.let { AtlasLandmark(it, kind, p.length() > 2) }
+                    }.orEmpty().filterNotNull(),
                     routes = d.getJSONArray("routes").eachObject { r ->
                         val key = r.getString("key")
                         val way = Way(MapLine.of(r.getJSONArray("line").pairs()), r.getJSONArray("sea").each { it.getInt(0)..it.getInt(1) })
-                        val told = listOf(local["steps"], en["steps"]).firstNotNullOf { it?.optJSONArray(key) }
                         val steps = r.getJSONArray("steps")
+                        // A language pack of another version may tell of fewer stops: then in English.
+                        val told = listOf(local["steps"], en["steps"]).firstNotNullOf { t -> t?.optJSONArray(key)?.takeIf { it.length() == steps.length() } }
                         AtlasRoute(key, text("routes", key).orEmpty(), r.getInt("tone"), way, r.getInt("km"), List(steps.length()) { i ->
                             val s = steps.getJSONArray(i)
                             val t = told.getJSONObject(i)
@@ -633,7 +646,7 @@ class BibleRepository(private val db: BibleDatabase) {
                                 place?.name ?: t.optString("name"), t.getString("text"), place, at, s.getInt(2),
                                 refLabels(s.getJSONArray(3), books), way.x(at), way.y(at),
                             )
-                        })
+                        }, text("about", key), r.has("hidden"), r.optString("group").ifEmpty { null })
                     },
                     elsewhere = d.getJSONArray("elsewhere").each { e ->
                         val key = e.getString(0)
@@ -674,3 +687,16 @@ internal inline fun <T> SQLiteDatabase.list(sql: String, vararg args: String, ma
     }
 
 internal fun Cursor.stringOrNull(index: Int): String? = if (isNull(index)) null else getString(index)
+
+/**
+ * [text] without an opening quotation mark at its start whose closing one stands in a later verse, or a closing
+ * one at its end that was opened before: a verse shown by itself. The words stay as they are.
+ */
+internal fun withoutLoneMarks(text: String): String {
+    var t = text.trim()
+    for ((open, close) in listOf('“' to '”', '«' to '»')) {
+        if (t.startsWith(open) && t.count { it == open } > t.count { it == close }) t = t.drop(1).trimStart()
+        if (t.endsWith(close) && t.count { it == close } > t.count { it == open }) t = t.dropLast(1).trimEnd()
+    }
+    return t
+}

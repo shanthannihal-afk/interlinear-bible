@@ -29,7 +29,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,6 +59,7 @@ import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.LinkText
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.uiLanguage
@@ -70,7 +70,7 @@ import org.openinterlinear.bible.ui.theme.SectionTitle
 private data class ResultRow(val hit: SearchHit, val reference: String)
 
 /** Example searches, one of each kind the search understands. */
-private val EXAMPLES = listOf("love", "H430", "G26", "λόγος", "שָׁלוֹם")
+private val EXAMPLES = listOf("H430", "G26", "λόγος", "שָׁלוֹם")
 
 @Composable
 fun SearchScreen(
@@ -126,7 +126,7 @@ fun SearchScreen(
     }
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = { BackTopBar(stringResource(R.string.action_search), onBack, bar, eyebrow = stringResource(R.string.app_name)) },
     ) { padding ->
@@ -160,7 +160,7 @@ fun SearchScreen(
                 // Coming back to a search, its results load again: no start page in between.
                 if (submitted.isBlank()) {
                     val john = books.getOrNull(42)?.name?.let { "$it 3:16" }
-                    StartPage(listOfNotNull(john) + EXAMPLES, recent, onPick = submit, onClear = container.settings::clearRecentSearches)
+                    StartPage(listOfNotNull(john, stringResource(R.string.search_word)) + EXAMPLES, recent, onPick = submit, onClear = container.settings::clearRecentSearches)
                 }
             } else {
                 val shown = rows

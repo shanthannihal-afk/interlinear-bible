@@ -1,57 +1,70 @@
 {
-  "_comment": "Changes to STEPBible TIPNR's family data. mainName: the name to show first, when TIPNR's main name is not the one readers know the person by. uncertain: [parent, child] links shown as one view among several (dashed in the app), e.g. Nahash as the mother of Jesse's sons: 2 Samuel 17:25 calls only Abigail Nahash's daughter. founders: a family whose descent from Adam is not written down, but whose tribe or nation TIPNR gives, hangs from that founder with a 'line not recorded' link. rootFounder: the same for one family, where TIPNR's nation is missing or doubtful. remove: people TIPNR infers but the Bible does not mention; link: [parent, child] links written in the Bible that replace them. treeParent: the parent a child hangs from on the tree, where TIPNR's other parent would hide the line the child is known for (Mary at the end of Luke's line, not under her mother, whom TIPNR makes a Levite to explain Luke 1:36). briefs: one-line descriptions that disagree with the verse naming the person (a son called a concubine, two men named Obadiah with each other's father), rewritten from that verse.",
+  "_comment": "Changes to STEPBible TIPNR's family data, so that the tree says only what the Bible says. mainName: the name to show first, when TIPNR's main name is not the one readers know the person by. uncertain: links that only Luke's list has (Luke 3:23, 3:36), dashed in the app. sure: links and marriages TIPNR marks as doubtful that the Bible states: Azubah 1 Chr 2:18, Rahab Matt 1:5, Jonathan Judg 18:30, Ladan's sons 1 Chr 23:8, Mered's children 1 Chr 4:17-18, Abigail 1 Chr 2:16 and 2 Sam 17:25, Hodiah 1 Chr 4:19, Machir's wife 1 Chr 7:15. unlink and unmarry: links and marriages TIPNR infers but the Bible does not state (Naamah as Noah's wife, Heli as Mary's father, Salome as Zebedee's wife). Every link TIPNR marks as doubtful must be in one of these lists. founders: a family whose descent from Adam is not written down, but whose tribe or nation TIPNR gives, hangs from that founder with a 'line not recorded' link; only for men, since a wife's entry gives her husband's tribe. distant: the same for single people, where TIPNR's nation is missing, doubtful or wrong; each from a verse (Elizabeth Luke 1:5, Mary Luke 1:54-55, Eli 1 Chr 24:3 with 1 Sam 14:3, Barnabas Acts 4:36, Mark Col 4:10-11, Elishama 2 Kgs 25:25, Zurishaddai Num 1:6, Beeri and Elon Gen 26:34, Ethbaal 1 Kgs 16:31, Toi of Hamath Gen 10:18, others under Jacob as Israelites or under Noah by Gen 9:19; Herod the Great as an Edomite and Herod Agrippa as his grandson from Josephus, Antiquities 14.8 and 18.133). noFounder: men who only married in. remove: people TIPNR infers but the Bible does not mention; link: [parent, child] links written in the Bible that replace them (Jeconiah's sons 1 Chr 3:16-18, Zerubbabel Matt 1:12, Joseph Luke 3:23). treeParent: the parent a child hangs from on the tree where the Bible names two (Zerubbabel: Shealtiel in Matt 1:12, Pedaiah in 1 Chr 3:19). briefs: one-line descriptions that disagree with the verse naming the person, or say more than it does, rewritten from that verse.",
   "mainName": {
     "Israel@Gen.25.26-Rev": "Jacob"
   },
   "uncertain": [
-    [
-      "Heli@Luk.3.23",
-      "Mary@Mat.1.16-Act"
-    ],
-    [
-      "Arpachshad@Gen.10.22-Luk",
-      "Cainan@Luk.3.36"
-    ],
-    [
-      "Cainan@Luk.3.36",
-      "Shelah@Gen.10.24-Luk"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "David@Rut.4.17-Rev"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Eliab@1Sa.16.6-2Ch"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Abinadab@1Sa.16.8-1Ch"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Shimeah@1Sa.16.9-1Ch"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Zeruiah@1Sa.26.6-1Ch"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Nethanel@1Ch.2.14"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Raddai@1Ch.2.14"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Ozem@1Ch.2.15"
-    ],
-    [
-      "Nahash@2Sa.17.25",
-      "Elihu@1Ch.27.18"
-    ]
+    ["Heli@Luk.3.23", "Joseph@Mat.1.16-Jhn"],
+    ["Arpachshad@Gen.10.22-Luk", "Cainan@Luk.3.36"],
+    ["Cainan@Luk.3.36", "Shelah@Gen.10.24-Luk"]
+  ],
+  "sure": [
+    ["Azubah@1Ch.2.18-", "Ardon@1Ch.2.18"],
+    ["Azubah@1Ch.2.18-", "Jesher@1Ch.2.18"],
+    ["Azubah@1Ch.2.18-", "Shobab@1Ch.2.18"],
+    ["Rahab@Jos.2.1-Jas", "Boaz@Rut.2.1-Luk"],
+    ["Gershom@Exo.2.22-1Ch", "Jonathan@Jdg.18.30"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Zedekiah@1Ch.3.16"],
+    ["Libni@Exo.6.17-1Ch", "Jehiel@1Ch.6.20-"],
+    ["Libni@Exo.6.17-1Ch", "Joel@1Ch.23.8-"],
+    ["Libni@Exo.6.17-1Ch", "Zetham@1Ch.23.8-"],
+    ["Mered@1Ch.4.17-", "Miriam@1Ch.4.17"],
+    ["Mered@1Ch.4.17-", "Shammai@1Ch.4.17"],
+    ["Mered@1Ch.4.17-", "Ishbah@1Ch.4.17"],
+    ["Mered@1Ch.4.17-", "Jered@1Ch.4.18"],
+    ["Mered@1Ch.4.17-", "Heber@1Ch.4.18"],
+    ["Mered@1Ch.4.17-", "Jekuthiel@1Ch.4.18"],
+    ["Mered@1Ch.4.17-", "Jehudijah@1Ch.4.18"],
+    ["Jesse@Rut.4.17-Rom", "Abigail@2Sa.17.25-1Ch"],
+    ["Nahash@2Sa.17.25", "Abigail@2Sa.17.25-1Ch"],
+    ["Hodiah@1Ch.4.19", "Garmites@1Ch.4.19"]
+  ],
+  "unlink": [
+    ["Naamah@Gen.4.22", "Shem@Gen.5.32-Luk"],
+    ["Naamah@Gen.4.22", "Ham@Gen.5.32-1Ch"],
+    ["Naamah@Gen.4.22", "Japheth@Gen.5.32-1Ch"],
+    ["Jerioth@1Ch.2.18", "Mesha@1Ch.2.42"],
+    ["Jerusalem_wives@2Sa.5.13", "Jerimoth@2Ch.11.18"],
+    ["Nahash@2Sa.17.25", "David@Rut.4.17-Rev"],
+    ["Nahash@2Sa.17.25", "Eliab@1Sa.16.6-2Ch"],
+    ["Nahash@2Sa.17.25", "Abinadab@1Sa.16.8-1Ch"],
+    ["Nahash@2Sa.17.25", "Shimeah@1Sa.16.9-1Ch"],
+    ["Nahash@2Sa.17.25", "Nethanel@1Ch.2.14"],
+    ["Nahash@2Sa.17.25", "Raddai@1Ch.2.14"],
+    ["Nahash@2Sa.17.25", "Ozem@1Ch.2.15"],
+    ["Nahash@2Sa.17.25", "Elihu@1Ch.27.18"],
+    ["Nahash@2Sa.17.25", "Zeruiah@1Sa.26.6-1Ch"],
+    ["Koz@1Ch.4.8", "Jabez@1Ch.4.9-"],
+    ["Salma@1Ch.2.51-", "Elimelech@Rut.1.2-"],
+    ["Ishbah@1Ch.4.17", "Garmites@1Ch.4.19"],
+        ["Shealtiel@1Ch.3.17-Mat", "Malchiram@1Ch.3.18"],
+    ["Shealtiel@1Ch.3.17-Mat", "Pedaiah@1Ch.3.18-"],
+    ["Shealtiel@1Ch.3.17-Mat", "Shenazzar@1Ch.3.18"],
+    ["Shealtiel@1Ch.3.17-Mat", "Jekamiah@1Ch.3.18"],
+    ["Shealtiel@1Ch.3.17-Mat", "Hoshama@1Ch.3.18"],
+    ["Shealtiel@1Ch.3.17-Mat", "Nedabiah@1Ch.3.18"],
+    ["Jacob@Mat.1.15-", "Alphaeus@Mat.10.3-Act"],
+    ["Heli@Luk.3.23", "Mary@Mat.1.16-Act"],
+    ["Heli@Luk.3.23", "Salome@Mat.20.20-Mrk"],
+    ["Salome@Mat.20.20-Mrk", "James@Mat.4.21-Act"],
+    ["Salome@Mat.20.20-Mrk", "John@Mat.4.21-Rev"]
+  ],
+  "unmarry": [
+    ["Naamah@Gen.4.22", "Noah@Gen.5.29-2Pe"],
+    ["Nahash@2Sa.17.25", "Jesse@Rut.4.17-Rom"],
+    ["Hodiah@1Ch.4.19", "Ishbah@1Ch.4.17"],
+    ["Caleb@1Ch.2.9-", "Jahdai@1Ch.2.47"],
+    ["Salome@Mat.20.20-Mrk", "Zebedee@Mat.4.21-Jhn"]
   ],
   "founders": {
     "Tribe of Reuben": "Reuben@Gen.29.32-Rev",
@@ -75,9 +88,50 @@
     "Canaan": "Canaan@Gen.9.18-1Ch",
     "Syria": "Aram@Gen.10.22-1Ch"
   },
-  "rootFounder": {
-    "Herod@Mat.2.1-Act": "Esau@Gen.25.25-Heb"
-  },
+  "distant": [
+    ["Judah@Gen.29.35-Rev", "Jabez@1Ch.4.9-"],
+    ["Judah@Gen.29.35-Rev", "Hodiah@1Ch.4.19"],
+    ["Judah@Gen.29.35-Rev", "Jahdai@1Ch.2.47"],
+    ["Judah@Gen.29.35-Rev", "Ishmael@2Ch.19.11"],
+    ["Levi@Gen.29.34-Rev", "Barnabas@Act.4.36-Col"],
+    ["Levi@Gen.29.34-Rev", "Zechariah@Luk.1.5-"],
+    ["Aaron@Exo.4.14-Heb", "Elizabeth@Luk.1.5-"],
+    ["Ithamar@Exo.6.23-Ezr", "Eli@1Sa.1.3-1Ki"],
+    ["David@Rut.4.17-Rev", "Elishama@2Ki.25.25-Jer"],
+    ["Simeon@Gen.29.33-Rev", "Zurishaddai@Num.1.6-"],
+    ["Heth@Gen.10.15-Ezk", "Beeri@Gen.26.34"],
+    ["Heth@Gen.10.15-Ezk", "Elon@Gen.26.34-"],
+    ["Sidon@Gen.10.15-1Ch", "Ethbaal@1Ki.16.31"],
+    ["Canaan@Gen.9.18-1Ch", "Toi@2Sa.8.9-1Ch"],
+    ["Canaan@Gen.9.18-1Ch", "Canaanite_woman@Gen.46.10-Exo"],
+    ["Noah@Gen.5.29-2Pe", "Seir@Gen.36.20-1Ch"],
+    ["Noah@Gen.5.29-2Pe", "Arba@Jos.14.15-"],
+    ["Noah@Gen.5.29-2Pe", "Ammihud@2Sa.13.37"],
+    ["Israel@Gen.25.26-Rev", "Mary@Mat.1.16-Act"],
+    ["Israel@Gen.25.26-Rev", "Mark@Act.12.12-1Pe"],
+    ["Israel@Gen.25.26-Rev", "Alphaeus@Mat.10.3-Act"],
+    ["Israel@Gen.25.26-Rev", "Zebedee@Mat.4.21-Jhn"],
+    ["Israel@Gen.25.26-Rev", "Senaah@1Ch.9.7-Neh"],
+    ["Israel@Gen.25.26-Rev", "Malchiah@Jer.21.1-"],
+    ["Israel@Gen.25.26-Rev", "Laish@1Sa.25.44-2Sa"],
+    ["Israel@Gen.25.26-Rev", "Obed@2Ch.23.1"],
+    ["Israel@Gen.25.26-Rev", "Baanah@2Sa.23.29-1Ch"],
+    ["Israel@Gen.25.26-Rev", "Benaiah@1Ch.27.34"],
+    ["Israel@Gen.25.26-Rev", "Benaiah@Ezk.11.1-"],
+    ["Israel@Gen.25.26-Rev", "Tanhumeth@2Ki.25.23-Jer"],
+    ["Israel@Gen.25.26-Rev", "Uriel@2Ch.13.2"],
+    ["Moab@Gen.19.37a", "Ruth@Rut.1.4-Mat"],
+    ["Moab@Gen.19.37a", "Shomer@2Ki.12.21-2Ch"],
+    ["Ben-ammi@Gen.19.38", "Shimeath@2Ki.12.21-2Ch"],
+    ["Ben-ammi@Gen.19.38", "Naamah@1Ki.14.21-2Ch"],
+    ["Aram@Gen.10.22-1Ch", "Aramitess@1Ch.7.14"],
+    ["Esau@Gen.25.25-Heb", "Herod@Mat.2.1-Act"],
+    ["Herod@Mat.2.1-Act", "Herod@Act.12.1-"]
+  ],
+  "noFounder": [
+    "Jarha@1Ch.2.34-",
+    "Mezahab@Gen.36.39-1Ch"
+  ],
   "remove": [
     "Unnamed#1@Mat.1.15",
     "Unnamed#2@Mat.1.15",
@@ -87,20 +141,42 @@
     "Unnamed#6@Mat.1.15",
     "Unnamed#7@Mat.1.15",
     "Unnamed#8@Mat.1.15",
-    "Unnamed#9@Mat.1.15"
+    "Unnamed#9@Mat.1.15",
+    "Unnamed#1@1Ki.2.27",
+    "Unnamed#2@1Ki.2.27",
+    "Unnamed#3@1Ki.2.27",
+    "Unnamed#4@1Ki.2.27",
+    "husband_of_Matred@Gen.36.39",
+    "husband_of_Shimeath@2Ki.12.21",
+    "husband_of_Hammolecheth@1Ch.7.18",
+    "husband_of_Mary@Act.12.12",
+    "husband_of_Zeruiah@1Sa.26.6",
+    "father_of_Barnabas@Col.4.10",
+    "father_of_Elizabeth@Luk.1.5",
+    "father_of_Hodiah@1Ch.4.19",
+    "wife_of_Heli@Luk.1.5",
+    "a_wife_of_Eliphaz@Gen.36.11-1Ch",
+    "a_wife_of_Hezron@1Ch.2.9",
+    "a_wife_of_Jerahmeel@1Ch.2.26",
+    "a_wife_of_Josiah@1Ch.3.15",
+    "a_wife_of_Simeon@Gen.46.10",
+    "a_wife_of_Solomon@1Ki.4.11",
+    "Hammelech@Jer.36.26-"
   ],
   "link": [
-    [
-      "Matthan@Mat.1.15",
-      "Jacob@Mat.1.15-"
-    ],
-    [
-      "Arpachshad@Gen.10.22-Luk",
-      "Shelah@Gen.10.24-Luk"
-    ]
+    ["Matthan@Mat.1.15", "Jacob@Mat.1.15-"],
+    ["Arpachshad@Gen.10.22-Luk", "Shelah@Gen.10.24-Luk"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Malchiram@1Ch.3.18"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Pedaiah@1Ch.3.18-"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Shenazzar@1Ch.3.18"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Jekamiah@1Ch.3.18"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Hoshama@1Ch.3.18"],
+    ["Jehoiachin@2Ki.24.6-Mat", "Nedabiah@1Ch.3.18"],
+    ["Shealtiel@1Ch.3.17-Mat", "Zerubbabel@1Ch.3.19-Mat"],
+    ["Heli@Luk.3.23", "Joseph@Mat.1.16-Jhn"]
   ],
   "treeParent": {
-    "Mary@Mat.1.16-Act": "Heli@Luk.3.23"
+    "Zerubbabel@1Ch.3.19-Mat": "Shealtiel@1Ch.3.17-Mat"
   },
   "briefs": {
     "Maacah@Gen.22.24": "Son of Nahor and his concubine Reumah.",
@@ -111,7 +187,6 @@
     "Shimei@1Ch.8.21": "Benjamite, father of Adaiah, Beraiah, and Shimrath.",
     "Buz@1Ch.5.14": "Descendant of Gad, father of Jahdo.",
     "Amaziah@1Ch.4.34": "Simeonite, father of Joshah.",
-    "father_of_Elizabeth@Luk.1.5": "Descendant of Aaron, father of Elizabeth.",
     "Ezrah@1Ch.4.17": "Father of Jether, Mered, Epher, and Jalon, from the tribe of Judah.",
     "Ishi@1Ch.4.20": "Descendant of Judah, father of Zoheth and Ben-zoheth.",
     "Jahdai@1Ch.2.47": "Of the clan of Caleb, from the tribe of Judah.",
@@ -134,6 +209,14 @@
     "Shiphi@1Ch.4.37": "Simeonite, father of Ziza, in Hezekiah's time.",
     "Eleadah@1Ch.7.20": "Son of Tahath, from the tribe of Ephraim.",
     "Shelomith@1Ch.3.19": "Daughter of Zerubbabel.",
-    "Jeshaiah@1Ch.3.21": "Son of Hananiah, descendant of David."
+    "Jeshaiah@1Ch.3.21": "Son of Hananiah, descendant of David.",
+    "Shealtiel@1Ch.3.17-Mat": "Son of King Jeconiah and father of Zerubbabel.",
+    "Heli@Luk.3.23": "Named as the father of Joseph in Luke (Luke 3:23).",
+    "Nahash@2Sa.17.25": "Named as the parent of Abigail (2 Samuel 17:25).",
+    "Japheth@Gen.5.32-1Ch": "One of Noah's three sons.",
+    "Shem@Gen.5.32-Luk": "One of Noah's three sons, ancestor of Abraham.",
+    "Hodiah@1Ch.4.19": "Named in the family of Judah (1 Chronicles 4:19).",
+    "Chelub@1Ch.4.11": "Brother of Shuhah and father of Mehir (1 Chronicles 4:11).",
+    "Zeruiah@1Sa.26.6-1Ch": "Sister of David; mother of Joab, Abishai and Asahel."
   }
 }

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hills on the maps, and how hilly the journeys are. -->
+<resources>
+    <string name="atlas_hills">Hills standing up (3D)</string>
+    <string name="atlas_metres">%1$s m</string>
+    <string name="atlas_times_higher">hills %1$s× too high</string>
+    <string name="atlas_legend_road">A main road of the time, roughly where it ran</string>
+    <string name="atlas_legend_peak">A mountain and its height</string>
+    <string name="atlas_hills_note">On the leaning map the hills are drawn several times too high, or they could hardly be seen; the map says how many times. Heights: GMTED2010, U.S. Geological Survey (public domain).</string>
+    <string name="way_highest">Highest: about %1$s m</string>
+    <string name="way_lowest">Lowest: about %1$s m</string>
+    <string name="way_days">On foot, at 30 km a day: about %1$s days</string>
+    <string name="way_all">Up about %1$s m and down about %2$s m in all, by the line on the map</string>
+    <string name="way_up">From the stop before: up about %1$s m</string>
+    <string name="way_down">From the stop before: down about %1$s m</string>
+    <string name="way_up_down">From the stop before: up about %1$s m, down about %2$s m</string>
+    <string name="way_above">about %1$s m above the sea</string>
+    <string name="way_below">about %1$s m below the sea</string>
+    <string name="way_profile">How high the way goes</string>
+    <string name="atlas_group_apostles">The apostles and their helpers</string>
+    <string name="atlas_group_paul">Paul</string>
+    <string name="atlas_group_letters">Letters to the churches</string>
+    <string name="atlas_north">North at the top</string>
+    <string name="atlas_search">Search the map</string>
+    <string name="atlas_search_hint">Place, kingdom or journey</string>
+    <string name="atlas_search_none">Nothing on these maps is called that.</string>
+    <string name="atlas_places_here">Places here on this map</string>
+    <string name="atlas_kingdom">Kingdom</string>
+    <string name="atlas_legend_landmark">A landmark or a named place; a drop is a spring, well or pool</string>
+    <string name="landmarks_title">Landmarks and photos</string>
+    <string name="landmarks_short">Who named the places of the Bible, why, and how they look today</string>
+    <string name="landmarks_intro">Hagar, Jacob, Moses and others gave places names that tell what happened there. Here are their stories, and real photos of these and other places as they look today.</string>
+    <string name="landmarks_more">More places as they look today</string>
+    <string name="place_photo">See the photo and the story</string>
+    <string name="place_name">The name</string>
+    <string name="place_today">Today</string>
+    <string name="place_on_map">See it on the map</string>
+    <string name="place_taken">Taken in %1$s</string>
+    <string name="place_our_time">The place in our time. Buildings in the photo are often much younger than the Bible.</string>
+    <string name="place_download">Download the large photo (%1$s)</string>
+    <string name="place_download_all">Download all photos of places (%1$s)</string>
+</resources>

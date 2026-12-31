@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What God told Israel to do and not to do: the Ten Commandments and the laws of Moses by topic. -->
+    <string name="law_title">ఆజ్ఞలు</string>
+    <string name="law_short">పది ఆజ్ఞలు, ఇశ్రాయేలు ఏం చేయాలో ఏం చేయకూడదో దేవుడు చెప్పినవి</string>
+    <string name="law_do">చేయండి</string>
+    <string name="law_dont">చేయవద్దు</string>
+    <string name="law_all_do">చేయవలసినవి</string>
+    <string name="law_all_dont">చేయకూడనివి</string>
+    <string name="law_both">అన్నీ</string>
+    <string name="law_do_count">చేయవలసినవి %1$s</string>
+    <string name="law_dont_count">చేయకూడనివి %1$s</string>
+    <string name="law_greatest">అన్నిటికంటే గొప్ప రెండు ఆజ్ఞలు</string>
+    <string name="law_ten">పది ఆజ్ఞలు</string>
+    <string name="law_topics">అంశాల వారీగా ధర్మాలు</string>
+    <string name="law_elsewhere">బైబిల్లో మరోచోట</string>
+    <string name="law_later">కొత్త నిబంధనలో</string>
+    <string name="law_again">మోషే మళ్ళీ చెప్పినట్టు</string>
+    <string name="law_tablets">రాతి పలకలను 3Dలో చూడండి</string>
+    <string name="law_calendar">హీబ్రూ క్యాలెండరులో పండగలు</string>
+    <!-- The credits page. -->
+    <string name="credits_pictures">చిత్రాలు</string>
+    <string name="credits_software">సాఫ్ట్‌వేర్, ఫాంట్లు</string>
+</resources>

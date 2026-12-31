@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS, verseId } from './books.mjs';
 import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, OPENBIBLE_XREF } from './sources.mjs';
+import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, WORLD_SOURCES, OPENBIBLE_XREF } from './sources.mjs';
 import { introFacts, introTexts, checkIntro, parseRef } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
@@ -17,6 +17,7 @@ import { buildFamily, writeFamily, writePackFamily, loadFamilyTexts } from './fa
 import { loadUbs, loadUbsEdition, assignSenses } from './senses.mjs';
 import { loadTranslations, loadDomainTranslations } from './translations.mjs';
 import { parseTahot, parseTagnt, parseLexicon, parseMorphCodes } from './parse-stepbible.mjs';
+import { RENUMBER, renumber, fromHebrew, corrections } from './renumber.mjs';
 import { parseBsb, parseVplZip, parseUsfmBookNames, shortTeluguBookName, stripCrossReferences, rv1909Cleaner, kjvCleaner, jpsCleaner } from './parse-texts.mjs';
 
 // Bump when the schema changes; the app checks PRAGMA user_version.
@@ -306,6 +307,7 @@ function writeIntro(db, known) {
     for (const s of mapShapes()) m.run(s.kind, s.name, s.data);
     const s = db.prepare('INSERT INTO source VALUES (?, ?, ?, ?, ?)');
     s.run('naturalearth', NATURAL_EARTH.name, NATURAL_EARTH.license, NATURAL_EARTH.homepage, 'Coastlines, lakes, rivers and today\'s borders on the maps');
+    for (const [key, name, license, url, usage] of WORLD_SOURCES) s.run(key, name, license, url, usage);
   });
 }
 
@@ -462,7 +464,9 @@ function buildSpanishPack(words, senses, family) {
     for (const w of words) if (w.glossEs) { st.run(w.id, w.glossEs); n++; }
     const vt = db.prepare('INSERT OR REPLACE INTO verse_text VALUES (?, ?)');
     const clean = rv1909Cleaner(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry);
-    for (const v of parseVplZip(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry, clean)) { vt.run(v.verseId, v.text); texts.set(v.verseId, v.text); verses++; }
+    const source = new Map();
+    for (const v of parseVplZip(src(SPANISH_BIBLE), SPANISH_BIBLE.vplEntry, clean)) if (v.text) source.set(v.verseId, v.text);
+    for (const [id, text] of renumber(source, RENUMBER.es)) { vt.run(id, text); texts.set(id, text); verses++; }
     const bn = db.prepare('INSERT INTO book_name VALUES (?, ?)');
     SPANISH_BOOK_NAMES.forEach((name, i) => bn.run(i + 1, name));
   });
@@ -493,7 +497,10 @@ const MIN_VERSES = { all: 29000, ot: 22000, nt: 7900 };
 
 /**
  * One more complete Bible (or Testament) in its own database, verse text only.
- * Texts are stored as published, apart from the clean-ups their notice names.
+ * Texts are stored as published, apart from the clean-ups their notice names and the
+ * verse numbers (renumber.mjs). A download keeps the numbers of its file in the release
+ * DOWNLOADS.tag; what is wrong in them goes into the table fix, from there into the
+ * app's list of downloads, and is put right on the phone.
  */
 function buildTextPack(t) {
   const db = openFresh(`text-${t.key}.db`);
@@ -512,11 +519,16 @@ function buildTextPack(t) {
     verses = new Map([...source].filter(([id]) => id >= 40_000_000));
     for (const [english, hebrew] of hebrewNumbering()) if (source.has(hebrew)) verses.set(english, source.get(hebrew));
   }
+  const right = renumber(source, RENUMBER[t.key], t.hebrewNumbers ? fromHebrew(hebrewNumbering()) : undefined);
+  const fix = t.bundled ? null : corrections(verses, right);
+  if (t.bundled) verses = right;
   inTransaction(db, () => {
     const st = db.prepare('INSERT INTO verse_text VALUES (?, ?)');
     for (const [id, text] of [...verses].sort((a, b) => a[0] - b[0])) st.run(id, text);
+    db.exec('CREATE TABLE fix (json TEXT NOT NULL)');
+    if (fix) db.prepare('INSERT INTO fix VALUES (?)').run(JSON.stringify(fix));
   });
-  const n = verses.size;
+  const n = right.size;
   if (n < MIN_VERSES[t.testament]) throw new Error(`text-${t.key}: only ${n} verses`);
   finish(db, `text-${t.key}.db (${n} verses, ${t.license}${t.bundled ? ', in the APK' : ', download'})`);
 }

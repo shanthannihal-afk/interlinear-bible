@@ -48,6 +48,8 @@ export function introTexts(lang) {
 }
 
 const TEXT_FIELDS = ['meaning', 'author', 'date', 'written', 'audience', 'summary', 'purpose', 'history'];
+/** These may be empty: the Bible does not say, so the app says nothing. */
+const OPEN_FIELDS = ['date', 'written', 'audience'];
 
 const bookByOsis = new Map(BOOKS.map((b) => [b.osis, b]));
 
@@ -86,7 +88,7 @@ function checkContext(facts, texts, lang, complete, problems) {
       };
       if (!when) problems.push(`book ${id}: no when`);
       else {
-        span(when.events, 'events', true); span(when.written, 'written'); span(when.alt, 'alt', true);
+        span(when.events, 'events', true); span(when.written, 'written', true);
         for (const k of when.overview ?? []) if (!eraKeys.includes(k)) problems.push(`book ${id}: bad overview era ${k}`);
       }
     }
@@ -132,7 +134,7 @@ export function checkIntro(facts, texts, lang) {
     for (const key of f.finds) if (!facts.finds[key]) problems.push(`book ${id}: unknown find ${key}`);
     const t = texts.books[id];
     if (!t) { if (complete) problems.push(`${lang} book ${id}: no text`); continue; }
-    for (const field of TEXT_FIELDS) if (!t[field]) problems.push(`${lang} book ${id}: missing ${field}`);
+    for (const field of TEXT_FIELDS) if (!t[field] && !(OPEN_FIELDS.includes(field) && t[field] === '')) problems.push(`${lang} book ${id}: missing ${field}`);
     if (!Array.isArray(t.themes) || !t.themes.length) problems.push(`${lang} book ${id}: missing themes`);
   }
   for (const [key, site] of Object.entries(facts.finds)) {

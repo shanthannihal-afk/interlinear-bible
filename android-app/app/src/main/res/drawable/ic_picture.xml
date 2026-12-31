@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A photo: a frame with hills and the sun. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M4,4H20A2,2 0 0,1 22,6V18A2,2 0 0,1 20,20H4A2,2 0 0,1 2,18V6A2,2 0 0,1 4,4Z M4,6V18H20V6Z M5.4,16.6L9.4,10.8L12.2,14.6L14.4,12L18.6,16.6Z M16.2,7.4A1.7,1.7 0 1,1 16.1,7.4Z" />
+</vector>

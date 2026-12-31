@@ -148,7 +148,20 @@ export function familyOfAdam(everyone, decisions = {}) {
       spouses.set(k, { a, b, flags: (spouses.get(k)?.flags ?? l.flags) & l.flags });
     }
   }
-  for (const [parent, child] of decisions.link ?? []) addKin(parent, child, 0);
+  const drop = (map, a, b, what) => {
+    if (!map.delete(key(a, b)) && !map.delete(key(b, a))) throw new Error(`decisions.json ${what}: no link ${a} – ${b}`);
+  };
+  for (const [parent, child] of decisions.unlink ?? []) drop(kin, parent, child, 'unlink');
+  for (const [a, b] of decisions.unmarry ?? []) drop(spouses, a, b, 'unmarry');
+  for (const [a, b] of decisions.link ?? []) {
+    if (!byTag.has(a) || !byTag.has(b)) throw new Error(`decisions.json link: no person ${a} or ${b}`);
+    addKin(a, b, 0);
+  }
+  for (const [a, b] of decisions.sure ?? []) {
+    const k = kin.get(key(a, b)) ?? spouses.get(key(a, b)) ?? spouses.get(key(b, a));
+    if (!k) throw new Error(`decisions.json sure: no link ${a} – ${b}`);
+    k.flags &= ~UNCERTAIN;
+  }
   for (const [tag, name] of Object.entries(decisions.mainName ?? {})) {
     const p = byTag.get(tag);
     const i = p?.names.findIndex((n) => n.name === name) ?? -1;
@@ -161,6 +174,10 @@ export function familyOfAdam(everyone, decisions = {}) {
     if (!k) throw new Error(`decisions.json: no link ${parent} → ${child}`);
     k.flags |= UNCERTAIN;
   }
+  for (const [founder, child] of decisions.distant ?? []) {
+    if (!byTag.has(founder) || !byTag.has(child)) throw new Error(`decisions.json distant: no person ${founder} or ${child}`);
+    addKin(founder, child, DISTANT);
+  }
 
   // Families whose descent from Adam is not written down but whose tribe or nation is known
   // (the northern kings, many Levites) hang from that tribe's founder by a dashed line.
@@ -170,14 +187,14 @@ export function familyOfAdam(everyone, decisions = {}) {
   const related = (t) => [...kin.values()].some((k) => k.parent === t || k.child === t);
   const nationOf = (p) => p.nation.replace(/\(\?\)|^>/g, '').trim();
   for (const p of all) {
-    if (hasParent.has(p.tag) || !related(p.tag)) continue;
+    if (hasParent.has(p.tag) || p.sex === 'f' || decisions.noFounder?.includes(p.tag) || !related(p.tag)) continue;
     // The root's own tribe, else the first child's.
     let nation = nationOf(p);
     if (!founders.has(nation)) {
       const child = [...kin.values()].find((k) => k.parent === p.tag && founders.has(nationOf(byTag.get(k.child))));
       nation = child ? nationOf(byTag.get(child.child)) : nation;
     }
-    const founder = decisions.rootFounder?.[p.tag] ?? founders.get(nation);
+    const founder = founders.get(nation);
     if (founder && founder !== p.tag) addKin(founder, p.tag, DISTANT);
   }
 
@@ -202,7 +219,8 @@ export function familyOfAdam(everyone, decisions = {}) {
       else if (s.b === tag) add(s.a);
     }
   }
-  for (const tag of order.slice(descendants)) {
+  // The parents of everyone so far: mothers with no husband named, and the families of those who married in.
+  for (const tag of [...order]) {
     for (const k of kin.values()) if (k.child === tag) add(k.parent);
   }
   const people = order.map((tag) => byTag.get(tag));

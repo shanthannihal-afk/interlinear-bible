@@ -5,15 +5,10 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import java.io.File
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.security.MessageDigest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -105,7 +100,7 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
         jobs[key] = scope.launch {
             val tmp = File(appContext.cacheDir, "download-$key.tmp")
             try {
-                fetch(entry, tmp)
+                fetchFile(entry.url, entry.size, MAX_SIZE, tmp) { set(key, State.Downloading(it)) }
                 if (sha256(tmp) != entry.sha256) throw Failure(Problem.DAMAGED)
                 db.addDownloaded(key, tmp)
                 set(key, State.Downloaded)
@@ -113,7 +108,7 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
             } catch (e: Exception) {
                 set(key, if (db.isDownloaded(key)) State.Downloaded else State.Available)
                 if (e !is kotlinx.coroutines.CancellationException) {
-                    _failures.value = key to ((e as? Failure)?.problem ?: Problem.NETWORK)
+                    _failures.value = key to ((e as? Failure)?.problem ?: if (e is DamagedFile) Problem.DAMAGED else Problem.NETWORK)
                 }
             } finally {
                 tmp.delete()
@@ -141,40 +136,6 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
         }
     }
 
-    private suspend fun fetch(entry: Entry, target: File) = withContext(Dispatchers.IO) {
-        val conn = URL(entry.url).openConnection() as HttpURLConnection
-        try {
-            conn.connectTimeout = 20_000
-            conn.readTimeout = 30_000
-            conn.instanceFollowRedirects = true // GitHub sends release files from another host
-            conn.setRequestProperty("User-Agent", "HebrewGreekBible")
-            if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
-            val total = conn.contentLengthLong.takeIf { it > 0 } ?: entry.size
-            conn.inputStream.use { input ->
-                target.outputStream().use { output ->
-                    val buffer = ByteArray(32 * 1024)
-                    var done = 0L
-                    var shown = 0f
-                    while (true) {
-                        ensureActive()
-                        val n = input.read(buffer)
-                        if (n < 0) break
-                        output.write(buffer, 0, n)
-                        done += n
-                        if (done > MAX_SIZE) throw Failure(Problem.DAMAGED)
-                        val progress = (done.toFloat() / total).coerceIn(0f, 1f)
-                        if (progress - shown >= 0.02f) {
-                            shown = progress
-                            set(entry.key, State.Downloading(progress))
-                        }
-                    }
-                }
-            }
-        } finally {
-            conn.disconnect()
-        }
-    }
-
     /**
      * Adds a Bible from a file someone shared. It must be one of the Bibles in [catalog]:
      * the exact file from GitHub, or one that reads as that Bible in full.
@@ -196,14 +157,14 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
                     }
                 }
             }
-            val meta = runCatching { BibleDatabase.readMeta { tmp.inputStream() } }.getOrNull()
+            val meta = runCatching { BibleDatabase.readMeta(TextSource({ tmp.inputStream() })) }.getOrNull()
                 ?: throw Failure(Problem.NOT_A_BIBLE)
             val entry = catalog.firstOrNull { it.key == meta["key"] } ?: throw Failure(Problem.NOT_A_BIBLE)
             if (sha256(tmp) != entry.sha256) {
                 // Not byte for byte the file this version knows (it may come from another
                 // version of the app): accept it only if it reads as that whole Bible.
                 val count = runCatching {
-                    BibleDatabase.readText({ tmp.inputStream() }) { m, verses ->
+                    BibleDatabase.readText(TextSource({ tmp.inputStream() })) { m, verses ->
                         if (m["translation"] != entry.translation) -1 else verses.count()
                     }
                 }.getOrDefault(-1)
@@ -243,22 +204,10 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
 
     private fun set(key: String, state: State) = _states.update { it + (key to state) }
 
-    private fun sha256(file: File): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { input ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val n = input.read(buffer)
-                if (n < 0) break
-                digest.update(buffer, 0, n)
-            }
-        }
-        return digest.digest().joinToString("") { "%02x".format(it) }
-    }
-
-    private companion object {
+    companion object {
+        /** The list of downloads, an asset written by the data pipeline. */
         const val CATALOG = "bibles.json"
         /** Far more than any Bible file (about 1 MB), to stop a wrong file filling the phone. */
-        const val MAX_SIZE = 20L * 1024 * 1024
+        private const val MAX_SIZE = 20L * 1024 * 1024
     }
 }

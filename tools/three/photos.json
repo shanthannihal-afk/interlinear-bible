@@ -1,0 +1,455 @@
+{
+ "gold": {
+  "source": "Metal048C",
+  "turn": 0,
+  "grey": 1,
+  "quality": 82,
+  "mean": [
+   0.34994,
+   0.34994,
+   0.34994
+  ],
+  "size": 55496
+ },
+ "bronze": {
+  "source": "Metal007",
+  "turn": 0,
+  "grey": 1,
+  "quality": 82,
+  "mean": [
+   0.35001,
+   0.35001,
+   0.35001
+  ],
+  "size": 99250
+ },
+ "iron": {
+  "source": "Metal062C",
+  "turn": 0,
+  "grey": 1,
+  "quality": 80,
+  "mean": [
+   0.34992,
+   0.34992,
+   0.34992
+  ],
+  "size": 235118
+ },
+ "wood": {
+  "source": "Wood049",
+  "turn": 1,
+  "grey": 0,
+  "quality": 82,
+  "mean": [
+   0.20507,
+   0.12738,
+   0.07456
+  ],
+  "size": 182404
+ },
+ "cedar": {
+  "source": "Wood026",
+  "turn": 1,
+  "grey": 0,
+  "quality": 82,
+  "mean": [
+   0.14113,
+   0.0377,
+   0.0055
+  ],
+  "size": 135370
+ },
+ "timber": {
+  "source": "Wood060",
+  "turn": 1,
+  "grey": 0,
+  "quality": 80,
+  "mean": [
+   0.14402,
+   0.05929,
+   0.02824
+  ],
+  "size": 801050
+ },
+ "bark": {
+  "source": "Bark012",
+  "turn": 0,
+  "grey": 0,
+  "quality": 74,
+  "mean": [
+   0.26835,
+   0.20549,
+   0.08843
+  ],
+  "size": 714674
+ },
+ "linen": {
+  "source": "rough_linen",
+  "turn": 0,
+  "grey": 1,
+  "quality": 78,
+  "mean": [
+   0.34996,
+   0.34996,
+   0.34996
+  ],
+  "size": 288462
+ },
+ "wool": {
+  "source": "caban",
+  "turn": 0,
+  "grey": 1,
+  "quality": 78,
+  "mean": [
+   0.35002,
+   0.35002,
+   0.35002
+  ],
+  "size": 149806
+ },
+ "goathair": {
+  "source": "Fabric030",
+  "turn": 0,
+  "grey": 1,
+  "quality": 76,
+  "mean": [
+   0.34914,
+   0.34914,
+   0.34914
+  ],
+  "size": 1028246
+ },
+ "leather": {
+  "source": "brown_leather",
+  "turn": 0,
+  "grey": 1,
+  "quality": 80,
+  "mean": [
+   0.34992,
+   0.34992,
+   0.34992
+  ],
+  "size": 604912
+ },
+ "stone": {
+  "source": "sandstone_cracks",
+  "turn": 0,
+  "grey": 0,
+  "quality": 78,
+  "mean": [
+   0.65037,
+   0.3677,
+   0.18076
+  ],
+  "size": 604258
+ },
+ "limestone": {
+  "source": "Travertine009",
+  "turn": 0,
+  "grey": 0,
+  "quality": 82,
+  "mean": [
+   0.74758,
+   0.60941,
+   0.42254
+  ],
+  "size": 63186
+ },
+ "darkstone": {
+  "source": "Rock020",
+  "turn": 0,
+  "grey": 0,
+  "quality": 76,
+  "mean": [
+   0.08156,
+   0.07957,
+   0.06574
+  ],
+  "size": 473060
+ },
+ "marble": {
+  "source": "Marble012",
+  "turn": 0,
+  "grey": 1,
+  "quality": 82,
+  "mean": [
+   0.34999,
+   0.34999,
+   0.34999
+  ],
+  "size": 203692
+ },
+ "alabaster": {
+  "source": "Travertine003",
+  "turn": 0,
+  "grey": 0,
+  "quality": 84,
+  "mean": [
+   0.36694,
+   0.27791,
+   0.19157
+  ],
+  "size": 106996
+ },
+ "clay": {
+  "source": "Clay002",
+  "turn": 0,
+  "grey": 1,
+  "quality": 82,
+  "mean": [
+   0.34993,
+   0.34993,
+   0.34993
+  ],
+  "size": 265244
+ },
+ "plaster": {
+  "source": "clay_plaster",
+  "turn": 0,
+  "grey": 1,
+  "quality": 80,
+  "mean": [
+   0.3512,
+   0.3512,
+   0.3512
+  ],
+  "size": 60316
+ },
+ "bread": {
+  "source": "Ground026",
+  "turn": 0,
+  "grey": 0,
+  "quality": 76,
+  "mean": [
+   0.58293,
+   0.36298,
+   0.19718
+  ],
+  "size": 567140
+ },
+ "earth": {
+  "source": "Ground025",
+  "turn": 0,
+  "grey": 0,
+  "quality": 72,
+  "mean": [
+   0.48873,
+   0.29614,
+   0.12714
+  ],
+  "size": 447732
+ },
+ "straw": {
+  "source": "thatch_roof_angled",
+  "turn": 0,
+  "grey": 1,
+  "quality": 72,
+  "mean": [
+   0.34991,
+   0.34991,
+   0.34991
+  ],
+  "size": 483370
+ },
+ "flaws": {
+  "source": "Ice003",
+  "turn": 0,
+  "grey": 1,
+  "quality": 84,
+  "mean": [
+   0.33271,
+   0.33271,
+   0.33271
+  ],
+  "size": 171310
+ },
+ "shards": {
+  "source": "Ice004",
+  "turn": 0,
+  "grey": 1,
+  "quality": 84,
+  "mean": [
+   0.34438,
+   0.34438,
+   0.34438
+  ],
+  "size": 188178
+ },
+ "garden": {
+  "source": "Ice002",
+  "turn": 0,
+  "grey": 1,
+  "quality": 84,
+  "mean": [
+   0.34231,
+   0.34231,
+   0.34231
+  ],
+  "size": 253976
+ },
+ "onyx": {
+  "source": "Onyx013",
+  "turn": 0,
+  "grey": 0,
+  "quality": 84,
+  "by": "ambientCG",
+  "licence": "CC0",
+  "page": "https://ambientcg.com/a/Onyx013",
+  "mean": [
+   0.04159,
+   0.03549,
+   0.02806
+  ],
+  "size": 193396
+ },
+ "agate": {
+  "source": "Onyx005",
+  "turn": 0,
+  "grey": 0,
+  "quality": 84,
+  "by": "ambientCG",
+  "licence": "CC0",
+  "page": "https://ambientcg.com/a/Onyx005",
+  "mean": [
+   0.33113,
+   0.29177,
+   0.26462
+  ],
+  "size": 175894
+ },
+ "sardonyx": {
+  "source": "Onyx010",
+  "turn": 0,
+  "grey": 0,
+  "quality": 84,
+  "by": "ambientCG",
+  "licence": "CC0",
+  "page": "https://ambientcg.com/a/Onyx010",
+  "mean": [
+   0.30538,
+   0.20322,
+   0.16783
+  ],
+  "size": 175848
+ },
+ "lapis": {
+  "source": "File:Lapis lazuli (lazuritic gneiss) (Sar-e-Sang Deposit, Sakhi Formation, Precambrian, 2.4-2.7 Ga (?); Sar-e-Sang Mining District, Hindu-Kush Mountains, Afghanistan) 1 (47035334672).jpg",
+  "by": "James St. John",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lapis_lazuli_(lazuritic_gneiss)_(Sar-e-Sang_Deposit,_Sakhi_Formation,_Precambrian,_2.4-2.7_Ga_(%3F);_Sar-e-Sang_Mining_District,_Hindu-Kush_Mountains,_Afghanistan)_1_(47035334672).jpg",
+  "mean": [
+   0.17303,
+   0.22347,
+   0.47057
+  ],
+  "size": 281968
+ },
+ "turquoise": {
+  "source": "File:Big turquoise from Cananea (cropped).jpg",
+  "by": "Mike Beauregard",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_turquoise_from_Cananea_(cropped).jpg",
+  "mean": [
+   0.05242,
+   0.10736,
+   0.11953
+  ],
+  "size": 122694
+ },
+ "jasper": {
+  "source": "File:Agate-filled geode (Las Choyas Geode Deposit, near-latest Eocene, ~35 Ma; Chihuahua, Mexico) 5 (32373846210).jpg",
+  "by": "James St. John",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Agate-filled_geode_(Las_Choyas_Geode_Deposit,_near-latest_Eocene,_~35_Ma;_Chihuahua,_Mexico)_5_(32373846210).jpg",
+  "mean": [
+   0.2355,
+   0.08432,
+   0.06174
+  ],
+  "size": 146594
+ },
+ "carnelian": {
+  "source": "File:Karneol2.jpg",
+  "by": "Simon Eugster",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Karneol2.jpg",
+  "mean": [
+   0.53954,
+   0.03926,
+   0.0062
+  ],
+  "size": 52710
+ },
+ "amethyst": {
+  "source": "File:Amethyst, Zempléni-hegység, Ungarn.jpg",
+  "by": "Lodewicus de Honsvels",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amethyst,_Zempl%C3%A9ni-hegys%C3%A9g,_Ungarn.jpg",
+  "mean": [
+   0.10699,
+   0.05357,
+   0.12275
+  ],
+  "size": 106684
+ },
+ "emerald": {
+  "source": "File:Beryl, mica 7.jpg",
+  "by": "Géry PARENT",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beryl,_mica_7.jpg",
+  "mean": [
+   0.01123,
+   0.16151,
+   0.1023
+  ],
+  "size": 116704
+ },
+ "peridot": {
+  "source": "File:Chryzolit (perydot, oliwin) - Kohestan, Pakistan..jpg",
+  "by": "Elade53",
+  "licence": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chryzolit_(perydot,_oliwin)_-_Kohestan,_Pakistan..jpg",
+  "mean": [
+   0.15024,
+   0.32507,
+   0.06265
+  ],
+  "size": 70190
+ },
+ "chrysoprase": {
+  "source": "File:Chrysoprase (Australia) 3.jpg",
+  "by": "James St. John",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chrysoprase_(Australia)_3.jpg",
+  "mean": [
+   0.08348,
+   0.5029,
+   0.38453
+  ],
+  "size": 99144
+ },
+ "amber": {
+  "source": "File:Pinus succinifera amber.jpg",
+  "by": "Ghedo",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pinus_succinifera_amber.jpg",
+  "mean": [
+   0.46376,
+   0.06813,
+   0.00254
+  ],
+  "size": 76236
+ },
+ "chalcedony": {
+  "source": "File:Blue Lace Agate with full face and complete center, from Namibia.jpg",
+  "by": "GemSpecimens",
+  "licence": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Lace_Agate_with_full_face_and_complete_center,_from_Namibia.jpg",
+  "mean": [
+   0.31175,
+   0.26648,
+   0.27895
+  ],
+  "size": 46776
+ }
+}

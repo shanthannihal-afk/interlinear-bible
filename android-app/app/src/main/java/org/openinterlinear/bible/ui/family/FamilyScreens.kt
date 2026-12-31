@@ -31,7 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -71,6 +70,7 @@ import org.openinterlinear.bible.ui.articleLook
 import org.openinterlinear.bible.ui.lineLook
 import org.openinterlinear.bible.ui.guide.BANNER
 import org.openinterlinear.bible.ui.theme.EmblemCard
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.guide.RefChips
 import org.openinterlinear.bible.ui.theme.Codex
@@ -79,6 +79,7 @@ import org.openinterlinear.bible.ui.theme.InkCard
 import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -106,8 +107,8 @@ fun FamilyScreen(
     val articles by produceState(emptyList<GuideArticle>(), lang) { value = container.repository.guide(lang, family = true) }
     var query by rememberSaveable { mutableStateOf("") }
     val bar = rememberBarScroll()
-    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.family_title), onBack, bar) }) { padding ->
-        val f = family ?: return@Scaffold Loading(padding)
+    PageScaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.family_title), onBack, bar) }) { padding ->
+        val f = family ?: return@PageScaffold Loading(padding)
         val names = rememberNames(f)
         val list = rememberLazyListState()
         // The keyboard would cover the search box and what it finds: while typing, the box is at the top.
@@ -116,10 +117,7 @@ fun FamilyScreen(
         LazyColumn(
             Modifier.imePadding(),
             state = list,
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
             verticalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
             item {
@@ -250,7 +248,7 @@ fun PersonScreen(
     val names = f?.let { rememberNames(it) }
     val bar = rememberBarScroll()
     val listState = rememberLazyListState()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = {
             CodexPageTopBar(
@@ -263,7 +261,7 @@ fun PersonScreen(
             )
         },
     ) { padding ->
-        if (f == null || p == null || names == null) return@Scaffold Loading(padding)
+        if (f == null || p == null || names == null) return@PageScaffold Loading(padding)
         // Years: life, reign, and the year from Adam.
         val facts = buildList {
             p.kingdom?.let { k -> reignText(p)?.let { add(kingdomText(k) + " · " + it) } }
@@ -278,10 +276,7 @@ fun PersonScreen(
         val colors = treeColors()
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
             verticalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
             item {
@@ -480,22 +475,19 @@ fun LineScreen(
     val line = f?.lines?.firstOrNull { it.key == key }
     val bar = rememberBarScroll()
     val listState = rememberLazyListState()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = {
             CodexPageTopBar(stringResource(R.string.family_title), line?.title.orEmpty(), listState.headingGone(), onBack, bar)
         },
     ) { padding ->
-        if (f == null || line == null) return@Scaffold Loading(padding)
+        if (f == null || line == null) return@PageScaffold Loading(padding)
         val names = rememberNames(f)
         val colors = treeColors()
         val people = line.people.map { f[it] }
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
         ) {
             item {
                 PageTitle(line.title, Modifier.padding(top = Codex.space.xs, bottom = Codex.space.s))

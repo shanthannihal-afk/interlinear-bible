@@ -48,7 +48,7 @@ data class BookIntro(
 class MapShape(val kind: String, val points: FloatArray)
 
 /** A Bible reference from the content, e.g. "Leviticus 19:9–10", and the verse it opens. */
-data class IntroRef(val label: String, val verseId: Int)
+data class IntroRef(val label: String, val verseId: Int, val end: Int = verseId)
 
 /** A custom of daily life, with the verses it explains and the guide article that says more. */
 data class LifeTopic(val title: String, val text: String, val refs: List<IntroRef>, val guide: String?)
@@ -63,9 +63,7 @@ data class Era(val key: String, val name: String, val dates: String, val summary
  */
 data class BookTimeline(
     val eras: List<Era>,
-    val events: IntRange?,
-    val written: IntRange,
-    val alt: IntRange?,
+    val events: IntRange,
     val note: String,
 )
 
@@ -81,6 +79,9 @@ data class GuideArticle(
     /** True when shown in English because the reader's language has no translation yet. */
     val inEnglish: Boolean,
     val translation: String?,
-)
+) {
+    /** Whether it tells what people's acts meant, rather than how they lived. */
+    val isSign get() = key.startsWith("sign-")
+}
 
 data class GuideSection(val title: String, val text: String, val refs: List<IntroRef>)

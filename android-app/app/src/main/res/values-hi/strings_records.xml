@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="records_land_title">भूमि और कुएँ</string>
+    <string name="records_land_short">अब्राहम और औरों ने क्या मोल लिया, किससे और कितने में; और बाइबल के कुएँ</string>
+    <string name="records_land_intro">अब्राहम का मोल लिया हुआ खेत कितना बड़ा था, और उसने कितना दाम दिया? यहाँ हर भूमि और हर कुएँ के विषय में वह है जो बाइबल कहती है, और वह आज कहाँ है।</string>
+    <string name="records_miracles_title">यीशु के आश्चर्यकर्म</string>
+    <string name="records_miracles_short">सुसमाचारों में अलग से बताया गया हर एक, स्थान के अनुसार</string>
+    <string name="records_miracles_intro">वे आश्चर्यकर्म जो सुसमाचार एक-एक करके बताते हैं, उन स्थानों पर जहाँ वे हुए। यूहन्ना लिखता है कि यीशु ने और भी बहुत से काम किए (यूहन्ना 21:25)।</string>
+    <string name="records_houses_title">वे घर जिनमें यीशु गया</string>
+    <string name="records_houses_short">वे किसके थे, वहाँ क्या हुआ, और आज कहाँ दिखाए जाते हैं</string>
+    <string name="records_houses_intro">सुसमाचार हमें बार-बार किसी घर में ले जाते हैं। यहाँ वे घर हैं जिनका वे वर्णन करते हैं, और वहाँ क्या हुआ।</string>
+    <string name="records_land">मोल ली गई भूमि</string>
+    <string name="records_wells">कुएँ</string>
+    <string name="records_galilee">गलील में</string>
+    <string name="records_beyond">गलील के पार</string>
+    <string name="records_judea">यरूशलेम के मार्ग में, और वहाँ</string>
+    <string name="records_child">बचपन में</string>
+    <string name="records_galilee_tyre">गलील में और सोर के पास</string>
+    <string name="records_bethany_jericho">बैतनिय्याह और यरीहो में</string>
+    <string name="records_jerusalem">यरूशलेम में और उसके पास</string>
+    <string name="record_buyer">किसने मोल लिया</string>
+    <string name="record_seller">किससे</string>
+    <string name="record_price">दाम</string>
+    <string name="record_size">नाप</string>
+    <string name="record_digger">किसने खोदा</string>
+    <string name="record_depth">गहराई</string>
+    <string name="record_tradition">परम्परा इस स्थान को दिखाती है।</string>
+    <string name="record_about">लगभग स्थान।</string>
+    <string name="records_map">सब को नक्शे पर देखें</string>
+    <string name="records_scale">नाप के अनुसार बनाया गया। मनुष्य 1.7 मीटर ऊँचा है।</string>
+    <string name="records_scale_depth">गहराई नाप के अनुसार बनाई गई है। मनुष्य 1.7 मीटर ऊँचा है।</string>
+    <string name="records_floors">%1$s मंज़िल का भवन जितना ऊँचा, उतना गहरा</string>
+    <string name="records_here">बाइबल यहाँ की क्या बातें बताती है</string>
+    <string name="records_read">और पढ़ें</string>
+    <string name="records_legend">किसी चिन्ह को छुएँ, या स्थान चुनें:</string>
+</resources>

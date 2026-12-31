@@ -3,8 +3,6 @@
 <resources>
     <string name="intro_when">Su lugar en la historia</string>
     <string name="intro_when_events">Hechos</string>
-    <string name="intro_when_written">Escrito</string>
-    <string name="intro_when_alt">Escrito (otra opinión)</string>
     <string name="intro_world">El mundo de la época</string>
     <string name="intro_life">La vida diaria</string>
     <string name="intro_life_more">Más: %1$s</string>
@@ -18,6 +16,9 @@
     <string name="guide_short">Casas, comida, campo, dinero, culto y más</string>
     <string name="guide_intro">Las costumbres y la vida diaria detrás de las historias de la Biblia, con los versículos que explican. Todo está guardado en la app y funciona sin internet.</string>
     <string name="guide_articles">Temas</string>
+    <string name="guide_daily">Vida diaria</string>
+    <string name="guide_signs">Costumbres y señales</string>
+    <string name="guide_signs_intro">Lo que la gente hacía, qué significaba para ella y qué historias de la Biblia aclara. Cuando algo solo se conoce por escritos judíos o cristianos posteriores, el texto lo dice.</string>
     <string name="guide_next">Siguiente: %1$s</string>
     <string name="bibles_download_all">Descargar todas (%1$.0f MB)</string>
     <string name="bibles_download_all_desc">Descarga una tras otra todas las Biblias de esta lista para tenerlas en este teléfono</string>

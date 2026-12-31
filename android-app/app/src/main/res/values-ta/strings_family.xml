@@ -13,7 +13,7 @@
     <string name="family_legend">நிறங்களின் பொருள்</string>
     <string name="family_legend_line">ஆதாம் முதல் இயேசு வரையிலான வம்சம் (மத்தேயு 1)</string>
     <string name="family_legend_luke">தாவீதின் மகன் நாத்தான் வழியாக லூக்கா சொல்லும் வம்சம் (லூக்கா 3)</string>
-    <string name="family_legend_uncertain">தெளிவற்ற வசனப்பகுதிக்கான ஒரு விளக்கம்</string>
+    <string name="family_legend_uncertain">லூக்காவின் பட்டியலில் மட்டும் (லூக்கா 3)</string>
     <string name="family_legend_distant">வேதாகமம் பதிவு செய்யாத தலைமுறைகள் வழியாக வந்த சந்ததி</string>
     <string name="family_legend_shapes">புள்ளிகள் ஆண்கள், வளையங்கள் பெண்கள், சதுரங்கள் இனங்களும் வம்சங்களும். கிரீடம் ராஜாவை அல்லது ராணியைக் குறிக்கும்:</string>
     <string name="family_legend_source">STEPBible TIPNR (CC BY 4.0) இலிருந்து, செயலியின் மூலங்களில் சொல்லப்பட்ட மாற்றங்களுடன்.</string>
@@ -76,7 +76,7 @@
     <string name="family_in_lines">வம்சவரிசைகளில்</string>
     <string name="family_verses">பெயர் வரும் வசனங்கள் (%1$d)</string>
     <string name="family_show_all">அனைத்து %1$d-ஐயும் காட்டு</string>
-    <string name="family_kin_uncertain">ஒரு விளக்கம்</string>
+    <string name="family_kin_uncertain">லூக்காவின் பட்டியலில்</string>
     <string name="family_kin_distant">இடையிலுள்ள தலைமுறைகள் பதிவாகவில்லை</string>
     <string name="family_lines">வம்சவரிசைகள்</string>
     <string name="family_line_span">%1$s முதல் %2$s வரை · %3$d பேர்</string>

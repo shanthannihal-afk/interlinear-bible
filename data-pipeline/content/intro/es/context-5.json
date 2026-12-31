@@ -1,6 +1,6 @@
 {
   "45": {
-    "world": "Roma, una ciudad de quizá un millón de habitantes, era la capital del imperio. Su iglesia se reunía en varias casas de creyentes judíos y gentiles, muchos de ellos esclavos o libertos (16:3-15). Claudio había expulsado a los judíos de Roma hacia el 49 d. C.; cuando volvieron tras su muerte en el 54 d. C., creyentes judíos y gentiles tuvieron que aprender a convivir. Nerón era emperador cuando Pablo escribió.",
+    "world": "Roma era la capital del imperio. Su iglesia se reunía en varias casas de creyentes judíos y gentiles, muchos de ellos esclavos o libertos (16:3-15). Claudio había expulsado a los judíos de Roma hacia el 49 d. C.; cuando volvieron tras su muerte en el 54 d. C., creyentes judíos y gentiles tuvieron que aprender a convivir. Nerón era emperador cuando Pablo escribió.",
     "life": [
       { "title": "Iglesias en las casas", "text": "Pablo saluda a grupos que se reunían en casa de Priscila y Aquila y de otros. Muchos de los nombres eran comunes entre esclavos y libertos." },
       { "title": "Impuestos y gobernantes", "text": "Los creyentes de la capital pagaban impuestos y tributos a las autoridades y daban honra a quien correspondía." },
@@ -35,7 +35,7 @@
     ]
   },
   "49": {
-    "world": "Éfeso era la principal ciudad de la provincia de Asia, con un gran puerto y el famoso templo de Artemisa; la magia estaba muy extendida (Hechos 19:18-19). La carta pudo circular por varias iglesias de la región, donde creyentes judíos y gentiles aprendían a ser un solo cuerpo.",
+    "world": "Éfeso era la principal ciudad de la provincia de Asia, con un gran puerto y el famoso templo de Artemisa; la magia estaba muy extendida (Hechos 19:18-19).",
     "life": [
       { "title": "La pared intermedia", "text": "Una barrera de piedra en los atrios del templo advertía a los gentiles que no pasaran, bajo pena de muerte. Pablo dice que Cristo derribó la pared intermedia." },
       { "title": "La casa", "text": "Una casa romana incluía marido, esposa, hijos y esclavos bajo la autoridad del padre. Pablo da deberes a cada uno, también al cabeza de la casa." },
@@ -43,7 +43,7 @@
     ]
   },
   "50": {
-    "world": "Filipos era una colonia romana en Macedonia, poblada por soldados retirados y orgullosa de su ciudadanía y costumbres romanas (Hechos 16:21). Pablo escribe desde la cárcel, probablemente en Roma, custodiado por soldados de la guardia pretoriana (1:13). La iglesia le había ayudado con donativos una y otra vez.",
+    "world": "Filipos era una colonia romana en Macedonia, poblada por soldados retirados y orgullosa de su ciudadanía y costumbres romanas (Hechos 16:21). Pablo escribe desde la cárcel, custodiado por soldados de la guardia pretoriana (1:13). La iglesia le había ayudado con donativos una y otra vez.",
     "life": [
       { "title": "Ciudadanos del cielo", "text": "Los filipenses estaban orgullosos de ser ciudadanos de Roma viviendo lejos de Roma. Pablo les recuerda que su ciudadanía está en los cielos." },
       { "title": "Donativos y comunión", "text": "Dar y recibir regalos creaba lazos de amistad. Pablo agradece a la iglesia los donativos enviados por medio de Epafrodito." },
@@ -67,7 +67,7 @@
     ]
   },
   "53": {
-    "world": "Se escribió poco después de la primera carta, mientras seguía la persecución. Algunos creyentes se habían inquietado, quizá por una carta que fingía ser de Pablo, pensando que el día del Señor ya había llegado (2:1-2). Algunos habían dejado de trabajar y vivían a costa de otros.",
+    "world": "Se escribió poco después de la primera carta, mientras seguía la persecución. Algunos creyentes se habían inquietado por una palabra o una carta que parecía venir de Pablo, pensando que el día del Señor ya había llegado (2:1-2). Algunos habían dejado de trabajar y vivían a costa de otros.",
     "life": [
       { "title": "Cartas falsificadas", "text": "Como las cartas podían falsificarse, Pablo firmaba el saludo de su propia mano como señal de cada carta auténtica." },
       { "title": "Trabajo y pan", "text": "Algunos creyentes ociosos vivían de la generosidad de otros. Pablo les recuerda que él pagaba su comida y dice: si alguno no quiere trabajar, tampoco coma." },
@@ -107,7 +107,7 @@
     ]
   },
   "58": {
-    "world": "Hebreos se escribió a creyentes judíos, probablemente antes del 70 d. C., que habían sufrido vergüenza pública, cárcel y la pérdida de sus bienes (10:32-34) y se sentían tentados a volver a los caminos conocidos de la sinagoga y el templo. El autor explica el tabernáculo y el sacerdocio para mostrar que Jesús es el sacerdote y el sacrificio mayor.",
+    "world": "Hebreos se escribió a creyentes judíos que habían sufrido vergüenza pública, cárcel y la pérdida de sus bienes (10:32-34) y se sentían tentados a volver a los caminos conocidos de la sinagoga y el templo. El autor explica el tabernáculo y el sacerdocio para mostrar que Jesús es el sacerdote y el sacrificio mayor.",
     "life": [
       { "title": "El tabernáculo", "text": "El autor describe el candelero, la mesa, el altar de oro y el arca, y al sumo sacerdote que entra una vez al año con sangre." },
       { "title": "Vivir en tiendas", "text": "Abraham vivió en tiendas como extranjero en la tierra prometida, esperando una ciudad permanente." },
@@ -133,7 +133,7 @@
     ]
   },
   "61": {
-    "world": "Escrita como la despedida de Pedro (1:13-15), la carta advierte contra falsos maestros que negaban que Jesús volvería y usaban la libertad como excusa para la codicia y la inmoralidad (2:1-3; 3:3-4). Muchos en el mundo griego creían que el mundo nunca cambia de verdad, y algunos pensaban que lo que uno hace con el cuerpo no importa.",
+    "world": "Escrita como la despedida de Pedro (1:13-15), la carta advierte contra falsos maestros que negaban que Jesús volvería y usaban la libertad como excusa para la codicia y la inmoralidad (2:1-3; 3:3-4).",
     "life": [
       { "title": "Desmontar la tienda", "text": "Pedro llama a su cuerpo una tienda que pronto dejará, una imagen que todos conocían por los viajeros y los pastores." },
       { "title": "No fábulas, sino testigos", "text": "El mundo griego estaba lleno de mitos sobre los dioses. Pedro insiste en que él mismo vio la gloria de Jesús en el monte." },

@@ -28,12 +28,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -125,6 +124,10 @@ import org.openinterlinear.bible.data.Person
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
 import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.barEdges
+import org.openinterlinear.bible.ui.theme.footEdges
+import org.openinterlinear.bible.ui.theme.steerable
+import org.openinterlinear.bible.ui.theme.zoomByWheel
 import org.openinterlinear.bible.ui.uiLanguage
 
 /** Width of a column and height of a generation at zoom 1. */
@@ -152,7 +155,7 @@ private class TreeModel(family: Family, colPx: Float, val genPx: Float, val name
         (if (p.onLine) 100_000 else 0) + (if (p.king) 20_000 else 0) + (if (p.found != null) 5_000 else 0) + p.verses
     }.toIntArray()
 
-    /** Second parents on the lines to Jesus (Mary), drawn as a curve to the child. */
+    /** Second parents on the lines to Jesus (Heli in Luke's list), drawn as a curve to the child. */
     val second: List<Pair<Int, Int>> = family.kin
         .filter { k -> family[k.child].onLine && family[k.parent].onLine && family[k.child].parent != k.parent }
         .mapNotNull { k -> index[k.parent]?.let { a -> index[k.child]?.let { b -> a to b } } }
@@ -328,7 +331,7 @@ fun FamilyTreeScreen(container: AppContainer, focus: Int?, onBack: () -> Unit, o
             TreeCanvas(f, state, eras, selected, onSelect = { selected = it })
             val sel = selected?.let { f.find(it) }
             Column(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(12.dp),
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().windowInsetsPadding(footEdges()).padding(12.dp),
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -448,6 +451,8 @@ private fun TreeCanvas(family: Family, state: TreeState, eras: List<Era>, select
             .background(page)
             .onSizeChanged { state.view = it; if (state.placed) state.clamp() }
             .semantics { contentDescription = description }
+            .steerable()
+            .zoomByWheel(state) { by, at -> state.fling?.cancel(); state.zoomAt(by, at); state.clamp() }
             .pointerInput(state) {
                 val slop = viewConfiguration.touchSlop
                 coroutineScope {
@@ -750,7 +755,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onClose: () ->
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     Row(
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).statusBarsPadding().heightIn(min = 64.dp),
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).windowInsetsPadding(barEdges()).heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onClose) {

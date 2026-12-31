@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in debug builds: draws the 3D models to picture files while they are being made, and touches the screen with two fingers. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".three.SheetActivity" android:exported="true" />
+        <activity android:name=".three.SpeedActivity" android:exported="true" />
+        <provider android:name=".debug.Fingers" android:authorities="org.hebrewgreekbible.app.fingers" android:exported="false" />
+    </application>
+</manifest>

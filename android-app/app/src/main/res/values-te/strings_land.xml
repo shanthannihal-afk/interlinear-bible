@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hills on the maps, and how hilly the journeys are. -->
+<resources>
+    <string name="atlas_hills">ఎత్తుగా కనిపించే కొండలు (3D)</string>
+    <string name="atlas_metres">%1$s మీ.</string>
+    <string name="atlas_times_higher">కొండలు %1$s రెట్లు ఎత్తుగా</string>
+    <string name="atlas_legend_road">అప్పటి ముఖ్య రహదారి; అది సుమారుగా వెళ్లిన దారి</string>
+    <string name="atlas_legend_peak">ఒక పర్వతం, దాని ఎత్తు</string>
+    <string name="atlas_hills_note">వాలుగా ఉన్న పటంలో కొండలను అసలు కంటే ఎన్నో రెట్లు ఎత్తుగా గీశాం; లేకపోతే అవి కనిపించవు. ఎన్ని రెట్లో పటంపై రాసి ఉంటుంది. ఎత్తులు: GMTED2010, యు.ఎస్. జియలాజికల్ సర్వే (పబ్లిక్ డొమైన్).</string>
+    <string name="way_highest">అత్యంత ఎత్తు: సుమారు %1$s మీ.</string>
+    <string name="way_lowest">అత్యంత పల్లం: సుమారు %1$s మీ.</string>
+    <string name="way_days">రోజుకు 30 కి.మీ. నడిస్తే: సుమారు %1$s రోజులు</string>
+    <string name="way_all">పటంలోని గీత ప్రకారం మొత్తం సుమారు %1$s మీ. ఎక్కడం, సుమారు %2$s మీ. దిగడం</string>
+    <string name="way_up">ముందటి మజిలీ నుండి: సుమారు %1$s మీ. ఎక్కడం</string>
+    <string name="way_down">ముందటి మజిలీ నుండి: సుమారు %1$s మీ. దిగడం</string>
+    <string name="way_up_down">ముందటి మజిలీ నుండి: సుమారు %1$s మీ. ఎక్కడం, సుమారు %2$s మీ. దిగడం</string>
+    <string name="way_above">సముద్ర మట్టానికి సుమారు %1$s మీ. ఎత్తున</string>
+    <string name="way_below">సముద్ర మట్టానికి సుమారు %1$s మీ. దిగువన</string>
+    <string name="way_profile">దారి ఎంత ఎత్తుకు వెళ్తుంది</string>
+    <string name="atlas_group_apostles">అపొస్తలులు, వారి సహాయకులు</string>
+    <string name="atlas_group_paul">పౌలు</string>
+    <string name="atlas_group_letters">సంఘాలకు ఉత్తరాలు</string>
+    <string name="atlas_north">ఉత్తరం పైకి</string>
+    <string name="atlas_search">మ్యాప్‌లో వెతకండి</string>
+    <string name="atlas_search_hint">స్థలం, రాజ్యం లేదా ప్రయాణం</string>
+    <string name="atlas_search_none">ఈ మ్యాప్‌లలో ఆ పేరుతో ఏదీ లేదు.</string>
+    <string name="atlas_places_here">ఈ మ్యాప్‌లో ఇక్కడి స్థలాలు</string>
+    <string name="atlas_kingdom">రాజ్యం</string>
+    <string name="atlas_legend_landmark">ఒక ముఖ్యమైన చోటు లేదా పేరు పెట్టిన చోటు; నీటి చుక్క అంటే ఊట, బావి లేదా కోనేరు</string>
+    <string name="landmarks_title">ముఖ్యమైన చోట్లు, ఫోటోలు</string>
+    <string name="landmarks_short">బైబిలు స్థలాలకు ఎవరు, ఎందుకు పేర్లు పెట్టారు, ఇప్పుడవి ఎలా ఉన్నాయి</string>
+    <string name="landmarks_intro">హాగరు, యాకోబు, మోషే, మరికొందరు తమకు జరిగినదాన్ని గుర్తుచేసే పేర్లను స్థలాలకు పెట్టారు. వారి కథలు, ఈ స్థలాలూ ఇతర స్థలాలూ ఇప్పుడు ఎలా ఉన్నాయో చూపే నిజమైన ఫోటోలు ఇక్కడ ఉన్నాయి.</string>
+    <string name="landmarks_more">ఇప్పుడు ఇతర స్థలాలు ఎలా ఉన్నాయి</string>
+    <string name="place_photo">ఫోటో, కథ చూడండి</string>
+    <string name="place_name">పేరు</string>
+    <string name="place_today">ఇప్పుడు</string>
+    <string name="place_on_map">పటంలో చూడండి</string>
+    <string name="place_taken">%1$sలో తీసినది</string>
+    <string name="place_our_time">ఈ చోటు మన కాలంలో ఇలా ఉంది. ఫోటోలోని కట్టడాలు చాలాసార్లు బైబిలు కాలం కంటే ఎంతో తర్వాతివి.</string>
+    <string name="place_download">పెద్ద ఫోటో డౌన్‌లోడ్ చేయండి (%1$s)</string>
+    <string name="place_download_all">స్థలాల ఫోటోలన్నీ డౌన్‌లోడ్ చేయండి (%1$s)</string>
+</resources>

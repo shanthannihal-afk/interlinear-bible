@@ -1,4 +1,4 @@
 {
-  "_comment": "The order of the 'Life in Bible times' articles. Texts are in <lang>/guide-*.json; references use OSIS book codes and are checked against the verse list.",
-  "order": ["home", "marriage", "food", "clothing", "farming", "shepherds", "work", "measures", "time", "travel", "towns", "honour", "worship", "purity", "synagogue", "rome", "death", "writing"]
+  "_comment": "The order of the 'Life in Bible times' articles. Texts are in <lang>/guide-*.json; references use OSIS book codes and are checked against the verse list. The ones whose keys begin with sign- are its part \"Customs and signs\".",
+  "order": ["home", "marriage", "food", "clothing", "farming", "shepherds", "work", "measures", "time", "travel", "towns", "honour", "worship", "purity", "synagogue", "rome", "death", "writing", "sign-robe", "sign-corban", "sign-wedding", "sign-birth", "sign-covenant", "sign-welcome", "sign-hands", "sign-grief", "sign-vows", "sign-words", "sign-day", "sign-prophets", "sign-jesus", "sign-apostles"]
 }

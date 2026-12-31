@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -53,6 +52,7 @@ import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
 import org.openinterlinear.bible.ui.theme.EmptyState
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.reader.color
 import org.openinterlinear.bible.ui.uiLanguage
@@ -93,7 +93,7 @@ fun SavedScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
     fun reference(id: Int) = "${books.getOrNull(Ref.book(id) - 1)?.name ?: ""} ${Ref.chapter(id)}:${Ref.verse(id)}"
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = {
             CodexTopBar(

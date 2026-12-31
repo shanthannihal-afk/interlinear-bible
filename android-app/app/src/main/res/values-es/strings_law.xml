@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What God told Israel to do and not to do: the Ten Commandments and the laws of Moses by topic. -->
+    <string name="law_title">Los mandamientos</string>
+    <string name="law_short">Los Diez Mandamientos y lo que Dios mandó a Israel hacer y no hacer</string>
+    <string name="law_do">Haz</string>
+    <string name="law_dont">No hagas</string>
+    <string name="law_all_do">Lo que hay que hacer</string>
+    <string name="law_all_dont">Lo que no hay que hacer</string>
+    <string name="law_both">Todos</string>
+    <string name="law_do_count">%1$s de hacer</string>
+    <string name="law_dont_count">%1$s de no hacer</string>
+    <string name="law_greatest">Los dos mandamientos más grandes</string>
+    <string name="law_ten">Los Diez Mandamientos</string>
+    <string name="law_topics">Las leyes por temas</string>
+    <string name="law_elsewhere">En otros lugares de la Biblia</string>
+    <string name="law_later">En el Nuevo Testamento</string>
+    <string name="law_again">Como lo repitió Moisés</string>
+    <string name="law_tablets">Ver las tablas de piedra en 3D</string>
+    <string name="law_calendar">Las fiestas en el calendario hebreo</string>
+    <!-- The credits page. -->
+    <string name="credits_pictures">Imágenes</string>
+    <string name="credits_software">Programas y tipos de letra</string>
+</resources>

@@ -28,7 +28,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -67,11 +66,13 @@ import org.openinterlinear.bible.notify.Reminders
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.planLook
 import org.openinterlinear.bible.ui.theme.EmblemCard
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.tint
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.GoldProgress
 import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.SectionTitle
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -84,7 +85,7 @@ fun PlansScreen(container: AppContainer, onBack: () -> Unit, onOpenChapter: (boo
     val plan = ReadingPlan.byId(state.planId)
 
     val bar = rememberBarScroll()
-    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.plans_title), onBack, bar) }) { padding ->
+    PageScaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.plans_title), onBack, bar) }) { padding ->
         if (plan == null || state.start == null) {
             ChoosePlan(Modifier.padding(padding)) { container.user.startPlan(it.id) }
         } else {
@@ -183,12 +184,7 @@ private fun ActivePlan(
         }
         item { ReminderRow(container, state) }
         item {
-            Text(
-                stringResource(R.string.plan_all_days),
-                Modifier.padding(start = 16.dp, top = 24.dp, bottom = 8.dp).semantics { heading() },
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            SectionTitle(stringResource(R.string.plan_all_days), Modifier.padding(start = 16.dp, top = 24.dp, bottom = 8.dp))
         }
         items((1..plan.days).toList(), key = { it }) { day ->
             val checked = day in state.done

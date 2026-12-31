@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.settings
 
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.uiLanguage
 import android.os.Build
 import androidx.activity.compose.LocalActivity
@@ -17,12 +18,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -77,14 +76,14 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
     }
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = { BackTopBar(stringResource(R.string.action_settings), onBack, bar, eyebrow = stringResource(R.string.app_name)) },
     ) { padding ->
         Column(
             Modifier
-                .padding(padding)
                 .verticalScroll(rememberScrollState())
+                .padding(padding)
                 .padding(16.dp),
         ) {
             Heading(stringResource(R.string.app_language), rule = false)
@@ -187,7 +186,7 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
                 OutlinedButton(onClick = { speak(HEBREW_SAMPLE, 'H') }) { Text(stringResource(R.string.try_hebrew)) }
                 OutlinedButton(onClick = { speak(GREEK_SAMPLE, 'G') }) { Text(stringResource(R.string.try_greek)) }
             }
-            TextButton(onClick = { openVoiceSettings(context) }) { Text(stringResource(R.string.phone_voice_settings)) }
+            LinkText(stringResource(R.string.phone_voice_settings), { openVoiceSettings(context) })
             Text(
                 stringResource(R.string.speed_value, (settings.speechRate * 100).toInt()),
                 style = MaterialTheme.typography.labelMedium,

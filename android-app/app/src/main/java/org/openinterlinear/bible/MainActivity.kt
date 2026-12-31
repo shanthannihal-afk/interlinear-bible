@@ -33,6 +33,7 @@ import org.openinterlinear.bible.data.ThemeMode
 import org.openinterlinear.bible.notify.Reminders
 import org.openinterlinear.bible.ui.AppNavHost
 import org.openinterlinear.bible.ui.theme.BibleTheme
+import org.openinterlinear.bible.ui.theme.WithKeys
 
 class MainActivity : ComponentActivity() {
     /** A screen to open, from the reading reminder; cleared once shown. */
@@ -76,7 +77,7 @@ class MainActivity : ComponentActivity() {
                 readingFont = settings.readingFont,
             ) {
                 Surface(Modifier.fillMaxSize()) {
-                    InstallGate(container) { AppNavHost(container, openRequest, onOpened = { openRequest = null }) }
+                    WithKeys { InstallGate(container) { AppNavHost(container, openRequest, onOpened = { openRequest = null }) } }
                 }
             }
         }

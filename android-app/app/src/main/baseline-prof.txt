@@ -1,0 +1,6 @@
+# What Android should compile when the app is installed: until it has, it reads the code line by line, and slow phones stumble.
+# R8 puts the short names in. The libraries (Compose and others) bring their own.
+Lorg/openinterlinear/bible/**;
+HSPLorg/openinterlinear/bible/ui/**->**(**)**
+HSPLorg/openinterlinear/bible/three/**->**(**)**
+HSPLorg/openinterlinear/bible/data/**->**(**)**

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,7 +21,6 @@ import java.time.format.TextStyle
 import org.openinterlinear.bible.calendar.feastsOn
 import org.openinterlinear.bible.ui.calendar.MONTH_LIFE
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -60,8 +58,10 @@ import org.openinterlinear.bible.data.today
 import org.openinterlinear.bible.ui.calendar.monthName
 import org.openinterlinear.bible.ui.reader.color
 import org.openinterlinear.bible.ui.seasonScene
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.theme.onScene
+import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.theme.tint
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
@@ -73,13 +73,16 @@ import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.languageAccent
+import org.openinterlinear.bible.ui.Topic
+import org.openinterlinear.bible.ui.TopicCards
+import org.openinterlinear.bible.ui.theme.SectionTitle
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
 
 /**
- * The start screen: where you left off, today's reading, today in the Hebrew calendar and
- * what you have saved. Each card leads to the screen that holds the rest.
+ * The start screen: where you left off, the commandments, the world of the Bible, today in the Hebrew calendar,
+ * then today's reading and what you have saved. Each card leads to the screen that holds the rest.
  */
 @Composable
 fun TodayScreen(
@@ -88,6 +91,14 @@ fun TodayScreen(
     onOpenVerse: (verseId: Int) -> Unit,
     onPlans: () -> Unit,
     onCalendar: () -> Unit,
+    onLaw: () -> Unit,
+    onTimeline: () -> Unit,
+    onMaps: () -> Unit,
+    onGuide: () -> Unit,
+    onFamily: () -> Unit,
+    onObjects: () -> Unit,
+    onFinds: () -> Unit,
+    onEvidence: () -> Unit,
     onSaved: () -> Unit,
     /** Opens the chapter being read, at the verse where the reader stopped. */
     onContinue: () -> Unit,
@@ -104,7 +115,7 @@ fun TodayScreen(
     val today = rememberToday()
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = {
             CodexTopBar(
@@ -114,26 +125,36 @@ fun TodayScreen(
             )
         },
     ) { padding ->
-        if (books.isEmpty()) return@Scaffold
+        if (books.isEmpty()) return@PageScaffold
         LazyColumn(
-            contentPadding = PaddingValues(
-                start = Codex.space.l,
-                end = Codex.space.l,
-                top = padding.calculateTopPadding() + Codex.space.s,
-                bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(top = Codex.space.s),
             verticalArrangement = Arrangement.spacedBy(Codex.space.m),
         ) {
-            // The Hebrew calendar first: today's date and the whole week, Sunday to the Sabbath.
+            // Where the reader stopped comes first.
+            item(key = "continue") {
+                val pos = last ?: Position(1, 1)
+                ContinueCard(container, pos, lastVerse, books, settings.verseText, started = last != null, onOpen = onContinue)
+            }
+            // What God told Israel to do and not to do, before everything else of the Bible's world.
+            item(key = "law") { TopicCards(listOf(Topic.LAW to onLaw)) }
+            // Then the world of the Bible: everything here is stored in the app.
+            item(key = "explore") {
+                SectionTitle(stringResource(R.string.explore_title), Modifier.padding(top = Codex.space.s, bottom = Codex.space.s))
+                TopicCards(
+                    listOf(
+                        Topic.TIMELINE to onTimeline, Topic.MAPS to onMaps,
+                        Topic.LIFE to onGuide, Topic.FAMILY to onFamily,
+                        Topic.OBJECTS to onObjects, Topic.FINDS to onFinds,
+                        Topic.EVIDENCE to onEvidence,
+                    ),
+                )
+            }
+            // The Hebrew calendar: today's date and the whole week, Sunday to the Sabbath.
             item(key = "calendar") {
                 SectionHeader(stringResource(R.string.calendar_title), action = stringResource(R.string.open), onAction = onCalendar)
                 CalendarCard(today, locale, onCalendar)
             }
             if (!tipsDismissed) item(key = "tips") { Tips { container.settings.setTipsDismissed(true) } }
-            item(key = "continue") {
-                val pos = last ?: Position(1, 1)
-                ContinueCard(container, pos, lastVerse, books, settings.verseText, started = last != null, onOpen = onContinue)
-            }
             item(key = "plan") {
                 SectionHeader(stringResource(R.string.plans_title), action = stringResource(R.string.see_all), onAction = onPlans)
                 PlanCard(container, today, books, onOpenChapter, onPlans)
@@ -167,7 +188,7 @@ private fun ContinueCard(container: AppContainer, pos: Position, verse: Int, boo
     val snippet by produceState<String?>(null, first, verseText) {
         value = container.repository.verses(listOf(first), verseText).firstOrNull()?.text
     }
-    LeafCard(onClick = onOpen, container = tint(bookAccent(pos.book)), accent = bookAccent(pos.book)) {
+    LeafCard(Modifier.fillMaxWidth(), onClick = onOpen, container = tint(bookAccent(pos.book)), accent = bookAccent(pos.book)) {
         // A first-time reader sees where Genesis sits; the button says "Start reading".
         Eyebrow(if (started) stringResource(R.string.continue_reading) else stringResource(BookSection.of(pos.book).label))
         Text(
@@ -223,6 +244,7 @@ private fun PlanCard(container: AppContainer, today: LocalDate, books: List<Book
     val chapters = plan.schedule[day - 1]
     val isDone = day in state.done
     LeafCard(
+        Modifier.fillMaxWidth(),
         onClick = { onOpenChapter(chapters.first().book, chapters.first().chapter) },
         container = tint(Codex.colors.gold),
         accent = Codex.colors.gold,
@@ -258,7 +280,7 @@ private fun CalendarCard(today: LocalDate, locale: Locale, onOpen: () -> Unit) {
     // The land as it looks this month, under tonight's moon; below it the week.
     SceneCard(
         seasonScene(hebrew.month),
-        picture = 84.dp,
+        picture = 112.dp,
         moon = hebrew.day,
         onClick = onOpen,
         below = {

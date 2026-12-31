@@ -13,7 +13,7 @@ Files here:
 
 The recipe was checked on 2026-12-25: a fresh clone of the v1.9.0 commit, with the
 recipe's `prebuild` line applied, builds `app-release-unsigned.apk` (versionCode 32,
-internet only for the optional Bible downloads, no dependency-info block).
+internet only for the optional downloads, no dependency-info block).
 
 ## Submitting (first time)
 

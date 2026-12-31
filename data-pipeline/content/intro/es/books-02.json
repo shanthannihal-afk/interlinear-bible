@@ -1,22 +1,22 @@
 {
   "18": {
     "meaning": "“Job” (el nombre del hombre)",
-    "author": "Desconocido",
-    "date": "Ambientado en la época de los patriarcas; escrito quizá en los siglos VII–V a. C. (discutido)",
-    "written": "Desconocido",
+    "author": "El libro no da su nombre",
+    "date": "",
+    "written": "",
     "audience": "Israel y todo el que sufre",
     "summary": "Job, un hombre justo de la tierra de Uz, pierde sus bienes, sus hijos y su salud. Tres amigos insisten en que debe de haber pecado; Job defiende su inocencia y anhela encontrarse con Dios. Dios responde desde el torbellino con preguntas sobre la creación, y Job se inclina ante él. Dios restaura a Job y reprende a los amigos.",
     "purpose": "Luchar con honestidad con el sufrimiento del inocente, rechazar respuestas fáciles y llamar a confiar en la sabiduría de Dios, que va más allá del entendimiento humano.",
-    "history": "Uz estaba probablemente al este del Jordán, cerca de Edom (Lamentaciones 4:21). Otros escritos antiguos también tratan el sufrimiento, pero la poesía sincera de Job es única. En Qumrán se hallaron una traducción aramea y una copia en la antigua escritura hebrea.",
+    "history": "Job vivía en la tierra de Uz (1:1). Otros escritos antiguos también tratan el sufrimiento, pero la poesía sincera de Job es única. En Qumrán se hallaron una traducción aramea y una copia en la antigua escritura hebrea.",
     "themes": ["Sufrimiento", "Sabiduría", "La grandeza de Dios", "Fe en la prueba"]
   },
   "19": {
     "meaning": "“Alabanzas”",
     "author": "Muchos autores: David (73 salmos), Asaf, los hijos de Coré, Salomón, Moisés y otros",
-    "date": "Hacia 1400–400 a. C.; reunidos en cinco libros después del exilio",
-    "written": "Sobre todo en Jerusalén",
+    "date": "Desde Moisés (Salmo 90) hasta el destierro en Babilonia (Salmo 137)",
+    "written": "",
     "audience": "Israel en el culto, y todo creyente",
-    "summary": "150 cantos y oraciones: alabanza, acción de gracias, lamentos, confesiones de pecado, salmos reales, poemas de sabiduría y cantos para las fiestas del templo. Van desde ‘El SEÑOR es mi pastor’ (23) hasta el gran salmo sobre la palabra de Dios (119).",
+    "summary": "150 cantos y oraciones: alabanza, acción de gracias, lamentos, confesiones de pecado, salmos reales, poemas de sabiduría y cantos para las fiestas del templo. Van desde ‘Jehová es mi pastor’ (23) hasta el gran salmo sobre la palabra de Dios (119).",
     "purpose": "Dar al pueblo de Dios palabras para adorar, clamar, confesar, confiar y esperar en toda situación de la vida.",
     "history": "Los Salmos eran el cancionero de Israel y siguieron siendo centrales para Jesús y la iglesia primitiva, que los citó más que ningún otro libro. Salmos fue el libro más copiado en Qumrán.",
     "themes": ["Alabanza", "Lamento y confianza", "El reinado de Dios", "El Mesías"]
@@ -24,19 +24,19 @@
   "20": {
     "meaning": "“Proverbios” (dichos)",
     "author": "Sobre todo Salomón; también ‘los sabios’, Agur y el rey Lemuel",
-    "date": "Siglo X a. C.; reunido hasta el tiempo de Ezequías (25:1) o después",
+    "date": "Desde Salomón hasta el tiempo de Ezequías (1:1; 25:1)",
     "written": "Jerusalén",
     "audience": "Los jóvenes y todos los que buscan sabiduría",
     "summary": "La enseñanza de un padre sobre la sabiduría y la necedad (capítulos 1–9), y luego cientos de dichos breves sobre el trabajo, la palabra, el dinero, la amistad, la familia y la justicia, terminando con el retrato de la mujer virtuosa (31).",
-    "purpose": "Enseñar a vivir con sabiduría y piedad en la vida diaria, sobre la base del ‘temor del SEÑOR’, que es el principio del conocimiento (1:7).",
+    "purpose": "Enseñar a vivir con sabiduría y piedad en la vida diaria, sobre la base del ‘temor de Jehová’, que es el principio del conocimiento (1:7).",
     "history": "La literatura sapiencial era común en Egipto y Mesopotamia; una sección de Proverbios (22:17–24:22) es muy cercana a la egipcia Instrucción de Amenemope. Proverbios hace del conocimiento de Dios la raíz de toda sabiduría.",
-    "themes": ["Sabiduría", "El temor del SEÑOR", "La palabra", "Carácter"]
+    "themes": ["Sabiduría", "El temor de Jehová", "La palabra", "Carácter"]
   },
   "21": {
     "meaning": "“Qohélet” (“el Maestro” o “el Predicador”)",
-    "author": "Qohélet, ‘hijo de David, rey en Jerusalén’ — tradicionalmente Salomón; muchos estudiosos lo fechan más tarde",
-    "date": "Siglo X a. C. (tradicional) o siglos IV–III a. C.",
-    "written": "Jerusalén",
+    "author": "El Predicador, hijo de David, rey en Jerusalén (1:1)",
+    "date": "Cuando el Predicador era rey sobre Israel en Jerusalén (1:12)",
+    "written": "",
     "audience": "Lectores reflexivos que buscan sentido",
     "summary": "El Predicador prueba el placer, el trabajo, la riqueza y la sabiduría, y encuentra que todo es ‘vanidad’ — un soplo — ‘bajo el sol’. Aun así anima a disfrutar los dones de Dios, a vivir con el fin a la vista, y concluye: ‘teme a Dios y guarda sus mandamientos’ (12:13).",
     "purpose": "Mostrar el vacío de la vida sin Dios y señalar la alegría y el sentido que se reciben de su mano.",
@@ -45,9 +45,9 @@
   },
   "22": {
     "meaning": "“El Cantar de los Cantares” (el mejor cantar)",
-    "author": "Tradicionalmente Salomón",
-    "date": "Siglo X a. C. (tradicional) o posterior",
-    "written": "Jerusalén",
+    "author": "Salomón (1:1)",
+    "date": "El tiempo de Salomón, siglo X a. C. (1:1)",
+    "written": "",
     "audience": "Israel",
     "summary": "Una colección de poemas de amor entre una novia y su amado, llena de imágenes de jardines, viñas y campo, que celebra el amor fiel: ‘fuerte como la muerte es el amor’ (8:6).",
     "purpose": "Celebrar la bondad del amor y del matrimonio como don de Dios. Lectores judíos y cristianos también lo han leído como imagen del amor de Dios por su pueblo.",
@@ -55,18 +55,18 @@
     "themes": ["Amor", "Matrimonio", "Belleza", "Fidelidad"]
   },
   "23": {
-    "meaning": "“Isaías” (“El SEÑOR salva”)",
-    "author": "Isaías hijo de Amoz; muchos estudiosos piensan que los capítulos 40–66 los añadieron profetas posteriores de su escuela",
-    "date": "Isaías profetizó hacia 740–700 a. C.; los últimos capítulos hablan al exilio",
+    "meaning": "“Isaías” (“Jehová salva”)",
+    "author": "Isaías, hijo de Amoz (1:1)",
+    "date": "En los días de Uzías, Jotam, Acaz y Ezequías, c. 740–700 a. C. (1:1)",
     "written": "Jerusalén",
     "audience": "Judá y Jerusalén, y más tarde los exiliados",
-    "summary": "Isaías ve al SEÑOR alto y sublime (capítulo 6), advierte a Judá del juicio, promete un niño llamado ‘Dios fuerte’ (9:6), consuela a los exiliados (capítulo 40), describe al Siervo sufriente que carga con nuestros pecados (capítulo 53) y espera cielos nuevos y tierra nueva.",
+    "summary": "Isaías ve al Señor alto y sublime (capítulo 6), advierte a Judá del juicio, promete un niño llamado ‘Dios fuerte’ (9:6), consuela a los exiliados (capítulo 40), describe al Siervo sufriente que carga con nuestros pecados (capítulo 53) y espera cielos nuevos y tierra nueva.",
     "purpose": "Llamar al pueblo de Dios a confiar en el Santo de Israel y no en los poderes políticos, y anunciar la salvación por medio del Siervo de Dios para Israel y las naciones.",
     "history": "Isaías vivió la invasión asiria; el propio relato de Senaquerib y los relieves de Laquis describen la campaña del 701 a. C. El Gran Rollo de Isaías de Qumrán (hacia 125 a. C.) es el libro completo más antiguo de la Biblia.",
     "themes": ["La santidad de Dios", "Juicio y salvación", "El Siervo y el Mesías", "Consuelo"]
   },
   "24": {
-    "meaning": "“Jeremías” (“El SEÑOR exalta”)",
+    "meaning": "“Jeremías” (“Jehová exalta”)",
     "author": "Jeremías, con su secretario Baruc",
     "date": "627–hacia 580 a. C.",
     "written": "Jerusalén y más tarde Egipto",
@@ -78,9 +78,9 @@
   },
   "25": {
     "meaning": "“¡Cómo!” (el grito con que empieza el libro)",
-    "author": "Tradicionalmente Jeremías",
-    "date": "Poco después del 586 a. C.",
-    "written": "Judá",
+    "author": "El libro no da su nombre",
+    "date": "Después de la caída de Jerusalén en 586 a. C. (1:1–3)",
+    "written": "",
     "audience": "Los supervivientes de la caída de Jerusalén",
     "summary": "Cinco poemas de duelo por la destrucción de Jerusalén, casi todos en acrósticos alfabéticos. En el centro aparece la esperanza: ‘nunca decayeron sus misericordias; nuevas son cada mañana’ (3:22–23).",
     "purpose": "Dar palabras al dolor, confesar el pecado y esperar en el amor firme de Dios aun entre las ruinas.",
@@ -100,9 +100,9 @@
   },
   "27": {
     "meaning": "“Daniel” (“Dios es mi juez”)",
-    "author": "Tradicionalmente Daniel; muchos estudiosos fechan la forma final en el siglo II a. C.",
-    "date": "Hechos 605–hacia 530 a. C.; escrito en el siglo VI a. C. (tradicional) o hacia 165 a. C.",
-    "written": "Babilonia (tradicional)",
+    "author": "Daniel (7:1; 12:4; Mateo 24:15)",
+    "date": "Desde Nabucodonosor hasta el tercer año de Ciro, 605–c. 536 a. C. (1:1; 10:1)",
+    "written": "Babilonia (2:48–49)",
     "audience": "Judíos que vivían bajo imperios extranjeros",
     "summary": "Daniel y sus amigos permanecen fieles en la corte de Babilonia: rechazan la comida del rey y sobreviven al horno y al foso de los leones. Daniel interpreta sueños y la escritura en la pared. Las visiones (capítulos 7–12) muestran imperios que suben y caen hasta que llega el reino de Dios.",
     "purpose": "Animar a la fidelidad bajo presión y mostrar que Dios gobierna sobre todos los reinos.",
@@ -121,15 +121,15 @@
     "themes": ["El amor fiel de Dios", "Infidelidad", "Arrepentimiento", "Sanidad"]
   },
   "29": {
-    "meaning": "“Joel” (“El SEÑOR es Dios”)",
+    "meaning": "“Joel” (“Jehová es Dios”)",
     "author": "Joel hijo de Petuel",
-    "date": "Incierta; se han propuesto fechas entre los siglos IX y V a. C.",
-    "written": "Judá",
+    "date": "",
+    "written": "",
     "audience": "Judá y Jerusalén",
-    "summary": "Una terrible plaga de langostas es un aviso del ‘día del SEÑOR’. Joel llama al pueblo a volver a Dios de todo corazón y promete que Dios derramará su Espíritu sobre toda carne (2:28).",
+    "summary": "Una terrible plaga de langostas es un aviso del ‘día de Jehová’. Joel llama al pueblo a volver a Dios de todo corazón y promete que Dios derramará su Espíritu sobre toda carne (2:28).",
     "purpose": "Llamar al pueblo de Dios al arrepentimiento y prometer restauración y el don del Espíritu.",
     "history": "Pedro citó Joel 2:28–32 en Pentecostés (Hechos 2:16–21). La copia más antigua de los profetas menores, de Qumrán, data de hacia 150–125 a. C.",
-    "themes": ["El día del SEÑOR", "Arrepentimiento", "El Espíritu", "Restauración"]
+    "themes": ["El día de Jehová", "Arrepentimiento", "El Espíritu", "Restauración"]
   },
   "30": {
     "meaning": "“Amós” (“El que lleva la carga”)",
@@ -143,21 +143,21 @@
     "themes": ["Justicia", "Adoración verdadera", "Juicio", "Restauración"]
   },
   "31": {
-    "meaning": "“Abdías” (“Siervo del SEÑOR”)",
+    "meaning": "“Abdías” (“Siervo de Jehová”)",
     "author": "Abdías",
-    "date": "Probablemente poco después del 586 a. C.",
-    "written": "Judá",
+    "date": "Después de que extraños entraron en Jerusalén (1:11)",
+    "written": "",
     "audience": "Judá, acerca de Edom",
-    "summary": "El libro más corto del Antiguo Testamento anuncia el juicio sobre Edom por su orgullo y por unirse al saqueo de Jerusalén, y promete que ‘el reino será del SEÑOR’ (1:21).",
+    "summary": "El libro más corto del Antiguo Testamento anuncia el juicio sobre Edom por su orgullo y por unirse al saqueo de Jerusalén, y promete que ‘el reino será de Jehová’ (1:21).",
     "purpose": "Asegurar al pueblo de Dios que él ve la injusticia y juzgará a las naciones soberbias.",
     "history": "Edom era la nación descendiente de Esaú, al sureste del Mar Muerto; su capital, Bosra, ha sido excavada.",
-    "themes": ["Orgullo", "Justicia", "El día del SEÑOR", "El reino de Dios"]
+    "themes": ["Orgullo", "Justicia", "El día de Jehová", "El reino de Dios"]
   },
   "32": {
     "meaning": "“Jonás” (“Paloma”)",
-    "author": "Desconocido; trata del profeta Jonás hijo de Amitai (2 Reyes 14:25)",
-    "date": "Jonás vivió en el siglo VIII a. C.; la fecha del libro se discute",
-    "written": "Desconocido",
+    "author": "El libro no da su nombre; trata del profeta Jonás, hijo de Amitai (1:1; 2 Reyes 14:25)",
+    "date": "El siglo VIII a. C. (2 Reyes 14:23–25)",
+    "written": "",
     "audience": "Israel",
     "summary": "Jonás huye del llamado de Dios a predicar en Nínive, es tragado por un gran pez y ora desde su vientre. Al fin predica; Nínive se arrepiente y Dios la perdona. Jonás se enoja, y Dios le pregunta si él no debía tener compasión de aquella gran ciudad.",
     "purpose": "Mostrar la misericordia de Dios con todas las naciones, incluso con los enemigos, y desafiar los corazones estrechos del pueblo de Dios.",
@@ -165,12 +165,12 @@
     "themes": ["La misericordia de Dios", "Arrepentimiento", "Misión a las naciones", "Obediencia"]
   },
   "33": {
-    "meaning": "“Miqueas” (“¿Quién como el SEÑOR?”)",
+    "meaning": "“Miqueas” (“¿Quién como Jehová?”)",
     "author": "Miqueas de Moreset",
     "date": "Hacia 735–700 a. C.",
     "written": "Judá",
     "audience": "Judá e Israel",
-    "summary": "Miqueas condena a los líderes corruptos y a los falsos profetas, anuncia la caída de Samaria y Jerusalén, y promete un gobernante que saldrá de Belén (5:2). Resume lo que Dios pide: ‘hacer justicia, amar misericordia y humillarte ante tu Dios’ (6:8).",
+    "summary": "Miqueas condena a los líderes corruptos y a los falsos profetas, anuncia la caída de Samaria y Jerusalén, y promete un gobernante que saldrá de Belén (5:2). Resume lo que Dios pide: ‘hacer juicio, y amar misericordia, y humillarte para andar con tu Dios’ (6:8).",
     "purpose": "Llamar al pueblo de Dios a la justicia y a una fe humilde, y dar esperanza de un rey pastor que vendrá.",
     "history": "Miqueas vivió la invasión asiria de Judá en el 701 a. C., cuando Laquis, cerca de su pueblo, fue sitiada; los relieves de Laquis muestran ese asedio. Mateo 2:6 cita Miqueas 5:2.",
     "themes": ["Justicia", "Humildad", "El gobernante que vendrá", "El perdón de Dios"]
@@ -187,26 +187,26 @@
     "themes": ["La justicia de Dios", "Dios como refugio", "Juicio sobre la violencia", "Consuelo"]
   },
   "35": {
-    "meaning": "“Habacuc” (quizá “Abrazo”)",
+    "meaning": "«Habacuc» (el nombre del profeta)",
     "author": "Habacuc",
     "date": "Hacia 609–598 a. C.",
     "written": "Judá",
     "audience": "Judá",
-    "summary": "Habacuc pregunta por qué Dios permite la injusticia y por qué usaría a la cruel Babilonia para juzgar a Judá. Dios responde que ‘el justo por su fe vivirá’ (2:4). El libro termina con una oración de confianza: aunque la higuera no florezca, ‘con todo, yo me alegraré en el SEÑOR’ (3:17–18).",
+    "summary": "Habacuc pregunta por qué Dios permite la injusticia y por qué usaría a la cruel Babilonia para juzgar a Judá. Dios responde que ‘el justo por su fe vivirá’ (2:4). El libro termina con una oración de confianza: aunque la higuera no florezca, ‘con todo, yo me alegraré en Jehová’ (3:17–18).",
     "purpose": "Mostrar a un creyente que lleva preguntas difíciles a Dios y aprende a confiar en él.",
     "history": "Babilonia llegó al poder después del 605 a. C. Un comentario a Habacuc fue uno de los primeros Rollos del Mar Muerto hallados, en 1947. Pablo cita 2:4 en Romanos y Gálatas.",
     "themes": ["Fe", "Preguntas a Dios", "Justicia", "Gozo en Dios"]
   },
   "36": {
-    "meaning": "“Sofonías” (“El SEÑOR esconde/protege”)",
+    "meaning": "“Sofonías” (“Jehová esconde/protege”)",
     "author": "Sofonías, descendiente del rey Ezequías",
     "date": "Hacia 640–620 a. C., en el reinado de Josías",
     "written": "Jerusalén",
     "audience": "Judá",
-    "summary": "Sofonías advierte del gran día del SEÑOR contra Judá y las naciones, llama a los humildes a buscar al SEÑOR y termina con Dios gozándose sobre su pueblo con cánticos (3:17).",
+    "summary": "Sofonías advierte del gran día de Jehová contra Judá y las naciones, llama a los humildes a buscar a Jehová y termina con Dios gozándose sobre su pueblo con cánticos (3:17).",
     "purpose": "Llamar a Judá al arrepentimiento antes del juicio y prometer gozo a un remanente humilde.",
-    "history": "Sofonías profetizó en tiempos de Josías, quizá antes de su reforma del 622 a. C. En 2019 se halló en Jerusalén un sello de Natán-melec, funcionario de Josías (2 Reyes 23:11).",
-    "themes": ["El día del SEÑOR", "Humildad", "El remanente", "El gozo de Dios"]
+    "history": "Sofonías profetizó en los días de Josías (1:1). En 2019 se halló en Jerusalén un sello de Natán-melec, funcionario de Josías (2 Reyes 23:11).",
+    "themes": ["El día de Jehová", "Humildad", "El remanente", "El gozo de Dios"]
   },
   "37": {
     "meaning": "“Hageo” (“Festivo”)",
@@ -216,27 +216,27 @@
     "audience": "Los exiliados que volvieron",
     "summary": "Cuatro mensajes fechados en el 520 a. C. instan a los que volvieron del exilio a dejar de descuidar la casa de Dios y reconstruir el templo. Dios promete estar con ellos y que la gloria postrera de esta casa será mayor que la primera (2:9).",
     "purpose": "Poner en orden las prioridades de un pueblo desanimado y alentarlo con la presencia de Dios.",
-    "history": "El libro está fechado en el segundo año de Darío I, cuyo propio relato está grabado en Behistún, Irán. El templo se terminó en el 516 a. C. (Esdras 6:15).",
+    "history": "El libro está fechado en el segundo año de Darío I, cuyo propio relato está grabado en Behistún, Irán. El templo se terminó en el 515 a. C. (Esdras 6:15).",
     "themes": ["Prioridades", "La casa de Dios", "La presencia de Dios", "Ánimo"]
   },
   "38": {
-    "meaning": "“Zacarías” (“El SEÑOR se acuerda”)",
-    "author": "Zacarías hijo de Berequías; muchos estudiosos ven los capítulos 9–14 como posteriores",
-    "date": "520–518 a. C. (capítulos 1–8)",
+    "meaning": "“Zacarías” (“Jehová se acuerda”)",
+    "author": "Zacarías, hijo de Berequías (1:1)",
+    "date": "520–518 a. C. (1:1; 7:1)",
     "written": "Jerusalén",
     "audience": "Los exiliados que volvieron",
-    "summary": "Visiones nocturnas animan a reconstruir el templo: ‘no con ejército, ni con fuerza, sino con mi Espíritu’ (4:6). Los capítulos posteriores hablan de un rey humilde montado en un asno (9:9), de uno traspasado y del SEÑOR que llega a ser rey sobre toda la tierra.",
+    "summary": "Visiones nocturnas animan a reconstruir el templo: ‘no con ejército, ni con fuerza, sino con mi Espíritu’ (4:6). Los capítulos posteriores hablan de un rey humilde montado en un asno (9:9), de uno traspasado y de Jehová que llega a ser rey sobre toda la tierra.",
     "purpose": "Animar al pueblo de Dios a volver a él, terminar el templo y esperar al rey que viene.",
     "history": "Zacarías trabajó junto a Hageo bajo Darío I. La entrada de Jesús en Jerusalén cumple 9:9 (Mateo 21:5).",
     "themes": ["Volver a Dios", "El Espíritu de Dios", "El rey que viene", "El reino de Dios"]
   },
   "39": {
     "meaning": "“Malaquías” (“Mi mensajero”)",
-    "author": "Malaquías (quizá un título, ‘mi mensajero’)",
+    "author": "Malaquías (1:1)",
     "date": "Hacia 460–430 a. C.",
     "written": "Jerusalén",
     "audience": "La comunidad judía después del exilio",
-    "summary": "En una serie de preguntas y respuestas, Dios confronta a sacerdotes descuidados, matrimonios rotos y diezmos robados. Promete enviar a su mensajero a preparar el camino (3:1) y al profeta Elías antes del día del SEÑOR (4:5–6).",
+    "summary": "En una serie de preguntas y respuestas, Dios confronta a sacerdotes descuidados, matrimonios rotos y diezmos robados. Promete enviar a su mensajero a preparar el camino (3:1) y al profeta Elías antes del día de Jehová (4:5–6).",
     "purpose": "Llamar a un pueblo cansado y tibio a volver a una adoración sincera y a la fidelidad.",
     "history": "Refleja el periodo persa, como Esdras y Nehemías. El Nuevo Testamento ve a Juan el Bautista como el mensajero y el ‘Elías’ que había de venir (Mateo 11:10–14).",
     "themes": ["Adoración sincera", "Fidelidad", "El mensajero que viene", "El amor de Dios"]

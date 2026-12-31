@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,7 +21,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,13 +46,14 @@ import org.openinterlinear.bible.data.Book
 import org.openinterlinear.bible.data.BookSection
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.CodexTopBar
+import org.openinterlinear.bible.ui.theme.OPEN_BOOK
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.SectionHeader
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
 import org.openinterlinear.bible.ui.theme.bookAccent
+import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.theme.scaledTo
 import org.openinterlinear.bible.ui.theme.widestWord
-import org.openinterlinear.bible.ui.Topic
-import org.openinterlinear.bible.ui.TopicCards
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -68,11 +67,6 @@ fun BooksScreen(
     container: AppContainer,
     onOpen: (book: Int, chapter: Int) -> Unit,
     onIntro: (book: Int) -> Unit,
-    onGuide: () -> Unit,
-    onTimeline: () -> Unit,
-    onCalendar: () -> Unit,
-    onAtlas: () -> Unit,
-    onFamily: () -> Unit = {},
 ) {
     val lang = uiLanguage()
     val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
@@ -81,23 +75,19 @@ fun BooksScreen(
     var sheetFor by rememberSaveable { mutableIntStateOf(0) }
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = { CodexTopBar(stringResource(R.string.tab_bible), eyebrow = stringResource(R.string.app_name), scroll = bar) },
+        widest = OPEN_BOOK,
     ) { padding ->
-        if (books.isEmpty()) return@Scaffold
+        if (books.isEmpty()) return@PageScaffold
         // Side by side only where no word has to be broken in two: large text or long words (Tamil) get the whole width.
         val type = MaterialTheme.typography
         val tileWidth = max(widestWord(books.map { it.name }, type.titleSmall) * SMALLEST_NAME + TILE_INSETS, 150.dp)
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = tileWidth),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = Codex.space.l,
-                end = Codex.space.l,
-                top = padding.calculateTopPadding(),
-                bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
             horizontalArrangement = Arrangement.spacedBy(Codex.space.s),
             verticalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
@@ -116,17 +106,6 @@ fun BooksScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-            // Background to every book, stored in the app: the timeline, the calendar, life in
-            // Bible times, Adam and Eve's family and the maps.
-            item(key = "background", span = { GridItemSpan(maxLineSpan) }) {
-                TopicCards(
-                    listOf(
-                        Topic.TIMELINE to onTimeline, Topic.CALENDAR to onCalendar,
-                        Topic.LIFE to onGuide, Topic.FAMILY to onFamily,
-                        Topic.MAPS to onAtlas,
-                    ),
-                )
             }
             for (section in BookSection.entries.filter { it.testament == testament }) {
                 item(key = section.name, span = { GridItemSpan(maxLineSpan) }) {

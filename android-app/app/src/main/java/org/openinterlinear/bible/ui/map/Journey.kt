@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
@@ -67,6 +68,9 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -76,8 +80,10 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.AtlasPlace
 import org.openinterlinear.bible.data.AtlasRoute
 import org.openinterlinear.bible.data.MapFrame
+import org.openinterlinear.bible.data.WayHeights
 import org.openinterlinear.bible.ui.guide.RefChips
 import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.FloatingCard
 
 /** A place on a journey, and at which of its stops the traveller is there: some are visited twice. */
 class JourneyMark(val name: String, val place: AtlasPlace?, val x: Float, val y: Float, val steps: List<Int>)
@@ -249,14 +255,14 @@ class JourneyPlayer(val route: AtlasRoute, private val camera: MapCamera, startA
  * room; [open] adds what happened there, where it is, and its verses. A drag up or down does the same.
  */
 @Composable
-internal fun JourneyCard(player: JourneyPlayer, lang: String, scope: CoroutineScope, maxText: Dp, open: Boolean, onOpen: (Boolean) -> Unit, onOpenVerse: (Int) -> Unit) {
+internal fun JourneyCard(player: JourneyPlayer, climb: WayHeights?, lang: String, scope: CoroutineScope, maxText: Dp, open: Boolean, onOpen: (Boolean) -> Unit, onOpenVerse: (Int) -> Unit) {
     val route = player.route
     val step = route.steps.getOrNull(player.step)
     val numbers = NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang))
     @Composable fun about(km: Int) = km.takeIf { it > 0 }?.let { stringResource(R.string.atlas_about_km, numbers.format(it)) }
     val sea = step != null && player.step > 0 && route.way.mostlySea(route.steps[player.step - 1].at, step.at)
     SideEffect { player.telling = open }
-    MapCard {
+    FloatingCard {
         Column(
             Modifier
                 .pointerInput(Unit) {
@@ -323,6 +329,8 @@ internal fun JourneyCard(player: JourneyPlayer, lang: String, scope: CoroutineSc
                         .padding(start = 12.dp, top = 6.dp, end = 14.dp, bottom = 4.dp),
                 ) {
                     if (step == null) {
+                        route.about?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                        climb?.let { Climb(player, it, numbers) }
                         Text(stringResource(R.string.atlas_way_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         return@Column
                     }
@@ -331,11 +339,58 @@ internal fun JourneyCard(player: JourneyPlayer, lang: String, scope: CoroutineSc
                         Text(stringResource(R.string.atlas_today, it.todayIn(lang)), Modifier.padding(top = 4.dp),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    climb?.let { Climb(player, it, numbers) }
                     RefChips(step.refs, onOpenVerse)
                 }
             }
         }
     }
+}
+
+/** How high the way goes and what that asks of a walker: of the whole journey, or since the stop before. */
+@Composable
+private fun Climb(player: JourneyPlayer, climb: WayHeights, numbers: NumberFormat) {
+    // Rounded: the line on the map is only about where people went.
+    @Composable fun text(id: Int, vararg metres: Int) = stringResource(id, *metres.map { numbers.format((it / 50f).roundToInt() * 50) }.toTypedArray())
+    val step = climb.steps.getOrNull(player.step)
+    val lines = if (player.step == JourneyPlayer.WHOLE) listOfNotNull(
+        text(R.string.way_highest, climb.heights.max()),
+        text(R.string.way_all, climb.up, climb.down).takeIf { climb.up + climb.down >= 300 && player.route.km > 0 },
+        (climb.land / 30f).roundToInt().takeIf { it > 1 && player.route.km > 0 }?.let { stringResource(R.string.way_days, numbers.format(it)) },
+    ) else if (step == null || player.route.steps[player.step].km == 0) emptyList() else listOfNotNull(
+        when {
+            step.up >= 100 && step.down >= 100 -> text(R.string.way_up_down, step.up, step.down)
+            step.up >= 100 -> text(R.string.way_up, step.up)
+            step.down >= 100 -> text(R.string.way_down, step.down)
+            else -> null
+        },
+    )
+    val color = mapColors().route(player.route)
+    val land = Codex.colors.rule
+    val label = stringResource(R.string.way_profile)
+    val marked = player.route.steps
+    Canvas(Modifier.padding(top = 8.dp).fillMaxWidth().height(44.dp).semantics { contentDescription = label }) {
+        val h = climb.heights
+        val low = min(0, h.min()).toFloat()
+        val high = max(h.max(), 400).toFloat()
+        fun y(m: Float) = size.height - 2.dp.toPx() - (m - low) / (high - low) * (size.height - 8.dp.toPx())
+        fun x(part: Float) = part * size.width
+        fun at(part: Float): Float {
+            val i = (part * (h.size - 1)).coerceIn(0f, h.size - 1.001f)
+            return h[i.toInt()] + (h[i.toInt() + 1] - h[i.toInt()]) * (i - i.toInt())
+        }
+        val line = Path().apply { for (i in h.indices) if (i == 0) moveTo(0f, y(h[0].toFloat())) else lineTo(x(i / (h.size - 1f)), y(h[i].toFloat())) }
+        val under = Path().apply { addPath(line); lineTo(size.width, size.height); lineTo(0f, size.height); close() }
+        drawPath(under, land, alpha = 0.55f)
+        val done = player.at / player.route.way.length
+        clipRect(right = x(done)) { drawPath(under, color, alpha = 0.3f) }
+        // The level of the sea, where the way goes below it.
+        if (low < -50f) drawLine(color, Offset(0f, y(0f)), Offset(size.width, y(0f)), 1.dp.toPx(), alpha = 0.35f)
+        drawPath(line, color, style = Stroke(1.6.dp.toPx(), join = StrokeJoin.Round))
+        for (s in marked) (s.at / player.route.way.length).let { drawCircle(color, 2.2.dp.toPx(), Offset(x(it), y(at(it)))) }
+        if (player.started) drawCircle(color, 5.dp.toPx(), Offset(x(done).coerceIn(5.dp.toPx(), size.width - 5.dp.toPx()), y(at(done))))
+    }
+    for (l in lines) Text(l, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** From this text size on, the map's cards and buttons give names the room of what can be left out. */
@@ -357,47 +412,11 @@ private fun Progress(player: JourneyPlayer, modifier: Modifier) {
     }
 }
 
-/** A journey: solid by land, dashed by sea, with arrows at even distances. */
-internal fun DrawScope.route(r: AtlasRoute, cam: MapFrame, painter: MapPainter, colors: MapColors, alpha: Float) {
-    val color = colors.route(r)
-    if (alpha > 0.3f) painter.lines(this, listOf(r.way.line), cam, colors.land, 5f, 0.7f * alpha)
-    for (s in r.way.stretches) painter.lines(this, listOf(s.line), cam, color, 2.4f, alpha, dashed = s.sea)
-    val h = 5.4.dp.toPx()
-    val gap = 76.dp.toPx() / cam.scale
-    // A short way still has one arrow.
-    var d = if (r.way.length < gap) r.way.length / 2 else gap / 2
-    while (d < r.way.length) {
-        val m = Offset(cam.screenX(r.way.x(d)), cam.screenY(r.way.y(d)))
-        if (m.x > -h && m.y > -h && m.x < cam.width + h && m.y < cam.height + h) {
-            val angle = atan2(r.way.dy(d), r.way.dx(d))
-            fun corner(turn: Float) = Offset(m.x + cos(angle + turn) * h, m.y + sin(angle + turn) * h)
-            drawPath(Path().apply {
-                corner(0f).let { moveTo(it.x, it.y) }
-                corner(2.45f).let { lineTo(it.x, it.y) }
-                corner(-2.45f).let { lineTo(it.x, it.y) }
-                close()
-            }, color, alpha)
-        }
-        d += gap
-    }
-}
-
-/** The part of the way that the traveller has behind them. */
-internal fun DrawScope.travelled(player: JourneyPlayer, cam: MapFrame, painter: MapPainter, colors: MapColors) {
-    val way = player.route.way
-    val at = player.at
-    if (at <= 0f) return
-    val done = way.stretches.filter { it.from < at }
-    fun line(s: org.openinterlinear.bible.data.Way.Stretch) = listOf(if (s.to <= at) s.line else way.part(s.from, at))
-    for (s in done) painter.lines(this, line(s), cam, colors.land, 6.4f, 0.8f)
-    for (s in done) painter.lines(this, line(s), cam, colors.route(player.route), 3.6f, dashed = s.sea)
-}
-
 /** The traveller, on a pin over the place: walking by land, in a ship by sea, facing the way they go. */
-internal fun DrawScope.traveller(player: JourneyPlayer, cam: MapFrame, colors: MapColors, walker: Painter, ship: Painter) {
+internal fun DrawScope.traveller(player: JourneyPlayer, cam: MapCamera, colors: MapColors, walker: Painter, ship: Painter) {
     val way = player.route.way
     val at = player.at
-    val foot = Offset(cam.screenX(way.x(at)), cam.screenY(way.y(at)))
+    val foot = cam.screen(way.x(at), way.y(at))
     // Which way it goes on the whole, not at every bend.
     val near = 16.dp.toPx() / cam.scale
     val across = (way.x((at + near).coerceAtMost(way.length)) - way.x((at - near).coerceAtLeast(0f))) * cam.scale

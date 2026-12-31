@@ -1,5 +1,6 @@
 package org.openinterlinear.bible.ui.theme
 
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,6 +19,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -25,24 +28,37 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke as Line
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import java.lang.ref.SoftReference
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** An emblem and the colour of its tile: how one era, feast, article or family line looks. */
 @Immutable
@@ -65,14 +81,14 @@ fun onSceneQuiet(): Color = onScene(MaterialTheme.colorScheme.onSurfaceVariant).
 
 /**
  * A card that shows what it leads to: a [scene], and the words on the ground below it. The
- * words never lie on the drawing, so they stay readable at any size. [below] goes on an
+ * words never lie on the picture, so they stay readable at any size. [below] goes on an
  * ordinary card surface under them. In high contrast it is a plain card without the picture.
  */
 @Composable
 fun SceneCard(
     scene: Scene,
     modifier: Modifier = Modifier,
-    picture: Dp = 52.dp,
+    picture: Dp = 96.dp,
     /** The day of the Hebrew month, to hang the moon of that night in the sky. */
     moon: Int? = null,
     onClick: (() -> Unit)? = null,
@@ -97,12 +113,7 @@ fun SceneCard(
             .background(ground)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
     ) {
-        // Kept as a drawn layer, so that scrolling only moves it.
-        Canvas(Modifier.fillMaxWidth().height(picture).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-            drawScene(scene)
-            moon?.let { drawMoon(it, Offset(size.width - 34.dp.toPx(), 24.dp.toPx()), 11.dp.toPx()) }
-            if (night) drawRect(Dusk, alpha = DUSK)
-        }
+        ScenePicture(scene, picture, ground, night, moon)
         CompositionLocalProvider(LocalContentColor provides Ivory) {
             Column(Modifier.padding(start = Codex.space.m, end = Codex.space.m, top = Codex.space.xs, bottom = Codex.space.m), content = content)
         }
@@ -191,32 +202,61 @@ private fun tintEdge(color: Color): Color {
     return if (Codex.colors.plain) colors.outlineVariant else lerp(colors.outlineVariant, color, 0.4f)
 }
 
+/** Pictures that are on the screen or were a moment ago, so that a card scrolled back into view has its own at once. */
+private val drawn = ConcurrentHashMap<Scene, SoftReference<ImageBitmap>>()
+
 /**
- * Fills the canvas with [scene], its ground line at the bottom edge and its middle in the
- * middle. A canvas wider than the scene repeats it, each copy the mirror image of the one before.
+ * The picture of [scene]: its middle fills the space, its lower edge melts into the ground of the
+ * card. A wide screen gives it more height. The names on it are written in the reader's language.
  */
-private fun DrawScope.drawScene(scene: Scene) = clipRect {
-    drawRect(Brush.verticalGradient(listOf(Color(scene.skyTop), Color(scene.skyBottom))))
-    val scale = max(size.height / Scene.HEIGHT, min(size.width / Scene.WIDTH, size.height / LEAST_HEIGHT))
-    val width = Scene.WIDTH * scale
-    val sides = ceil((size.width / width - 1) / 2).toInt().coerceAtLeast(0)
-    for (copy in -sides..sides) {
-        withTransform({
-            translate((size.width - width) / 2 + copy * width, size.height - Scene.HEIGHT * scale)
-            scale(scale, scale, Offset.Zero)
-            if (copy % 2 != 0) scale(-1f, 1f, Offset(Scene.WIDTH / 2, 0f))
-        }) {
-            for (s in scene.strokes) {
-                if (s.line == 0f) drawPath(s.path, Color(s.color))
-                else drawPath(s.path, Color(s.color), style = Line(s.line, cap = StrokeCap.Round,
-                    pathEffect = if (s.dashed) PathEffect.dashPathEffect(floatArrayOf(4f, 4f)) else null))
+@Composable
+private fun ScenePicture(scene: Scene, height: Dp, ground: Color, night: Boolean, moon: Int?) {
+    val context = LocalContext.current.applicationContext
+    val picture by produceState(drawn[scene]?.get(), scene) {
+        if (value == null) value = withContext(Dispatchers.IO) {
+            runCatching { context.assets.open(scene.file).use(BitmapFactory::decodeStream).asImageBitmap() }.getOrNull()
+        }?.also { drawn[scene] = SoftReference(it) }
+    }
+    val most = with(LocalDensity.current) { (windowHeight() * MOST_OF_WINDOW).toPx() }
+    val measurer = rememberTextMeasurer()
+    val names = scene.plates.map { stringResource(it.name) }
+    val style = MaterialTheme.typography.labelLarge
+    Canvas(
+        Modifier.layout { measurable, constraints ->
+            val width = constraints.maxWidth
+            val tall = max(height.roundToPx(), min(width / WIDEST, min(height.toPx() * MOST_HEIGHT, most)).roundToInt())
+            val it = measurable.measure(constraints.copy(minWidth = width, minHeight = tall, maxHeight = tall))
+            layout(width, tall) { it.place(0, 0) } // also when two cards side by side ask how high they must be
+        }.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }, // kept, so that scrolling only moves it
+    ) {
+        val scale = max(size.width / Scene.WIDTH, size.height / Scene.HEIGHT)
+        val left = (size.width - Scene.WIDTH * scale) / 2
+        val top = (size.height - Scene.HEIGHT * scale) / 2
+        clipRect {
+            picture?.let {
+                drawImage(it, dstOffset = IntOffset(left.roundToInt(), top.roundToInt()),
+                    dstSize = IntSize((Scene.WIDTH * scale).roundToInt(), (Scene.HEIGHT * scale).roundToInt()), filterQuality = FilterQuality.High)
             }
+            if (picture != null) scene.plates.forEachIndexed { i, plate ->
+                val room = Scene.PLATE * Scene.WIDTH * scale
+                val line = measurer.measure(names[i], style.copy(fontSize = (room * 0.27f).toSp(), lineHeight = TextUnit.Unspecified), maxLines = 1, softWrap = false)
+                val fit = min(1f, room * 0.9f / line.size.width)
+                val at = Offset(left + plate.x * Scene.WIDTH * scale, top + plate.y * Scene.HEIGHT * scale)
+                withTransform({ scale(fit, fit, at) }) { drawText(line, Ivory, at - Offset(line.size.width / 2f, line.size.height / 2f)) }
+            }
+            moon?.let { drawMoon(it, Offset(size.width - 34.dp.toPx(), 24.dp.toPx()), 11.dp.toPx()) }
+            if (night) drawRect(Dusk, alpha = DUSK)
+            drawRect(Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground), startY = size.height * 0.84f, endY = size.height))
         }
     }
 }
 
-/** How much of a scene's height, from the ground up, a wide card must still show. */
-private const val LEAST_HEIGHT = 62f
+/** A picture is never flatter than this, width to height, until it has [MOST_HEIGHT] times its usual height. */
+private const val WIDEST = 3.4f
+private const val MOST_HEIGHT = 2.2f
+
+/** The part of the window's height that a picture may grow to, so that in a low window there is room for the words. */
+private const val MOST_OF_WINDOW = 0.3f
 
 /**
  * The moon on the night of [day] of a Hebrew month, as seen in Israel: a thin crescent on the

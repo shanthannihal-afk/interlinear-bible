@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="records_land_title">Tierras y pozos</string>
+    <string name="records_land_short">Qué compraron Abraham y otros, a quién y por cuánto, y los pozos de la Biblia</string>
+    <string name="records_land_intro">¿Qué tamaño tenía el campo que compró Abraham, y cuánto pagó? Aquí está lo que dice la Biblia de cada tierra y de cada pozo, y dónde está hoy.</string>
+    <string name="records_miracles_title">Los milagros de Jesús</string>
+    <string name="records_miracles_short">Cada uno de los que cuentan los Evangelios, lugar por lugar</string>
+    <string name="records_miracles_intro">Los milagros que los Evangelios cuentan uno por uno, en los lugares donde sucedieron. Juan escribe que Jesús hizo muchas otras cosas (Juan 21:25).</string>
+    <string name="records_houses_title">Casas donde estuvo Jesús</string>
+    <string name="records_houses_short">De quién eran, qué pasó allí y dónde se enseñan hoy</string>
+    <string name="records_houses_intro">Los Evangelios nos llevan a menudo a una casa. Aquí están las casas de que hablan y lo que pasó en ellas.</string>
+    <string name="records_land">Tierras compradas</string>
+    <string name="records_wells">Pozos</string>
+    <string name="records_galilee">En Galilea</string>
+    <string name="records_beyond">Más allá de Galilea</string>
+    <string name="records_judea">De camino a Jerusalén, y allí</string>
+    <string name="records_child">De niño</string>
+    <string name="records_galilee_tyre">En Galilea y cerca de Tiro</string>
+    <string name="records_bethany_jericho">En Betania y Jericó</string>
+    <string name="records_jerusalem">En Jerusalén y sus alrededores</string>
+    <string name="record_buyer">Comprador</string>
+    <string name="record_seller">Vendedor</string>
+    <string name="record_price">Precio</string>
+    <string name="record_size">Tamaño</string>
+    <string name="record_digger">Lo cavó</string>
+    <string name="record_depth">Profundidad</string>
+    <string name="record_tradition">Este es el lugar según la tradición.</string>
+    <string name="record_about">Lugar aproximado.</string>
+    <string name="records_map">Verlos todos en el mapa</string>
+    <string name="records_scale">Dibujado a escala. La persona mide 1,7 metros.</string>
+    <string name="records_scale_depth">La profundidad está a escala. La persona mide 1,7 metros.</string>
+    <string name="records_floors">Tan hondo como alto es un edificio de %1$s pisos</string>
+    <string name="records_here">Lo que la Biblia cuenta de aquí</string>
+    <string name="records_read">Leer más</string>
+    <string name="records_legend">Toca una marca o elige un lugar:</string>
+</resources>

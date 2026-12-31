@@ -42,7 +42,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.calendar.FEASTS
@@ -145,8 +144,8 @@ fun MonthPickerSheet(
 ) {
     var shownYear by remember { mutableIntStateOf(year) }
     val colors = MaterialTheme.colorScheme
-    val short = DateTimeFormatter.ofPattern("d MMM", locale)
-    val withYear = DateTimeFormatter.ofPattern("d MMM yyyy", locale)
+    val short = shortDate(locale)
+    val withYear = shortDate(locale, "dMMMyyyy")
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {

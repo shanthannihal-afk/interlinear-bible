@@ -13,7 +13,7 @@
     <string name="family_legend">What the colours mean</string>
     <string name="family_legend_line">The line from Adam to Jesus (Matthew 1)</string>
     <string name="family_legend_luke">Luke\'s line, through David\'s son Nathan (Luke 3)</string>
-    <string name="family_legend_uncertain">One reading of an unclear passage</string>
+    <string name="family_legend_uncertain">Only in Luke\'s list (Luke 3)</string>
     <string name="family_legend_distant">Descended from, over generations the Bible does not record</string>
     <string name="family_legend_shapes">Dots are men, rings are women, squares are peoples and clans. A crown marks a king or queen:</string>
     <string name="family_legend_source">From STEPBible TIPNR (CC BY 4.0), with the changes listed in the app\'s credits.</string>
@@ -76,7 +76,7 @@
     <string name="family_in_lines">In the family lines</string>
     <string name="family_verses">Verses that name them (%1$d)</string>
     <string name="family_show_all">Show all %1$d</string>
-    <string name="family_kin_uncertain">one reading</string>
+    <string name="family_kin_uncertain">in Luke\'s list</string>
     <string name="family_kin_distant">generations not recorded</string>
     <string name="family_lines">Family lines</string>
     <string name="family_line_span">%1$s to %2$s · %3$d people</string>

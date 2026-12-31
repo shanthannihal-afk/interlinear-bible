@@ -124,6 +124,14 @@ hide the bottom bar, so the reader is one tap away.
 |---|---|---|---|
 | ![Word sheet](../fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Verse actions](../fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Search](../fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Dark reader](../fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
 
+## Since 1.10
+
+- The topic cards (timeline, maps, daily life, family, objects in 3D, real finds, evidence) moved from
+  the Bible tab to **Today**, under the calendar with its full week, which stays at the top. The
+  Bible tab is only the books now, so a book is found without scrolling past anything.
+- Verse → "See it" → object in 3D, real find or evidence; each of these leads back to its verses and
+  to the others, and places lead to the map and back.
+
 ## Still to do
 
 - Ask native speakers to read the new Telugu, Hindi, Tamil and Spanish labels; they

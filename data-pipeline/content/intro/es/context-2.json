@@ -5,7 +5,7 @@
       { "title": "Pagar tributo", "text": "Los reyes compraban la paz con plata y oro: Manahem pagó mil talentos a Asiria, y Ezequías quitó el oro de las puertas del templo para pagar a Senaquerib." },
       { "title": "La deportación", "text": "Los imperios trasladaban a los pueblos vencidos para quebrar su resistencia. Asiria llevó a los israelitas lejos y trajo extranjeros a Samaria; Babilonia se llevó a los dirigentes, artesanos y herreros de Judá." },
       { "title": "Agua para un asedio", "text": "Una ciudad solo resistía un asedio si tenía agua. Ezequías abrió un túnel en la roca para llevar el agua de la fuente dentro de las murallas de Jerusalén." },
-      { "title": "Los lugares altos", "text": "La gente adoraba en santuarios locales en las colinas, con postes sagrados y estelas, mezclando a menudo al SEÑOR con otros dioses. Josías los derribó y celebró una sola Pascua en Jerusalén." }
+      { "title": "Los lugares altos", "text": "La gente adoraba en santuarios locales en las colinas, con postes sagrados y estelas, mezclando a menudo a Jehová con otros dioses. Josías los derribó y celebró una sola Pascua en Jerusalén." }
     ]
   },
   "13": {
@@ -61,23 +61,23 @@
   "19": {
     "world": "Los Salmos abarcan unos mil años, desde Moisés (Salmo 90) y David hasta el exilio y el regreso (Salmos 137 y 126). Muchos se cantaban en el templo de Jerusalén en fiestas y peregrinaciones; otros son oraciones de personas en apuros. Sus imágenes vienen de la tierra: pastores, lluvia, cosechas, rocas y fortalezas.",
     "life": [
-      { "title": "Cantos de los peregrinos", "text": "Los Salmos 120–134, los «cánticos graduales», probablemente los cantaban los peregrinos que subían a Jerusalén para las fiestas." },
+      { "title": "Cantos de los peregrinos", "text": "Los Salmos 120–134 son los «cánticos graduales». Tres veces al año los varones de Israel subían a presentarse ante Jehová (Deuteronomio 16:16)." },
       { "title": "La música", "text": "Los salmos se cantaban con liras, arpas, címbalos, trompetas, panderos y danzas." },
       { "title": "Pastor y anfitrión", "text": "El Salmo 23 pasa del pastor que lleva a verdes pastos al anfitrión que prepara la mesa, unge la cabeza del huésped y lo protege de sus enemigos." },
       { "title": "Roca y refugio", "text": "En una tierra de fortines en las colinas y de cuevas, a Dios se le llama roca, fortaleza y refugio donde el perseguido está a salvo." }
     ]
   },
   "20": {
-    "world": "La enseñanza sapiencial era muy apreciada en las cortes reales del antiguo Oriente Próximo; los escribas egipcios copiaban instrucciones de padres a hijos, y una parte de Proverbios se parece mucho a la Instrucción egipcia de Amenemope. En Israel la sabiduría empieza con el temor del SEÑOR (1:7). Los funcionarios de Ezequías reunieron más dichos de Salomón (25:1).",
+    "world": "La enseñanza sapiencial era muy apreciada en las cortes reales del antiguo Oriente Próximo; los escribas egipcios copiaban instrucciones de padres a hijos, y una parte de Proverbios se parece mucho a la Instrucción egipcia de Amenemope. En Israel la sabiduría empieza con el temor de Jehová (1:7). Los funcionarios de Ezequías reunieron más dichos de Salomón (25:1).",
     "life": [
       { "title": "De padre a hijo", "text": "Proverbios es sobre todo la enseñanza de un padre, pensada para aprenderse de memoria y transmitirse." },
       { "title": "El trabajo del campo", "text": "Muchos dichos vienen de la vida del campo: la hormiga que guarda comida en verano, el campo del perezoso lleno de espinos y con la cerca de piedra caída." },
-      { "title": "Balanzas justas", "text": "Los comerciantes llevaban sus pesas en una bolsa; el tramposo tenía unas pesadas para comprar y otras ligeras para vender. El SEÑOR aborrece las pesas falsas." },
+      { "title": "Balanzas justas", "text": "Los comerciantes llevaban sus pesas en una bolsa; el tramposo tenía unas pesadas para comprar y otras ligeras para vender. Jehová aborrece las pesas falsas." },
       { "title": "La mujer virtuosa", "text": "El poema de la mujer virtuosa muestra una casa en pleno trabajo: comprar un campo, plantar una viña, hilar y tejer, comerciar y cuidar al pobre." }
     ]
   },
   "21": {
-    "world": "El Predicador escribe como un rey en Jerusalén con grandes riquezas: casas, viñas, parques, siervos y cantores. El libro se ha fechado en tiempos de Salomón o en la época persa o griega temprana, cuando Judá vivía bajo gobernantes lejanos y muchos niveles de funcionarios (5:8).",
+    "world": "El Predicador escribe como un rey en Jerusalén con grandes riquezas: casas, viñas, parques, siervos y cantores.",
     "life": [
       { "title": "Obras reales", "text": "Los reyes mostraban su grandeza construyendo casas, plantando viñas, jardines y huertos, y haciendo estanques para regarlos." },
       { "title": "Funcionarios sobre funcionarios", "text": "Cada funcionario era vigilado por otro más alto, y el pobre quedaba oprimido en medio: un retrato de la vida bajo un gobierno grande." },

@@ -35,7 +35,7 @@ import org.openinterlinear.bible.data.MapLine
 import org.openinterlinear.bible.data.MapWorld
 
 @Immutable
-class MapColors(val dark: Boolean, val sea: Color, val land: Color, val coast: Color, val river: Color, val border: Color, val routes: List<Color>) {
+class MapColors(val dark: Boolean, val sea: Color, val land: Color, val coast: Color, val river: Color, val border: Color, val road: Color, val sky: Color, val routes: List<Color>) {
     private val tones = if (dark) DARK else LIGHT
 
     /** The colour of a people's lands, the same in every era. */
@@ -69,59 +69,16 @@ fun mapColors(): MapColors {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     return if (dark) MapColors(
         true, sea = Color(0xFF15232D), land = Color(0xFF2A2B26), coast = Color(0xFF5A6A70), river = Color(0xFF3B6F92), border = Color(0xFFB5AD9C),
+        road = Color(0xFFC3A67C), sky = Color(0xFF1B2228),
         routes = listOf(Color(0xFFFF9C88), Color(0xFF9DBBFF), Color(0xFFDDA6F2), Color(0xFF7FD6A8)),
     ) else MapColors(
         false, sea = Color(0xFFCFE1EB), land = Color(0xFFF5F0E3), coast = Color(0xFF93A5AC), river = Color(0xFF86B1CF), border = Color(0xFF6B6354),
+        road = Color(0xFF8A6237), sky = Color(0xFFE4ECEE),
         routes = listOf(Color(0xFFB3261E), Color(0xFF1F4FA3), Color(0xFF7A2E93), Color(0xFF18704A)),
     )
 }
 
 fun MapFrame.screen(mx: Float, my: Float) = Offset(screenX(mx), screenY(my))
-
-/**
- * Keeps the drawn map (lands, seas, borders, journeys) as a finished picture somewhat larger
- * than the screen, so that moving the map only slides the picture along. It is drawn anew when
- * the map leaves it, zooms well away from it, comes to rest at a new zoom, or shows something else.
- */
-class MapPicture(private val layer: GraphicsLayer) {
-    private var shows: Any? = null
-    private var frame: MapFrame? = null
-
-    init { layer.compositingStrategy = CompositingStrategy.Offscreen }
-
-    /** Draws [content], which is told by [what]; [restingScale] is the zoom at which the map last lay still. */
-    fun draw(scope: DrawScope, camera: MapCamera, what: Any, restingScale: Float, content: DrawScope.(MapFrame) -> Unit) = with(scope) {
-        val view = camera.frame()
-        var f = frame
-        val enlarged = f?.enlargedFor(view) ?: 0f
-        if (f == null || shows != what || enlarged !in 0.7f..1.5f || (enlarged != 1f && view.scale == restingScale) || !f.covers(view)) {
-            f = camera.frame(margin(size.width), margin(size.height))
-            // With a density of its own: the shorter record(size) hands the layer this very scope as its
-            // density, and the scope then asks itself for it without end.
-            layer.record(Density(density, fontScale), layoutDirection, IntSize(f.width.roundToInt(), f.height.roundToInt())) { content(f) }
-            frame = f
-            shows = what
-        }
-        val k = f.enlargedFor(view)
-        // Whole pixels, or the lines of a sliding map would turn soft.
-        val left = f.leftOn(view).let { if (k == 1f) it.roundToInt().toFloat() else it }
-        val top = f.topOn(view).let { if (k == 1f) it.roundToInt().toFloat() else it }
-        withTransform({ translate(left, top); scale(k, k, Offset.Zero) }) { drawLayer(layer) }
-    }
-
-    /** A quarter of the screen on each side, within the largest picture every phone can hold. */
-    private fun margin(side: Float) = min(side / 4, (MAX_SIDE - side) / 2).coerceAtLeast(0f).toInt().toFloat()
-
-    private companion object {
-        const val MAX_SIDE = 4096f
-    }
-}
-
-@Composable
-fun rememberMapPicture(): MapPicture {
-    val layer = rememberGraphicsLayer()
-    return remember(layer) { MapPicture(layer) }
-}
 
 /**
  * Draws lines and outlines of the map in a [MapFrame]. Keeps its paths between
@@ -148,16 +105,16 @@ class MapPainter {
         return true
     }
 
-    /** A kingdom's lands; the sea is drawn over them later, so the coast is exact. */
-    fun power(scope: DrawScope, rings: List<MapLine>, cam: MapFrame, color: Color, dark: Boolean) = with(scope) {
+    /** A kingdom's lands, as strong as [part]; the sea is drawn over them later, so the coast is exact. */
+    fun power(scope: DrawScope, rings: List<MapLine>, cam: MapFrame, color: Color, dark: Boolean, part: Float) = with(scope) {
         val seen = cam.visible
         val window = window(cam)
         path.rewind()
         var any = false
         for (r in rings) if (r.box.overlaps(seen)) any = path.addOutline(r, cam, window) || any
         if (any) {
-            drawPath(path, color, alpha = if (dark) 0.36f else 0.32f)
-            drawPath(path, color, alpha = 0.9f, style = Stroke(1.6.dp.toPx(), join = StrokeJoin.Round))
+            drawPath(path, color, alpha = part * if (dark) 0.36f else 0.32f)
+            drawPath(path, color, alpha = part * 0.9f, style = Stroke(1.6.dp.toPx(), join = StrokeJoin.Round))
         }
     }
 
@@ -182,12 +139,13 @@ class MapPainter {
     }
 
     /** Open lines, [width] in dp. */
-    fun lines(scope: DrawScope, lines: List<MapLine>, cam: MapFrame, color: Color, width: Float, alpha: Float = 1f, dashed: Boolean = false) = with(scope) {
+    fun lines(scope: DrawScope, lines: List<MapLine>, cam: MapFrame, color: Color, width: Float, alpha: Float = 1f, dashed: Boolean = false, dotted: Boolean = false) = with(scope) {
         val seen = cam.visible
         path.rewind()
         for (l in lines) if (l.box.overlaps(seen)) path.addLine(l, cam, seen)
         // The round ends of the dashes reach into the gaps.
-        val dashes = if (dashed) PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), (4 + width).dp.toPx())) else null
+        val dashes = if (dashed) PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), (4 + width).dp.toPx()))
+        else if (dotted) PathEffect.dashPathEffect(floatArrayOf(0.1f, (2 * width).dp.toPx())) else null
         drawPath(path, color, alpha, Stroke(width.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = dashes))
     }
 

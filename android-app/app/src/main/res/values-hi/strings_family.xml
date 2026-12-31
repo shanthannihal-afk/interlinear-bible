@@ -13,7 +13,7 @@
     <string name="family_legend">रंगों का अर्थ</string>
     <string name="family_legend_line">आदम से यीशु तक का वंश (मत्ती 1)</string>
     <string name="family_legend_luke">दाऊद के पुत्र नातान से होकर लूका का वंश (लूका 3)</string>
-    <string name="family_legend_uncertain">अस्पष्ट वचन को समझने का एक तरीका</string>
+    <string name="family_legend_uncertain">केवल लूका की सूची में (लूका 3)</string>
     <string name="family_legend_distant">ऐसी पीढ़ियों से होकर वंशज जिन्हें बाइबल दर्ज नहीं करती</string>
     <string name="family_legend_shapes">बिंदु पुरुष हैं, छल्ले स्त्रियाँ, चौकोर जातियाँ और कुल। मुकुट राजा या रानी को दिखाता है:</string>
     <string name="family_legend_source">STEPBible TIPNR (CC BY 4.0) से, ऐप के स्रोतों में बताए गए बदलावों के साथ।</string>
@@ -76,7 +76,7 @@
     <string name="family_in_lines">वंशावलियों में</string>
     <string name="family_verses">जिन वचनों में नाम आता है (%1$d)</string>
     <string name="family_show_all">सभी %1$d दिखाएँ</string>
-    <string name="family_kin_uncertain">एक मत</string>
+    <string name="family_kin_uncertain">लूका की सूची में</string>
     <string name="family_kin_distant">बीच की पीढ़ियाँ दर्ज नहीं</string>
     <string name="family_lines">वंशावलियाँ</string>
     <string name="family_line_span">%1$s से %2$s तक · %3$d लोग</string>

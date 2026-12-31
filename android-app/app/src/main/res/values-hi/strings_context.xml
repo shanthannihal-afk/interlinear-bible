@@ -3,8 +3,6 @@
 <resources>
     <string name="intro_when">इतिहास में इसका स्थान</string>
     <string name="intro_when_events">घटनाएँ</string>
-    <string name="intro_when_written">लिखा गया</string>
-    <string name="intro_when_alt">लिखा गया (दूसरा मत)</string>
     <string name="intro_world">उस समय का संसार</string>
     <string name="intro_life">रोज़मर्रा का जीवन</string>
     <string name="intro_life_more">और: %1$s</string>
@@ -18,6 +16,9 @@
     <string name="guide_short">घर, भोजन, खेती, पैसा, आराधना और बहुत कुछ</string>
     <string name="guide_intro">बाइबल की कहानियों के पीछे के रीति-रिवाज और रोज़मर्रा का जीवन, उन वचनों के साथ जिन्हें वे समझाते हैं। यह सब ऐप में ही रखा है और बिना इंटरनेट के चलता है।</string>
     <string name="guide_articles">विषय</string>
+    <string name="guide_daily">रोज़मर्रा का जीवन</string>
+    <string name="guide_signs">रीति-रिवाज और चिह्न</string>
+    <string name="guide_signs_intro">लोग क्या करते थे, उसका उनके लिए क्या अर्थ था, और वह बाइबल की कौन-सी कहानियाँ खोलता है। जो बात केवल बाद की यहूदी या मसीही रचनाओं से मालूम है, वहाँ यह लिखा है।</string>
     <string name="guide_next">अगला: %1$s</string>
     <string name="bibles_download_all">सब डाउनलोड करें (%1$.0f MB)</string>
     <string name="bibles_download_all_desc">यहाँ दी गई हर बाइबल को एक-एक करके डाउनलोड करें और इस फ़ोन पर रखें</string>

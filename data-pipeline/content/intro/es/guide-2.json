@@ -37,7 +37,7 @@
     "summary": "La morada de Dios en medio de su pueblo, los sacerdotes que servían allí y las ofrendas que traían.",
     "sections": [
       { "title": "El tabernáculo", "text": "En el desierto Israel adoraba en un santuario de tienda con un atrio y un altar, un Lugar Santo con el candelero, la mesa del pan y el altar del incienso, y el Lugar Santísimo con el arca del pacto." },
-      { "title": "Los templos", "text": "El templo de Salomón seguía el mismo plano; Babilonia lo destruyó en el 586 a. C. Los que volvieron del exilio lo reconstruyeron en el 516 a. C., y Herodes el Grande lo amplió desde hacia el 20 a. C. Los romanos lo destruyeron en el 70 d. C., como Jesús había advertido." },
+      { "title": "Los templos", "text": "El templo de Salomón seguía el mismo plano; Babilonia lo destruyó en el 586 a. C. Los que volvieron del exilio lo reconstruyeron en el 515 a. C., y Herodes el Grande lo amplió desde hacia el 20 a. C. Los romanos lo destruyeron en el 70 d. C., como Jesús había advertido." },
       { "title": "Sacerdotes y levitas", "text": "Los sacerdotes, descendientes de Aarón, servían en el altar por turnos, y los levitas les ayudaban. Una vez al año, en el Día de la Expiación, el sumo sacerdote entraba en el Lugar Santísimo." },
       { "title": "Las ofrendas", "text": "El holocausto se quemaba entero; la ofrenda de cereal era harina y aceite; la ofrenda de paz se compartía en una comida; las ofrendas por el pecado y por la culpa trataban el mal hecho, con restitución cuando hacía falta. Los pobres podían traer aves en lugar de un cordero." },
       { "title": "Las fiestas", "text": "Todo varón debía ir al santuario tres veces al año: en la Pascua y los Panes sin levadura, en las Semanas (Pentecostés) y en los Tabernáculos. Más tarde se añadieron Purim y Janucá, la fiesta de la Dedicación." },
@@ -46,9 +46,9 @@
   },
   "purity": {
     "title": "Puro e impuro",
-    "summary": "La pureza tenía que ver con estar en condiciones de acercarse a la presencia de Dios, no con estar sucio o ser pecador.",
+    "summary": "Qué volvía impura a una persona, por cuánto tiempo y cómo volvía a ser pura.",
     "sections": [
-      { "title": "Qué volvía impuro", "text": "El parto, los flujos del cuerpo, algunas enfermedades de la piel y tocar un cadáver volvían a una persona ritualmente impura por un tiempo. A menudo era inevitable y no era pecado, pero un impuro no podía entrar en el santuario." },
+      { "title": "Qué volvía impuro", "text": "El parto, los flujos del cuerpo, algunas enfermedades de la piel y tocar un cadáver volvían a una persona ritualmente impura por un tiempo. Una persona impura no podía tocar nada sagrado ni entrar en el santuario." },
       { "title": "Volver a ser puro", "text": "La purificación llegaba esperando, lavándose y a veces con una ofrenda. Se han hallado muchas piletas escalonadas para baños rituales de la época de Jesús, también junto a las escaleras del templo. María y José ofrecieron por la purificación de ella tras el nacimiento de Jesús." },
       { "title": "Enfermedades de la piel", "text": "Quien tenía una enfermedad de la piel (a menudo traducida «lepra») vivía fuera del campamento y debía gritar «¡Impuro!». Jesús tocó a esas personas, las sanó y las envió al sacerdote." },
       { "title": "Lavados y gentiles", "text": "Los fariseos aplicaban la pureza de los sacerdotes a la vida diaria, lavándose las manos y la vajilla antes de comer. Los judíos estrictos evitaban entrar en casa de un gentil." },
@@ -62,7 +62,7 @@
       { "title": "La sinagoga", "text": "Las sinagogas eran lugares de reunión para orar y para leer y explicar las Escrituras. En tiempos de Jesús había una en cada ciudad. El sábado se leían la Ley y los Profetas, y se podía invitar a un visitante a hablar, como a Jesús y a Pablo." },
       { "title": "Los fariseos", "text": "Los fariseos eran un movimiento popular dedicado a cumplir la Ley en la vida diaria, guiado por las tradiciones de los ancianos. Creían en la resurrección y en los ángeles. Pablo había sido fariseo." },
       { "title": "Saduceos y sacerdotes", "text": "Los saduceos eran las familias sacerdotales ricas que dirigían el templo. Rechazaban la resurrección y las tradiciones de los fariseos." },
-      { "title": "Escribas, zelotes y herodianos", "text": "Los escribas eran expertos en la Ley. Algunos, llamados zelotes, querían expulsar a Roma por la fuerza; uno de los Doce era Simón el Zelote. Los herodianos apoyaban a la familia de Herodes." },
+      { "title": "Escribas, zelotes y herodianos", "text": "Los escribas eran expertos en la Ley. Otros, llamados zelotes, querían expulsar a Roma por la fuerza; uno de los Doce era Simón el Zelote. Los herodianos apoyaban a la familia de Herodes." },
       { "title": "Los samaritanos", "text": "Los samaritanos descendían de israelitas del norte mezclados con colonos traídos por Asiria. Adoraban en el monte Gerizim y aceptaban solo los cinco libros de Moisés. Judíos y samaritanos se evitaban, y por eso el buen samaritano sorprende tanto." },
       { "title": "Los publicanos", "text": "Los publicanos eran hombres del lugar que compraban el derecho a cobrar peajes para Roma o para los hijos de Herodes, y a menudo cobraban de más. Se les despreciaba como traidores, pero Jesús llamó a uno, Mateo, a seguirle." }
     ]

@@ -61,7 +61,7 @@ class MapGeometryTest {
 
     @Test
     fun cameraKeepsThePointUnderTheFingers() {
-        val cam = MapCamera(3f).apply { view = IntSize(1080, 1500); show(MapBox.of(30.0, 28.0, 48.0, 38.0)) }
+        val cam = MapCamera(3f, globe = false).apply { view = IntSize(1080, 1500); show(MapBox.of(30.0, 28.0, 48.0, 38.0)) }
         val at = Offset(300f, 1100f)
         val mx = cam.visible.left + at.x / cam.scale
         val my = cam.visible.top + at.y / cam.scale
@@ -72,7 +72,7 @@ class MapGeometryTest {
 
     @Test
     fun cameraNeverLosesTheMap() {
-        val cam = MapCamera(3f).apply { view = IntSize(1080, 1500); show(MapBox.of(30.0, 28.0, 48.0, 38.0)) }
+        val cam = MapCamera(3f, globe = false).apply { view = IntSize(1080, 1500); show(MapBox.of(30.0, 28.0, 48.0, 38.0)) }
         cam.zoomBy(2f, Offset(Float.NaN, Float.NaN))
         assertTrue(cam.x.isFinite() && cam.y.isFinite() && cam.scale.isFinite())
         cam.panBy(Offset(Float.NaN, 4f))
@@ -138,7 +138,7 @@ class MapGeometryTest {
     @Test
     fun theMapFollowsAJourneyUntilItIsMoved() {
         val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Unconfined)
-        val camera = MapCamera(2f).apply { view = IntSize(800, 1200); placed = true }
+        val camera = MapCamera(2f, globe = false).apply { view = IntSize(800, 1200); placed = true }
         camera.show(MapBox(30f, -36f, 40f, -30f))
         val before = camera.scale
         // Comfortably in view already: the map stays.
@@ -153,3 +153,6 @@ class MapGeometryTest {
         assertEquals("between the card and the edge", 550f, camera.screenX(camera.x), 0.01f)
     }
 }
+
+private fun MapCamera.screenX(mx: Float) = screen(mx, y).x
+private fun MapCamera.screenY(my: Float) = screen(x, my).y

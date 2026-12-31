@@ -85,7 +85,7 @@ apply to every role. Hebrew and Greek words keep their own sizes in the interlin
 | `LeafCard(onClick, accent)` | Leaf-shaped card with an accent bar on the left | Feature cards |
 | `InkCard(onClick, selected)` | Plain bordered card | Lists of choices |
 | `SceneCard(scene, picture, moon, below)` | A scene with words on its ground | Background topics, the calendar |
-| `TopicCards(topics)` | Scene cards, two side by side where the words fit | Bible tab, Life in Bible times |
+| `TopicCards(topics)` | Scene cards, two side by side where the words fit | Today ("Explore the world of the Bible"), Life in Bible times |
 | `EmblemCard(look)`, `TintCard(color)`, `EmblemTile(look)` | A card washed with a colour, an emblem on a leaf | Eras, articles, feasts, family lines, plans |
 | `Pill(text, icon, emphasized)` | Pill button; emphasized = filled lapis | Actions; one emphasized per card |
 | `SegmentedToggle(options, selected)` | Two or three options in a pill track | Old/New Testament, search filters |
@@ -116,9 +116,10 @@ apply to every role. Hebrew and Greek words keep their own sizes in the interlin
 Every background topic has one colour and one scene, on its card and at the top of its own
 screen, so a reader knows it before reading a word (`Topic` in `ui/Looks.kt`).
 
-- **Scenes** (`ui/theme/Scenes.kt`) are flat shapes on a 320 × 80 grid, drawn in code: they
-  add a few kilobytes, not photographs. Five are topics, four are the seasons of the land.
-  The middle 240 units hold what matters, because narrow cards show only those.
+- **Scenes** (`assets/cards/`, `ui/theme/Scenes.kt`) are rendered from the same 3D models that
+  the app shows under Objects: nine topics and the four seasons of the land, 1120 × 400, small
+  WebP files. The middle three quarters hold what matters, because narrow cards show only those.
+  The names in the family picture are written by the app, in the reader's language.
 - **Words never lie on the drawing.** A scene ends in its ground, and the text is ivory on
   that ground (6.8:1 or better in both themes). `SceneCard` does this; `below` adds an
   ordinary card surface underneath.
@@ -146,6 +147,45 @@ screen, so a reader knows it before reading a word (`Topic` in `ui/Looks.kt`).
   its text takes to read, or only a moment while it is closed.
 - `MapCamera.cover` knows what is covered at the top, foot and side, so a place or journey is
   always framed in the open part.
+- **It moves as map apps do** (`MapGestures.kt`, `MapCamera`): zoomed out it is a globe that can
+  be spun; drag, fling, pinch, double tap, two-finger tap, turn and lean all work, and a compass
+  brings north back up. Far out it shows borders, then regions, cities, villages, and close up
+  hills, streams and landmarks; names come in as there is room for them.
+- **Land in relief.** `MapLand` holds heights in four grids, finer towards Jerusalem, and
+  `MapTiles` paints them as light and shadow on the parchment. A journey's card tells the climb and
+  the days on the road, rounded, because the line is only about where people went.
+- **Photos of today** stand in the card of a place and on its page, always with the year, the
+  maker and the licence.
+
+## Objects in 3D
+
+- **An own small engine** (`three/`: `Studio`, `Mesh`, `Packed`, OpenGL ES 3): one room of light, shadows,
+  photo materials, gems that bend light. No library, no ads in it, 50 MB of models for 48 objects, each
+  downloaded once.
+- **The object is the screen**, the controls float over it as on the maps: Look inside, Watch it
+  being made, Beside a person, Stand beside it. Everything a finger does has a button too, for
+  TalkBack and for those who cannot drag.
+- **It finds its own speed** (`three/Pace.kt`): while something moves, the picture is measured and
+  drawn with fewer points if the phone is slow; as soon as it rests it is drawn in full. The depth
+  of the picture is laid down first, so that hidden stone and gold cost nothing.
+  `tools/three/speed.py` measures a phone.
+- **The model stands between the title and the card**, whatever the size of the text or the screen.
+- **Always marked as a model**: "A model of how it may have looked, not a picture of the real one",
+  and under "What we do not know" what was guessed. Real things are photos, under "Real finds",
+  and never mixed with models.
+- **Measured, not only looked at**: `tools/check.py` holds the packed models against the Bible's cubits.
+- **From the reader**: a verse that tells of an object, a find or an event shows them under "See it"
+  when its number is tapped.
+
+## Large screens, keyboards and TV
+
+- **One place decides the width** (`ui/theme/Wide.kt`): `PageScaffold` and `page()` keep lines of
+  text readable, and from 600 dp the five tabs stand in a rail at the side.
+- **Foldables**: nothing is lost when the phone is opened or closed; the page only gets wider.
+- **Keys** (`ui/theme/Keys.kt`): every control can be reached with arrows and Enter, and what has
+  the focus wears a ring. Maps, the tree and the 3D pages also take arrows, + and −.
+- **TV**: the app is in the TV launcher with its own banner. A remote has no fingers, so nothing is
+  only a gesture.
 
 ## Accessibility checklist for new screens
 

@@ -29,7 +29,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,6 +63,7 @@ import org.openinterlinear.bible.ui.feastLook
 import org.openinterlinear.bible.ui.seasonScene
 import org.openinterlinear.bible.ui.guide.BANNER
 import org.openinterlinear.bible.ui.theme.EmblemTile
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Scene
 import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.theme.TintCard
@@ -80,6 +80,7 @@ import org.openinterlinear.bible.calendar.Recurrence
 import org.openinterlinear.bible.calendar.feastsOn
 import org.openinterlinear.bible.calendar.nextOccurrence
 import org.openinterlinear.bible.data.Book
+import org.openinterlinear.bible.ui.theme.SectionTitle
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -150,6 +151,10 @@ internal fun monthName(date: HebrewDate): String = stringResource(
     if (date.month == HebrewCalendar.ADAR && date.isLeapYear) R.string.month_adar2 else MONTH_NAMES[date.month],
 )
 
+/** The pattern for a day and its month in the order that [locale] has them, such as "Dec 31" or "31 dic". */
+internal fun shortDate(locale: Locale, parts: String = "dMMM"): DateTimeFormatter =
+    DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, parts), locale)
+
 internal fun hebrewMonthName(date: HebrewDate) =
     if (date.month == HebrewCalendar.ADAR && date.isLeapYear) HEBREW_ADAR_2 else HEBREW_MONTHS[date.month]
 
@@ -180,7 +185,7 @@ fun CalendarScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (In
     }
 
     val bar = rememberBarScroll()
-    Scaffold(Modifier.barScroll(bar), topBar = { CodexTopBar(stringResource(R.string.calendar_title), onBack, scroll = bar) }) { padding ->
+    PageScaffold(Modifier.barScroll(bar), topBar = { CodexTopBar(stringResource(R.string.calendar_title), onBack, scroll = bar) }) { padding ->
         LazyColumn(contentPadding = padding) {
             item { TodayCard(today, todayHebrew, feasts.firstOrNull { it.first.recurrence is Recurrence.Yearly }, locale) }
             item {
@@ -196,12 +201,7 @@ fun CalendarScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (In
             }
             item { YearCard(shownYear, books, locale, onOpenVerse) }
             item {
-                Text(
-                    stringResource(R.string.calendar_feasts),
-                    Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp).semantics { heading() },
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                SectionTitle(stringResource(R.string.calendar_feasts), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
             }
             items(feasts, key = { it.first.id }) { (feast, next) -> FeastCard(feast, next, today, locale, books, onOpenVerse) }
             item {
@@ -262,7 +262,7 @@ private fun MonthView(
     val length = HebrewDates.monthLength(year, month)
     val days = (0 until length).map { firstDay.plusDays(it.toLong()) }
     val feastDays = remember(year, month) { days.associateWith { feastsOn(it) } }
-    val dayLabel = DateTimeFormatter.ofPattern("d MMM", locale)
+    val dayLabel = shortDate(locale)
 
     Column(Modifier.padding(horizontal = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -357,7 +357,7 @@ private fun MonthView(
             SceneCard(
                 seasonScene(month),
                 Modifier.padding(top = 12.dp),
-                picture = 80.dp,
+                picture = 112.dp,
                 below = {
                     Text(stringResource(life.text), style = MaterialTheme.typography.bodyMedium)
                     if (life.passages.isNotEmpty()) PassageChips(life.passages, books, onOpenVerse)

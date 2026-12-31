@@ -1,26 +1,18 @@
 package org.openinterlinear.bible.ui.intro
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -38,41 +30,23 @@ import org.openinterlinear.bible.ui.theme.LinkText
 
 /**
  * Where a book fits in Bible history: every era from the beginnings to the early church, with
- * bars beside the eras its events cover (in the book's colour), when it was written (gold) and,
- * where scholars disagree, the other view (pale gold).
+ * a bar beside the eras its events cover.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BookTimelineView(t: BookTimeline, accent: Color, onTimeline: () -> Unit, modifier: Modifier = Modifier) {
-    val gold = Codex.colors.gold
-    val pale = gold.copy(alpha = 0.38f)
     val track = MaterialTheme.colorScheme.outlineVariant
     val colors = MaterialTheme.colorScheme
     val eventsLabel = stringResource(R.string.intro_when_events)
-    val writtenLabel = stringResource(R.string.intro_when_written)
-    val altLabel = stringResource(R.string.intro_when_alt)
     Column(modifier) {
         t.eras.forEachIndexed { i, era ->
-            val inEvents = t.events?.contains(i) == true
-            val inWritten = i in t.written
-            val inAlt = t.alt?.contains(i) == true
-            val active = inEvents || inWritten || inAlt
-            val marks = listOfNotNull(eventsLabel.takeIf { inEvents }, writtenLabel.takeIf { inWritten }, altLabel.takeIf { inAlt })
+            val active = i in t.events
             Row(
                 Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min)
-                    .semantics(mergeDescendants = true) { if (marks.isNotEmpty()) stateDescription = marks.joinToString() },
+                    .semantics(mergeDescendants = true) { if (active) stateDescription = eventsLabel },
             ) {
-                if (t.events != null) {
-                    Bar(t.events, i, accent, track)
-                    Spacer(Modifier.width(4.dp))
-                }
-                Bar(t.written, i, gold, track)
-                if (t.alt != null) {
-                    Spacer(Modifier.width(4.dp))
-                    Bar(t.alt, i, pale, track)
-                }
+                Bar(t.events, i, accent, track)
                 Column(Modifier.weight(1f).padding(start = 12.dp, top = if (active) 6.dp else 3.dp, bottom = if (active) 6.dp else 3.dp)) {
                     Text(
                         era.name,
@@ -82,7 +56,7 @@ fun BookTimelineView(t: BookTimeline, accent: Color, onTimeline: () -> Unit, mod
                     if (active) {
                         Text(era.dates, style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
                     }
-                    if (inEvents && era.powers.isNotBlank()) {
+                    if (active && era.powers.isNotBlank()) {
                         Text(
                             stringResource(R.string.timeline_powers, era.powers),
                             style = MaterialTheme.typography.bodySmall,
@@ -91,11 +65,6 @@ fun BookTimelineView(t: BookTimeline, accent: Color, onTimeline: () -> Unit, mod
                     }
                 }
             }
-        }
-        FlowRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            if (t.events != null) Swatch(accent, eventsLabel)
-            Swatch(gold, writtenLabel)
-            if (t.alt != null) Swatch(pale, altLabel)
         }
         Text(
             t.note,
@@ -133,12 +102,4 @@ private fun Bar(range: IntRange, index: Int, color: Color, track: Color) {
             }
         },
     )
-}
-
-@Composable
-private fun Swatch(color: Color, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(width = 10.dp, height = 16.dp).clip(Codex.pill).background(color))
-        Text(label, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelMedium)
-    }
 }

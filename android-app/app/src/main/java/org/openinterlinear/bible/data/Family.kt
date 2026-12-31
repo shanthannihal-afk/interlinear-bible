@@ -68,7 +68,7 @@ data class Kin(val parent: Int, val child: Int, val flags: Int) {
     val distant get() = (flags and DISTANT) != 0
 
     companion object {
-        /** One reading of an unclear passage (Heli as Mary's father). */
+        /** Only in Luke's list (Heli as Joseph's father, Cainan). */
         const val UNCERTAIN = 1
         /** Descended from, over generations that are not recorded. */
         const val DISTANT = 2
@@ -228,7 +228,7 @@ class FamilyRepository(private val db: BibleDatabase, private val bible: BibleRe
         val parts = strongs.split('/', '+', ' ').filter { it.isNotBlank() }.toSet()
         val id = db.core.list(
             """SELECT p.id, p.strongs FROM person p JOIN person_verse v ON v.person = p.id
-               WHERE v.verse_id = (SELECT verse_id FROM word WHERE id = ?) AND p.strongs IS NOT NULL""",
+               WHERE v.verse_id = (SELECT w.verse_id FROM verse_words w WHERE w.first <= ? ORDER BY w.first DESC LIMIT 1) AND p.strongs IS NOT NULL""",
             wordId.toString(),
         ) { it.getInt(0) to it.getString(1) }
             .firstOrNull { (_, s) -> s.split(',').any { it in parts } }?.first

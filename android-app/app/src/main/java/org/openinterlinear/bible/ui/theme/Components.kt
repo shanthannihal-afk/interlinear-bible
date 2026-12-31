@@ -28,15 +28,17 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -73,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
+import kotlin.math.min
 import org.openinterlinear.bible.R
 
 /*
@@ -183,6 +186,7 @@ private fun CodexBar(
             }
         },
         actions = actions,
+        windowInsets = barEdges(),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -542,7 +546,7 @@ data class NavItem(val label: String, val icon: Painter, val selected: Boolean, 
 @Composable
 fun CodexNavBar(items: List<NavItem>) {
     val colors = MaterialTheme.colorScheme
-    BoxWithConstraints(Modifier.background(colors.background).windowInsetsPadding(WindowInsets.navigationBars)) {
+    BoxWithConstraints(Modifier.background(colors.background).windowInsetsPadding(edges().only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
         // Five equal tabs, unless a label is wider than its tab (large text; Tamil's "Settings" is
         // one long word): then the tabs share the bar by the width of their labels, and the labels
         // stop growing, all at the same size, where they fill it. None is ever cut short, and
@@ -603,6 +607,60 @@ fun CodexNavBar(items: List<NavItem>) {
         }
     }
 }
+
+/** The width of [CodexRail]: all its labels fit, up to a limit, where the longest gets smaller. */
+@Composable
+fun railWidth(labels: List<String>): Dp {
+    val bold = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+    return (labels.maxOf { textWidth(it, bold) } + TAB_GAP).coerceIn(RAIL, RAIL_MOST)
+}
+
+/** The tabs at the side of a wide window, drawn like those of [CodexNavBar]: the mark of the current one is at its edge. */
+@Composable
+fun CodexRail(items: List<NavItem>, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val hairline = Codex.colors.rule
+    val label = MaterialTheme.typography.labelMedium
+    val bold = label.copy(fontWeight = FontWeight.Bold)
+    val width = railWidth(items.map { it.label })
+    val fit = min(1f, (width - TAB_GAP) / items.maxOf { textWidth(it.label, bold) })
+    Column(
+        modifier
+            .fillMaxHeight()
+            .background(colors.background)
+            .drawBehind { drawLine(hairline, Offset(size.width, 0f), Offset(size.width, size.height), 1.dp.toPx()) }
+            .windowInsetsPadding(edges().only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+            .width(width)
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = Codex.space.s)
+            .selectableGroup(),
+    ) {
+        for (item in items) Row(
+            Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .selectable(selected = item.selected, role = Role.Tab, onClick = item.onClick),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .padding(vertical = Codex.space.l)
+                    .width(3.dp)
+                    .fillMaxHeight()
+                    .clip(Codex.pill)
+                    .background(if (item.selected) Codex.colors.rubric else Color.Transparent),
+            )
+            Column(Modifier.weight(1f).padding(vertical = Codex.space.m).padding(end = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                val color = if (item.selected) colors.primary else colors.onSurfaceVariant
+                Icon(item.icon, contentDescription = null, Modifier.size(24.dp), tint = color)
+                Text(item.label, Modifier.padding(top = 2.dp), color, style = if (item.selected) bold.scaledTo(fit) else label.scaledTo(fit), maxLines = 1, softWrap = false)
+            }
+        }
+    }
+}
+
+private val RAIL = 88.dp
+private val RAIL_MOST = 148.dp
 
 /** Accent colour for Hebrew/Aramaic or Greek material. */
 @Composable

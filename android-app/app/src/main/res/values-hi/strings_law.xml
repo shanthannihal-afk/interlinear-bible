@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What God told Israel to do and not to do: the Ten Commandments and the laws of Moses by topic. -->
+    <string name="law_title">आज्ञाएँ</string>
+    <string name="law_short">दस आज्ञाएँ, और परमेश्वर ने इस्राएल को क्या करने और क्या न करने को कहा</string>
+    <string name="law_do">करना</string>
+    <string name="law_dont">न करना</string>
+    <string name="law_all_do">क्या करना है</string>
+    <string name="law_all_dont">क्या नहीं करना है</string>
+    <string name="law_both">सब</string>
+    <string name="law_do_count">करने की %1$s</string>
+    <string name="law_dont_count">न करने की %1$s</string>
+    <string name="law_greatest">दो सबसे बड़ी आज्ञाएँ</string>
+    <string name="law_ten">दस आज्ञाएँ</string>
+    <string name="law_topics">विषय के अनुसार व्यवस्थाएँ</string>
+    <string name="law_elsewhere">बाइबल में और कहीं</string>
+    <string name="law_later">नये नियम में</string>
+    <string name="law_again">जैसे मूसा ने इसे दोहराया</string>
+    <string name="law_tablets">पत्थर की तख्तियाँ 3D में देखें</string>
+    <string name="law_calendar">इब्रानी कैलेंडर में पर्व</string>
+    <!-- The credits page. -->
+    <string name="credits_pictures">चित्र</string>
+    <string name="credits_software">सॉफ़्टवेयर और फ़ॉन्ट</string>
+</resources>

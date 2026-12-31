@@ -18,7 +18,7 @@
   "36": {
     "world": "Sofonías, descendiente del rey Ezequías (1:1), habló en el reinado de Josías, antes o durante su reforma. Décadas de gobierno de Manasés habían llenado Jerusalén del culto a Baal y a los astros, y de costumbres extranjeras (1:4-9). Asiria estaba en declive, y las naciones alrededor de Judá pronto serían juzgadas.",
     "life": [
-      { "title": "Culto en las azoteas", "text": "La gente se postraba en sus azoteas ante el sol, la luna y las estrellas, mientras juraba también por el SEÑOR." },
+      { "title": "Culto en las azoteas", "text": "La gente se postraba en sus azoteas ante el sol, la luna y las estrellas, mientras juraba también por Jehová." },
       { "title": "Los barrios de Jerusalén", "text": "Sofonías nombra partes de la ciudad: la puerta del Pescado, el Segundo Barrio, los collados y el Mortero, una zona de mercado donde los comerciantes pesaban plata." },
       { "title": "Ropa extranjera", "text": "Los funcionarios que vestían a la moda extranjera mostraban dónde estaba su lealtad." }
     ]
@@ -48,7 +48,7 @@
     ]
   },
   "40": {
-    "world": "Jesús creció en Galilea, gobernada por Herodes Antipas, mientras Judea estaba bajo un gobernador romano. Mateo escribe para creyentes judíos, probablemente después de la destrucción del templo en el 70 d. C., cuando la vida judía se reorganizaba en torno a la sinagoga y la enseñanza de los fariseos. Muchos de sus primeros lectores estaban entre la sinagoga y la iglesia.",
+    "world": "Jesús creció en Galilea, gobernada por Herodes Antipas, mientras Judea estaba bajo un gobernador romano.",
     "life": [
       { "title": "Los publicanos", "text": "El propio Mateo cobraba impuestos en un puesto junto al lago. A esos hombres se les despreciaba como colaboradores, pero Jesús comía con ellos." },
       { "title": "El jornal de un día", "text": "Los jornaleros esperaban en la plaza a que los contrataran, y un día entero de trabajo valía un denario, pagado por la tarde." },
@@ -57,7 +57,7 @@
     ]
   },
   "41": {
-    "world": "Según una tradición antigua, Marcos escribió para los cristianos de Roma, hacia la persecución de Nerón (64 d. C.) o la guerra judía (66–70 d. C.). Explica costumbres judías y traduce palabras arameas para lectores que no las conocían (7:3-4; 5:41). El ministerio de Jesús se centra en los pueblos pesqueros de Galilea y luego en Jerusalén en la Pascua.",
+    "world": "Marcos explica costumbres judías y traduce palabras arameas para lectores que no las conocían (7:3-4; 5:41). El ministerio de Jesús se centra en los pueblos pesqueros de Galilea y luego en Jerusalén en la Pascua.",
     "life": [
       { "title": "Pescadores de Cafarnaúm", "text": "Simón, Andrés, Santiago y Juan trabajaban en negocios familiares de pesca, con barcas, redes y jornaleros." },
       { "title": "Por el techo", "text": "Los amigos de un paralítico subieron a la azotea, abrieron el barro apisonado y lo bajaron hasta Jesús." },
@@ -68,14 +68,14 @@
   "42": {
     "world": "Lucas sitúa a Jesús en la historia del mundo: nació siendo emperador Augusto y empezó su ministerio en el año quince de Tiberio, cuando Pilato gobernaba Judea y Herodes Antipas Galilea (2:1; 3:1-2). Escribe para un lector llamado Teófilo y presta especial atención a los pobres, las mujeres, los samaritanos y los marginados.",
     "life": [
-      { "title": "No había lugar en el cuarto de huéspedes", "text": "La palabra que suele traducirse «mesón» puede significar el cuarto de huéspedes de una casa. Jesús fue acostado en un pesebre, quizá donde se guardaban los animales en la casa de la familia." },
+      { "title": "No había lugar en el cuarto de huéspedes", "text": "La palabra que suele traducirse «mesón» puede significar el cuarto de huéspedes de una casa. Jesús fue acostado en un pesebre (2:7)." },
       { "title": "Los puestos en la mesa", "text": "Los invitados competían por los lugares de honor en un banquete. Jesús les dijo que tomaran el último lugar y que invitaran a los pobres, que no podían devolver la invitación." },
       { "title": "El camino de Jericó", "text": "El empinado camino del desierto de Jerusalén a Jericó era conocido por sus ladrones. El samaritano pagó al mesonero dos denarios, unos dos días de salario." },
       { "title": "La moneda perdida", "text": "En una casa oscura de ventanas pequeñas, una mujer encendió una lámpara y barrió el suelo para encontrar una dracma de plata." }
     ]
   },
   "43": {
-    "world": "Juan describe con detalle Jerusalén y sus fiestas tal como eran antes de que los romanos destruyeran la ciudad en el 70 d. C.: la Pascua, los Tabernáculos y la Dedicación. Escribe a finales del siglo I, probablemente en Éfeso, a creyentes que habían sido expulsados de la sinagoga (9:22; 16:2).",
+    "world": "Juan describe con detalle Jerusalén y sus fiestas tal como eran antes de que los romanos destruyeran la ciudad en el 70 d. C.: la Pascua, los Tabernáculos y la Dedicación.",
     "life": [
       { "title": "Tinajas de piedra", "text": "En Caná, seis grandes tinajas de piedra guardaban agua para las purificaciones; se pensaba que la piedra, a diferencia del barro, no se volvía impura." },
       { "title": "Junto al pozo", "text": "Una mujer samaritana fue a sacar agua al mediodía y se sorprendió de que un hombre judío le pidiera de beber." },

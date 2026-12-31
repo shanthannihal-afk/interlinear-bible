@@ -13,7 +13,7 @@
     <string name="family_legend">రంగుల అర్థం</string>
     <string name="family_legend_line">ఆదాము నుండి యేసు వరకూ వంశం (మత్తయి 1)</string>
     <string name="family_legend_luke">దావీదు కుమారుడు నాతాను ద్వారా లూకా చెప్పిన వంశం (లూకా 3)</string>
-    <string name="family_legend_uncertain">స్పష్టంగా లేని వాక్యభాగానికి ఒక అర్థం</string>
+    <string name="family_legend_uncertain">లూకా జాబితాలో మాత్రమే (లూకా 3)</string>
     <string name="family_legend_distant">బైబిలు నమోదు చేయని తరాల ద్వారా వచ్చిన సంతతి</string>
     <string name="family_legend_shapes">చుక్కలు పురుషులు, ఉంగరాలు స్త్రీలు, చతురస్రాలు జనాంగాలు, వంశాలు. కిరీటం రాజును లేదా రాణిని సూచిస్తుంది:</string>
     <string name="family_legend_source">సమాచారం STEPBible TIPNR (CC BY 4.0) నుండి, యాప్ మూలాల్లో చెప్పిన మార్పులతో.</string>
@@ -76,7 +76,7 @@
     <string name="family_in_lines">కుటుంబ వంశాలలో</string>
     <string name="family_verses">వీరి పేరు ఉన్న వచనాలు (%1$d)</string>
     <string name="family_show_all">అన్నీ చూపించండి (%1$d)</string>
-    <string name="family_kin_uncertain">ఒక అభిప్రాయం</string>
+    <string name="family_kin_uncertain">లూకా జాబితాలో</string>
     <string name="family_kin_distant">తరాలు నమోదు కాలేదు</string>
     <string name="family_lines">కుటుంబ వంశాలు</string>
     <string name="family_line_span">%1$s నుండి %2$s వరకూ · %3$d మంది</string>

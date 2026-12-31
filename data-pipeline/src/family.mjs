@@ -42,8 +42,8 @@ const TRIBES = ['Reuben@Gen.29.32-Rev', 'Simeon@Gen.29.33-Rev', 'Levi@Gen.29.34-
   'Zebulun@Gen.30.20-Rev', 'Benjamin@Gen.35.18-Rev', 'Ephraim@Gen.41.52-Zec', 'Manasseh@Gen.41.51-Rev'];
 /** Line flags: on the line from Adam to Jesus (1); in Matthew's (2) or Luke's (4) list. */
 const JESUS = 'Jesus@Isa.7.14-Rev';
-/** The end of Luke's line, drawn beside the main line. */
-const MARY = 'Mary@Mat.1.16-Act';
+/** The end of Luke's line, drawn beside the main line: Luke names Heli as Joseph's father. */
+const HELI = 'Heli@Luk.3.23';
 
 /**
  * Everything the databases need. [known] is the set of verse ids; [translit] gives a
@@ -57,7 +57,7 @@ export function buildFamily(tipnrPath, known, translit, english) {
   const family = familyOfAdam(all, decisions);
   // The line to Jesus runs straight down the tree, and so do Luke's line and the priests'.
   const ends = [JESUS, ...facts.lines.filter((l) => l.kind === 'path').flatMap((l) => l.people)];
-  const layout = layoutTree(family, { ends, parallel: [MARY], treeParent: decisions.treeParent });
+  const layout = layoutTree(family, { ends, parallel: [HELI], treeParent: decisions.treeParent });
   const byTag = new Map(all.map((p) => [p.tag, p]));
   const need = (tag, where) => {
     if (!byTag.has(tag)) throw new Error(`content/people/facts.json ${where}: no person ${tag} in TIPNR`);

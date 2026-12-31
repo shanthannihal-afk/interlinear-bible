@@ -9,9 +9,9 @@ English, Telugu, Hindi, Tamil and Spanish.
   (see [DATA_LICENSE.md](DATA_LICENSE.md)).
 - **Open:** code under GPL-3.0-or-later, data under CC BY-SA 4.0.
 
-## Features (1.9)
+## Features (1.10)
 
-<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Bible"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Reader"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Word meaning"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Timeline"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="A journey on the map"></p>
+<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="The Commandments"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Reader"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Word meaning"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="The Ark of the Covenant in 3D"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="Two temples side by side"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200" alt="Abraham's journey on the map"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="200" alt="Hebrew calendar"></p>
 
 - **Five tabs:** Today (carry on reading, today's plan, the Hebrew date, your latest
   note), Bible (books grouped as Law, History, Wisdom, Prophets, Gospels, Paul's letters…
@@ -20,8 +20,11 @@ English, Telugu, Hindi, Tamil and Spanish.
 - **Codex design:** parchment and ink, red rubrics, lapis links and gold progress, in light
   and dark ([design system](docs/design-system.md)). Wallpaper colours are optional.
   The timeline, calendar, daily life, family and maps each have their own colour and
-  scene, and every era, feast, article, family line and reading plan its own emblem, all
-  drawn in code for this app
+  scene, rendered from the app's own 3D models, and every era, feast, article, family line
+  and reading plan its own emblem, drawn in code for this app
+- **Phones, tablets, foldables and TV:** the pages use the width there is, and everything
+  can be reached with a keyboard or a TV remote. On slower phones the 3D views and the map
+  save work by themselves while they move
 - Interlinear view: original word → transliteration → gloss → Strong's number
 - Tap a word for its **meaning in that verse**: UBS semantic dictionaries give
   the specific sense of each occurrence (e.g. ἀγαπάω "love based on high regard"
@@ -65,22 +68,43 @@ English, Telugu, Hindi, Tamil and Spanish.
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
   archaeological finds, an offline map of the places, when its events happened and
   when it was written, the world at the time, and the daily life behind it
-- Life in Bible times: 18 short guides (homes, marriage, food, clothing, farming,
-  shepherds, work, money and measures, time, travel, towns and justice, honour,
-  worship, purity, synagogue, life under Rome, burial, writing), each with the
-  verses it explains
+- **Life in Bible times:** 32 short guides. 18 on daily life (homes, marriage, food, clothing,
+  farming, shepherds, work, money and measures, time, travel, towns and justice, honour,
+  worship, purity, synagogue, life under Rome, burial, writing) and 14 on customs and
+  signs (the robe and the sandal, vows and Corban, betrothal and birth, mourning,
+  covenants, greetings, the prophets' acted signs, what Jesus did and meant…), each
+  with the verses it explains
+- **The commandments:** what God told Israel to do and not to do in the five books of
+  Moses: the Ten Commandments and the other laws in 19 topics, each with its verses
+- **Objects in 3D:** 48 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
+  Temple of God as Solomon built it and as Herod built it, side by side, Noah's ark, the
+  camp of Israel with the signs of the tribes, scrolls, coins, the tomb, the stones of the
+  breastpiece…) to turn, open, watch being made step by step, and stand beside at true
+  size, with the phone as a window or in a VR headset. They are models of how things may
+  have looked, made from the Bible's own measures, and each says what we do not know
+- **Land and wells, miracles, houses:** the field Abraham bought and what he paid, the
+  wells of the patriarchs, the miracles of Jesus and the houses he was in, each at its
+  place on the map and with its verses
+- **Real finds:** 36 photos of things that were really dug up or kept, from the Isaiah
+  Scroll to the Pilate stone, with where, when, how old and where they are now
+- **Evidence outside the Bible:** 37 events that kings, historians and digs tell of too,
+  their words beside the Bible's, with what matches and what to keep in mind
+- A verse that one of these belongs to links to it: tap the verse number
 - A timeline of the Bible in 12 eras, with the books and the great powers of each
-- **Maps, then and now:** a map of the world for each of the 12 eras, from the whole
-  earth down to a village, with the kingdoms and empires of the time, about 150 places,
-  20 journeys (Abraham, the Exodus, the exiles, Paul…) and what stood elsewhere in the
-  world. Choose an era or a journey from a list and the map fills the screen. Switch between Then, Both and Now to see today's countries over the ancient
-  ones; tap a place for what happened there, where it is today, how far it is from
-  Jerusalem and its verses. The journeys are animated: a traveller walks or sails from
-  stop to stop with the map following, and a card tells what happened at each of the
-  135 stops, with its verses and the distance. Ancient borders are approximate; today's (Natural Earth)
-  show who controls the land. Works offline, in all five languages
+- **Maps, then and now:** a globe that turns, leans and zooms as map apps do, from the whole
+  earth down to the streets of Jerusalem, with hills and valleys in relief. A map for each of
+  the 12 eras, with the kingdoms and empires of the time, 241 places, and what stood
+  elsewhere in the world. Choose an era or a journey from a list and the map fills the
+  screen; search for a place; switch between Then, Both and Now to see today's countries
+  over the ancient ones. 63 landmarks tell who named them and why, and 198 places have a
+  photo of how they look today
+- **34 journeys** with 311 stops: Abraham, the Exodus, the exiles, Jesus, Peter, John, Philip,
+  Barnabas and Paul, as far as the Bible tells them. A
+  traveller walks or sails from stop to stop, and a card tells what happened there, with
+  its verses, the distance, the climb and the days on the road. Ancient borders are
+  approximate; today's (Natural Earth) show who controls the land. Works offline
 - **Adam and Eve's family:** one big family tree of everyone the Bible names who came
-  from Adam and Eve (about 1,400 people over 74 generations, from STEPBible's TIPNR).
+  from Adam and Eve (about 1,400 people over 73 generations, from STEPBible's TIPNR).
   The line from Adam to Jesus runs straight down the middle in red, with Luke's line
   through Nathan beside it; each son of Noah's branch has its own colour, and kings
   wear crowns coloured by kingdom. Pinch to zoom, search for anyone, tap a name for
@@ -132,6 +156,7 @@ under a custom license were left out.
 
 ```
 data-pipeline/   Node.js scripts: download sources → build SQLite databases → verify
+tools/           Scripts that make the 3D objects, land heights and photos, and check the texts
 android-app/     Kotlin + Jetpack Compose app (reads the databases as bundled assets)
 fastlane/        Store listing (F-Droid / Play) and screenshots
 fdroid/          F-Droid build recipe and how to submit it
@@ -158,8 +183,9 @@ cd data-pipeline
 npm run all        # download → build → verify → package into android-app/app/bible-data/
 ```
 
-The app works offline. It uses the internet **only** to download a Bible you pick
-under Settings → Bibles, from this repository's GitHub releases; nothing about you is
+The app works offline. It uses the internet **only** to download what you ask for: a Bible
+under Settings → Bibles, the 3D objects, or the large photos of finds and places. They come
+from this repository's GitHub releases and are then kept on the phone; nothing about you is
 sent. It asks to post notifications only if you turn on the reading-plan reminder,
 and restores that reminder after a restart.
 
@@ -178,6 +204,15 @@ gh release create bibles-1 data-pipeline/out/downloads/*.txt.br --title "Downloa
 The files are rebuilt byte for byte the same, so a rebuild does not need a new
 release. If a text changes, `npm run package` stops with a message: bump the tag
 (`bibles-2`), upload a new release and keep the old one for older app versions.
+
+### 3D objects, photos and land heights
+
+These are ready in `android-app/app/src/main/assets/` (lists, texts, small pictures, land
+heights) and in the GitHub release named by `base` in `assets/three/objects.json` (now
+`models-1`: the models, the photos of their materials, the large photos of finds and places;
+about 75 MB, downloaded piece by piece when the reader asks). See [tools/README.md](tools/README.md)
+for how they are made and checked, and [docs/photos.md](docs/photos.md) for every photo's maker
+and licence.
 
 ## Contributing
 

@@ -7,7 +7,8 @@
 // people keep theirs from era to era. at is where the name goes.
 //
 // places: keys of places.mjs, the most important first ("*" is named when zoomed out).
-// routes: the way itself is in journeys.mjs.
+// routes: the way itself is in journeys.mjs. hidden: drawn only once it is chosen, so that the map
+// stays clear. group: what it is listed under where an era has many ('tradition' is not in the Bible).
 
 const EGYPT = [[27.0, 31.7], [32.6, 31.7], [33.6, 31.3], [32.5, 29.9], [33.4, 28.2], [34.8, 26.2], [35.7, 24.0], [33.6, 23.4], [32.4, 23.5], [31.6, 24.4], [31.0, 26.4], [29.2, 28.6], [27.2, 30.4]];
 const ELAM = [[46.7, 33.1], [48.0, 33.6], [50.0, 32.6], [52.0, 31.4], [53.6, 29.8], [52.6, 28.0], [50.2, 29.4], [48.5, 30.3], [47.5, 31.6]];
@@ -62,9 +63,10 @@ export const ERAS = {
       { key: 'anatolia-cities', tone: 'anatolia', at: [34.6, 39.4], rings: [[[31.5, 40.9], [36.5, 41.0], [37.2, 38.8], [35.6, 37.9], [33.0, 38.2]]] },
       { key: 'minoan', tone: 'greece', at: [24.9, 35.2], rings: [CRETE] },
     ],
-    places: ['ur*', 'haran*', 'shechem*', 'hebron*', 'beersheba*', 'jerusalem', 'bethel', 'damascus', 'mari', 'babylon', 'nineveh', 'dothan', 'memphis', 'piramesses'],
+    places: ['ur*', 'haran*', 'shechem*', 'hebron*', 'beersheba*', 'jerusalem', 'bethel', 'damascus', 'mari', 'babylon', 'nineveh', 'dothan', 'memphis', 'piramesses', 'dan', 'gerar', 'bethlehem'],
     routes: [
       { key: 'abraham', tone: 1 },
+      { key: 'jacob', tone: 3, hidden: true },
       { key: 'joseph', tone: 2 },
     ],
     elsewhere: [['harappa', 72.86, 30.63], ['stonehenge', -1.83, 51.18], ['erlitou', 112.69, 34.70], ['kerma', 30.41, 19.60]],
@@ -80,7 +82,7 @@ export const ERAS = {
       { key: 'mycenae-greeks', tone: 'greece', at: [22.4, 38.4], rings: [GREECE, CRETE] },
       { key: 'midian', tone: 'neighbour', at: [36.0, 28.4], rings: [MIDIAN] },
     ],
-    places: ['piramesses*', 'sinai*', 'kadesh*', 'nebo*', 'jericho*', 'memphis', 'thebes', 'succoth', 'elim', 'ezion-geber', 'hattusa', 'mycenae', 'troy', 'babylon', 'nineveh'],
+    places: ['piramesses*', 'sinai*', 'kadesh*', 'nebo*', 'jericho*', 'memphis', 'thebes', 'succoth', 'elim', 'ezion-geber', 'hattusa', 'mycenae', 'troy', 'babylon', 'nineveh', 'heshbon', 'edrei'],
     routes: [
       { key: 'exodus', tone: 1 },
     ],
@@ -103,8 +105,11 @@ export const ERAS = {
       { key: 'babylonia', tone: 'babylon', at: [44.9, 32.0], rings: [[[42.6, 34.4], [44.2, 34.5], [45.6, 33.6], [46.8, 32.4], [48.4, 30.5], [47.6, 29.6], [45.4, 30.4], [43.2, 31.8], [41.8, 33.6]]] },
       { key: 'elam', tone: 'persia', at: [50.6, 31.0], rings: [ELAM] },
     ],
-    places: ['jericho*', 'shiloh*', 'shechem*', 'hazor*', 'gaza*', 'bethlehem*', 'dan*', 'beersheba*', 'ai', 'gibeon', 'tabor', 'megiddo', 'ashdod', 'ashkelon', 'ekron', 'gath', 'hebron', 'ramah', 'tyre'],
-    routes: [{ key: 'joshua', tone: 1 }],
+    places: ['jericho*', 'shiloh*', 'shechem*', 'hazor*', 'gaza*', 'bethlehem*', 'dan*', 'beersheba*', 'ai', 'gibeon', 'tabor', 'megiddo', 'ashdod', 'ashkelon', 'ekron', 'gath', 'hebron', 'ramah', 'tyre', 'azekah', 'lachish', 'debir', 'moab', 'heshbon', 'edrei'],
+    routes: [
+      { key: 'joshua', tone: 1 },
+      { key: 'ruth', tone: 2, hidden: true },
+    ],
     elsewhere: [['anyang', 114.32, 36.13], ['san-lorenzo', -94.77, 17.75], ['vedic', 75.5, 30.6]],
   },
   kingdom: {
@@ -121,8 +126,12 @@ export const ERAS = {
       { key: 'elam', tone: 'persia', at: [50.6, 31.0], rings: [ELAM] },
       { key: 'sheba-kingdom', tone: 'sheba', at: [45.0, 15.2], rings: [SHEBA] },
     ],
-    places: ['jerusalem*', 'hebron*', 'bethlehem', 'tyre*', 'damascus*', 'gath', 'khirbet-qeiyafa', 'gibeon', 'ramah', 'engedi', 'rabbah', 'megiddo', 'hazor', 'gezer', 'ezion-geber*', 'marib*'],
-    routes: [{ key: 'queen-sheba', tone: 1 }],
+    places: ['jerusalem*', 'hebron*', 'bethlehem', 'tyre*', 'damascus*', 'gibeah', 'gath', 'shiloh', 'khirbet-qeiyafa', 'gibeon', 'ramah', 'engedi', 'beth-shemesh', 'kiriath-jearim', 'azekah', 'adullam', 'keilah', 'ziph', 'maon', 'antipatris', 'ashdod', 'ekron', 'rabbah', 'megiddo', 'hazor', 'gezer', 'ezion-geber*', 'marib*'],
+    routes: [
+      { key: 'ark', tone: 3, hidden: true },
+      { key: 'david', tone: 2, hidden: true },
+      { key: 'queen-sheba', tone: 1 },
+    ],
     elsewhere: [['zhou', 108.75, 34.2], ['vedic', 77.0, 29.4], ['la-venta', -94.03, 18.10]],
   },
   divided: {
@@ -243,10 +252,13 @@ export const ERAS = {
       { key: 'tamil-kingdoms', tone: 'greece', at: [78.0, 11.0], rings: [TAMIL] },
       { key: 'han', tone: 'media', at: [112.0, 32.6], rings: [HAN] },
     ],
-    places: ['bethlehem*', 'nazareth*', 'jerusalem*', 'capernaum*', 'cana', 'jericho*', 'caesarea-philippi*', 'caesarea*', 'bethany', 'bethsaida', 'tiberias', 'nain', 'sychar', 'samaria', 'machaerus', 'masada', 'qumran', 'tyre', 'sidon', 'damascus', 'petra', 'alexandria', 'rome*'],
+    places: ['bethlehem*', 'nazareth*', 'jerusalem*', 'capernaum*', 'cana', 'jericho*', 'caesarea-philippi*', 'caesarea*', 'bethany', 'bethsaida', 'tiberias', 'nain', 'sychar', 'samaria', 'machaerus', 'masada', 'qumran', 'tyre', 'sidon', 'damascus', 'petra', 'alexandria', 'rome*', 'bethany-beyond', 'magdala', 'chorazin', 'gergesa'],
     routes: [
       { key: 'flight-egypt', tone: 2 },
+      { key: 'jesus-early', tone: 3, hidden: true },
+      { key: 'jesus-galilee', tone: 4, hidden: true },
       { key: 'last-journey', tone: 1 },
+      { key: 'risen', tone: 3, hidden: true },
     ],
     elsewhere: [['han-census', 108.94, 34.31], ['muziris', 76.21, 10.16], ['teotihuacan', -98.84, 19.69]],
   },
@@ -263,12 +275,19 @@ export const ERAS = {
       { key: 'tamil-kingdoms', tone: 'greece', at: [78.0, 11.0], rings: [TAMIL] },
       { key: 'han', tone: 'media', at: [112.0, 32.6], rings: [HAN] },
     ],
-    places: ['jerusalem*', 'antioch*', 'damascus*', 'ephesus*', 'corinth*', 'rome*', 'philippi*', 'athens*', 'thessalonica', 'berea', 'tarsus*', 'antioch-pisidia', 'iconium', 'lystra', 'derbe', 'perga', 'attalia', 'paphos', 'salamis', 'troas', 'neapolis', 'miletus', 'colossae', 'laodicea', 'smyrna', 'pergamum', 'thyatira', 'sardis', 'philadelphia', 'patmos', 'caesarea', 'joppa', 'samaria', 'cenchreae', 'crete', 'fair-havens', 'malta*', 'syracuse', 'rhegium', 'puteoli', 'myra', 'patara', 'rhodes', 'ptolemais', 'tyre', 'sidon', 'alexandria', 'nicopolis', 'meroe'],
+    places: ['jerusalem*', 'antioch*', 'damascus*', 'ephesus*', 'corinth*', 'rome*', 'philippi*', 'athens*', 'thessalonica', 'berea', 'tarsus*', 'antioch-pisidia', 'iconium', 'lystra', 'derbe', 'perga', 'attalia', 'paphos', 'salamis', 'troas', 'neapolis', 'miletus', 'colossae', 'laodicea', 'smyrna', 'pergamum', 'thyatira', 'sardis', 'philadelphia', 'patmos', 'caesarea', 'joppa', 'samaria', 'cenchreae', 'crete', 'fair-havens', 'malta*', 'syracuse', 'rhegium', 'puteoli', 'myra', 'patara', 'rhodes', 'ptolemais', 'tyre', 'sidon', 'alexandria', 'nicopolis', 'meroe', 'seleucia', 'amphipolis', 'lydda', 'antipatris', 'ashdod', 'gaza', 'samothrace', 'assos', 'mitylene', 'chios', 'samos', 'cos', 'cnidus', 'cauda', 'appii-forum', 'apollonia'],
     routes: [
-      { key: 'paul-1', tone: 1 },
-      { key: 'paul-2', tone: 2 },
-      { key: 'paul-3', tone: 3 },
-      { key: 'paul-rome', tone: 4 },
+      { key: 'peter', tone: 1, group: 'apostles', hidden: true },
+      { key: 'john', tone: 2, group: 'apostles', hidden: true },
+      { key: 'philip', tone: 3, group: 'apostles', hidden: true },
+      { key: 'barnabas', tone: 4, group: 'apostles', hidden: true },
+      { key: 'paul-early', tone: 3, group: 'paul', hidden: true },
+      { key: 'paul-1', tone: 1, group: 'paul' },
+      { key: 'paul-council', tone: 2, group: 'paul', hidden: true },
+      { key: 'paul-2', tone: 2, group: 'paul' },
+      { key: 'paul-3', tone: 3, group: 'paul' },
+      { key: 'paul-rome', tone: 4, group: 'paul' },
+      { key: 'seven-churches', tone: 2, group: 'letters', hidden: true },
     ],
     elsewhere: [['luoyang', 112.63, 34.73], ['muziris', 76.21, 10.16], ['amaravati', 80.36, 16.57], ['pompeii', 14.49, 40.75], ['teotihuacan', -98.84, 19.69]],
   },

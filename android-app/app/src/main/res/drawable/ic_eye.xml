@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An eye: seen as if standing there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M12,5C17,5 21,8.4 23,12C21,15.6 17,19 12,19S3,15.6 1,12C3,8.4 7,5 12,5Z M12,7.6A4.4,4.4 0 1,0 12.01,7.6Z M12,9.8A2.2,2.2 0 1,1 11.99,9.8Z" />
+</vector>

@@ -3,8 +3,6 @@
 <resources>
     <string name="intro_when">చరిత్రలో దీని స్థానం</string>
     <string name="intro_when_events">సంఘటనలు</string>
-    <string name="intro_when_written">రాసిన కాలం</string>
-    <string name="intro_when_alt">రాసిన కాలం (మరో అభిప్రాయం)</string>
     <string name="intro_world">అప్పటి లోకం</string>
     <string name="intro_life">రోజువారీ జీవితం</string>
     <string name="intro_life_more">ఇంకా: %1$s</string>
@@ -18,6 +16,9 @@
     <string name="guide_short">ఇళ్లు, ఆహారం, వ్యవసాయం, డబ్బు, ఆరాధన ఇంకా ఎన్నో</string>
     <string name="guide_intro">బైబిలు కథల వెనుక ఉన్న ఆచారాలు, రోజువారీ జీవితం, అవి వివరించే వచనాలతో. ఇదంతా యాప్‌లోనే ఉంటుంది, ఇంటర్నెట్ లేకుండా పని చేస్తుంది.</string>
     <string name="guide_articles">అంశాలు</string>
+    <string name="guide_daily">రోజువారీ జీవితం</string>
+    <string name="guide_signs">ఆచారాలు, గుర్తులు</string>
+    <string name="guide_signs_intro">ప్రజలు ఏమి చేసేవారు, దాని అర్థం ఏమిటి, బైబిలులోని ఏ కథలను అది తెరుస్తుంది. తరువాతి యూదు లేక క్రైస్తవ రచనల నుండి మాత్రమే తెలిసినది ఏదైనా ఉంటే, అక్కడే చెప్పాం.</string>
     <string name="guide_next">తర్వాత: %1$s</string>
     <string name="bibles_download_all">అన్నీ డౌన్‌లోడ్ చేయండి (%1$.0f MB)</string>
     <string name="bibles_download_all_desc">ఇక్కడ ఉన్న ప్రతి బైబిలునూ ఒకదాని తర్వాత ఒకటి డౌన్‌లోడ్ చేసి ఈ ఫోన్‌లో ఉంచండి</string>

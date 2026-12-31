@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A person standing, to compare sizes. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M12,2A2.4,2.4 0 1,1 11.99,2Z M9.6,7.8H14.4A2.2,2.2 0 0,1 16.6,10V15.2H14.8V22H9.2V15.2H7.4V10A2.2,2.2 0 0,1 9.6,7.8Z" />
+</vector>

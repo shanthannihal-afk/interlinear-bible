@@ -3,7 +3,7 @@
     <string name="calendar_life">La vida en este mes</string>
     <string name="calendar_short">Meses hebreos, fiestas y trabajo del campo durante el año</string>
     <string name="calendar_this_week">Esta semana: %1$s</string>
-    <string name="calendar_week_legend">Arriba: el día del mes. En dorado: la fecha hebrea, que empieza al ponerse el sol la tarde anterior. La semana termina con el sábado, el día de reposo.</string>
+    <string name="calendar_week_legend">Arriba: el día del mes. Debajo: la fecha hebrea, que empieza al ponerse el sol la tarde anterior. La semana termina con el sábado, el día de reposo.</string>
     <string name="calendar_life_note">Basado en el año agrícola que describe la Biblia y en el Calendario de Gezer, una lista de labores del campo grabada en piedra caliza en el siglo X a. C. El tiempo y las cosechas varían de un año a otro.</string>
 
     <string name="month_season_nisan">Primavera · hacia marzo–abril</string>
@@ -25,11 +25,11 @@
     <string name="month_season_kislev">Comienzo del invierno · hacia noviembre–diciembre</string>
     <string name="month_life_kislev">Llegan la lluvia y el frío. Se siembra entre tormenta y tormenta, y los rebaños se quedan más cerca de casa. Las casas se calientan con braseros, como la casa de invierno del rey Joacim. La fiesta de la Dedicación (Janucá) recuerda la purificación del templo en el 164 a. C.</string>
     <string name="month_season_tevet">Invierno · hacia diciembre–enero</string>
-    <string name="month_life_tevet">El mes más frío y lluvioso, a veces con nieve en los montes que rodean Jerusalén. Se siembran cultivos tardíos como guisantes, lentejas y hortalizas, y poca gente viaja. Ester fue llevada al rey Asuero en Tevet, y el asedio babilonio de Jerusalén empezó el 10 de Tevet.</string>
+    <string name="month_life_tevet">El mes más frío y lluvioso, a veces con nieve en los montes que rodean Jerusalén. Se siembran cultivos tardíos como guisantes, lentejas y hortalizas, y poca gente viaja. Ester fue llevada al rey Asuero en Tebet, y el asedio babilonio de Jerusalén empezó el 10 de Tebet.</string>
     <string name="month_season_shevat">Invierno · hacia enero–febrero</string>
-    <string name="month_life_shevat">Sigue lloviendo, y el almendro es el primero en florecer, señal de que la primavera está cerca. Continúa la siembra tardía y nacen los corderos. Las visiones nocturnas de Zacarías fueron en Shevat.</string>
+    <string name="month_life_shevat">Sigue lloviendo, y el almendro es el primero en florecer, señal de que la primavera está cerca. Continúa la siembra tardía y nacen los corderos. Las visiones nocturnas de Zacarías fueron en Sebat.</string>
     <string name="month_season_adar">Final del invierno · hacia febrero–marzo</string>
-    <string name="month_life_adar">Los campos verdean y aparecen las flores; crecen el lino y la cebada. Purim celebra a Ester con banquetes y regalos a los pobres. El templo reconstruido se terminó el 3 de Adar del 516 a. C.</string>
+    <string name="month_life_adar">Los campos verdean y aparecen las flores; crecen el lino y la cebada. Purim celebra a Ester con banquetes y regalos a los pobres. El templo reconstruido se terminó el 3 de Adar del 515 a. C.</string>
     <string name="month_season_adar1">Final del invierno · hacia febrero–marzo</string>
-    <string name="month_life_adar1">En los años bisiestos se añade este mes antes de Adar, para que la Pascua siga cayendo en primavera, cuando la cebada está madura. Lo tienen siete de cada diecinueve años. La vida sigue como en Shevat y Adar: lluvia, campos verdes y almendros en flor.</string>
+    <string name="month_life_adar1">En los años bisiestos se añade este mes antes de Adar, para que la Pascua siga cayendo en primavera, cuando la cebada está madura. Lo tienen siete de cada diecinueve años. La vida sigue como en Sebat y Adar: lluvia, campos verdes y almendros en flor.</string>
 </resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What God told Israel to do and not to do: the Ten Commandments and the laws of Moses by topic. -->
+    <string name="law_title">The Commandments</string>
+    <string name="law_short">The Ten Commandments, and what God told Israel to do and not to do</string>
+    <string name="law_do">Do</string>
+    <string name="law_dont">Do not</string>
+    <string name="law_all_do">What to do</string>
+    <string name="law_all_dont">What not to do</string>
+    <string name="law_both">All</string>
+    <string name="law_do_count">%1$s to do</string>
+    <string name="law_dont_count">%1$s not to do</string>
+    <string name="law_greatest">The two greatest commandments</string>
+    <string name="law_ten">The Ten Commandments</string>
+    <string name="law_topics">The laws by topic</string>
+    <string name="law_elsewhere">Elsewhere in the Bible</string>
+    <string name="law_later">In the New Testament</string>
+    <string name="law_again">As Moses repeated it</string>
+    <string name="law_tablets">See the stone tablets in 3D</string>
+    <string name="law_calendar">The feasts in the Hebrew calendar</string>
+    <!-- The credits page. -->
+    <string name="credits_pictures">Pictures</string>
+    <string name="credits_software">Software and fonts</string>
+</resources>

@@ -48,10 +48,205 @@
    "license": "Public Domain",
    "notice": "Geneva Bible, 1599 edition, in its original spelling. A few chapters (e.g. Numbers 13 and 30, 1 Samuel 20 and 24) divide their verses differently from today’s Bibles.",
    "testament": "all",
-   "verses": 31090,
+   "verses": 31094,
    "size": 944531,
    "sha256": "319c7d9df406c87a62fc37cde76bf413f1c692f34fc3c13cac968e86d75bb18f",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-gnv.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-gnv.txt.br",
+   "fix": {
+    "drop": [
+     4013002,
+     9020042,
+     9020043,
+     20008033,
+     26001028,
+     26001029,
+     42015031,
+     45001030,
+     47013012,
+     48001021,
+     58013005,
+     58013006,
+     58013008,
+     63001011
+    ],
+    "moves": [
+     [
+      4013001,
+      4013001,
+      -985
+     ],
+     [
+      4013003,
+      4013034,
+      -1
+     ],
+     [
+      4030001,
+      4030001,
+      -961
+     ],
+     [
+      4030002,
+      4030017,
+      -1
+     ],
+     [
+      9024001,
+      9024001,
+      -972
+     ],
+     [
+      9024002,
+      9024023,
+      -1
+     ],
+     [
+      18039001,
+      18039003,
+      -962
+     ],
+     [
+      18039004,
+      18039033,
+      -3
+     ],
+     [
+      18039034,
+      18039038,
+      967
+     ],
+     [
+      18040001,
+      18040019,
+      5
+     ],
+     [
+      18040020,
+      18040028,
+      981
+     ],
+     [
+      18041001,
+      18041025,
+      9
+     ],
+     [
+      20008034,
+      20008035,
+      1
+     ],
+     [
+      21004017,
+      21004017,
+      984
+     ],
+     [
+      21005001,
+      21005019,
+      1
+     ],
+     [
+      21007001,
+      21007002,
+      -990
+     ],
+     [
+      21007003,
+      21007031,
+      -2
+     ],
+     [
+      22001001,
+      22001016,
+      1
+     ],
+     [
+      22005017,
+      22005017,
+      984
+     ],
+     [
+      22006001,
+      22006012,
+      1
+     ],
+     [
+      27003031,
+      27003033,
+      970
+     ],
+     [
+      27004001,
+      27004034,
+      3
+     ],
+     [
+      28014001,
+      28014001,
+      -985
+     ],
+     [
+      28014002,
+      28014010,
+      -1
+     ],
+     [
+      37002001,
+      37002001,
+      -986
+     ],
+     [
+      37002002,
+      37002024,
+      -1
+     ],
+     [
+      45001031,
+      45001031,
+      1
+     ],
+     [
+      47013013,
+      47013013,
+      1
+     ],
+     [
+      48001022,
+      48001023,
+      1
+     ],
+     [
+      58013007,
+      58013007,
+      -1
+     ],
+     [
+      63001012,
+      63001012,
+      1
+     ]
+    ],
+    "texts": {
+     "4013001": "And the Lord spake vnto Moses, saying,",
+     "9020042": "Therefore Ionathan said to Dauid, Goe in peace: that which we haue sworne both of vs in the Name of the Lord, saying, The Lord be betweene me and thee, and betweene my seede and betweene thy seede, let it stand for euer. And he arose and departed, and Ionathan went into the citie.",
+     "20008033": "Heare instruction, and be ye wise, and refuse it not:",
+     "20008034": "blessed is the man that heareth mee, watching dayly at my gates, and giuing attendance at the postes of my doores.",
+     "26001028": "As the likenesse of the bowe, that is in the cloude in the day of raine, so was the appearance of the light round about. This was the appearance of the similitude of the glorie of the Lord: and when I sawe it, I fell vpon my face, and I heard a voyce of one that spake.",
+     "42015031": "And he said vnto him, Sonne, thou art euer with me, and al that I haue, is thine.",
+     "42015032": "It was meete that we shoulde make merie, and be glad: for this thy brother was dead, and is aliue againe: and hee was lost, but he is found.",
+     "45001030": "Backbiters, haters of God, doers of wrong, proude, boasters, inuenters of euil things, disobedient to parents,",
+     "45001031": "without vnderstanding, couenant breakers, without naturall affection, such as can neuer be appeased, mercilesse.",
+     "47013012": "Greete one another with an holy kisse.",
+     "47013013": "All the Saintes salute you.",
+     "48001021": "After that, I went into the coastes of Syria and Cilicia:",
+     "48001022": "for I was vnknowen by face vnto the Churches of Iudea, which were in Christ.",
+     "58013005": "Let your conuersation be without couetousnesse, and be content with those things that ye haue, for he hath said, I will not faile thee, neither forsake thee:",
+     "58013007": "Remember them which haue the ouersight of you, which haue declared vnto you the word of God: whose faith follow, considering what hath bene the ende of their conuersation.",
+     "58013008": "Iesus Christ yesterday, and to day, the same also is for euer.",
+     "63001011": "For he that biddeth him, God speede, is partaker of his euill deedes.",
+     "63001012": "Although I had many things to write vnto you, yet I woulde not write with paper and ynke: but I trust to come vnto you, and speake mouth to mouth, that our ioy may be full."
+    }
+   }
   },
   {
    "key": "en-wbt",
@@ -116,7 +311,18 @@
    "verses": 31098,
    "size": 898953,
    "sha256": "4346d55d76ab2ff5e52c2eb72f6878a29ec0d0e0b1035fc187027b32d5f9e7a8",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-wmb.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-wmb.txt.br",
+   "fix": {
+    "drop": [],
+    "moves": [
+     [
+      45014024,
+      45014026,
+      2001
+     ]
+    ],
+    "texts": {}
+   }
   },
   {
    "key": "en-fbv",
@@ -152,10 +358,143 @@
    "license": "CC BY 4.0",
    "notice": "The Orthodox Jewish Bible, copyright © 2002-2011, 2021, 2024 Artists for Israel International (afii.org). Used under CC BY 4.0. The words are unchanged; Old Testament verses are numbered as in English Bibles here (the original follows the Hebrew numbering).",
    "testament": "all",
-   "verses": 31210,
+   "verses": 31165,
    "size": 1098008,
    "sha256": "20514186b4c0fcc28bdf7c0214b5cee5cd8139eaecfcdea9cf8592a63545478d",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-ojb.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-ojb.txt.br",
+   "fix": {
+    "drop": [
+     2020013,
+     4026001,
+     5005017,
+     6021035,
+     9020042,
+     11018033,
+     11020002,
+     11022022,
+     11022043,
+     13012004,
+     16007068,
+     19011000,
+     19013005,
+     19014000,
+     19015000,
+     19016000,
+     19017000,
+     19023000,
+     19024000,
+     19025000,
+     19026000,
+     19027000,
+     19028000,
+     19029000,
+     19032000,
+     19035000,
+     19037000,
+     19050000,
+     19051000,
+     19052000,
+     19054000,
+     19060000,
+     19066000,
+     19072000,
+     19073000,
+     19074000,
+     19078000,
+     19079000,
+     19082000,
+     19086000,
+     19087000,
+     19090000,
+     19098000,
+     19100000,
+     19101000,
+     19103000,
+     19109000,
+     19110000,
+     19120000,
+     19121000,
+     19122000,
+     19123000,
+     19124000,
+     19125000,
+     19126000,
+     19127000,
+     19128000,
+     19129000,
+     19130000,
+     19131000,
+     19132000,
+     19133000,
+     19134000,
+     19138000,
+     19139000,
+     19141000,
+     19143000,
+     19144000,
+     19145000,
+     23064001
+    ],
+    "moves": [
+     [
+      2020014,
+      2020023,
+      3
+     ],
+     [
+      5005018,
+      5005030,
+      3
+     ],
+     [
+      6021036,
+      6021043,
+      2
+     ],
+     [
+      16007069,
+      16007073,
+      -1
+     ],
+     [
+      18003001,
+      18003025,
+      1
+     ],
+     [
+      24031001,
+      24031039,
+      1
+     ]
+    ],
+    "texts": {
+     "2020013": "Thou shalt not murder.",
+     "2020014": "Thou shalt not commit adultery.",
+     "2020015": "Thou shalt not steal.",
+     "2020016": "Thou shalt not bear ed sheker against thy neighbor.",
+     "4026001": "And it came to pass after the maggefah [(plague)], that Hashem spoke unto Moshe and unto El'azar Ben Aharon HaKohen, saying,",
+     "5005017": "[[VAV]] Lo tirtzah [(thou shalt not murder)].",
+     "5005018": "[[ZAYIN]] V'lo tinaf [(neither shalt thou commit adultery)].",
+     "5005019": "[[KHET]] V'lo tignov [(neither shalt thou steal)].",
+     "5005020": "[[TET]] V'lo ta'aneh v'reacha ed shav [(neither shalt thou bear false witness against thy neighbor)].",
+     "6021035": "Dimnah with its migrash, Nahalal with its migrash; 4 towns.",
+     "6021036": "And out of the tribe of Reuven, Betzer with its migrash, and Yahtzah with its migrash,",
+     "6021037": "Kedemot with its migrash, and Mepha'at with its migrash; 4 towns.",
+     "9020042": "And Yonatan said to Dovid, Go in shalom, forasmuch as we have sworn both of us in the Shem of Hashem, saying, Hashem be between me and thee, and between my zera and thy zera ad olam. And he arose and departed: and Yonatan went into the Ir.",
+     "11018033": "And he laid the wood in order, and cut up the bull, and laid it on the wood, and said, Fill four jugs with mayim, and pour it on the olah and on the wood.",
+     "11020002": "And he sent malachim to Ach'av Melech Yisroel into the Ir, and said unto him, Thus saith Ben-Hadad,",
+     "11022022": "And Hashem said unto him, By what means? And he said, I will go forth, and I will be a ruach sheker in the mouth of all his nevi'im. And he said, Thou shalt persuade him, and prevail also; go forth, do so.",
+     "11022043": "And he walked in kol derech Asa aviv; he turned not aside from it, doing that which was yashar in the eyes of Hashem; nevertheless the high places [(places of pagan worship)] were not taken away; for HaAm offered and burned incense yet in the high places.",
+     "13012004": "And Yishma'yah the Giv'oni, a gibbor among the Shloshim [(Thirty)], and over the Shloshim; and Yirmeyah, Yachaziel, Yochanan, and Yozavad the Gederati,",
+     "16007073": "So the Kohanim, and the Levi'im, and the gatekeepers, and the singers, and some of the people, and the Netinim, and kol Yisroel, dwelt in their towns; and when the seventh month came, the Bnei Yisroel were in their towns.",
+     "18003001": "After this opened Iyov his mouth, and cursed his yom.",
+     "19051000": "(For the one directing. Mizmor Dovid. When Natan HaNavi confronted him after he went into Bat-Sheva)",
+     "19052000": "(For the one directing. A maskil of Dovid. When Do'eg HaAdomi [[the Edomite]] went to Sha'ul and said to him, Dovid has gone to Bais Achimelech)",
+     "19054000": "(For the director. With stringed instruments. A maskil. For Dovid, when the Ziphim came and said to Sha'ul, Dovid is in hiding among us)",
+     "19060000": "(For the one directing. Set to The Shushan of the Edut. Mikhtam Dovid to instruct. When he fought Aram Naharayim and Aram Tzovah and when Yoav returned and struck down 12,000 of Edom in the Gey Melach)",
+     "24031001": "At the same time, saith Hashem, I will be Elohim l'khol mishpekhot Yisroel, and they shall be My people."
+    }
+   }
   },
   {
    "key": "en-jps",
@@ -191,10 +530,95 @@
    "license": "Public Domain",
    "notice": "The Tanakh in English, conformed to the Masoretic Text (eBible.org). Old Testament only, renumbered to English verse numbers.",
    "testament": "ot",
-   "verses": 23261,
+   "verses": 23205,
    "size": 679322,
    "sha256": "8399cf221b2773df282a7efc55f8e44e326b75db22415247758affc87b14109c",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-met.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-met.txt.br",
+   "fix": {
+    "drop": [
+     4026001,
+     9020042,
+     11018033,
+     11020002,
+     11022022,
+     11022043,
+     13012004,
+     16007068,
+     19011000,
+     19013005,
+     19014000,
+     19015000,
+     19016000,
+     19017000,
+     19023000,
+     19024000,
+     19025000,
+     19026000,
+     19027000,
+     19028000,
+     19029000,
+     19032000,
+     19035000,
+     19037000,
+     19050000,
+     19051000,
+     19052000,
+     19054000,
+     19060000,
+     19066000,
+     19072000,
+     19073000,
+     19074000,
+     19078000,
+     19079000,
+     19082000,
+     19086000,
+     19087000,
+     19090000,
+     19098000,
+     19100000,
+     19101000,
+     19103000,
+     19109000,
+     19110000,
+     19120000,
+     19121000,
+     19122000,
+     19123000,
+     19124000,
+     19125000,
+     19126000,
+     19127000,
+     19128000,
+     19129000,
+     19130000,
+     19131000,
+     19132000,
+     19133000,
+     19134000,
+     19138000,
+     19139000,
+     19141000,
+     19143000,
+     19144000,
+     19145000,
+     23064001
+    ],
+    "moves": [],
+    "texts": {
+     "4026001": "After the plague had ended, the LORD said to Moses and Eleazar son of Aaron the priest,",
+     "9020042": "And Jonathan said to David, “Go in peace, for the two of us have sworn in the name of the LORD, saying, ‘May the LORD be a witness between you and me, and between your descendants and mine forever.’” Then David got up and departed, and Jonathan went back into the city.",
+     "11018033": "Next, he arranged the wood, cut up the bull, placed it on the wood.",
+     "11020002": "Then he sent messengers into the city to Ahab king of Israel.",
+     "11022022": "And he replied, ‘I will go out and be a lying spirit in the mouths of all his prophets.’ ‘You will surely entice him and prevail,’ said the LORD. ‘Go and do it.’",
+     "11022043": "And Jehoshaphat walked in all the ways of his father Asa; he did not turn away from them, but did what was right in the eyes of the LORD. The high places, however, were not removed; the people still sacrificed and burned incense on the high places.",
+     "13012004": "Ishmaiah the Gibeonite, a mighty man among the Thirty and a leader over the Thirty; Jeremiah, Jahaziel, Johanan, and Jozabad the Gederathite;",
+     "19051000": "For the choirmaster. A Psalm of David. When Nathan the prophet came to him after his adultery with Bathsheba.",
+     "19052000": "For the choirmaster. A Maskil of David. After Doeg the Edomite went to Saul and told him, “David has gone to the house of Ahimelech.”",
+     "19054000": "For the choirmaster. With stringed instruments. A Maskil of David. When the Ziphites went to Saul and said, “Is David not hiding among us?”",
+     "19060000": "For the choirmaster. To the tune of “The Lily of the Covenant.” A Miktam of David for instruction. When he fought Aram-naharaim and Aram-zobah, and Joab returned and struck down 12,000 Edomites in the Valley of Salt."
+    }
+   }
   },
   {
    "key": "en-tnt",
@@ -207,7 +631,37 @@
    "verses": 7954,
    "size": 245035,
    "sha256": "560b0d82a011af96edd440d49e67a153b2831a70cfc59e760416899a6b1e7ef0",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-tnt.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-tnt.txt.br",
+   "fix": {
+    "drop": [
+     43008015,
+     43008043,
+     43008044,
+     43018005,
+     43018006,
+     43018035
+    ],
+    "moves": [
+     [
+      43008016,
+      43008042,
+      1
+     ],
+     [
+      43018007,
+      43018034,
+      -1
+     ]
+    ],
+    "texts": {
+     "43008015": "Ye iudge after the flesshe. I iudge no man",
+     "43008016": "though I iudge yet is my iudgmet true. For I am not alone: but I and the father that sent me.",
+     "43008044": "Ye are of youre father the devyll and the lustes of youre father ye will folowe. He was a murtherer from the beginnynge and aboode not in the trueth because ther is no trueth in him. When he speaketh a lye then speaketh he of his awne. For he is a lyar and the father therof.",
+     "43018005": "They answered him: Iesus of Nazareth. Iesus sayde vnto them: I am he. Iudas also which betrayed him stode with them.",
+     "43018034": "Iesus answered: sayst thou that of thy selfe or dyd other tell it the of me:",
+     "43018035": "Pylate answered: Am I a Iewe? Thyne awne nacion and hye prestes have delyvered ye vnto me. What hast thou done?"
+    }
+   }
   },
   {
    "key": "en-f35",
@@ -220,7 +674,18 @@
    "verses": 7953,
    "size": 247904,
    "sha256": "2f83c1aeffd8298c6bd9c9c87a2f77ac9a6c117baece2c497ec4bc1b22100002",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-f35.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-en-f35.txt.br",
+   "fix": {
+    "drop": [],
+    "moves": [
+     [
+      45014024,
+      45014026,
+      2001
+     ]
+    ],
+    "texts": {}
+   }
   },
   {
    "key": "hi-ohcv",
@@ -285,7 +750,18 @@
    "verses": 31098,
    "size": 973777,
    "sha256": "cdefe2175a3cd9c49249242c3be48394bfee17ee7b10f8562528a47c754ff5ef",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-bll.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-bll.txt.br",
+   "fix": {
+    "drop": [],
+    "moves": [
+     [
+      45014024,
+      45014026,
+      2001
+     ]
+    ],
+    "texts": {}
+   }
   },
   {
    "key": "es-blm",
@@ -298,7 +774,18 @@
    "verses": 31098,
    "size": 955814,
    "sha256": "cd357695b28c1fe968330c81e248db7a3695aa64e4e475a9fa92d149da6014e8",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-blm.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-blm.txt.br",
+   "fix": {
+    "drop": [],
+    "moves": [
+     [
+      45014024,
+      45014026,
+      2001
+     ]
+    ],
+    "texts": {}
+   }
   },
   {
    "key": "es-pdt",
@@ -308,10 +795,26 @@
    "license": "CC BY 4.0",
    "notice": "Palabra de Dios para ti, copyright © 2020 Asociación Bíblica Latinoamericana. Used under CC BY 4.0; text unchanged.",
    "testament": "all",
-   "verses": 31081,
+   "verses": 31082,
    "size": 929067,
    "sha256": "983af8dc723754cfc9d3a4b9193e2d4457c9ee48cb5789cb327ae56aeeabd3c3",
-   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-pdt.txt.br"
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-pdt.txt.br",
+   "fix": {
+    "drop": [
+     47013012
+    ],
+    "moves": [
+     [
+      47013013,
+      47013013,
+      1
+     ]
+    ],
+    "texts": {
+     "47013012": "Salúdense unos a otros con un beso santo.",
+     "47013013": "Los saludan todos los santos."
+    }
+   }
   },
   {
    "key": "es-vbl",

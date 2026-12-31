@@ -1,6 +1,7 @@
 // Compresses the databases for the app: out/*.db -> android-app/app/bible-data/*.db.br.
 // The extra Bibles (out/text-*.db) become compact text, text-*.txt.br (see textLines):
-// those in the APK go to bible-data/ too; the downloads go to out/downloads/, to be
+// those in the APK go to bible-data/ too, Bibles of one language together in one file
+// (see together); the downloads go to out/downloads/, to be
 // uploaded as the assets of the GitHub release DOWNLOADS.tag, and are listed with
 // their size and SHA-256 in bible-data/bibles.json, which the app reads.
 //
@@ -12,12 +13,13 @@
 // and the translated meanings inside one APK that works offline. The app
 // decompresses each file once, on first launch.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { promisify } from 'node:util';
 import { brotliCompress, constants } from 'node:zlib';
 import { OUT_DIR as OUT, ROOT } from './paths.mjs';
+import { correct } from './renumber.mjs';
 import { DOWNLOADS, EXTRA_TEXTS } from './sources.mjs';
 
 const APP = join(ROOT, '..', 'android-app', 'app', 'bible-data');
@@ -32,18 +34,27 @@ mkdirSync(APP, { recursive: true });
 mkdirSync(DOWNLOAD_DIR, { recursive: true });
 
 const compress = promisify(brotliCompress);
-const brotli = (data) => compress(data, {
-  params: {
-    [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY,
-    [constants.BROTLI_PARAM_LGWIN]: 24, // 16 MiB window, the most the standard decoder accepts
-    [constants.BROTLI_PARAM_SIZE_HINT]: data.length,
-  },
-});
+/** Compressing takes minutes; what has been compressed before is kept in out/packed/, named by what it was made from. */
+const PACKED = join(OUT, 'packed');
+mkdirSync(PACKED, { recursive: true });
+const brotli = async (data) => {
+  const kept = join(PACKED, `${createHash('sha256').update(data).digest('hex')}.br`);
+  if (existsSync(kept)) return readFileSync(kept);
+  const out = await compress(data, {
+    params: {
+      [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY,
+      [constants.BROTLI_PARAM_LGWIN]: 24, // 16 MiB window, the most the standard decoder accepts
+      [constants.BROTLI_PARAM_SIZE_HINT]: data.length,
+    },
+  });
+  writeFileSync(kept, out);
+  return out;
+};
 
 const texts = new Map(EXTRA_TEXTS.map((t) => [t.key, t]));
 const catalog = [];
 const files = readdirSync(OUT).filter((f) => f.endsWith('.db')).sort().flatMap((name) => {
-  const data = readFileSync(join(OUT, name));
+  const data = name === 'bible-core.db' ? slim(join(OUT, name)) : readFileSync(join(OUT, name));
   const key = /^text-(.+)\.db$/.exec(name)?.[1];
   const text = key && texts.get(key);
   if (key && !text) return []; // left over from a Bible no longer in the list
@@ -54,15 +65,32 @@ await Promise.all([...files].sort((a, b) => b.data.length - a.data.length).map(a
   f.out = await brotli(f.text ? textLines(join(OUT, f.name)) : f.data);
 }));
 
+// The English Bibles in the APK share much of their wording: together they take a sixth less.
+for (const lang of new Set(EXTRA_TEXTS.map((t) => t.lang))) {
+  const same = EXTRA_TEXTS.filter((t) => t.bundled && t.lang === lang).map((t) => files.find((f) => f.key === t.key)).filter(Boolean);
+  if (same.length < 2) continue;
+  const data = Buffer.concat(same.map((f) => f.data));
+  const out = await brotli(together(same.map((f) => textLines(join(OUT, f.name)).toString())));
+  const file = `texts-${same.map((f) => f.key).join('_')}.txt.br`;
+  files.splice(files.indexOf(same[0]), 1, { name: file, key: null, text: null, data, file, out });
+  for (const f of same.slice(1)) files.splice(files.indexOf(f), 1);
+}
+
 let raw = 0, packed = 0, downloads = 0;
 for (const { name, key, text, data, file, out } of files) {
   if (text && !text.bundled) {
     writeFileSync(join(DOWNLOAD_DIR, file), out);
-    const verses = new DatabaseSync(join(OUT, name), { readOnly: true }).prepare('SELECT COUNT(*) n FROM verse_text').get().n;
+    const db = new DatabaseSync(join(OUT, name), { readOnly: true });
+    const sent = new Map(db.prepare('SELECT verse_id, text FROM verse_text').all().map((r) => [r.verse_id, r.text]));
+    // Verse numbers that the released file has wrong, put right on the phone (renumber.mjs).
+    const row = db.prepare('SELECT json FROM fix').get();
+    const fix = row ? JSON.parse(row.json) : undefined;
+    const verses = (fix ? correct(sent, fix) : sent).size;
+    db.close();
     catalog.push({
       key, lang: text.lang, short: text.short, translation: text.translation, license: text.license,
       notice: text.notice, testament: text.testament, verses, size: out.length,
-      sha256: createHash('sha256').update(out).digest('hex'), url: `${DOWNLOADS.base}/${file}`,
+      sha256: createHash('sha256').update(out).digest('hex'), url: `${DOWNLOADS.base}/${file}`, fix,
     });
     downloads += out.length;
   } else {
@@ -89,6 +117,34 @@ if (changed.length) {
 }
 
 /**
+ * The main database without what the app can work out for itself on the first start (BibleDatabase.complete):
+ * the indexes, and for each word its verse and place in it. Words are numbered from the first to the last, so
+ * the number of words of each verse is enough. This makes the APK 1.8 MB smaller.
+ */
+function slim(path) {
+  const copy = `${path}.slim`;
+  copyFileSync(path, copy);
+  const db = new DatabaseSync(copy);
+  const next = { id: db.prepare('SELECT MIN(id) id FROM word').get().id, verse: 0, pos: 0 };
+  const count = new Map();
+  for (const w of db.prepare('SELECT id, verse_id, pos FROM word ORDER BY id').iterate()) {
+    if (w.verse_id > next.verse) { next.verse = w.verse_id; next.pos = 1; }
+    if (w.id !== next.id++ || w.verse_id !== next.verse || w.pos !== next.pos++) throw new Error(`word ${w.id} is out of order`);
+    count.set(w.verse_id, w.pos);
+  }
+  db.exec('ALTER TABLE verse ADD COLUMN words INTEGER NOT NULL DEFAULT 0; BEGIN');
+  const set = db.prepare('UPDATE verse SET words = ? WHERE id = ?');
+  for (const [verse, n] of count) if (set.run(n, verse).changes !== 1) throw new Error(`words of verse ${verse}, which does not exist`);
+  db.exec('COMMIT');
+  for (const { name } of db.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL").all()) db.exec(`DROP INDEX "${name}"`);
+  db.exec('DROP TABLE IF EXISTS sqlite_stat1; ALTER TABLE word DROP COLUMN pos; ALTER TABLE word DROP COLUMN verse_id; VACUUM');
+  db.close();
+  const data = readFileSync(copy);
+  rmSync(copy);
+  return data;
+}
+
+/**
  * text-<key>.txt: the first line is the meta table as JSON; then one verse per line in
  * verse order. A verse that doesn't follow the previous one (new chapter, skipped
  * verse) starts with its verse id and a tab. Verse text never contains a tab or newline.
@@ -105,6 +161,16 @@ function textLines(path) {
   }
   db.close();
   return Buffer.from(lines.join('\n'));
+}
+
+/**
+ * Several texts as one: the first line of each, then the second of each and so on, so that
+ * the same verse stands side by side. A text that ends before the others has \u0004 for its lines.
+ */
+function together(texts) {
+  const lines = texts.map((t) => t.split('\n'));
+  const longest = Math.max(...lines.map((l) => l.length));
+  return Buffer.from(Array.from({ length: longest }, (_, i) => lines.map((l) => l[i] ?? '\u0004').join('\n')).join('\n'));
 }
 console.log(`total ${mb(raw)} -> ${mb(packed)} in android-app/app/bible-data/`);
 console.log(`${catalog.length} downloads, ${mb(downloads)} in out/downloads/ (release ${DOWNLOADS.tag}), listed in bible-data/bibles.json`);

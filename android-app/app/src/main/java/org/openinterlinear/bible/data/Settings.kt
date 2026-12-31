@@ -56,6 +56,8 @@ data class Settings(
     val highContrast: Boolean = false,
     /** On a journey, the card tells the story of each stop; otherwise it is one line, and the map has the room. */
     val journeyStory: Boolean = false,
+    /** The maps lean back and show the hills standing up. */
+    val mapHills: Boolean = true,
     // Reading & accessibility
     val textScale: Float = 1f,
     val boldText: Boolean = false,
@@ -124,6 +126,7 @@ class SettingsStore(context: Context) {
             .putBoolean("dynamicColor", s.dynamicColor)
             .putBoolean("highContrast", s.highContrast)
             .putBoolean("journeyStory", s.journeyStory)
+            .putBoolean("mapHills", s.mapHills)
             .putFloat("textScale", s.textScale)
             .putBoolean("boldText", s.boldText)
             .putString("readingFont", s.readingFont.name)
@@ -193,6 +196,7 @@ class SettingsStore(context: Context) {
             dynamicColor = prefs.getBoolean("dynamicColor", d.dynamicColor),
             highContrast = prefs.getBoolean("highContrast", d.highContrast),
             journeyStory = prefs.getBoolean("journeyStory", d.journeyStory),
+            mapHills = prefs.getBoolean("mapHills", d.mapHills),
             textScale = prefs.getFloat("textScale", d.textScale),
             boldText = prefs.getBoolean("boldText", d.boldText),
             readingFont = enumPref("readingFont", d.readingFont),

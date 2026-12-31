@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import org.brotli.dec.BrotliInputStream
 import org.json.JSONObject
 import java.io.File
+import java.io.InputStream
 
 /**
  * The databases built by data-pipeline ship as Brotli-compressed APK assets
@@ -13,7 +14,8 @@ import java.io.File
  * decompressed into the databases directory and then opened read-only.
  * The extra Bibles come as compact text (text-<key>.txt.br), either in the APK or
  * downloaded into files/bibles/ (see [BibleDownloads]), and are built into
- * text-<key>.db here the first time one is chosen.
+ * text-<key>.db here the first time one is chosen. Several Bibles of one language
+ * share a file in the APK, texts-<key>_<key>….txt.br, with their lines in turn.
  */
 class BibleDatabase(context: Context) {
     private val appContext = context.applicationContext
@@ -22,7 +24,8 @@ class BibleDatabase(context: Context) {
     private val texts = HashMap<String, SQLiteDatabase>()
     /** Downloaded (or imported) Bibles: text-<key>.txt.br. */
     val downloadDir = File(appContext.filesDir, "bibles")
-    private var bundledTextKeys: List<String> = emptyList()
+    /** The Bibles in the APK, and where each one's text is. */
+    private var bundledTexts: Map<String, TextSource> = emptyMap()
 
     @Volatile
     var installed = false
@@ -66,13 +69,15 @@ class BibleDatabase(context: Context) {
         }
         // The extra Bibles are built the first time one is chosen (see [text]); after an
         // update, drop the old ones so they are built again from the new data.
-        val textAssets = appContext.assets.list("")?.mapNotNull { TEXT_ASSET.matchEntire(it) }.orEmpty()
         if (stale) dir.listFiles { f -> f.name.startsWith("text-") }?.forEach { it.delete() }
         prefs.edit().putLong(KEY_STAMP, stamp).apply()
 
         packLanguages = names.mapNotNull { PACK_NAME.matchEntire(it)?.groupValues?.get(1) }.sorted()
-        bundledTextKeys = textAssets.map { it.groupValues[1] }.sorted()
-        textKeys = (bundledTextKeys + downloadedKeys()).distinct().sorted()
+        bundledTexts = appContext.assets.list("").orEmpty().flatMap { name ->
+            val keys = keysIn(name)
+            keys.mapIndexed { i, key -> key to TextSource({ appContext.assets.open(name) }, i, keys.size) }
+        }.toMap()
+        textKeys = (bundledTexts.keys + downloadedKeys()).distinct().sorted()
         installed = true
     }
 
@@ -103,9 +108,9 @@ class BibleDatabase(context: Context) {
     }
 
     /** The packaged text of Bible [key]: the downloaded file, else the APK asset. */
-    private fun textSource(key: String): () -> java.io.InputStream {
+    private fun textSource(key: String): TextSource {
         val file = File(downloadDir, "text-$key.txt.br")
-        return if (file.exists()) ({ file.inputStream() }) else ({ appContext.assets.open("text-$key.txt.br") })
+        return if (file.exists()) TextSource({ file.inputStream() }) else bundledTexts.getValue(key)
     }
 
     /**
@@ -128,7 +133,7 @@ class BibleDatabase(context: Context) {
     fun removeDownloaded(key: String) {
         forget(key)
         File(downloadDir, "text-$key.txt.br").delete()
-        if (key !in bundledTextKeys) textKeys = textKeys - key
+        if (key !in bundledTexts) textKeys = textKeys - key
     }
 
     private fun forget(key: String) {
@@ -142,6 +147,25 @@ class BibleDatabase(context: Context) {
      * a JSON meta line, then one verse per line; "id<TAB>text" where the verse id
      * doesn't follow the previous one.
      */
+    /** What the list of downloads puts right in the released file of Bible [key], if anything. */
+    private fun corrections(key: String, meta: Map<String, String>): Corrections? {
+        val root = JSONObject(appContext.assets.open(BibleDownloads.CATALOG).bufferedReader().use { it.readText() })
+        if (meta["data_version"] != root.getString("tag")) return null
+        val list = root.getJSONArray("bibles")
+        val fix = (0 until list.length()).map { list.getJSONObject(it) }.firstOrNull { it.getString("key") == key }
+            ?.optJSONObject("fix") ?: return null
+        val drop = fix.getJSONArray("drop")
+        val moves = fix.getJSONArray("moves")
+        val texts = fix.getJSONObject("texts")
+        return Corrections(
+            drop = (0 until drop.length()).mapTo(HashSet()) { drop.getInt(it) },
+            moves = (0 until moves.length()).map { i ->
+                moves.getJSONArray(i).let { Corrections.Move(it.getInt(0)..it.getInt(1), it.getInt(2)) }
+            },
+            texts = texts.keys().asSequence().associate { it.toInt() to texts.getString(it) },
+        )
+    }
+
     private fun buildText(key: String, target: File) {
         val started = System.currentTimeMillis()
         val tmp = File(dir, "${target.name}.tmp")
@@ -162,7 +186,7 @@ class BibleDatabase(context: Context) {
                         m.executeInsert()
                     }
                     val v = db.compileStatement("INSERT INTO verse_text VALUES (?, ?)")
-                    for ((id, text) in verses) {
+                    for ((id, text) in corrections(key, meta)?.apply(verses) ?: verses) {
                         v.bindLong(1, id.toLong())
                         v.bindString(2, text)
                         v.executeInsert()
@@ -190,16 +214,44 @@ class BibleDatabase(context: Context) {
         BrotliInputStream(appContext.assets.open("$name.br")).use { input ->
             tmp.outputStream().use { output -> input.copyTo(output, 1 shl 16) }
         }
-        if (name == CORE) createIndexes(tmp)
+        if (name == CORE) complete(tmp)
         SQLiteDatabase.deleteDatabase(target)
         check(tmp.renameTo(target)) { "Could not install $name" }
     }
 
-    // Not shipped in the APK to keep it small; built once on the phone (a few seconds).
-    private fun createIndexes(file: File) {
+    /**
+     * Adds what can be worked out from the rest and is not shipped in the APK, to keep that small; once, a few seconds.
+     * The words of the Bible are numbered from the first to the last, so how many each verse has says which are its own.
+     */
+    private fun complete(file: File) {
         SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
-            db.execSQL("CREATE INDEX IF NOT EXISTS word_verse ON word (verse_id, pos)")
-            db.execSQL("CREATE INDEX IF NOT EXISTS word_strongs ON word (strongs)")
+            // It is a temporary file until it is complete: no journal or syncing needed.
+            db.rawQuery("PRAGMA journal_mode = OFF", null).use { it.moveToFirst() }
+            db.execSQL("PRAGMA synchronous = OFF")
+            db.beginTransaction()
+            try {
+                db.execSQL("CREATE TABLE verse_words (first INTEGER PRIMARY KEY NOT NULL, last INTEGER NOT NULL, verse_id INTEGER NOT NULL)")
+                var next = db.rawQuery("SELECT MIN(id) FROM word", null).use { it.moveToFirst(); it.getLong(0) }
+                db.compileStatement("INSERT INTO verse_words VALUES (?, ?, ?)").use { add ->
+                    db.rawQuery("SELECT id, words FROM verse WHERE words > 0 ORDER BY id", null).use { v ->
+                        while (v.moveToNext()) {
+                            add.bindLong(1, next)
+                            next += v.getLong(1)
+                            add.bindLong(2, next - 1)
+                            add.bindLong(3, v.getLong(0))
+                            add.executeInsert()
+                        }
+                    }
+                }
+                val last = db.rawQuery("SELECT MAX(id) FROM word", null).use { it.moveToFirst(); it.getLong(0) }
+                check(next == last + 1) { "the words do not fit the verses" }
+                db.execSQL("CREATE UNIQUE INDEX verse_words_verse ON verse_words (verse_id)")
+                db.execSQL("CREATE INDEX word_strongs ON word (strongs)")
+                db.execSQL("CREATE INDEX sense_entry ON sense (entry)")
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
         }
         File("${file.path}-journal").delete()
     }
@@ -211,8 +263,7 @@ class BibleDatabase(context: Context) {
         const val CORE = "bible-core.db"
 
         /** The meta line of a packaged Bible text (see [readText]). */
-        fun readMeta(open: () -> java.io.InputStream): Map<String, String> =
-            BrotliInputStream(open()).bufferedReader().use { r -> parseMeta(r.readLine() ?: error("empty file")) }
+        fun readMeta(source: TextSource): Map<String, String> = source.lines { parseMeta(it.first()) }
 
         private fun parseMeta(line: String): Map<String, String> =
             JSONObject(line).let { o -> o.keys().asSequence().associateWith { o.getString(it) } }
@@ -223,11 +274,12 @@ class BibleDatabase(context: Context) {
          * doesn't follow on from the previous verse. [use] gets the meta and the verses
          * as a sequence that is read while it is consumed.
          */
-        fun <T> readText(open: () -> java.io.InputStream, use: (Map<String, String>, Sequence<Pair<Int, String>>) -> T): T =
-            BrotliInputStream(open()).bufferedReader().use { reader ->
-                val meta = parseMeta(reader.readLine() ?: error("empty file"))
+        fun <T> readText(source: TextSource, use: (Map<String, String>, Sequence<Pair<Int, String>>) -> T): T =
+            source.lines { all ->
+                val lines = all.iterator()
+                val meta = parseMeta(lines.next())
                 var id = 0
-                val verses = generateSequence { reader.readLine() }.map { line ->
+                val verses = lines.asSequence().map { line ->
                     val tab = line.indexOf('\t')
                     id = if (tab >= 0) line.substring(0, tab).toInt() else id + 1
                     id to if (tab >= 0) line.substring(tab + 1) else line
@@ -237,5 +289,38 @@ class BibleDatabase(context: Context) {
         private const val KEY_STAMP = "installed_stamp"
         private val PACK_NAME = Regex("""pack-(\w+)\.db""")
         private val TEXT_ASSET = Regex("""text-([\w-]+)\.txt\.br""")
+        private val TEXTS_ASSET = Regex("""texts-([\w-]+)\.txt\.br""")
+
+        /** The Bibles in the asset [name], in the order of their lines; none if it isn't a text. */
+        fun keysIn(name: String): List<String> =
+            (TEXT_ASSET.matchEntire(name) ?: TEXTS_ASSET.matchEntire(name))?.groupValues?.get(1)?.split('_').orEmpty()
+    }
+}
+
+/**
+ * Verses that a released Bible file has under a number the app doesn't use for them
+ * (data-pipeline/src/renumber.mjs explains why and makes this list).
+ */
+class Corrections(private val drop: Set<Int>, private val moves: List<Move>, private val texts: Map<Int, String>) {
+    /** The verses with these ids belong [by] further on. */
+    class Move(val ids: IntRange, val by: Int)
+
+    /** [verses] under the right numbers; each id comes once, but not always in order. */
+    fun apply(verses: Sequence<Pair<Int, String>>): Sequence<Pair<Int, String>> =
+        verses.filter { (id, _) -> id !in drop }
+            .map { (id, text) -> id + (moves.firstOrNull { id in it.ids }?.by ?: 0) to text } +
+            texts.asSequence().map { it.key to it.value }
+}
+
+/** A packaged Bible text: every [of]th line from line [at] of the Brotli file that [open] gives. */
+class TextSource(private val open: () -> InputStream, private val at: Int = 0, private val of: Int = 1) {
+    /** Gives [use] the lines, read while they are consumed. */
+    fun <T> lines(use: (Sequence<String>) -> T): T = BrotliInputStream(open()).bufferedReader().use { reader ->
+        use(reader.lineSequence().filterIndexed { i, _ -> i % of == at }.takeWhile { it != END })
+    }
+
+    private companion object {
+        /** Stands where a Bible of the file has no more lines and a longer one goes on. */
+        const val END = "\u0004"
     }
 }

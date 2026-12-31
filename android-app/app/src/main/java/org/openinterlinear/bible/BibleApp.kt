@@ -31,6 +31,10 @@ class AppContainer(context: Context) {
     val family = org.openinterlinear.bible.data.FamilyRepository(database, repository)
     /** Bibles that are not in the APK: download, add from a file, share, remove. */
     val downloads = BibleDownloads(context, database)
+    /** The objects of the Bible in 3D: their words, and the models kept on the phone. */
+    val objects = org.openinterlinear.bible.data.ObjectStore(context, repository)
+    /** The hills, land names and old roads of the maps. */
+    val land = org.openinterlinear.bible.data.LandStore(context)
     val settings = SettingsStore(context)
     /** Bookmarks, highlights, notes and reading-plan progress. */
     val user = UserStore(context)

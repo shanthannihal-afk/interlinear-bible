@@ -35,7 +35,7 @@
     ]
   },
   "27": {
-    "world": "Daniel y sus amigos fueron llevados a Babilonia en el 605 a. C. para formarse al servicio del rey. Babilonia era una ciudad inmensa de templos y palacios, y su rey se jactaba de lo que había construido (4:30). En el 539 a. C. los persas tomaron la ciudad. Muchos estudiosos creen que las visiones se pusieron por escrito durante la persecución del rey griego Antíoco IV, hacia 167–164 a. C.",
+    "world": "Daniel y sus amigos fueron llevados a Babilonia en el 605 a. C. para formarse al servicio del rey. Babilonia era una ciudad inmensa de templos y palacios, y su rey se jactaba de lo que había construido (4:30). En el 539 a. C. los persas tomaron la ciudad.",
     "life": [
       { "title": "Formación en la corte", "text": "A los jóvenes cautivos se les daban nombres babilonios y se les enseñaba durante tres años la lengua y la literatura de los caldeos. Daniel rechazó la comida y el vino del rey para no contaminarse." },
       { "title": "Orar hacia Jerusalén", "text": "Daniel oraba tres veces al día junto a una ventana abierta hacia Jerusalén, donde había estado el templo." },
@@ -46,12 +46,12 @@
     "world": "Oseas habló al reino del norte en sus últimas décadas. Tras el próspero reinado de Jeroboam II, Israel cayó en el caos: cuatro de sus seis últimos reyes fueron asesinados, y el país iba de Asiria a Egipto como una paloma incauta (7:11). Baal, al que se creía dador del grano, el vino y el aceite, se adoraba por todas partes.",
     "life": [
       { "title": "Rescatar a una esposa", "text": "Oseas pagó quince siclos de plata y algo de cebada para traer a Gomer de vuelta, imagen del amor de Dios por el Israel infiel." },
-      { "title": "¿Quién da la cosecha?", "text": "Israel pensaba que Baal le daba el grano, el vino nuevo y el aceite, pero era el SEÑOR quien se los daba." },
+      { "title": "¿Quién da la cosecha?", "text": "Israel pensaba que Baal le daba el grano, el vino nuevo y el aceite, pero era Jehová quien se los daba." },
       { "title": "El horno del panadero", "text": "Los dirigentes de Israel se comparan con un horno que el panadero deja encendido toda la noche, y Efraín con una torta a la que no se le dio la vuelta." }
     ]
   },
   "29": {
-    "world": "La fecha de Joel es incierta. Habla a Judá y Jerusalén, donde el templo, los sacerdotes y los ancianos están en el centro de la vida, tras una terrible plaga de langostas y una sequía. Esas plagas podían dejar la tierra pelada y traer hambre.",
+    "world": "Joel habla a Judá y Jerusalén, donde el templo, los sacerdotes y los ancianos están en el centro de la vida, tras una terrible plaga de langostas y una sequía. Esas plagas podían dejar la tierra pelada y traer hambre.",
     "life": [
       { "title": "Langostas", "text": "Los enjambres de langostas llegaban en oleadas, oscurecían el cielo y se comían todo lo verde, hasta la corteza de los árboles." },
       { "title": "Ayuno en el templo", "text": "En una crisis se tocaba el cuerno de carnero, todos se reunían y los sacerdotes, vestidos de cilicio, lloraban entre el pórtico y el altar." },
@@ -69,13 +69,13 @@
   "31": {
     "world": "Edom, descendiente de Esaú, vivía en las montañas abruptas al sureste del mar Muerto, con poblaciones en lo alto de las rocas. Cuando Babilonia destruyó Jerusalén en el 586 a. C., Edom se alegró, saqueó la ciudad y entregó a los fugitivos. Más tarde los edomitas fueron empujados al oeste, al sur de Judá, la región llamada Idumea.",
     "life": [
-      { "title": "Ciudades en las rocas", "text": "Edom se sentía segura en sus fortalezas de montaña, «como nido de águila entre las estrellas»." },
+      { "title": "Ciudades en las rocas", "text": "Edom se sentía segura en sus fortalezas de montaña, como un águila que pone su nido «entre las estrellas»." },
       { "title": "La traición de un hermano", "text": "El parentesco traía deberes. El crimen de Edom era peor porque Jacob, antepasado de Israel, era hermano de Esaú." },
       { "title": "Fugitivos en el camino", "text": "Los edomitas esperaban en las encrucijadas para matar a los que huían de Jerusalén y entregar a los supervivientes." }
     ]
   },
   "32": {
-    "world": "Jonás hijo de Amitai profetizó bajo Jeroboam II (2 Reyes 14:25), cuando Asiria era el enemigo temido de Israel. Nínive, junto al Tigris, llegó a ser la gran capital asiria. Jope era el puerto de Israel en el Mediterráneo, y Tarsis quedaba muy al oeste, probablemente en España.",
+    "world": "Jonás hijo de Amitai profetizó bajo Jeroboam II (2 Reyes 14:25), cuando Asiria era el enemigo temido de Israel. Nínive, junto al Tigris, llegó a ser la gran capital asiria. Jope era el puerto de Israel en el Mediterráneo; allí Jonás embarcó hacia Tarsis (1:3).",
     "life": [
       { "title": "Rumbo a Tarsis", "text": "Jonás pagó su pasaje en un barco mercante. En la tormenta los marineros echaron la carga al mar, cada uno oró a su dios y echaron suertes para hallar al culpable." },
       { "title": "Cilicio en Nínive", "text": "El rey de Nínive se vistió de cilicio y se sentó en ceniza, y hasta los animales ayunaron, como señal de arrepentimiento." },
@@ -83,10 +83,10 @@
     ]
   },
   "33": {
-    "world": "Miqueas era de Moréset, una aldea de la Sefelá cerca de Laquis, en tiempos de Isaías. Vio caer Samaria ante Asiria y al ejército de Senaquerib arrasar las ciudades de la llanura de Judá en el 701 a. C. En Jerusalén, terratenientes ricos y dirigentes corruptos se apoderaban de los campos de los pobres.",
+    "world": "Miqueas era de Moreset, una aldea de la Sefelá cerca de Laquis, en tiempos de Isaías. Vio caer Samaria ante Asiria y al ejército de Senaquerib arrasar las ciudades de la llanura de Judá en el 701 a. C. En Jerusalén, terratenientes ricos y dirigentes corruptos se apoderaban de los campos de los pobres.",
     "life": [
       { "title": "Campos robados", "text": "Los poderosos pasaban la noche planeando apoderarse de campos y casas, robando a las familias la herencia que debía seguir siendo suya." },
-      { "title": "Dirigentes a sueldo", "text": "Los jueces aceptaban sobornos, los sacerdotes enseñaban por precio y los profetas adivinaban por dinero, mientras decían que el SEÑOR estaba con ellos." },
+      { "title": "Dirigentes a sueldo", "text": "Los jueces aceptaban sobornos, los sacerdotes enseñaban por precio y los profetas adivinaban por dinero, mientras decían que Jehová estaba con ellos." },
       { "title": "Bajo su propia vid", "text": "La imagen de la paz es cada familia sentada bajo su vid y su higuera, con las espadas convertidas en arados." }
     ]
   }

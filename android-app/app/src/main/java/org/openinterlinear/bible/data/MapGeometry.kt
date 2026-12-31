@@ -20,7 +20,7 @@ import kotlin.math.tan
  */
 object Mercator {
     /** Map y of a latitude; the poles themselves are infinitely far away. */
-    fun y(lat: Double): Float = Math.toDegrees(-ln(tan(PI / 4 + Math.toRadians(lat.coerceIn(-84.0, 84.0)) / 2))).toFloat()
+    fun y(lat: Double): Float = Math.toDegrees(-ln(tan(PI / 4 + Math.toRadians(lat.coerceIn(-85.0511, 85.0511)) / 2))).toFloat()
 
     fun lat(y: Float): Double = Math.toDegrees(2 * atan(exp(-Math.toRadians(y.toDouble()))) - PI / 2)
 
@@ -45,10 +45,11 @@ data class MapBox(val left: Float, val top: Float, val right: Float, val bottom:
     fun overlaps(o: MapBox) = left < o.right && right > o.left && top < o.bottom && bottom > o.top
     fun inside(o: MapBox) = left >= o.left && right <= o.right && top >= o.top && bottom <= o.bottom
     fun contains(x: Float, y: Float) = x in left..right && y in top..bottom
+    fun moved(dx: Float) = MapBox(left + dx, top, right + dx, bottom)
 
     companion object {
-        /** All the land that has people on it. */
-        val WORLD = MapBox(-180f, Mercator.y(84.0), 180f, Mercator.y(-58.0))
+        /** The whole earth but for its poles: as high as it is wide. */
+        val WORLD = MapBox(-180f, -180f, 180f, 180f)
 
         fun of(west: Double, south: Double, east: Double, north: Double) =
             MapBox(west.toFloat(), Mercator.y(north), east.toFloat(), Mercator.y(south))
@@ -210,11 +211,17 @@ class Way(val line: MapLine, sea: List<IntRange>) {
 /** The coasts, lakes and rivers of the whole world, and today's borders. */
 class MapWorld(shapes: List<MapShape>) {
     /** Outlines whose inside is land; [seas] are the seas within them (the Caspian). */
-    val land = shapes.filter { it.kind == "land" }.map { MapLine.of(it.points) }
+    val land = shapes.filter { it.kind == "land" }.map { MapLine.of(whole(it.points)) }
     val seas = shapes.filter { it.kind == "hole" }.map { MapLine.of(it.points) }
     val lakes = shapes.filter { it.kind == "lake" }.map { MapLine.of(it.points) }
     val rivers = shapes.filter { it.kind == "river" }.map { MapLine.of(it.points) }
     val borders = shapes.filter { it.kind == "border" }.map { MapLine.of(it.points) }
+
+    /** Land that is cut at the date line or the pole reaches a little beyond it, so that the cut is not drawn as a coast. */
+    private fun whole(p: FloatArray) = FloatArray(p.size) {
+        val v = p[it]
+        if (it % 2 == 0) (if (v > 179.9f) 181f else if (v < -179.9f) -181f else v) else v
+    }
 }
 
 /**

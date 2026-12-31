@@ -130,7 +130,8 @@ export function mapShapes() {
   };
   for (const f of read(NATURAL_EARTH.land).features) {
     for (const poly of polygons(f.geometry)) {
-      if (poly[0].every((p) => p[1] < -60)) continue; // Antarctica
+      // Antarctica is there only so that the globe has a foot: its coast is roughly drawn, its islands left out.
+      if (poly[0].every((p) => p[1] < -60)) { if (area(poly[0]) > 1000) addRing('land', null, poly[0], 0.35); continue; }
       // Small islands are kept only near the Bible lands.
       if (!overlaps(poly[0], b) && area(poly[0]) < 0.4) continue;
       addRing('land', null, poly[0], tolerance(0.02));

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="records_land_title">భూములు, బావులు</string>
+    <string name="records_land_short">అబ్రాహాము, ఇతరులు ఏమి కొన్నారు, ఎవరి దగ్గర, ఎంతకు; బైబిల్లోని బావులు</string>
+    <string name="records_land_intro">అబ్రాహాము కొన్న పొలం ఎంత పెద్దది, ఎంత చెల్లించాడు? ప్రతి భూమి గురించి, ప్రతి బావి గురించి బైబిలు చెప్పేది, అది ఈనాడు ఎక్కడ ఉందో ఇక్కడ ఉంది.</string>
+    <string name="records_miracles_title">యేసు చేసిన అద్భుతాలు</string>
+    <string name="records_miracles_short">సువార్తలు విడిగా చెప్పిన ప్రతి అద్భుతం, చోటు వారీగా</string>
+    <string name="records_miracles_intro">సువార్తలు ఒక్కొక్కటిగా చెప్పిన అద్భుతాలు, అవి జరిగిన చోట్లతో. యేసు ఇంకా చాలా పనులు చేశాడని యోహాను రాశాడు (యోహాను 21:25).</string>
+    <string name="records_houses_title">యేసు వెళ్ళిన ఇళ్లు</string>
+    <string name="records_houses_short">అవి ఎవరివి, అక్కడ ఏమి జరిగింది, ఈనాడు ఎక్కడ చూపిస్తారు</string>
+    <string name="records_houses_intro">సువార్తలు తరచుగా మనల్ని ఒక ఇంట్లోకి తీసుకువెళ్తాయి. అవి చెప్పే ఇళ్లు, అక్కడ జరిగినవి ఇక్కడ ఉన్నాయి.</string>
+    <string name="records_land">కొన్న భూములు</string>
+    <string name="records_wells">బావులు</string>
+    <string name="records_galilee">గలిలయలో</string>
+    <string name="records_beyond">గలిలయ అవతల</string>
+    <string name="records_judea">యెరూషలేముకు వెళ్ళే దారిలో, అక్కడ</string>
+    <string name="records_child">చిన్నతనంలో</string>
+    <string name="records_galilee_tyre">గలిలయలో, తూరు దగ్గర</string>
+    <string name="records_bethany_jericho">బేతనియలో, యెరికోలో</string>
+    <string name="records_jerusalem">యెరూషలేములో, దాని దగ్గర</string>
+    <string name="record_buyer">కొన్నది</string>
+    <string name="record_seller">ఎవరి దగ్గర</string>
+    <string name="record_price">వెల</string>
+    <string name="record_size">పరిమాణం</string>
+    <string name="record_digger">తవ్వినది</string>
+    <string name="record_depth">లోతు</string>
+    <string name="record_tradition">సంప్రదాయం ఈ చోటును చూపిస్తుంది.</string>
+    <string name="record_about">సుమారు స్థలం.</string>
+    <string name="records_map">అన్నిటినీ పటంలో చూడండి</string>
+    <string name="records_scale">కొలత ప్రకారం గీసినది. మనిషి ఎత్తు 1.7 మీటర్లు.</string>
+    <string name="records_scale_depth">లోతును కొలత ప్రకారం గీశాం. మనిషి ఎత్తు 1.7 మీటర్లు.</string>
+    <string name="records_floors">%1$s అంతస్తుల భవనం ఎంత ఎత్తో అంత లోతు</string>
+    <string name="records_here">ఇక్కడ జరిగినట్టు బైబిలు చెప్పేవి</string>
+    <string name="records_read">ఇంకా చదవండి</string>
+    <string name="records_legend">గుర్తును తాకండి, లేదా చోటును ఎంచుకోండి:</string>
+</resources>

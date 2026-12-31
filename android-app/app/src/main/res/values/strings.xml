@@ -239,7 +239,7 @@
     <string name="intro_finds">Manuscripts and archaeology</string>
     <string name="intro_found_at">Found at %1$s</string>
     <string name="intro_kept">Kept at: %1$s</string>
-    <string name="intro_note">Introductions written for this app from widely accepted historical and archaeological sources. Where dates or authorship are debated, both the traditional view and the range most scholars hold are given.</string>
+    <string name="intro_note">Who wrote each book, when, where and to whom is given here only as far as the Bible says it, with the verses. The finds are kept in the museums named.</string>
     <string name="intro_map_hint">Use two fingers to move and zoom the map; tap a place to name it.</string>
     <string name="verse_actions">Bookmark, highlight or note</string>
     <string name="bookmark">Bookmark</string>
@@ -344,6 +344,7 @@
     <string name="verse_copied">Verse copied</string>
     <string name="search_help">Search for words in the Bible text, a place such as John 3:16, a Strong\'s number such as H430 or G26, or a Hebrew or Greek word.</string>
     <string name="search_try">Try</string>
+    <string name="search_word">love</string>
     <string name="recent_searches">Recent searches</string>
     <string name="clear">Clear</string>
     <string name="saved_empty_title">Nothing saved yet</string>
@@ -362,8 +363,6 @@
     <!-- Book context: timeline, world, daily life; "Life in Bible times" guide; whole-Bible timeline -->
     <string name="intro_when">Where it fits in history</string>
     <string name="intro_when_events">Events</string>
-    <string name="intro_when_written">Written</string>
-    <string name="intro_when_alt">Written (another view)</string>
     <string name="intro_world">The world at the time</string>
     <string name="intro_life">Daily life</string>
     <string name="intro_life_more">More: %1$s</string>
@@ -377,6 +376,9 @@
     <string name="guide_short">Homes, food, farming, money, worship and more</string>
     <string name="guide_intro">The customs and daily life behind the Bible\'s stories, with the verses they explain. All of it is stored in the app and works without internet.</string>
     <string name="guide_articles">Topics</string>
+    <string name="guide_daily">Daily life</string>
+    <string name="guide_signs">Customs and signs</string>
+    <string name="guide_signs_intro">What people did, what it meant to them, and which stories of the Bible it opens up. Where something is known only from later Jewish or Christian writings, the text says so.</string>
     <string name="guide_next">Next: %1$s</string>
     <string name="bibles_download_all">Download all (%1$.0f MB)</string>
     <string name="bibles_download_all_desc">Download every Bible listed here, one after another, to keep on this phone</string>
@@ -420,8 +422,8 @@
     <string name="atlas_elsewhere">Elsewhere in the world</string>
     <string name="atlas_more">More about this map</string>
     <string name="atlas_less">Show less</string>
-    <string name="atlas_note">Ancient borders are approximate: they show one moment, and many are debated.</string>
-    <string name="atlas_note_borders">Ancient borders are approximate. Today’s borders show who controls the land now; some are disputed.</string>
+    <string name="atlas_note">Ancient borders are approximate: they show one moment.</string>
+    <string name="atlas_note_borders">Ancient borders are approximate. Today’s borders show who controls the land now.</string>
     <string name="atlas_in_english">These notes are in English for now; a translation is coming.</string>
     <string name="atlas_legend">What the map shows</string>
     <string name="atlas_legend_power">A kingdom or empire of the time</string>
@@ -443,4 +445,8 @@
     <string name="atlas_stops">%1$s stops</string>
     <string name="atlas_way_note">The way between the stops follows the roads and sea lanes known from the time, and is approximate.</string>
     <string name="atlas_legend_sea">The part of a journey by sea</string>
+
+    <!-- On a map or an object, for a remote control or a keyboard. -->
+    <string name="keys_hold">Press OK, then move it with the arrows</string>
+    <string name="keys_held">The arrows move it. Back lets go.</string>
 </resources>

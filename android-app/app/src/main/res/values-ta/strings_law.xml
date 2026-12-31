@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What God told Israel to do and not to do: the Ten Commandments and the laws of Moses by topic. -->
+    <string name="law_title">கட்டளைகள்</string>
+    <string name="law_short">பத்துக் கட்டளைகள், இஸ்ரவேலர் செய்யவும் செய்யாதிருக்கவும் தேவன் சொன்னவை</string>
+    <string name="law_do">செய்யுங்கள்</string>
+    <string name="law_dont">செய்யாதீர்கள்</string>
+    <string name="law_all_do">செய்யவேண்டியவை</string>
+    <string name="law_all_dont">செய்யக்கூடாதவை</string>
+    <string name="law_both">எல்லாம்</string>
+    <string name="law_do_count">செய்யவேண்டியவை %1$s</string>
+    <string name="law_dont_count">செய்யக்கூடாதவை %1$s</string>
+    <string name="law_greatest">மிகப் பெரிய இரண்டு கட்டளைகள்</string>
+    <string name="law_ten">பத்துக் கட்டளைகள்</string>
+    <string name="law_topics">தலைப்பு வாரியாகக் கட்டளைகள்</string>
+    <string name="law_elsewhere">வேதாகமத்தில் வேறு இடங்களில்</string>
+    <string name="law_later">புதிய ஏற்பாட்டில்</string>
+    <string name="law_again">மோசே மறுபடியும் சொன்னபடி</string>
+    <string name="law_tablets">கற்பலகைகளை 3D-இல் பாருங்கள்</string>
+    <string name="law_calendar">எபிரெய நாட்காட்டியில் பண்டிகைகள்</string>
+    <!-- The credits page. -->
+    <string name="credits_pictures">படங்கள்</string>
+    <string name="credits_software">மென்பொருளும் எழுத்துருக்களும்</string>
+</resources>

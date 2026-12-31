@@ -19,11 +19,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -38,17 +40,20 @@ import org.openinterlinear.bible.data.GuideArticle
 import org.openinterlinear.bible.data.IntroRef
 import org.openinterlinear.bible.data.TimelineEra
 import org.openinterlinear.bible.ui.BackTopBar
+import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.Topic
 import org.openinterlinear.bible.ui.TopicCards
 import org.openinterlinear.bible.ui.articleLook
 import org.openinterlinear.bible.ui.eraLook
 import org.openinterlinear.bible.ui.theme.EmblemCard
 import org.openinterlinear.bible.ui.theme.EmblemTile
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.theme.TintCard
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.bookAccent
+import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -58,7 +63,7 @@ import org.openinterlinear.bible.ui.theme.headingGone
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.openinterlinear.bible.ui.theme.SectionTitle
 
-/** "Life in Bible times": the timeline, then one card per article. Everything is stored in the app. */
+/** "Life in Bible times": the timeline, then one card per article, about daily life or about customs and signs. Everything is stored in the app. */
 @Composable
 fun GuideScreen(
     container: AppContainer,
@@ -71,14 +76,13 @@ fun GuideScreen(
 ) {
     val lang = uiLanguage()
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang) }
+    var signs by rememberSaveable { mutableStateOf(false) }
     val bar = rememberBarScroll()
-    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.guide_title), onBack, bar) }) { padding ->
-        val list = articles ?: return@Scaffold Loading(padding)
+    PageScaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.guide_title), onBack, bar) }) { padding ->
+        val list = articles ?: return@PageScaffold Loading(padding)
+        val shown = list.filter { it.isSign == signs }
         LazyColumn(
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
             verticalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
             item {
@@ -91,23 +95,27 @@ fun GuideScreen(
                     listOf(Topic.TIMELINE to onTimeline, Topic.CALENDAR to onCalendar, Topic.FAMILY to onFamily, Topic.MAPS to onAtlas),
                 )
             }
-            item { SectionTitle(stringResource(R.string.guide_articles), Modifier.padding(top = Codex.space.m)) }
-            items(list, key = { it.key }) { a ->
+            item {
+                SectionTitle(stringResource(R.string.guide_articles), Modifier.padding(top = Codex.space.m))
+                ChoiceChips(listOf(false to stringResource(R.string.guide_daily), true to stringResource(R.string.guide_signs)), signs) { signs = it }
+                if (signs) Text(stringResource(R.string.guide_signs_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            items(shown, key = { it.key }) { a ->
                 EmblemCard(articleLook(a.key), onClick = { onArticle(a.key) }) {
                     Text(a.title, style = MaterialTheme.typography.titleSmall)
                     Text(a.summary, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            if (list.any { it.inEnglish || it.translation == "machine" }) {
-                item { TranslationNote(inEnglish = list.all { it.inEnglish }) }
+            if (shown.any { it.inEnglish || it.translation == "machine" }) {
+                item { TranslationNote(inEnglish = shown.all { it.inEnglish }) }
             }
         }
     }
 }
 
 /** The height of the picture that opens a topic's own screen. */
-internal val BANNER = 96.dp
+internal val BANNER = 128.dp
 
 /** An article's emblem and the first line of its title. */
 private val ARTICLE_HEADING = 92.dp
@@ -128,7 +136,7 @@ fun GuideArticleScreen(
     val article = articles?.getOrNull(index)
     val bar = rememberBarScroll()
     val listState = rememberLazyListState()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = {
             CodexPageTopBar(
@@ -140,13 +148,10 @@ fun GuideArticleScreen(
             )
         },
     ) { padding ->
-        val a = article ?: return@Scaffold Loading(padding)
+        val a = article ?: return@PageScaffold Loading(padding)
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
         ) {
             item {
                 EmblemTile(articleLook(a.key), Modifier.padding(top = Codex.space.xs, bottom = Codex.space.s), size = 56.dp)
@@ -180,14 +185,11 @@ fun TimelineScreen(container: AppContainer, onBack: () -> Unit, onIntro: (Int) -
     val lang = uiLanguage()
     val data by produceState<Pair<List<TimelineEra>, String>?>(null, lang) { value = container.repository.timeline(lang) }
     val bar = rememberBarScroll()
-    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.timeline_title), onBack, bar) }) { padding ->
-        val (eras, note) = data ?: return@Scaffold Loading(padding)
+    PageScaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.timeline_title), onBack, bar) }) { padding ->
+        val (eras, note) = data ?: return@PageScaffold Loading(padding)
         val rail = MaterialTheme.colorScheme.outlineVariant
         LazyColumn(
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
         ) {
             item {
                 SceneCard(Topic.TIMELINE.scene, Modifier.padding(bottom = Codex.space.m), picture = BANNER) {

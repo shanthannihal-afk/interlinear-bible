@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { OUT_DIR } from './paths.mjs';
 import { PACKS, EXTRA_TEXTS } from './sources.mjs';
+import { correct } from './renumber.mjs';
 
 // Work on an in-memory copy with the indexes the app creates on first launch.
 const core = new DatabaseSync(':memory:');
@@ -156,6 +157,40 @@ for (const t of EXTRA_TEXTS) {
   check(`text-${t.key}`, v > MIN[t.testament] && sample.length > 30 && marks === 0 && numbered && meta.copyright && meta.license,
     `${v} verses, ${marks} marks, Mal 4:1 ${numbered ? 'ok' : 'MISSING'}, ${sample.slice(0, 40)}`);
   db.close();
+}
+
+// Verse numbers (renumber.mjs): in every Bible, as the phone has it in the end, no verse
+// lies outside the core list, and the edges of the renumbered chapters say what they should.
+{
+  const core = new DatabaseSync(join(OUT_DIR, 'bible-core.db'), { readOnly: true });
+  const list = new Set(core.prepare('SELECT id FROM verse').all().map((r) => r.id));
+  core.close();
+  const verses = (file) => {
+    const db = new DatabaseSync(join(OUT_DIR, file), { readOnly: true });
+    let all = new Map(db.prepare('SELECT verse_id, text FROM verse_text').all().map((r) => [r.verse_id, r.text]));
+    const fix = file.startsWith('text-') && db.prepare('SELECT json FROM fix').get();
+    if (fix) all = correct(all, JSON.parse(fix.json));
+    db.close();
+    return all;
+  };
+  const files = [...[...PACKS.map((x) => x.lang), 'es'].map((l) => `pack-${l}.db`), ...EXTRA_TEXTS.map((t) => `text-${t.key}.db`)];
+  const bibles = new Map(files.map((f) => [f, verses(f)]));
+  const outside = files.flatMap((f) => [...bibles.get(f).keys()].filter((i) => !list.has(i)).map((i) => `${f} ${i}`));
+  check('no verse outside the list', outside.length === 0, `${files.length} Bibles, outside: ${outside.slice(0, 8).join(', ') || 'none'}`);
+  const EDGES = {
+    'pack-es.db': [[4013033, 'También vimos'], [4029040, 'Y Moisés dijo'], [9023029, 'Entonces David subió'], [14033011, 'por lo cual Jehová'],
+      [18038041, '¿Quién preparó al cuervo'], [18040005, 'Una vez hablé'], [28011012, 'Cercóme Ephraim'], [32001017, 'Mas Jehová había prevenido'],
+      [32002010, 'Y mandó Jehová al pez'], [44019041, 'Y habiendo dicho'], [47013014, 'La gracia del Señor']],
+    'text-en-web.db': [[45016025, 'Now to him who is able'], [45016027, 'to the only wise God']],
+    'text-es-bll.db': [[45016025, 'Ahora bien']],
+    'text-en-gnv.db': [[4013033, 'For there we saw'], [18041034, 'He beholdeth'], [21005001, 'Take heede to thy foote'], [27004001, 'Nebuchad-nezzar King'], [37001015, 'In the foure and twentieth']],
+    'text-en-tnt.db': [[43008012, 'Then spake Iesus agayne'], [43008017, 'It is also written'], [43018006, 'But assone as']],
+    'text-en-ojb.db': [[2020014, 'Thou shalt not commit'], [2020026, 'Neither shalt thou go up'], [5005021, '[[YOD]]'], [6021045, 'There naphal'], [18003001, 'After this opened'], [24031001, 'At the same time']],
+    'text-en-met.db': [[9020042, 'And Jonathan said'], [11018033, 'Next, he arranged'], [11022022, 'And he replied']],
+  };
+  const wrong = Object.entries(EDGES).flatMap(([f, edges]) => edges.filter(([i, start]) => !(bibles.get(f).get(i) ?? '').startsWith(start))
+    .map(([i]) => `${f} ${i} ${(bibles.get(f).get(i) ?? 'nothing').slice(0, 40)}`));
+  check('renumbered chapters', wrong.length === 0, wrong.join(' | ') || `${Object.values(EDGES).flat().length} edges`);
 }
 
 // Verse-text cleanups (parse-texts.mjs)

@@ -229,7 +229,7 @@
     <string name="intro_finds">చేతిప్రతులు, పురావస్తు ఆధారాలు</string>
     <string name="intro_found_at">దొరికిన చోటు: %1$s</string>
     <string name="intro_kept">ఇప్పుడు ఉన్న చోటు: %1$s</string>
-    <string name="intro_note">ఈ పరిచయాలు విస్తృతంగా అంగీకరించిన చారిత్రక, పురావస్తు ఆధారాల నుండి ఈ యాప్ కోసం రాయబడ్డాయి. కాలం లేదా రచయిత విషయంలో భిన్నాభిప్రాయాలు ఉన్నచోట సంప్రదాయ అభిప్రాయం, చాలామంది పండితుల అభిప్రాయం రెండూ ఇచ్చాం.</string>
+    <string name="intro_note">ప్రతి పుస్తకాన్ని ఎవరు, ఎప్పుడు, ఎక్కడ, ఎవరికి రాశారో బైబిలు చెప్పినంత వరకే, వచనాలతో ఇక్కడ ఇచ్చాం. దొరికిన వస్తువులు వాటి పక్కన పేర్కొన్న మ్యూజియంలలో ఉన్నాయి.</string>
     <string name="intro_map_hint">పటాన్ని జరపడానికి, పెద్దది చేయడానికి రెండు వేళ్లు వాడండి; పేరు చూడడానికి ఒక చోటును తాకండి.</string>
     <string name="verse_actions">బుక్‌మార్క్, రంగు గుర్తు, గమనిక</string>
     <string name="bookmark">బుక్‌మార్క్ చేయి</string>
@@ -334,6 +334,7 @@
     <string name="verse_copied">వచనం కాపీ అయింది</string>
     <string name="search_help">బైబిల్ పాఠంలోని పదాలు, యోహాను 3:16 వంటి వచనం, H430 లేదా G26 వంటి స్ట్రాంగ్స్ సంఖ్య, లేదా హీబ్రూ, గ్రీకు పదం కోసం వెతకండి.</string>
     <string name="search_try">ఇవి ప్రయత్నించండి</string>
+    <string name="search_word">ప్రేమ</string>
     <string name="recent_searches">ఇటీవలి శోధనలు</string>
     <string name="clear">తుడిచివేయి</string>
     <string name="saved_empty_title">ఇంకా ఏమీ భద్రపరచలేదు</string>
@@ -389,8 +390,8 @@
     <string name="atlas_elsewhere">ప్రపంచంలో మరోచోట</string>
     <string name="atlas_more">ఈ పటం గురించి మరింత</string>
     <string name="atlas_less">తక్కువ చూపించు</string>
-    <string name="atlas_note">ప్రాచీన సరిహద్దులు ఉజ్జాయింపు మాత్రమే: అవి ఒక సమయాన్ని చూపిస్తాయి; చాలావాటిపై చర్చ ఉంది.</string>
-    <string name="atlas_note_borders">ప్రాచీన సరిహద్దులు ఉజ్జాయింపు మాత్రమే. నేటి సరిహద్దులు ఇప్పుడు ఆ భూమి ఎవరి అధీనంలో ఉందో చూపిస్తాయి; కొన్ని వివాదాస్పదమైనవి.</string>
+    <string name="atlas_note">ప్రాచీన సరిహద్దులు ఉజ్జాయింపు మాత్రమే: అవి ఒక సమయాన్ని చూపిస్తాయి.</string>
+    <string name="atlas_note_borders">ప్రాచీన సరిహద్దులు ఉజ్జాయింపు మాత్రమే. నేటి సరిహద్దులు ఇప్పుడు ఆ భూమి ఎవరి అధీనంలో ఉందో చూపిస్తాయి.</string>
     <string name="atlas_in_english">ఈ వివరాలు ప్రస్తుతానికి ఇంగ్లీషులో ఉన్నాయి; అనువాదం వస్తుంది.</string>
     <string name="atlas_legend">పటం ఏమి చూపిస్తుంది</string>
     <string name="atlas_legend_power">ఆ కాలపు రాజ్యం లేదా సామ్రాజ్యం</string>
@@ -412,4 +413,8 @@
     <string name="atlas_stops">%1$s మజిలీలు</string>
     <string name="atlas_way_note">మజిలీల మధ్య దారి ఆ కాలపు తెలిసిన రహదారులను, సముద్ర మార్గాలను అనుసరిస్తుంది; అది ఉజ్జాయింపు మాత్రమే.</string>
     <string name="atlas_legend_sea">ప్రయాణంలో సముద్ర మార్గం</string>
+
+    <!-- On a map or an object, for a remote control or a keyboard. -->
+    <string name="keys_hold">OK నొక్కి, బాణం బటన్లతో కదపండి</string>
+    <string name="keys_held">బాణం బటన్లతో కదపండి. ఆపడానికి Back నొక్కండి.</string>
 </resources>

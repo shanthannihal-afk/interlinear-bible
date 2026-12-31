@@ -17,8 +17,8 @@ android {
         applicationId = "org.hebrewgreekbible.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 32
-        versionName = "1.9.0"
+        versionCode = 33
+        versionName = "1.10.0"
     }
 
     buildTypes {
@@ -41,6 +41,7 @@ android {
     }
     androidResources {
         noCompress += "br" // already compressed
+        localeFilters += listOf("en", "te", "hi", "ta", "es") // the app's own languages; drops the libraries' others
     }
     sourceSets {
         getByName("main") {

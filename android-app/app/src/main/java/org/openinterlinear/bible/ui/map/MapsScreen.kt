@@ -25,7 +25,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,8 +52,10 @@ import org.openinterlinear.bible.ui.guide.BANNER
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.EmblemCard
 import org.openinterlinear.bible.ui.theme.EmblemTile
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.uiLanguage
 
@@ -64,22 +65,31 @@ import org.openinterlinear.bible.ui.uiLanguage
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun MapsScreen(container: AppContainer, onBack: () -> Unit, onMap: (era: String, route: String?) -> Unit) {
+fun MapsScreen(container: AppContainer, onBack: () -> Unit, onMap: (era: String, route: String?) -> Unit, onLandmarks: () -> Unit, onRecords: (String) -> Unit) {
     val lang = uiLanguage()
     val atlas by produceState<Atlas?>(null, lang) { value = container.repository.atlas(lang) }
     val bar = rememberBarScroll()
-    Scaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.atlas_title), onBack, bar) }) { padding ->
-        val a = atlas ?: return@Scaffold Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    PageScaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.atlas_title), onBack, bar) }) { padding ->
+        val a = atlas ?: return@PageScaffold Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         LazyColumn(
-            contentPadding = PaddingValues(
-                start = Codex.space.l, end = Codex.space.l,
-                top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Codex.space.xl,
-            ),
+            contentPadding = padding.page(),
             verticalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
             item {
                 SceneCard(Topic.MAPS.scene, picture = BANNER) {
                     Text(stringResource(R.string.atlas_caption), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            item(key = "landmarks") {
+                EmblemCard(PLACE_LOOK, onClick = onLandmarks) {
+                    Text(stringResource(R.string.landmarks_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.landmarks_short), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            items(RecordKind.entries, key = { it.key }) { k ->
+                EmblemCard(k.look, onClick = { onRecords(k.key) }) {
+                    Text(stringResource(k.title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(k.short), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             items(a.maps, key = { it.era.key }) { m ->
@@ -88,12 +98,17 @@ fun MapsScreen(container: AppContainer, onBack: () -> Unit, onMap: (era: String,
                     Text(m.era.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                     Text(m.caption, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    if (m.routes.isNotEmpty()) FlowRow(
-                        Modifier.padding(top = Codex.space.s),
-                        horizontalArrangement = Arrangement.spacedBy(Codex.space.s),
-                        verticalArrangement = Arrangement.spacedBy(Codex.space.s),
-                    ) {
-                        for (r in m.routes) JourneyPill(r) { onMap(m.era.key, r.key) }
+                    for ((group, routes) in m.routes.groupBy { it.group }) {
+                        group?.let { groupName(it) }?.let {
+                            Text(stringResource(it), Modifier.padding(top = Codex.space.m), style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
+                        }
+                        FlowRow(
+                            Modifier.padding(top = Codex.space.s),
+                            horizontalArrangement = Arrangement.spacedBy(Codex.space.s),
+                            verticalArrangement = Arrangement.spacedBy(Codex.space.s),
+                        ) {
+                            for (r in routes) JourneyPill(r) { onMap(m.era.key, r.key) }
+                        }
                     }
                 }
             }
@@ -106,6 +121,14 @@ fun MapsScreen(container: AppContainer, onBack: () -> Unit, onMap: (era: String,
             }
         }
     }
+}
+
+/** What the journeys of one group are listed under. */
+private fun groupName(group: String) = when (group) {
+    "apostles" -> R.string.atlas_group_apostles
+    "paul" -> R.string.atlas_group_paul
+    "letters" -> R.string.atlas_group_letters
+    else -> null
 }
 
 /** The way into a journey: its name, with a play mark in its colour on the map. */

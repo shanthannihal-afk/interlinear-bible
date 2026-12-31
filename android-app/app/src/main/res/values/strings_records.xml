@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Land that was bought, wells, the miracles of Jesus and the houses he was in, place by place. -->
+    <string name="records_land_title">Land and wells</string>
+    <string name="records_land_short">What Abraham and others bought, from whom and for how much, and the wells of the Bible</string>
+    <string name="records_land_intro">How large was the field that Abraham bought, and what did he pay? Here is what the Bible says of each piece of land and each well, and where it is today.</string>
+    <string name="records_miracles_title">The miracles of Jesus</string>
+    <string name="records_miracles_short">Every one that the Gospels tell of by itself, place by place</string>
+    <string name="records_miracles_intro">The miracles that the Gospels tell one by one, at the places where they happened. John writes that Jesus did many more things than these (John 21:25).</string>
+    <string name="records_houses_title">Houses Jesus was in</string>
+    <string name="records_houses_short">Whose they were, what happened there and where they are shown today</string>
+    <string name="records_houses_intro">The Gospels often take us into a house. Here are the houses they tell of and what happened there.</string>
+    <string name="records_land">Land that was bought</string>
+    <string name="records_wells">Wells</string>
+    <string name="records_galilee">In Galilee</string>
+    <string name="records_beyond">Beyond Galilee</string>
+    <string name="records_judea">On the way to Jerusalem, and there</string>
+    <string name="records_child">As a child</string>
+    <string name="records_galilee_tyre">In Galilee and near Tyre</string>
+    <string name="records_bethany_jericho">In Bethany and Jericho</string>
+    <string name="records_jerusalem">In and near Jerusalem</string>
+    <string name="record_buyer">Bought by</string>
+    <string name="record_seller">Bought from</string>
+    <string name="record_price">Price</string>
+    <string name="record_size">Size</string>
+    <string name="record_digger">Dug by</string>
+    <string name="record_depth">Depth</string>
+    <string name="record_tradition">This is the place by tradition.</string>
+    <string name="record_about">Approximate place.</string>
+    <string name="records_map">See them all on the map</string>
+    <string name="records_scale">Drawn to scale. The person is 1.7 metres tall.</string>
+    <string name="records_scale_depth">The depth is drawn to scale. The person is 1.7 metres tall.</string>
+    <string name="records_floors">As deep as a building of %1$s floors is high</string>
+    <string name="records_here">What the Bible records here</string>
+    <string name="records_read">Read more</string>
+    <string name="records_legend">Tap a mark, or choose a place:</string>
+</resources>

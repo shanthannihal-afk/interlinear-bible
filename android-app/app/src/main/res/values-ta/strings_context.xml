@@ -3,8 +3,6 @@
 <resources>
     <string name="intro_when">வரலாற்றில் இதன் இடம்</string>
     <string name="intro_when_events">நிகழ்வுகள்</string>
-    <string name="intro_when_written">எழுதப்பட்ட காலம்</string>
-    <string name="intro_when_alt">எழுதப்பட்ட காலம் (மற்றொரு கருத்து)</string>
     <string name="intro_world">அக்கால உலகம்</string>
     <string name="intro_life">அன்றாட வாழ்க்கை</string>
     <string name="intro_life_more">மேலும்: %1$s</string>
@@ -18,6 +16,9 @@
     <string name="guide_short">வீடுகள், உணவு, விவசாயம், பணம், ஆராதனை இன்னும் பல</string>
     <string name="guide_intro">வேதாகமக் கதைகளுக்குப் பின்னால் உள்ள பழக்கவழக்கங்களும் அன்றாட வாழ்க்கையும், அவை விளக்கும் வசனங்களோடு. இவை அனைத்தும் ஆப்பிலேயே உள்ளன; இணையம் இல்லாமல் இயங்கும்.</string>
     <string name="guide_articles">தலைப்புகள்</string>
+    <string name="guide_daily">அன்றாட வாழ்க்கை</string>
+    <string name="guide_signs">வழக்கங்களும் அடையாளங்களும்</string>
+    <string name="guide_signs_intro">மக்கள் என்ன செய்தார்கள், அது அவர்களுக்கு என்ன பொருள் தந்தது, வேதாகமத்தின் எந்தக் கதைகளை அது திறந்து காட்டுகிறது. பிற்கால யூத அல்லது கிறிஸ்தவ நூல்களிலிருந்து மட்டுமே தெரிந்தவை என்றால், அங்கேயே சொல்லியிருக்கிறோம்.</string>
     <string name="guide_next">அடுத்து: %1$s</string>
     <string name="bibles_download_all">அனைத்தையும் பதிவிறக்கு (%1$.0f MB)</string>
     <string name="bibles_download_all_desc">இங்குள்ள ஒவ்வொரு வேதாகமத்தையும் ஒன்றன்பின் ஒன்றாகப் பதிவிறக்கி இந்த ஃபோனில் வைத்திருங்கள்</string>

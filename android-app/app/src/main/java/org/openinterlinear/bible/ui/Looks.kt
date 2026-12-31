@@ -24,13 +24,17 @@ import org.openinterlinear.bible.ui.theme.SceneCard
 import org.openinterlinear.bible.ui.theme.onSceneQuiet
 import org.openinterlinear.bible.ui.theme.widestWord
 
-/** The background topics of the Bible tab, each with the picture and colour it keeps everywhere. */
+/** The background topics of the Today tab, each with the picture and colour it keeps everywhere. */
 enum class Topic(val scene: Scene, @StringRes val title: Int, @StringRes val note: Int) {
+    LAW(Scene.LAW, R.string.law_title, R.string.law_short),
     TIMELINE(Scene.TIMELINE, R.string.timeline_title, R.string.timeline_short),
     CALENDAR(Scene.CALENDAR, R.string.calendar_title, R.string.calendar_short),
     LIFE(Scene.LIFE, R.string.guide_title, R.string.guide_short),
     FAMILY(Scene.FAMILY, R.string.family_title, R.string.family_short),
     MAPS(Scene.MAPS, R.string.atlas_title, R.string.atlas_short),
+    OBJECTS(Scene.OBJECTS, R.string.objects_title, R.string.objects_short),
+    FINDS(Scene.FINDS, R.string.finds_title, R.string.finds_short),
+    EVIDENCE(Scene.EVIDENCE, R.string.evidence_title, R.string.evidence_short),
 }
 
 /** [topics] as picture cards, two side by side where their words have room; an odd last one is wide. */
@@ -51,7 +55,7 @@ fun TopicCards(topics: List<Pair<Topic, () -> Unit>>, modifier: Modifier = Modif
 
 @Composable
 private fun TopicCard(topic: Topic, modifier: Modifier = Modifier, wide: Boolean = false, onClick: () -> Unit) {
-    SceneCard(topic.scene, modifier, picture = if (wide) 72.dp else 56.dp, onClick = onClick) {
+    SceneCard(topic.scene, modifier, picture = if (wide) 128.dp else 100.dp, onClick = onClick) {
         Text(stringResource(topic.title), style = MaterialTheme.typography.titleSmall)
         Text(stringResource(topic.note), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall, color = onSceneQuiet())
     }
@@ -108,6 +112,20 @@ fun articleLook(key: String): Look = when (key) {
     "rome" -> Look(Emblem.COLUMN, Rust)
     "death" -> Look(Emblem.TOMB, Slate)
     "writing" -> Look(Emblem.PEN, Teal)
+    "sign-robe" -> Look(Emblem.TORN, Violet)
+    "sign-corban" -> Look(Emblem.TABLETS, Slate)
+    "sign-wedding" -> Look(Emblem.LAMP, Rust)
+    "sign-birth" -> Look(Emblem.SWADDLED, Sea)
+    "sign-covenant" -> Look(Emblem.STONE, Olive)
+    "sign-welcome" -> Look(Emblem.SANDALS, Clay)
+    "sign-hands" -> Look(Emblem.HAND, Gold)
+    "sign-grief" -> Look(Emblem.WATER, Night)
+    "sign-vows" -> Look(Emblem.SCALES, Teal)
+    "sign-words" -> Look(Emblem.TASSEL, Lapis)
+    "sign-day" -> Look(Emblem.SUN, Ochre)
+    "sign-prophets" -> Look(Emblem.JAR, Rubric)
+    "sign-jesus" -> Look(Emblem.CROSS, Rubric)
+    "sign-apostles" -> Look(Emblem.SHIP, Lapis)
     "family-about" -> Look(Emblem.FAMILY, Olive)
     "family-ages" -> Look(Emblem.TREE, Teal)
     "family-nations" -> Look(Emblem.NATIONS, Sea)

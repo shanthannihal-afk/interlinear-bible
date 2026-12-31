@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hills on the maps, and how hilly the journeys are. -->
+<resources>
+    <string name="atlas_hills">Montes en relieve (3D)</string>
+    <string name="atlas_metres">%1$s m</string>
+    <string name="atlas_times_higher">relieve ×%1$s</string>
+    <string name="atlas_legend_road">Un camino principal de la época, más o menos por donde pasaba</string>
+    <string name="atlas_legend_peak">Un monte y su altura</string>
+    <string name="atlas_hills_note">En el mapa inclinado los montes se dibujan varias veces más altos de lo que son, porque si no apenas se verían; el mapa dice cuántas veces. Alturas: GMTED2010, Servicio Geológico de los Estados Unidos (dominio público).</string>
+    <string name="way_highest">Lo más alto: unos %1$s m</string>
+    <string name="way_lowest">Lo más bajo: unos %1$s m</string>
+    <string name="way_days">A pie, a 30 km al día: unos %1$s días</string>
+    <string name="way_all">En total, unos %1$s m de subida y unos %2$s m de bajada, según la línea del mapa</string>
+    <string name="way_up">Desde la parada anterior: unos %1$s m de subida</string>
+    <string name="way_down">Desde la parada anterior: unos %1$s m de bajada</string>
+    <string name="way_up_down">Desde la parada anterior: unos %1$s m de subida y unos %2$s m de bajada</string>
+    <string name="way_above">unos %1$s m sobre el nivel del mar</string>
+    <string name="way_below">unos %1$s m bajo el nivel del mar</string>
+    <string name="way_profile">Hasta dónde sube el camino</string>
+    <string name="atlas_group_apostles">Los apóstoles y sus ayudantes</string>
+    <string name="atlas_group_paul">Pablo</string>
+    <string name="atlas_group_letters">Cartas a las iglesias</string>
+    <string name="atlas_north">Norte arriba</string>
+    <string name="atlas_search">Buscar en el mapa</string>
+    <string name="atlas_search_hint">Lugar, reino o viaje</string>
+    <string name="atlas_search_none">No hay nada con ese nombre en estos mapas.</string>
+    <string name="atlas_places_here">Lugares de aquí en este mapa</string>
+    <string name="atlas_kingdom">Reino</string>
+    <string name="atlas_legend_landmark">Un lugar señalado o con nombre propio; una gota es una fuente, un pozo o un estanque</string>
+    <string name="landmarks_title">Lugares señalados y fotos</string>
+    <string name="landmarks_short">Quién puso nombre a los lugares de la Biblia, por qué, y cómo son hoy</string>
+    <string name="landmarks_intro">Agar, Jacob, Moisés y otros pusieron a los lugares nombres que cuentan lo que pasó allí. Aquí están sus historias, y fotos reales de esos y otros lugares tal como son hoy.</string>
+    <string name="landmarks_more">Otros lugares tal como son hoy</string>
+    <string name="place_photo">Ver la foto y la historia</string>
+    <string name="place_name">El nombre</string>
+    <string name="place_today">Hoy</string>
+    <string name="place_on_map">Verlo en el mapa</string>
+    <string name="place_taken">Tomada en %1$s</string>
+    <string name="place_our_time">El lugar en nuestro tiempo. Los edificios de la foto son a menudo mucho más recientes que la Biblia.</string>
+    <string name="place_download">Descargar la foto grande (%1$s)</string>
+    <string name="place_download_all">Descargar todas las fotos de lugares (%1$s)</string>
+</resources>

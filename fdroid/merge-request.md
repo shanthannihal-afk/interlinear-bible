@@ -16,8 +16,9 @@ are in English, Telugu, Hindi, Tamil and Spanish.
 * Code licence: GPL-3.0-or-later
 * No ads, no accounts, no tracking. Permissions: notifications and boot-completed,
   for an optional daily reading reminder, and internet, used only when the reader
-  taps Download on one of the extra free Bibles (files from this project's GitHub
-  releases, listed with their SHA-256 in the APK). Everything else works offline.
+  taps Download on one of the extra free Bibles, a 3D object or the large photos (files
+  from this project's GitHub releases, listed with their SHA-256 in the APK). Everything
+  else works offline.
 * No proprietary dependencies (AndroidX, Jetpack Compose, Kotlin coroutines,
   org.brotli:dec). The Google dependency-info block is turned off.
 

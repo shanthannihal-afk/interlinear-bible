@@ -89,7 +89,7 @@ fun BibleMap(
     val halo = map.land.copy(alpha = 0.8f)
 
     val density = LocalDensity.current.density
-    val camera = remember(markers) { MapCamera(density) }
+    val camera = remember(markers) { MapCamera(density, globe = false) }
     val painter = remember { MapPainter() }
     val home = remember(markers) { fit(markers) }
     var moved by remember(markers) { mutableStateOf(false) }

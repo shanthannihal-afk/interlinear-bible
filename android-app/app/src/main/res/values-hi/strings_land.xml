@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hills on the maps, and how hilly the journeys are. -->
+<resources>
+    <string name="atlas_hills">उठी हुई पहाड़ियाँ (3D)</string>
+    <string name="atlas_metres">%1$s मी.</string>
+    <string name="atlas_times_higher">पहाड़ियाँ %1$s गुना ऊँची</string>
+    <string name="atlas_legend_road">उस समय का मुख्य मार्ग, मोटे तौर पर जहाँ से वह जाता था</string>
+    <string name="atlas_legend_peak">एक पर्वत और उसकी ऊँचाई</string>
+    <string name="atlas_hills_note">झुके हुए नक्शे पर पहाड़ियाँ असल से कई गुना ऊँची बनाई गई हैं, नहीं तो वे मुश्किल से दिखतीं; कितने गुना, यह नक्शे पर लिखा है। ऊँचाइयाँ: GMTED2010, यू.एस. जियोलॉजिकल सर्वे (पब्लिक डोमेन)।</string>
+    <string name="way_highest">सबसे ऊँचा: लगभग %1$s मी.</string>
+    <string name="way_lowest">सबसे नीचा: लगभग %1$s मी.</string>
+    <string name="way_days">पैदल, 30 कि.मी. प्रतिदिन: लगभग %1$s दिन</string>
+    <string name="way_all">नक्शे की रेखा के अनुसार कुल मिलाकर लगभग %1$s मी. चढ़ाई और लगभग %2$s मी. उतराई</string>
+    <string name="way_up">पिछले पड़ाव से: लगभग %1$s मी. चढ़ाई</string>
+    <string name="way_down">पिछले पड़ाव से: लगभग %1$s मी. उतराई</string>
+    <string name="way_up_down">पिछले पड़ाव से: लगभग %1$s मी. चढ़ाई, लगभग %2$s मी. उतराई</string>
+    <string name="way_above">समुद्र तल से लगभग %1$s मी. ऊपर</string>
+    <string name="way_below">समुद्र तल से लगभग %1$s मी. नीचे</string>
+    <string name="way_profile">रास्ता कितना ऊँचा जाता है</string>
+    <string name="atlas_group_apostles">प्रेरित और उनके सहायक</string>
+    <string name="atlas_group_paul">पौलुस</string>
+    <string name="atlas_group_letters">कलीसियाओं को पत्र</string>
+    <string name="atlas_north">उत्तर ऊपर</string>
+    <string name="atlas_search">नक्शे में खोजें</string>
+    <string name="atlas_search_hint">जगह, राज्य या यात्रा</string>
+    <string name="atlas_search_none">इन नक्शों में इस नाम का कुछ नहीं है।</string>
+    <string name="atlas_places_here">इस नक्शे पर यहाँ की जगहें</string>
+    <string name="atlas_kingdom">राज्य</string>
+    <string name="atlas_legend_landmark">कोई खास जगह या वह जगह जिसे नाम दिया गया; बूंद का मतलब सोता, कुआँ या कुंड</string>
+    <string name="landmarks_title">खास जगहें और फ़ोटो</string>
+    <string name="landmarks_short">बाइबल की जगहों के नाम किसने और क्यों रखे, और वे आज कैसी दिखती हैं</string>
+    <string name="landmarks_intro">हाजिरा, याकूब, मूसा और दूसरों ने जगहों को ऐसे नाम दिए जो बताते हैं कि वहाँ क्या हुआ था। यहाँ उनकी कहानियाँ हैं, और इन जगहों तथा दूसरी जगहों की असली फ़ोटो कि वे आज कैसी दिखती हैं।</string>
+    <string name="landmarks_more">दूसरी जगहें आज कैसी दिखती हैं</string>
+    <string name="place_photo">फ़ोटो और कहानी देखें</string>
+    <string name="place_name">नाम</string>
+    <string name="place_today">आज</string>
+    <string name="place_on_map">नक्शे पर देखें</string>
+    <string name="place_taken">%1$s में ली गई</string>
+    <string name="place_our_time">यह जगह हमारे समय में। फ़ोटो में दिखने वाली इमारतें अक्सर बाइबल के समय से बहुत बाद की हैं।</string>
+    <string name="place_download">बड़ी फ़ोटो डाउनलोड करें (%1$s)</string>
+    <string name="place_download_all">जगहों की सभी फ़ोटो डाउनलोड करें (%1$s)</string>
+</resources>

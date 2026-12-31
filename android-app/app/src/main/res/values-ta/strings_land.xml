@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hills on the maps, and how hilly the journeys are. -->
+<resources>
+    <string name="atlas_hills">எழுந்து நிற்கும் மலைகள் (3D)</string>
+    <string name="atlas_metres">%1$s மீ.</string>
+    <string name="atlas_times_higher">மலைகள் %1$s மடங்கு உயரமாக</string>
+    <string name="atlas_legend_road">அக்காலத்தின் முக்கியச் சாலை, ஏறக்குறைய அது சென்ற வழி</string>
+    <string name="atlas_legend_peak">ஒரு மலையும் அதன் உயரமும்</string>
+    <string name="atlas_hills_note">சாய்ந்த வரைபடத்தில் மலைகள் உண்மையைவிடப் பல மடங்கு உயரமாக வரையப்பட்டுள்ளன; இல்லையெனில் அவை அரிதாகவே தெரியும். எத்தனை மடங்கு என்பது வரைபடத்தில் எழுதப்பட்டுள்ளது. உயரங்கள்: GMTED2010, யு.எஸ். ஜியாலஜிக்கல் சர்வே (பொதுக் களம்).</string>
+    <string name="way_highest">மிக உயரம்: சுமார் %1$s மீ.</string>
+    <string name="way_lowest">மிகத் தாழ்வு: சுமார் %1$s மீ.</string>
+    <string name="way_days">நடந்து, நாளுக்கு 30 கி.மீ.: சுமார் %1$s நாட்கள்</string>
+    <string name="way_all">வரைபடக் கோட்டின்படி மொத்தம் சுமார் %1$s மீ. ஏற்றம், சுமார் %2$s மீ. இறக்கம்</string>
+    <string name="way_up">முந்தைய இடத்திலிருந்து: சுமார் %1$s மீ. ஏற்றம்</string>
+    <string name="way_down">முந்தைய இடத்திலிருந்து: சுமார் %1$s மீ. இறக்கம்</string>
+    <string name="way_up_down">முந்தைய இடத்திலிருந்து: சுமார் %1$s மீ. ஏற்றம், சுமார் %2$s மீ. இறக்கம்</string>
+    <string name="way_above">கடல் மட்டத்திற்கு மேல் சுமார் %1$s மீ.</string>
+    <string name="way_below">கடல் மட்டத்திற்குக் கீழே சுமார் %1$s மீ.</string>
+    <string name="way_profile">வழி எவ்வளவு உயரம் செல்கிறது</string>
+    <string name="atlas_group_apostles">அப்போஸ்தலர்களும் உதவியாளர்களும்</string>
+    <string name="atlas_group_paul">பவுல்</string>
+    <string name="atlas_group_letters">சபைகளுக்குக் கடிதங்கள்</string>
+    <string name="atlas_north">வடக்கு மேலே</string>
+    <string name="atlas_search">வரைபடத்தில் தேடுங்கள்</string>
+    <string name="atlas_search_hint">இடம், ராஜ்யம் அல்லது பயணம்</string>
+    <string name="atlas_search_none">இந்த வரைபடங்களில் அந்தப் பெயரில் எதுவும் இல்லை.</string>
+    <string name="atlas_places_here">இந்த வரைபடத்தில் இங்குள்ள இடங்கள்</string>
+    <string name="atlas_kingdom">ராஜ்யம்</string>
+    <string name="atlas_legend_landmark">முக்கிய இடம் அல்லது பெயரிடப்பட்ட இடம்; துளி என்றால் ஊற்று, கிணறு அல்லது குளம்</string>
+    <string name="landmarks_title">முக்கிய இடங்களும் படங்களும்</string>
+    <string name="landmarks_short">பைபிளின் இடங்களுக்கு யார், ஏன் பெயரிட்டார்கள், இன்று அவை எப்படி இருக்கின்றன</string>
+    <string name="landmarks_intro">ஆகார், யாக்கோபு, மோசே மற்றும் பிறர் தங்களுக்கு நடந்ததைச் சொல்லும் பெயர்களை இடங்களுக்கு வைத்தார்கள். அவர்களின் கதைகளும், இந்த இடங்களும் மற்ற இடங்களும் இன்று எப்படி இருக்கின்றன என்பதைக் காட்டும் உண்மையான புகைப்படங்களும் இங்கே உள்ளன.</string>
+    <string name="landmarks_more">மற்ற இடங்கள் இன்று</string>
+    <string name="place_photo">படத்தையும் கதையையும் பாருங்கள்</string>
+    <string name="place_name">பெயர்</string>
+    <string name="place_today">இன்று</string>
+    <string name="place_on_map">வரைபடத்தில் பாருங்கள்</string>
+    <string name="place_taken">%1$s இல் எடுக்கப்பட்டது</string>
+    <string name="place_our_time">இந்த இடம் நம் காலத்தில். படத்தில் உள்ள கட்டடங்கள் பல நேரங்களில் வேதாகம காலத்துக்கு மிகவும் பிற்பட்டவை.</string>
+    <string name="place_download">பெரிய படத்தைப் பதிவிறக்குங்கள் (%1$s)</string>
+    <string name="place_download_all">இடங்களின் எல்லாப் படங்களையும் பதிவிறக்குங்கள் (%1$s)</string>
+</resources>

@@ -266,6 +266,27 @@ export const OPENBIBLE_XREF = {
   file: 'openbible/cross-references.zip',
 };
 
+// What the maps, 3D objects, photos and quotations of the app rest on. Nothing here is downloaded by the pipeline: tools/ makes
+// it into assets and into the files of the release that assets/three/objects.json names. Shown under "Sources, licences and credits".
+export const WORLD_SOURCES = [
+  ['heights', 'GMTED2010, SRTM and ETOPO1', 'Public Domain', 'https://www.usgs.gov/coastal-changes-and-impacts/gmted2010',
+    'Heights of the land and depths of the sea on the maps, and the climb of the journeys. GMTED2010 and SRTM data courtesy of the U.S. Geological Survey and NASA; ETOPO1: NOAA, Amante and Eakins 2009, doi:10.7289/V5C8276M. Simplified and packed for the phone.'],
+  ['geocoding', 'OpenBible.info Bible Geocoding, Wikipedia and Wikidata', 'CC BY 4.0', 'https://www.openbible.info/geo/',
+    'Where the places of the Bible lie: used to set and to check the positions on the maps.'],
+  ['place-photos', 'Photos of Bible places today', 'CC BY, CC BY-SA, CC0 or Public Domain', 'https://commons.wikimedia.org',
+    'Real photos from Wikimedia Commons, made smaller. The maker, the licence and the page of each photo stand beside it on the page of the place; the full list is docs/photos.md in the app\'s repository.'],
+  ['find-photos', 'Photos of real finds', 'CC BY, CC BY-SA, CC0 or Public Domain', 'https://commons.wikimedia.org',
+    'Real photos of the original finds from Wikimedia Commons, made smaller, some cropped. The maker, the licence and the page of each photo stand beside it; the full list is docs/photos.md in the app\'s repository.'],
+  ['evidence', 'Old translations of ancient writings', 'Public Domain', 'https://archive.org',
+    'The words quoted under "Evidence outside the Bible": George A. Barton, Archaeology and the Bible; Robert W. Rogers, Cuneiform Parallels to the Old Testament; A. Cowley, Aramaic Papyri of the Fifth Century B.C.; William Whiston\'s Josephus; Tacitus by Church and Brodribb; Suetonius by Alexander Thomson; Pliny by William Melmoth.'],
+  ['models', '3D objects of this app', 'CC BY-SA 4.0', 'https://github.com/shanthannihal-afk/interlinear-bible',
+    'Models of how things may have looked, made for this app with Blender from the words of the Bible and from real finds. The person beside them is a MakeHuman figure (CC0). Letters on them: the fonts Inter and Noto Sans Hebrew (SIL Open Font License).'],
+  ['materials', 'ambientCG and Poly Haven', 'CC0', 'https://ambientcg.com',
+    'Photos of gold, wood, cloth, stone and other materials on the 3D objects (polyhaven.com: linen, wool, leather, sandstone, plaster, thatch).'],
+  ['stones', 'Photos of real gemstones', 'CC BY, CC BY-SA, CC0 or Public Domain', 'https://commons.wikimedia.org',
+    'On the gems, cropped and evened out, from Wikimedia Commons: lapis lazuli, jasper (CC BY 2.0) and chrysoprase (CC BY-SA 4.0) by James St. John; turquoise by Mike Beauregard (CC BY 2.0); carnelian by Simon Eugster (CC BY-SA 3.0); emerald by Géry Parent (CC BY-SA 4.0); amber by Ghedo (CC BY-SA 4.0); amethyst by Lodewicus de Honsvels (CC0); chalcedony by GemSpecimens (CC0); peridot by Elade53 (Public Domain). Their pages are listed in docs/photos.md.'],
+];
+
 export const allDownloads = () => [
   NATURAL_EARTH.land, NATURAL_EARTH.lakes, NATURAL_EARTH.rivers, NATURAL_EARTH.countries, OPENBIBLE_XREF,
   ...STEPBIBLE.hebrew, ...STEPBIBLE.greek,

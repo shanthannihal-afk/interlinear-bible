@@ -38,7 +38,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -84,6 +83,8 @@ import org.openinterlinear.bible.ui.theme.CodexTopBar
 import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.LeafCard
 import org.openinterlinear.bible.ui.theme.LinkText
+import org.openinterlinear.bible.ui.theme.OPEN_BOOK
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.bookAccent
@@ -93,6 +94,7 @@ import org.openinterlinear.bible.data.CrossRef
 import org.openinterlinear.bible.data.Mark
 import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.data.Settings
+import org.openinterlinear.bible.data.Shown
 import org.openinterlinear.bible.data.Verse
 import org.openinterlinear.bible.data.Word
 import org.openinterlinear.bible.speech.rememberSpeaker
@@ -117,6 +119,7 @@ fun ReaderScreen(
     onIntro: (book: Int) -> Unit,
     onOpenVerse: (verseId: Int) -> Unit,
     onPerson: (id: Int) -> Unit = {},
+    onShown: (Shown) -> Unit = {},
 ) {
     // The chapter on the page (book × 1000 + chapter; 0 before the first), which outlives a
     // visit to another screen, so coming back finds the reader's place and not the top.
@@ -175,8 +178,9 @@ fun ReaderScreen(
     }
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
+        widest = OPEN_BOOK,
         topBar = {
             CodexTopBar(
                 // The chapter number stays whole when a long book name is cut short.
@@ -262,6 +266,7 @@ fun ReaderScreen(
         val crossRefs by produceState<List<CrossRef>?>(null, verseId, settings.verseText, lang) {
             value = container.repository.crossReferences(verseId, settings.verseText, lang)
         }
+        val shownOfVerse by produceState(emptyList<Shown>(), verseId, lang) { value = container.objects.ofVerse(verseId, lang) }
         val v = state.verses.firstOrNull { it.id == verseId }
         val reference = "${state.title}:${Ref.verse(verseId)}"
         val translation = verseTexts.firstOrNull { it.key == settings.verseText }?.translation ?: BSB_NAME
@@ -283,6 +288,11 @@ fun ReaderScreen(
                 onOpenVerse(target)
             },
             onDismiss = { actionsFor = null },
+            shown = shownOfVerse,
+            onShown = {
+                actionsFor = null
+                onShown(it)
+            },
         )
     }
 

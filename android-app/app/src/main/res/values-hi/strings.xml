@@ -52,7 +52,7 @@
     <string name="source_found_in">इनमें मिलता है: %1$s</string>
     <string name="source_qere">क़ेरे: शास्त्रियों का हाशिये वाला पाठ, जिसे अनुवाद अपनाते हैं</string>
     <string name="source_restored">समानांतर अंश से पुनर्स्थापित (लेनिनग्राद पांडुलिपि में नहीं)</string>
-    <string name="source_lxx">यूनानी सेप्टुआजिंट में सुरक्षित अतिरिक्त पाठ</string>
+    <string name="source_lxx">यूनानी सेप्टुआजेंट में सुरक्षित अतिरिक्त पाठ</string>
 
     <string name="search_hint">शब्द, यूहन्ना 3:16 या H430</string>
     <string name="search_none">कोई पद नहीं मिला</string>
@@ -117,7 +117,7 @@
     <string name="no_engine_text">आपके फ़ोन में टेक्स्ट-टू-स्पीच इंजन नहीं है। ऐप स्टोर से \"Speech Services by Google\" (या %1$s वाला कोई अन्य इंजन) इंस्टॉल करें।</string>
     <string name="open_voice_settings">आवाज़ सेटिंग्स खोलें</string>
 
-    <string name="about_text">बाइबिल को इब्रानी, अरामी और यूनानी में शब्द-दर-शब्द पढ़ें। सबके लिए मुफ़्त: कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, ऑफ़लाइन काम करता है।</string>
+    <string name="about_text">बाइबिल को इब्रानी, अरामी और यूनानी में शब्द-दर-शब्द पढ़ें। सबके लिए मुफ्त: कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, ऑफ़लाइन काम करता है।</string>
     <string name="about_licenses">ऐप कोड: GNU GPL v3 या बाद का। बाइबिल डेटा: CC BY-SA 4.0।</string>
     <string name="sources">स्रोत</string>
     <string name="machine_translated">मशीन अनुवाद · त्रुटियाँ हो सकती हैं</string>
@@ -229,7 +229,7 @@
     <string name="intro_finds">पांडुलिपियाँ और पुरातत्व</string>
     <string name="intro_found_at">मिला: %1$s</string>
     <string name="intro_kept">अब यहाँ रखा है: %1$s</string>
-    <string name="intro_note">ये परिचय व्यापक रूप से स्वीकृत ऐतिहासिक और पुरातात्विक स्रोतों से इस ऐप के लिए लिखे गए हैं। जहाँ समय या लेखक पर मतभेद है, वहाँ पारंपरिक मत और अधिकांश विद्वानों का मत दोनों दिए गए हैं।</string>
+    <string name="intro_note">हर पुस्तक किसने, कब, कहाँ और किसे लिखी, यह यहाँ उतना ही दिया गया है जितना बाइबल बताती है, वचनों के साथ। मिली हुई वस्तुएँ उनके साथ लिखे संग्रहालयों में हैं।</string>
     <string name="intro_map_hint">नक्शा खिसकाने और बड़ा करने के लिए दो उँगलियों का प्रयोग करें; नाम देखने के लिए किसी स्थान को छुएँ।</string>
     <string name="verse_actions">बुकमार्क, रंग या नोट</string>
     <string name="bookmark">बुकमार्क करें</string>
@@ -334,6 +334,7 @@
     <string name="verse_copied">पद कॉपी हो गया</string>
     <string name="search_help">बाइबल पाठ के शब्द, यूहन्ना 3:16 जैसा वचन, H430 या G26 जैसी स्ट्रॉन्ग संख्या, या कोई इब्रानी या यूनानी शब्द खोजें।</string>
     <string name="search_try">ये आज़माएँ</string>
+    <string name="search_word">प्रेम</string>
     <string name="recent_searches">हाल की खोजें</string>
     <string name="clear">मिटाएँ</string>
     <string name="saved_empty_title">अभी कुछ सहेजा नहीं गया</string>
@@ -389,8 +390,8 @@
     <string name="atlas_elsewhere">दुनिया में कहीं और</string>
     <string name="atlas_more">इस नक्शे के बारे में और</string>
     <string name="atlas_less">कम दिखाएँ</string>
-    <string name="atlas_note">प्राचीन सीमाएँ अनुमानित हैं: वे एक ही समय दिखाती हैं, और बहुतों पर मतभेद है।</string>
-    <string name="atlas_note_borders">प्राचीन सीमाएँ अनुमानित हैं। आज की सीमाएँ दिखाती हैं कि भूमि अभी किसके नियंत्रण में है; कुछ विवादित हैं।</string>
+    <string name="atlas_note">प्राचीन सीमाएँ अनुमानित हैं: वे एक ही समय दिखाती हैं।</string>
+    <string name="atlas_note_borders">प्राचीन सीमाएँ अनुमानित हैं। आज की सीमाएँ दिखाती हैं कि भूमि अभी किसके नियंत्रण में है।</string>
     <string name="atlas_in_english">ये विवरण अभी अंग्रेज़ी में हैं; अनुवाद आने वाला है।</string>
     <string name="atlas_legend">नक्शा क्या दिखाता है</string>
     <string name="atlas_legend_power">उस समय का राज्य या साम्राज्य</string>
@@ -412,4 +413,8 @@
     <string name="atlas_stops">%1$s पड़ाव</string>
     <string name="atlas_way_note">पड़ावों के बीच का मार्ग उस समय की ज्ञात सड़कों और समुद्री मार्गों पर चलता है, और अनुमानित है।</string>
     <string name="atlas_legend_sea">यात्रा का समुद्री भाग</string>
+
+    <!-- On a map or an object, for a remote control or a keyboard. -->
+    <string name="keys_hold">OK दबाएँ, फिर तीर वाले बटनों से चलाएँ</string>
+    <string name="keys_held">तीर वाले बटनों से चलाएँ। रोकने के लिए Back दबाएँ।</string>
 </resources>

@@ -25,7 +25,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,6 +58,7 @@ import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.Eyebrow
+import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.family
@@ -95,7 +95,7 @@ fun BookIntroScreen(
     val scope = rememberCoroutineScope()
 
     val bar = rememberBarScroll()
-    Scaffold(
+    PageScaffold(
         Modifier.barScroll(bar),
         topBar = {
             // Named like the link that leads here, so the page is not mistaken for the chapter.
@@ -111,7 +111,7 @@ fun BookIntroScreen(
         val i = intro
         if (i == null) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            return@Scaffold
+            return@PageScaffold
         }
         LazyColumn(state = listState, contentPadding = padding) {
             item {
@@ -172,7 +172,7 @@ fun BookIntroScreen(
                 Text(stringResource(R.string.intro_map_hint), Modifier.padding(horizontal = 16.dp),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 // The same places on the map of the book's time, with today's borders.
-                val era = i.timeline?.let { t -> t.eras.getOrNull((t.events ?: t.written).first)?.key }
+                val era = i.timeline?.let { t -> t.eras.getOrNull(t.events.first)?.key }
                 LinkText(stringResource(R.string.atlas_open), { onAtlas(era, selected) }, Modifier.padding(horizontal = 16.dp))
                 val roleNames = PlaceRole.entries.associateWith { roleName(it) }
                 selected?.let { key -> i.markers.firstOrNull { it.place.key == key } }?.let { m ->
@@ -244,6 +244,8 @@ private fun Facts(i: BookIntro) {
 
 @Composable
 private fun Fact(label: String, value: String) {
+    // The Bible does not say, so the app says nothing.
+    if (value.isBlank()) return
     Column {
         Text(label, style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
         Text(value, style = MaterialTheme.typography.bodyMedium)

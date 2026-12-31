@@ -68,6 +68,25 @@ Version (non-commercial, no derivatives), the Text-Critical English NT (its name
 not be used for an altered form, and its footnotes are not in the verse files), and
 the NET Bible, RVG and Valera Purificada (their own licences).
 
+### Maps, 3D objects, photos and old writings
+
+These are in the app's assets and in the GitHub release `models-1`; `tools/` makes them.
+
+| Source | Used for | License |
+|---|---|---|
+| [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) and SRTM, data courtesy of the U.S. Geological Survey and NASA | Heights of the land on the maps, the climb of the journeys | Public domain |
+| ETOPO1, NOAA: Amante, C. and B.W. Eakins, 2009, [doi:10.7289/V5C8276M](https://doi.org/10.7289/V5C8276M) | Heights of the world and depths of the sea when zoomed out | Public domain |
+| [OpenBible.info Bible Geocoding](https://www.openbible.info/geo/), Wikipedia and Wikidata coordinates | Setting and checking the positions of places | CC BY 4.0 / CC BY-SA 4.0 / CC0 |
+| Photos of places and of real finds from Wikimedia Commons | "Landmarks and photos", "Real finds" | Each photo has its own (public domain, CC0, CC BY or CC BY-SA): [docs/photos.md](docs/photos.md), and beside the photo in the app |
+| Photos of materials from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com) | Gold, wood, cloth, stone and so on, on the 3D objects | CC0 |
+| Photos of real gemstones from Wikimedia Commons | The gems in 3D | Each photo has its own: [docs/photos.md](docs/photos.md) |
+| [MakeHuman](http://www.makehumancommunity.org) figure, made with the MPFB add-on | The person beside the objects, the cherubim | CC0 |
+| Fonts Inter and Noto Sans Hebrew | Letters carved or written on the 3D objects | SIL Open Font License 1.1 |
+| The 3D objects and their texts (`tools/three/`, `tools/words/`), made for this project from the words of the Bible and from published finds. They are models of how things may have looked | "Objects in 3D" | CC BY-SA 4.0 |
+| The texts on finds and evidence (`tools/finds/`, `tools/words/`), written for this project. The Telugu, Hindi, Tamil and Spanish were written with Claude (Anthropic) and are **not yet reviewed** by native speakers | "Real finds", "Evidence outside the Bible" | CC BY-SA 4.0 |
+| The lists of the commandments (`tools/law/`) and of the land, wells, miracles and houses (`tools/records/`), written for this project from the words of the Bible, with the verse of each. The Telugu, Hindi, Tamil and Spanish were written with Claude (Anthropic) and are **not yet reviewed** by native speakers | "The Commandments", "Land and wells", "The miracles of Jesus", "Houses Jesus was in" | CC BY-SA 4.0 |
+| George A. Barton, *Archaeology and the Bible*; Robert W. Rogers, *Cuneiform Parallels to the Old Testament* (1912); A. Cowley, *Aramaic Papyri of the Fifth Century B.C.* (1923); Josephus translated by William Whiston (1737); Tacitus, *Annals*, by A. J. Church and W. J. Brodribb; Suetonius by Alexander Thomson; Pliny's *Letters* by William Melmoth | Quotations in "Evidence outside the Bible", word for word | Public domain |
+
 ## Changes made to the source data
 
 STEPBible's license asks users to note any changes. The pipeline
@@ -126,6 +145,12 @@ STEPBible's license asks users to note any changes. The pipeline
   languages are matched from each language's Bible text (with a list of
   corrections in `names-<lang>.json`); English names follow the Berean Standard
   Bible's spelling.
+- **Verse numbers:** some Bibles number a few verses differently from the
+  interlinear (the doxology of Romans in the WEB and four others; chapters of the
+  Reina-Valera 1909, the Geneva Bible, Tyndale and the Orthodox Jewish Bible; joined
+  verses in the Masoretic English Tanakh). `data-pipeline/src/renumber.mjs` moves these
+  verses to the same numbers as the interlinear. Words are not changed. Bibles already
+  downloaded are corrected on the phone.
 - **Downloadable Bibles** are stored as published, except: in the **JPS Tanakh**
   the marks giving the Hebrew verse number, e.g. "(32-1)", are removed; the
   **Orthodox Jewish Bible** and **Masoretic English Tanakh** Old Testaments, which

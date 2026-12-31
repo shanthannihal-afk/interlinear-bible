@@ -4,7 +4,7 @@
     <string name="calendar_life">Life this month</string>
     <string name="calendar_short">Hebrew months, feasts and farm work through the year</string>
     <string name="calendar_this_week">This week: %1$s</string>
-    <string name="calendar_week_legend">Top: the day of the month. Gold: the Hebrew date, which begins at sunset the evening before. The week ends with the Sabbath (Saturday).</string>
+    <string name="calendar_week_legend">Top: the day of the month. Below it: the Hebrew date, which begins at sunset the evening before. The week ends with the Sabbath (Saturday).</string>
     <string name="calendar_life_note">Based on the farming year described in the Bible and on the Gezer Calendar, a list of farm work scratched on limestone in the 10th century BC. Weather and harvests vary from year to year.</string>
 
     <string name="month_season_nisan">Spring · about March–April</string>
@@ -30,7 +30,7 @@
     <string name="month_season_shevat">Winter · about January–February</string>
     <string name="month_life_shevat">The rain goes on, and the almond tree is the first to blossom, a sign that spring is near. Late sowing continues and lambs are born. Zechariah\'s night visions came in Shevat.</string>
     <string name="month_season_adar">Late winter · about February–March</string>
-    <string name="month_life_adar">The fields turn green and flowers appear; flax and barley are growing. Purim celebrates Esther with feasting and gifts to the poor. The rebuilt Temple was finished on 3 Adar, in 516 BC.</string>
+    <string name="month_life_adar">The fields turn green and flowers appear; flax and barley are growing. Purim celebrates Esther with feasting and gifts to the poor. The rebuilt Temple was finished on 3 Adar, in 515 BC.</string>
     <string name="month_season_adar1">Late winter · about February–March</string>
     <string name="month_life_adar1">In a leap year this extra month comes before Adar, so that Passover stays in spring when the barley is ripe. Seven years in every nineteen have it. Life goes on as in Shevat and Adar: rain, green fields and almond blossom.</string>
 </resources>

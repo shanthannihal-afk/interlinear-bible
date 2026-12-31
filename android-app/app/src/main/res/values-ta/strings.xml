@@ -229,7 +229,7 @@
     <string name="intro_finds">கையெழுத்துப் பிரதிகளும் தொல்லியலும்</string>
     <string name="intro_found_at">கண்டெடுக்கப்பட்ட இடம்: %1$s</string>
     <string name="intro_kept">இப்போது உள்ள இடம்: %1$s</string>
-    <string name="intro_note">இந்த அறிமுகங்கள் பரவலாக ஏற்றுக்கொள்ளப்பட்ட வரலாற்று, தொல்லியல் ஆதாரங்களிலிருந்து இந்தச் செயலிக்காக எழுதப்பட்டவை. காலம் அல்லது ஆசிரியர் குறித்து கருத்து வேறுபாடு உள்ள இடங்களில் பாரம்பரியக் கருத்தும் பெரும்பாலான அறிஞர்களின் கருத்தும் தரப்பட்டுள்ளன.</string>
+    <string name="intro_note">ஒவ்வொரு நூலையும் யார், எப்போது, எங்கே, யாருக்கு எழுதினார்கள் என்பது வேதாகமம் சொல்லும் அளவுக்கு மட்டும், வசனங்களோடு இங்கே தரப்பட்டுள்ளது. கண்டெடுக்கப்பட்டவை அவற்றோடு குறிப்பிட்ட அருங்காட்சியகங்களில் உள்ளன.</string>
     <string name="intro_map_hint">வரைபடத்தை நகர்த்தவும் பெரிதாக்கவும் இரண்டு விரல்களைப் பயன்படுத்துங்கள்; பெயரைக் காண ஒரு இடத்தைத் தொடுங்கள்.</string>
     <string name="verse_actions">புத்தகக்குறி, வண்ணக் குறி, குறிப்பு</string>
     <string name="bookmark">புத்தகக்குறி இடு</string>
@@ -334,6 +334,7 @@
     <string name="verse_copied">வசனம் நகலெடுக்கப்பட்டது</string>
     <string name="search_help">வேதாகம உரையிலுள்ள வார்த்தைகள், யோவான் 3:16 போன்ற வசனம், H430 அல்லது G26 போன்ற ஸ்ட்ராங் எண், அல்லது எபிரெய, கிரேக்க வார்த்தையைத் தேடுங்கள்.</string>
     <string name="search_try">இவற்றை முயலுங்கள்</string>
+    <string name="search_word">அன்பு</string>
     <string name="recent_searches">சமீபத்திய தேடல்கள்</string>
     <string name="clear">அழி</string>
     <string name="saved_empty_title">இன்னும் எதுவும் சேமிக்கப்படவில்லை</string>
@@ -389,8 +390,8 @@
     <string name="atlas_elsewhere">உலகின் வேறிடத்தில்</string>
     <string name="atlas_more">இந்த வரைபடம் பற்றி மேலும்</string>
     <string name="atlas_less">குறைவாகக் காட்டு</string>
-    <string name="atlas_note">பண்டைய எல்லைகள் தோராயமானவை: அவை ஒரு காலகட்டத்தைக் காட்டுகின்றன; பலவற்றில் கருத்து வேறுபாடு உண்டு.</string>
-    <string name="atlas_note_borders">பண்டைய எல்லைகள் தோராயமானவை. இன்றைய எல்லைகள் நிலம் இப்போது யாருடைய கட்டுப்பாட்டில் உள்ளது என்பதைக் காட்டுகின்றன; சில சர்ச்சைக்குரியவை.</string>
+    <string name="atlas_note">பண்டைய எல்லைகள் தோராயமானவை: அவை ஒரு காலகட்டத்தைக் காட்டுகின்றன.</string>
+    <string name="atlas_note_borders">பண்டைய எல்லைகள் தோராயமானவை. இன்றைய எல்லைகள் நிலம் இப்போது யாருடைய கட்டுப்பாட்டில் உள்ளது என்பதைக் காட்டுகின்றன.</string>
     <string name="atlas_in_english">இந்தக் குறிப்புகள் இப்போது ஆங்கிலத்தில் உள்ளன; மொழிபெயர்ப்பு வரும்.</string>
     <string name="atlas_legend">வரைபடம் காட்டுவது</string>
     <string name="atlas_legend_power">அக்கால அரசு அல்லது பேரரசு</string>
@@ -412,4 +413,8 @@
     <string name="atlas_stops">%1$s இடங்கள்</string>
     <string name="atlas_way_note">இடங்களுக்கு இடையிலான வழி அக்காலத்தில் அறியப்பட்ட சாலைகளையும் கடல்வழிகளையும் பின்பற்றுகிறது; அது தோராயமானது.</string>
     <string name="atlas_legend_sea">பயணத்தின் கடல்வழிப் பகுதி</string>
+
+    <!-- On a map or an object, for a remote control or a keyboard. -->
+    <string name="keys_hold">OK அழுத்தி, அம்பு பொத்தான்களால் நகர்த்துங்கள்</string>
+    <string name="keys_held">அம்பு பொத்தான்களால் நகர்த்துங்கள். நிறுத்த Back அழுத்துங்கள்.</string>
 </resources>

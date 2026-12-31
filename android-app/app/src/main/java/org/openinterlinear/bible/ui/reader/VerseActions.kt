@@ -65,7 +65,9 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.CrossRef
 import org.openinterlinear.bible.data.Highlight
 import org.openinterlinear.bible.data.Mark
+import org.openinterlinear.bible.data.Shown
 import org.openinterlinear.bible.ui.theme.Codex
+import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.Pill
 
 /** Highlight colour behind a verse; softer in the dark theme so text stays readable. */
@@ -112,6 +114,9 @@ fun VerseActionsSheet(
     onSaveNote: (String) -> Unit,
     onOpenRef: (verseId: Int) -> Unit,
     onDismiss: () -> Unit,
+    /** The objects in 3D, the finds and the evidence that belong to the verse. */
+    shown: List<Shown> = emptyList(),
+    onShown: (Shown) -> Unit = {},
 ) {
     var tab by rememberSaveable { mutableIntStateOf(if (startOnCrossRefs) 1 else 0) }
     // Kept here, not in the tab, and saved however the sheet is left: a note being written
@@ -157,6 +162,28 @@ fun VerseActionsSheet(
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
                     context.startActivity(Intent.createChooser(send, shareTitle))
                 }, icon = rememberVectorPainter(Icons.Default.Share))
+            }
+            if (shown.isNotEmpty()) {
+                Eyebrow(stringResource(R.string.verse_shown), Modifier.padding(horizontal = 24.dp))
+                FlowRow(
+                    Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    for (s in shown) {
+                        val icon = when (s.kind) {
+                            Shown.Kind.Law -> R.drawable.ic_checklist
+                            Shown.Kind.Object -> R.drawable.ic_model
+                            Shown.Kind.Find -> R.drawable.ic_picture
+                            Shown.Kind.Evidence -> R.drawable.ic_book
+                            Shown.Kind.Record -> R.drawable.ic_globe
+                        }
+                        Pill(s.name, {
+                            keepNote()
+                            onShown(s)
+                        }, icon = painterResource(icon))
+                    }
+                }
             }
             SecondaryTabRow(selectedTabIndex = tab, modifier = Modifier.padding(top = 8.dp), containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.highlight_and_note)) })

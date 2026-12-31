@@ -228,7 +228,7 @@
     <string name="intro_finds">Manuscritos y arqueología</string>
     <string name="intro_found_at">Hallado en %1$s</string>
     <string name="intro_kept">Se conserva en: %1$s</string>
-    <string name="intro_note">Introducciones escritas para esta aplicación a partir de fuentes históricas y arqueológicas ampliamente aceptadas. Cuando la fecha o el autor se discuten, se dan la opinión tradicional y la de la mayoría de los estudiosos.</string>
+    <string name="intro_note">Quién escribió cada libro, cuándo, dónde y para quién se da aquí solo hasta donde lo dice la Biblia, con sus versículos. Los hallazgos están en los museos que se indican.</string>
     <string name="intro_map_hint">Usa dos dedos para mover y ampliar el mapa; toca un lugar para ver su nombre.</string>
     <string name="verse_actions">Marcador, resaltado o nota</string>
     <string name="bookmark">Marcar</string>
@@ -333,6 +333,7 @@
     <string name="verse_copied">Versículo copiado</string>
     <string name="search_help">Busca palabras del texto bíblico, un pasaje como Juan 3:16, un número Strong como H430 o G26, o una palabra hebrea o griega.</string>
     <string name="search_try">Prueba</string>
+    <string name="search_word">amor</string>
     <string name="recent_searches">Búsquedas recientes</string>
     <string name="clear">Borrar</string>
     <string name="saved_empty_title">Aún no hay nada guardado</string>
@@ -388,8 +389,8 @@
     <string name="atlas_elsewhere">En otra parte del mundo</string>
     <string name="atlas_more">Más sobre este mapa</string>
     <string name="atlas_less">Mostrar menos</string>
-    <string name="atlas_note">Las fronteras antiguas son aproximadas: muestran un momento, y muchas se debaten.</string>
-    <string name="atlas_note_borders">Las fronteras antiguas son aproximadas. Las de hoy muestran quién controla la tierra ahora; algunas están en disputa.</string>
+    <string name="atlas_note">Las fronteras antiguas son aproximadas: muestran un momento.</string>
+    <string name="atlas_note_borders">Las fronteras antiguas son aproximadas. Las de hoy muestran quién controla la tierra ahora.</string>
     <string name="atlas_in_english">Estas notas están en inglés por ahora; la traducción vendrá.</string>
     <string name="atlas_legend">Qué muestra el mapa</string>
     <string name="atlas_legend_power">Un reino o imperio de la época</string>
@@ -411,4 +412,8 @@
     <string name="atlas_stops">%1$s paradas</string>
     <string name="atlas_way_note">El camino entre las paradas sigue las rutas y vías marítimas conocidas de la época, y es aproximado.</string>
     <string name="atlas_legend_sea">La parte de un viaje por mar</string>
+
+    <!-- On a map or an object, for a remote control or a keyboard. -->
+    <string name="keys_hold">Pulsa OK y muévelo con las flechas</string>
+    <string name="keys_held">Muévelo con las flechas. Atrás para soltarlo.</string>
 </resources>

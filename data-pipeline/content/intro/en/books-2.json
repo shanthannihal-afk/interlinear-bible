@@ -1,20 +1,20 @@
 {
   "18": {
     "meaning": "“Job” (the man's name)",
-    "author": "Unknown",
-    "date": "Set in the age of the patriarchs; written perhaps 7th–5th century BC (debated)",
-    "written": "Unknown",
+    "author": "Not named in the book",
+    "date": "",
+    "written": "",
     "audience": "Israel and anyone who suffers",
     "summary": "Job, a righteous man in the land of Uz, loses his wealth, his children and his health. Three friends insist he must have sinned; Job protests his innocence and longs to meet God. God answers from the whirlwind with questions about creation, and Job bows before him. God restores Job and rebukes the friends.",
     "purpose": "To wrestle honestly with the suffering of the innocent, to reject easy answers, and to call for trust in God's wisdom beyond human understanding.",
-    "history": "Uz was probably east of the Jordan, near Edom (Lamentations 4:21). Other ancient writings also discuss suffering, but Job's honest poetry is unique. An Aramaic translation and a copy in the old Hebrew script were found at Qumran.",
+    "history": "Job lived in the land of Uz (1:1). Other ancient writings also discuss suffering, but Job's honest poetry is unique. An Aramaic translation and a copy in the old Hebrew script were found at Qumran.",
     "themes": ["Suffering", "Wisdom", "God's greatness", "Faith under trial"]
   },
   "19": {
     "meaning": "“Praises”",
     "author": "Many authors: David (73 psalms), Asaph, the sons of Korah, Solomon, Moses and others",
-    "date": "c. 1400–400 BC; collected in five books after the exile",
-    "written": "Mostly in Jerusalem",
+    "date": "From Moses (Psalm 90) to the exile in Babylon (Psalm 137)",
+    "written": "",
     "audience": "Israel at worship, and every believer",
     "summary": "150 songs and prayers: praise, thanksgiving, laments, confessions of sin, royal psalms, wisdom poems and songs for the Temple feasts. They range from 'The LORD is my shepherd' (23) to the great psalm on God's word (119).",
     "purpose": "To give God's people words to worship, cry out, confess, trust and hope in every situation of life.",
@@ -24,7 +24,7 @@
   "20": {
     "meaning": "“Proverbs” (sayings)",
     "author": "Mainly Solomon; also 'the wise', Agur and King Lemuel",
-    "date": "10th century BC; collected up to Hezekiah's time (25:1) or later",
+    "date": "From Solomon to the time of Hezekiah (1:1; 25:1)",
     "written": "Jerusalem",
     "audience": "Young people and all who want wisdom",
     "summary": "A father's teaching on wisdom and folly (chapters 1–9), then hundreds of short sayings about work, speech, money, friendship, family and justice, ending with the portrait of a capable woman (31).",
@@ -34,9 +34,9 @@
   },
   "21": {
     "meaning": "“Qohelet” (“the Teacher” or “the Preacher”)",
-    "author": "Qohelet, 'son of David, king in Jerusalem' — traditionally Solomon; many scholars date it later",
-    "date": "10th century BC (traditional) or 4th–3rd century BC",
-    "written": "Jerusalem",
+    "author": "The Teacher, son of David, king in Jerusalem (1:1)",
+    "date": "When the Teacher was king over Israel in Jerusalem (1:12)",
+    "written": "",
     "audience": "Thoughtful readers seeking meaning",
     "summary": "The Teacher tests pleasure, work, wealth and wisdom and finds everything 'vanity' — a breath — 'under the sun'. Yet he urges enjoying God's gifts, living with the end in view, and concludes: 'fear God and keep his commandments' (12:13).",
     "purpose": "To show the emptiness of life without God and to point to joy and meaning received from his hand.",
@@ -45,9 +45,9 @@
   },
   "22": {
     "meaning": "“The Song of Songs” (the greatest song)",
-    "author": "Traditionally Solomon",
-    "date": "10th century BC (traditional) or later",
-    "written": "Jerusalem",
+    "author": "Solomon (1:1)",
+    "date": "The time of Solomon, 10th century BC (1:1)",
+    "written": "",
     "audience": "Israel",
     "summary": "A collection of love poems between a bride and her beloved, full of images of gardens, vineyards and the countryside, celebrating faithful love: 'love is strong as death' (8:6).",
     "purpose": "To celebrate the goodness of love and marriage as God's gift. Jewish and Christian readers have also read it as a picture of God's love for his people.",
@@ -56,8 +56,8 @@
   },
   "23": {
     "meaning": "“Isaiah” (“The LORD saves”)",
-    "author": "Isaiah son of Amoz; many scholars think chapters 40–66 were added by later prophets in his tradition",
-    "date": "Isaiah prophesied c. 740–700 BC; the later chapters speak to the exile",
+    "author": "Isaiah son of Amoz (1:1)",
+    "date": "In the days of Uzziah, Jotham, Ahaz and Hezekiah, c. 740–700 BC (1:1)",
     "written": "Jerusalem",
     "audience": "Judah and Jerusalem, and later the exiles",
     "summary": "Isaiah sees the LORD high and lifted up (chapter 6), warns Judah of judgment, promises a child called 'Mighty God' (9:6), comforts the exiles (chapter 40), describes the suffering Servant who bears our sins (chapter 53), and looks to new heavens and a new earth.",
@@ -78,11 +78,11 @@
   },
   "25": {
     "meaning": "“How!” (the cry that begins the book)",
-    "author": "Traditionally Jeremiah",
-    "date": "Soon after 586 BC",
-    "written": "Judah",
+    "author": "Not named in the book",
+    "date": "After the fall of Jerusalem in 586 BC (1:1–3)",
+    "written": "",
     "audience": "Survivors of Jerusalem's fall",
-    "summary": "Five poems of grief over the destruction of Jerusalem, mostly in alphabetical acrostics. In the middle stands hope: 'his mercies never come to an end; they are new every morning' (3:22–23).",
+    "summary": "Five poems of grief over the destruction of Jerusalem, mostly in alphabetical acrostics. In the middle stands hope: 'His mercies never fail. They are new every morning' (3:22–23).",
     "purpose": "To give words to grief, to confess sin, and to hope in God's steadfast love even among ruins.",
     "history": "Excavations in Jerusalem have found burnt houses and Babylonian arrowheads from 586 BC. It is read each year on the ninth of Av, which remembers the Temple's destruction.",
     "themes": ["Grief", "Confession", "God's faithfulness", "Hope"]
@@ -100,9 +100,9 @@
   },
   "27": {
     "meaning": "“Daniel” (“God is my judge”)",
-    "author": "Traditionally Daniel; many scholars date the final form to the 2nd century BC",
-    "date": "Events 605–c. 530 BC; written in the 6th century BC (traditional) or c. 165 BC",
-    "written": "Babylon (traditional)",
+    "author": "Daniel (7:1; 12:4; Matthew 24:15)",
+    "date": "From Nebuchadnezzar to the third year of Cyrus, 605–c. 536 BC (1:1; 10:1)",
+    "written": "Babylon (2:48–49)",
     "audience": "Jews living under foreign empires",
     "summary": "Daniel and his friends stay faithful in Babylon's court: they refuse the king's food, survive the furnace and the lions' den. Daniel interprets dreams and the writing on the wall. Visions (chapters 7–12) show empires rising and falling until God's kingdom comes.",
     "purpose": "To encourage faithfulness under pressure and to show that God rules over all kingdoms.",
@@ -123,8 +123,8 @@
   "29": {
     "meaning": "“Joel” (“The LORD is God”)",
     "author": "Joel son of Pethuel",
-    "date": "Uncertain; dates from the 9th to the 5th century BC have been proposed",
-    "written": "Judah",
+    "date": "",
+    "written": "",
     "audience": "Judah and Jerusalem",
     "summary": "A terrible locust plague is a warning of 'the day of the LORD'. Joel calls the people to return to God with all their hearts, and promises that God will pour out his Spirit on all people (2:28).",
     "purpose": "To call God's people to repentance and to promise restoration and the gift of the Spirit.",
@@ -137,7 +137,7 @@
     "date": "c. 760–750 BC",
     "written": "Spoken at Bethel in the northern kingdom",
     "audience": "Israel (the northern kingdom)",
-    "summary": "Amos, a farmer from Judah, condemns the nations and then Israel for injustice, oppression of the poor and empty worship: 'let justice roll down like waters' (5:24). The book ends with the promise to rebuild David's fallen tent (9:11).",
+    "summary": "Amos, a farmer from Judah, condemns the nations and then Israel for injustice, oppression of the poor and empty worship: 'let justice roll on like a river' (5:24). The book ends with the promise to rebuild David's fallen tent (9:11).",
     "purpose": "To show that God demands justice and true worship, and will judge those who oppress the poor.",
     "history": "The book is dated 'two years before the earthquake' (1:1); excavations at Hazor and other sites show a strong earthquake in the mid-8th century BC. Ivories from Samaria match the luxury Amos condemns.",
     "themes": ["Justice", "True worship", "Judgment", "Restoration"]
@@ -145,8 +145,8 @@
   "31": {
     "meaning": "“Obadiah” (“Servant of the LORD”)",
     "author": "Obadiah",
-    "date": "Probably soon after 586 BC",
-    "written": "Judah",
+    "date": "After foreigners had entered Jerusalem (1:11)",
+    "written": "",
     "audience": "Judah, about Edom",
     "summary": "The shortest book of the Old Testament announces judgment on Edom for its pride and for joining in the plunder of Jerusalem, and promises that 'the kingdom shall be the LORD's' (1:21).",
     "purpose": "To assure God's people that he sees injustice and will judge proud nations.",
@@ -155,9 +155,9 @@
   },
   "32": {
     "meaning": "“Jonah” (“Dove”)",
-    "author": "Unknown; about the prophet Jonah son of Amittai (2 Kings 14:25)",
-    "date": "Jonah lived in the 8th century BC; the book's date is debated",
-    "written": "Unknown",
+    "author": "Not named in the book; it tells of the prophet Jonah son of Amittai (1:1; 2 Kings 14:25)",
+    "date": "The 8th century BC (2 Kings 14:23–25)",
+    "written": "",
     "audience": "Israel",
     "summary": "Jonah runs from God's call to preach to Nineveh, is swallowed by a great fish, and prays from its belly. He finally preaches; Nineveh repents and God spares it. Jonah is angry, and God asks him whether he should not care for that great city.",
     "purpose": "To show God's mercy to all nations, even enemies, and to challenge narrow hearts among God's people.",
@@ -170,7 +170,7 @@
     "date": "c. 735–700 BC",
     "written": "Judah",
     "audience": "Judah and Israel",
-    "summary": "Micah condemns corrupt leaders and false prophets, foretells the fall of Samaria and Jerusalem, and promises a ruler from Bethlehem (5:2). He sums up what God requires: 'to do justice, to love kindness, and to walk humbly with your God' (6:8).",
+    "summary": "Micah condemns corrupt leaders and false prophets, foretells the fall of Samaria and Jerusalem, and promises a ruler from Bethlehem (5:2). He sums up what God requires: 'to act justly, to love mercy, and to walk humbly with your God' (6:8).",
     "purpose": "To call God's people to justice and humble faith, and to give hope of a coming shepherd-king.",
     "history": "Micah lived through the Assyrian invasion of Judah in 701 BC, when Lachish, near his home, was besieged; the Lachish reliefs show that siege. Matthew 2:6 quotes Micah 5:2.",
     "themes": ["Justice", "Humility", "The coming ruler", "God's forgiveness"]
@@ -187,7 +187,7 @@
     "themes": ["God's justice", "God as refuge", "Judgment of violence", "Comfort"]
   },
   "35": {
-    "meaning": "“Habakkuk” (perhaps “Embrace”)",
+    "meaning": "“Habakkuk” (the prophet's name)",
     "author": "Habakkuk",
     "date": "c. 609–598 BC",
     "written": "Judah",
@@ -205,7 +205,7 @@
     "audience": "Judah",
     "summary": "Zephaniah warns of the great day of the LORD against Judah and the nations, calls the humble to seek the LORD, and ends with God rejoicing over his people with singing (3:17).",
     "purpose": "To call Judah to repentance before judgment and to promise joy for a humble remnant.",
-    "history": "Zephaniah prophesied in Josiah's time, perhaps before his reform of 622 BC. A seal of Nathan-melech, an official of Josiah (2 Kings 23:11), was found in Jerusalem in 2019.",
+    "history": "Zephaniah prophesied in the days of Josiah (1:1). A seal of Nathan-melech, an official of Josiah (2 Kings 23:11), was found in Jerusalem in 2019.",
     "themes": ["The day of the LORD", "Humility", "Remnant", "God's joy"]
   },
   "37": {
@@ -216,13 +216,13 @@
     "audience": "The returned exiles",
     "summary": "Four messages dated in 520 BC urge the returned exiles to stop neglecting God's house and rebuild the Temple. God promises to be with them and that the latter glory of this house will be greater than the former (2:9).",
     "purpose": "To get God's priorities right among a discouraged people and to encourage them with his presence.",
-    "history": "The book is dated to the second year of Darius I, whose own account is carved at Behistun in Iran. The Temple was finished in 516 BC (Ezra 6:15).",
+    "history": "The book is dated to the second year of Darius I, whose own account is carved at Behistun in Iran. The Temple was finished in 515 BC (Ezra 6:15).",
     "themes": ["Priorities", "God's house", "God's presence", "Encouragement"]
   },
   "38": {
     "meaning": "“Zechariah” (“The LORD remembers”)",
-    "author": "Zechariah son of Berechiah; many scholars see chapters 9–14 as later",
-    "date": "520–518 BC (chapters 1–8)",
+    "author": "Zechariah son of Berechiah (1:1)",
+    "date": "520–518 BC (1:1; 7:1)",
     "written": "Jerusalem",
     "audience": "The returned exiles",
     "summary": "Night visions encourage the rebuilding of the Temple: 'not by might, nor by power, but by my Spirit' (4:6). Later chapters speak of a humble king riding on a donkey (9:9), a pierced one, and the LORD becoming king over all the earth.",
@@ -232,7 +232,7 @@
   },
   "39": {
     "meaning": "“Malachi” (“My messenger”)",
-    "author": "Malachi (perhaps a title, 'my messenger')",
+    "author": "Malachi (1:1)",
     "date": "c. 460–430 BC",
     "written": "Jerusalem",
     "audience": "The Jewish community after the exile",

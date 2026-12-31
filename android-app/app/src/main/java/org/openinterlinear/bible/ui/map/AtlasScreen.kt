@@ -1,9 +1,13 @@
 package org.openinterlinear.bible.ui.map
 
-import android.content.Context
-import android.provider.Settings
-import android.view.accessibility.AccessibilityManager
-import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.text.font.FontStyle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.withContext
+import kotlin.math.cos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,14 +27,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,6 +60,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -100,6 +103,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
@@ -118,10 +122,24 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import android.app.Activity
+import org.openinterlinear.bible.data.AtlasPower
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.activity.compose.BackHandler
+import android.app.ActivityManager
+import androidx.compose.animation.animateColorAsState
+import androidx.core.view.WindowCompat
 import java.text.NumberFormat
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.ceil
+import kotlin.math.hypot
 import kotlin.math.log2
 import kotlin.math.max
 import kotlin.math.pow
@@ -132,18 +150,34 @@ import kotlinx.coroutines.flow.collectLatest
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Atlas
+import org.openinterlinear.bible.data.AtlasLandmark
 import org.openinterlinear.bible.data.AtlasMap
 import org.openinterlinear.bible.data.AtlasPlace
 import org.openinterlinear.bible.data.AtlasRoute
 import org.openinterlinear.bible.data.MapBox
+import org.openinterlinear.bible.data.MapFrame
+import org.openinterlinear.bible.data.MapLand
 import org.openinterlinear.bible.data.MapWorld
 import org.openinterlinear.bible.data.Mercator
+import org.openinterlinear.bible.data.PlacePhoto
+import org.openinterlinear.bible.data.RecordPin
+import org.openinterlinear.bible.data.RecordTopic
+import org.openinterlinear.bible.data.Records
 import org.openinterlinear.bible.ui.eraLook
 import org.openinterlinear.bible.ui.family.treeColors
 import org.openinterlinear.bible.ui.guide.RefChips
+import org.openinterlinear.bible.ui.objects.AssetPicture
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.EmblemTile
+import org.openinterlinear.bible.ui.theme.FloatingCard
+import org.openinterlinear.bible.ui.theme.FloatingRound
+import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
+import org.openinterlinear.bible.ui.theme.footEdges
+import org.openinterlinear.bible.ui.theme.safeEdges
+import org.openinterlinear.bible.ui.theme.steerable
+import org.openinterlinear.bible.ui.theme.wantsStillness
+import org.openinterlinear.bible.ui.theme.zoomByWheel
 import org.openinterlinear.bible.ui.uiLanguage
 
 /** Which world to draw: that of the Bible, today's, or today's borders over the Bible's. */
@@ -151,22 +185,55 @@ enum class MapMode { THEN, BOTH, NOW }
 
 private const val JERUSALEM = "jerusalem"
 
+/** Pins nearer to each other than this are drawn as one; one that is chosen has this much room around it (dp). */
+private val PIN_APART = 26.dp
+private const val PIN_ROOM = 56f
+
 /** A map less high than this is on a phone held sideways. */
 private val LOW = 480.dp
+
+/** A place that is chosen is seen from at least this near (dp per degree). */
+private const val PLACE_ZOOM = 30f
+/** A landmark from nearer, and in Jerusalem, where they lie close together, from very near. */
+private const val LANDMARK_ZOOM = 90f
+private const val CITY_ZOOM = 3600f
 
 /** Over whole continents no one length is right, so there is no scale bar below this zoom. */
 private const val SCALE_BAR_FROM = 3f
 
 /** The main places are marked from this zoom, and the smaller ones from the next. */
-private const val MAIN_FROM = 3f
+private const val MAIN_FROM = 4f
 private const val MINOR_FROM = 11f
+/** What people of the Bible named, and other landmarks, from this zoom; on a journey only from closer in. */
+private const val LANDMARKS_FROM = 24f
+private const val LANDMARKS_BY_THE_WAY = 90f
+/** Today's borders are not known to the street: they fade out between these. */
+private const val BORDERS_TO = 400f
+private const val BORDERS_GONE = 1200f
+/** The colours of the kingdoms grow thinner between these, */
+private const val TINT_TO = 250f
+private const val TINT_THIN = 1000f
+/** and from here on Jerusalem has its walls. */
+private const val TOWN_FROM = 900f
+private const val CITY_FROM = 2400f
+/** On the whole globe only the journey one is on is drawn; the others from this zoom. */
+private const val ROUTES_FROM = 4f
+/** The old roads are drawn from this zoom, and named somewhat closer in. */
+private const val ROADS_FROM = 12f
+
+/** How well a place has to be seen on the globe for its name: not at the very edge, where names would crowd. */
+private const val WELL = 1f
+
+/** How far something has come in that shows from this zoom: 0 to 1. */
+private fun fade(zoom: Float, from: Float) = ((zoom / from - 1) / 0.18f).coerceIn(0f, 1f)
 
 /** Natural Earth ranks the countries' names by the zoom of a web map, 256 dp wide for the whole world. */
-private fun countryLevel(zoom: Float) = log2(zoom * 360 / 256) + 1.6f
+private fun countryLevel(zoom: Float) = log2(zoom * 360 / 256) + if (zoom < 5f) 0.9f else 1.6f
 
 /** Whether anything with a name can be seen, or the reader is out in an empty part of the world. */
 private fun Atlas.hasNamesIn(part: MapBox, zoom: Float, map: AtlasMap, mode: MapMode): Boolean {
     if (map.spots.any { zoom > (if (it.main) MAIN_FROM else MINOR_FROM) && part.contains(it.place.x, it.place.y) }) return true
+    if (zoom > LANDMARKS_FROM && map.closer.any { part.contains(it.place.x, it.place.y) }) return true
     if (mode != MapMode.THEN && countryLevel(zoom).let { level -> countries.any { it.rank <= level && part.contains(it.x, it.y) } }) return true
     if (mode == MapMode.NOW) return false
     return map.peoples.any { part.contains(it.x, it.y) } || map.elsewhere.any { part.contains(it.x, it.y) } ||
@@ -191,21 +258,34 @@ private class CameraPlace(val saved: List<Float>?) {
 /**
  * "Maps, then and now": the world of each era of Bible history, from the whole earth down
  * to a village, with today's borders over it. [era] is where to start; [place] is a place
- * to show (from a book's own map), [route] a journey to set out on. The map has the whole
- * screen; its buttons and cards float over it.
+ * to show (from a book's own map), [route] a journey to set out on. [topic] pins what is recorded
+ * of places on it, such as the miracles of Jesus, and [record] is one of them to show. The map has
+ * the whole screen; its buttons and cards float over it.
  */
 @Composable
-fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: String?, onBack: () -> Unit, onOpenVerse: (Int) -> Unit) {
+fun AtlasScreen(
+    container: AppContainer, era: String?, place: String?, route: String?, topic: String?, record: String?,
+    onBack: () -> Unit, onOpenVerse: (Int) -> Unit, onPlace: (String) -> Unit, onRecord: (String) -> Unit,
+) {
     val lang = uiLanguage()
     val atlas by produceState<Atlas?>(null, lang) { value = container.repository.atlas(lang) }
     val world by produceState<MapWorld?>(null) { value = container.repository.mapWorld() }
+    val land by produceState<MapLand?>(null) { value = container.land.land() }
+    val photos by produceState(emptyMap<String, PlacePhoto>()) { value = container.objects.places() }
     var eraKey by rememberSaveable { mutableStateOf(era) }
     var mode by rememberSaveable { mutableStateOf(MapMode.BOTH) }
-    // "place:…", "route:…" or "event:…"
-    var selected by rememberSaveable { mutableStateOf(place?.let { "place:$it" } ?: route?.let { "route:$it" }) }
+    var topicKey by rememberSaveable { mutableStateOf(topic) }
+    val records by produceState<Records?>(null, lang, topicKey) { if (topicKey != null) value = container.objects.records(lang) }
+    // "place:…", "route:…", "event:…", "power:…" or "pin:…"
+    var selected by rememberSaveable { mutableStateOf(place?.let { "place:$it" } ?: route?.let { "route:$it" } ?: record?.let { "pin:$it" }) }
     var legend by rememberSaveable { mutableStateOf(false) }
     var eras by rememberSaveable { mutableStateOf(false) }
     var layers by rememberSaveable { mutableStateOf(false) }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    // Where the map was before it flew to what was chosen, to go back there.
+    var before by remember { mutableStateOf<FloatArray?>(null) }
+    // What was looked for by its name is where one wants to be: closing its card leaves the map there.
+    var staying by remember { mutableStateOf(false) }
     val settings by container.settings.state.collectAsStateWithLifecycle()
     var open by rememberSaveable { mutableStateOf(false) }
     val density = LocalDensity.current.density
@@ -222,40 +302,62 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
     Box(Modifier.fillMaxSize().background(mapColors().land)) {
         val a = atlas
         val w = world
-        if (a == null || w == null) {
+        val l = land
+        val theme = topicKey?.let { records?.topic(it) }
+        if (a == null || w == null || l == null || (topicKey != null && records == null)) {
             CircularProgressIndicator(Modifier.align(Alignment.Center))
             return@Box
         }
-        val map = a.maps.firstOrNull { it.era.key == eraKey } ?: a.maps.first { it.era.key == "jesus" }
+        SideEffect { camera.relief = l.relief; camera.leans = settings.mapHills }
+        val pin = selected?.removePrefixOrNull("pin:")?.let { key -> theme?.pins?.firstOrNull { p -> p.records.any { it.key == key } } }
+        // What is pinned is seen in the world of its own time.
+        val map = (pin?.records?.first()?.era ?: eraKey ?: theme?.records?.first()?.era).let { era -> a.maps.firstOrNull { it.era.key == era } } ?: a.maps.first { it.era.key == "jesus" }
         val spot = selected?.removePrefixOrNull("place:")?.let { a.places[it] }
         val journey = selected?.removePrefixOrNull("route:")?.let { key -> map.routes.firstOrNull { it.key == key } }
         val event = selected?.removePrefixOrNull("event:")?.let { key -> map.elsewhere.firstOrNull { it.key == key } }
+        val power = selected?.removePrefixOrNull("power:")?.let { name -> map.powers.firstOrNull { it.name == name } }
+        /** Closes the card and, unless the reader has moved the map since, goes back to where it was. */
+        val close = {
+            selected = null
+            before?.takeIf { !camera.free }?.let { camera.back(scope, it) }
+            before = null
+        }
+        BackHandler(enabled = selected != null || layers) { if (layers) layers = false else close() }
         val player = journey?.let { r -> rememberSaveable(r, saver = JourneyPlayer.saver(r, camera)) { JourneyPlayer(r, camera) } }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
             // On a phone held sideways the card stands beside the map's middle, not over it.
             val low = maxHeight < LOW
-            AtlasCanvas(a, map, w, camera, mode, selected, player, lang, onSelect = { key ->
+            AtlasCanvas(a, map, w, l, camera, mode, settings.mapHills, selected, player, lang, theme, pin, onLean = { hills -> container.settings.update { it.copy(mapHills = hills) } }, onSelect = { key ->
                 val stop = key?.removePrefixOrNull("step:")?.toInt()
+                // Several pins that lie on each other from here: closer in they come apart.
+                val several = key?.removePrefixOrNull("pins:")?.split(',')?.let { keys -> theme?.pins?.filter { it.key in keys } }
                 // The first tap beside the open layers only closes them; a stray one on the map does not end a journey.
                 if (key == null && layers) layers = false
-                else if (stop != null) player?.goTo(scope, stop) else if (key != null || player == null) selected = key
+                else if (several != null) { camera.free = true; camera.flyTo(scope, RecordTopic.around(several)) }
+                else if (stop != null) player?.goTo(scope, stop) else if (key != null) selected = key else if (player == null) close()
             })
             // The clock stays readable over the map.
-            val haze = mapColors().land
+            val dark by remember { derivedStateOf { camera.sight.sky && camera.sight.map(Offset(camera.view.width / 2f, 0f)) == null } }
+            StatusBarOver(dark)
+            val haze by animateColorAsState(if (dark) MapSky.SPACE else mapColors().land, label = "haze")
             Box(
                 Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars.add(WindowInsets(top = 20.dp)))
                     .background(Brush.verticalGradient(0f to haze.copy(alpha = 0.85f), 0.5f to haze.copy(alpha = 0.6f), 1f to haze.copy(alpha = 0f))),
             )
 
-            val lost by remember(a, map, mode) { derivedStateOf { camera.view.width > 0 && !a.hasNamesIn(camera.open, camera.zoom, map, mode) } }
+            val lost by remember(a, map, mode) { derivedStateOf {
+                // On the globe one is lost only when the Bible's lands are round the back.
+                camera.view.width > 0 && if (camera.sight.sky) a.places[JERUSALEM]?.let { camera.sight.front(it.x, it.y) < 0.4f } == true
+                else !a.hasNamesIn(camera.open, camera.zoom, map, mode)
+            } }
             val astray by remember(player) { derivedStateOf { player != null && player.started && camera.free && !camera.open.contains(player.x, player.y) } }
             val middle = Modifier.align(Alignment.Center).padding(horizontal = 64.dp).offset { IntOffset(0, (camera.above - camera.covered) / 2) }
             val home = a.places[JERUSALEM]
             if (player?.started == true) {
                 if (astray) WayBack(journey.steps[player.step].name, player.x, player.y, camera, middle) { player.find(scope) }
             } else if (home != null && lost) {
-                WayBack(home.name, home.x, home.y, camera, middle) { camera.flyTo(scope, map.home) }
+                WayBack(home.name, home.x, home.y, camera, middle) { camera.flyTo(scope, theme?.box ?: map.home) }
             }
             fun move(to: MapCamera.() -> Unit) { camera.free = true; camera.to() }
 
@@ -266,27 +368,32 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
             val maxText = maxHeight * if (low) 0.42f else 0.28f
             Column(
                 Modifier.align(Alignment.BottomEnd).offset { IntOffset(0, if (low) 0 else -camera.covered) }
-                    .then(if (low) Modifier.navigationBarsPadding() else Modifier).padding(10.dp),
+                    .windowInsetsPadding(footEdges(above = !low)).padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(Codex.space.s),
             ) {
-                MapButton(rememberVectorPainter(Icons.Default.Add), stringResource(R.string.family_zoom_in)) { move { zoomTo(scope, 2f) } }
-                MapButton(painterResource(R.drawable.ic_remove), stringResource(R.string.family_zoom_out)) { move { zoomTo(scope, 0.5f) } }
+                FloatingRound(painterResource(R.drawable.ic_hills), stringResource(R.string.atlas_hills), selected = settings.mapHills) {
+                    container.settings.update { it.copy(mapHills = !it.mapHills) }
+                }
+                FloatingRound(rememberVectorPainter(Icons.Default.Add), stringResource(R.string.family_zoom_in)) { move { zoomTo(scope, 2f) } }
+                FloatingRound(painterResource(R.drawable.ic_remove), stringResource(R.string.family_zoom_out)) { move { zoomTo(scope, 0.5f) } }
             }
             Box(
                 Modifier.align(if (low) Alignment.BottomStart else Alignment.BottomCenter)
                     .padding(top = with(LocalDensity.current) { camera.above.toDp() })
-                    .widthIn(max = if (low) 340.dp else 560.dp).fillMaxWidth()
                     .onSizeChanged { card = it; cover(it) }
-                    .navigationBarsPadding().padding(10.dp),
+                    .windowInsetsPadding(footEdges())
+                    .widthIn(max = if (low) 340.dp else 560.dp).fillMaxWidth().padding(10.dp),
             ) {
-                val close = { selected = null }
                 when {
-                    spot != null -> PlaceCard(spot, a, lang, close, onOpenVerse)
+                    spot != null -> PlaceCard(spot, a, l.heights[spot.key], photos[spot.key], lang, close, onOpenVerse) { onPlace(spot.key) }
                     player != null -> JourneyCard(
-                        player, lang, scope, maxText, settings.journeyStory,
+                        player, l.journeys[journey.key], lang, scope, maxText, settings.journeyStory,
                         { shown -> container.settings.update { it.copy(journeyStory = shown) } }, onOpenVerse,
                     )
+                    power != null -> PowerCard(power, map, lang, close) { selected = "place:$it" }
+                    pin != null -> PinCard(pin, lang, close, onOpenVerse, onRecord)
                     event != null -> TextCard(event.name, stringResource(R.string.atlas_elsewhere), event.note, close)
+                    theme != null -> TopicCard(theme) { p -> eraKey = p.records.first().era; selected = "pin:${p.key}" }
                     else -> EraCard(a, map, mode, open, { open = it }) { r ->
                         selected = "route:${r.key}"
                         starting = r.key
@@ -297,21 +404,29 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
                 Row(
                     Modifier.fillMaxWidth().onSizeChanged { camera.cover(top = it.height) }
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+                        .windowInsetsPadding(safeEdges().only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Codex.space.s),
                 ) {
-                    MapButton(rememberVectorPainter(Icons.AutoMirrored.Filled.ArrowBack), stringResource(R.string.action_back), onClick = onBack)
+                    FloatingRound(rememberVectorPainter(Icons.AutoMirrored.Filled.ArrowBack), stringResource(R.string.action_back), onClick = onBack)
                     Box(Modifier.weight(1f)) {
-                        MapTitle(map, journey, onClick = { layers = false; eras = true }, onEnd = { selected = null })
+                        MapTitle(map, journey?.name ?: theme?.let { RecordKind.of(it.key) }?.let { stringResource(it.title) }, onClick = { layers = false; eras = true }, onEnd = {
+                            // The map stays in the time it shows.
+                            if (journey == null) { eraKey = map.era.key; topicKey = null }
+                            close()
+                        })
                     }
-                    MapButton(painterResource(R.drawable.ic_layers), stringResource(R.string.atlas_legend), selected = layers) { layers = !layers }
+                    FloatingRound(painterResource(R.drawable.ic_layers), stringResource(R.string.atlas_legend), selected = layers) { layers = !layers }
                 }
+                if (!layers) Box(Modifier.windowInsetsPadding(safeEdges().only(WindowInsetsSides.Horizontal)).padding(end = 10.dp, top = 2.dp)) {
+                    FloatingRound(rememberVectorPainter(Icons.Default.Search), stringResource(R.string.atlas_search)) { searching = true }
+                }
+                if (camera.bearing != 0f && !layers) Compass(camera.bearing, Modifier.windowInsetsPadding(safeEdges().only(WindowInsetsSides.Horizontal)).padding(end = 10.dp, top = 8.dp)) { camera.northUp(scope) }
                 if (layers) LayersCard(
                     mode, { mode = it },
-                    onWorld = { layers = false; move { flyTo(scope, MapBox.WORLD) } },
-                    onHome = { layers = false; move { flyTo(scope, map.home) } },
+                    onWorld = { layers = false; move { wholeEarth(scope) } },
+                    onHome = { layers = false; move { flyTo(scope, theme?.box ?: map.home) } },
                     onLegend = { layers = false; legend = true },
                 )
             }
@@ -323,9 +438,23 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
                 // zoomed out, it stays put, so empires can be compared from one era to the next.
                 val stay = camera.zoomedOutFrom(map.home, m.home)
                 eraKey = m.era.key
-                if (journey != null || event != null || (spot != null && m.spots.none { it.place == spot })) selected = null
+                if (journey != null || event != null || pin != null || (spot != null && m.spots.none { it.place == spot } && m.landmarks.none { it.place == spot })) selected = null
                 if (!stay) camera.flyTo(scope, m.home)
             }
+        }
+        if (searching) MapSearch(a, map, onDismiss = { searching = false }) { era, key ->
+            searching = false
+            if (era != map.era.key) eraKey = era
+            staying = selected != key
+            selected = key
+            starting = key.removePrefixOrNull("route:")
+        }
+        /** So near that the pins around it stand clear of it. */
+        fun nearFor(p: RecordPin) = theme?.pins.orEmpty().filter { it != p }.minOfOrNull { hypot(it.x - p.x, it.y - p.y) }.let { (PIN_ROOM / (it ?: 1f)).coerceIn(PLACE_ZOOM, CITY_ZOOM) }
+        fun nearFor(p: AtlasPlace) = when {
+            map.closer.none { it.place == p } -> PLACE_ZOOM
+            l.relief.detail(p.x, p.y) > 0.5f -> CITY_ZOOM
+            else -> LANDMARK_ZOOM
         }
         LaunchedEffect(camera.view, camera.covered) {
             if (camera.view.width == 0 || camera.placed) return@LaunchedEffect
@@ -341,8 +470,9 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
                         if (player.started) player.find(scope) else player.whole(scope)
                     }
                 }
-                spot != null -> { camera.show(map.home); camera.flyTo(scope, max(camera.scale, 24f * density), spot.x, spot.y) }
-                else -> camera.show(map.home)
+                spot != null -> { camera.show(map.home); camera.focus(scope, spot.x, spot.y, nearFor(spot)) }
+                pin != null -> { camera.show(theme!!.box); camera.focus(scope, pin.x, pin.y, nearFor(pin)) }
+                else -> camera.show(theme?.box ?: map.home)
             }
         }
         // A journey is first shown whole; then the traveller sets out.
@@ -363,11 +493,19 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
             view.keepScreenOn = player?.playing == true
             onDispose { view.keepScreenOn = false }
         }
-        // A card may cover what was just tapped.
+        // The map flies to what was chosen, and so near that it can be seen what is around it.
+        LaunchedEffect(selected) {
+            if (!camera.placed || (spot == null && event == null && power == null && pin == null)) return@LaunchedEffect
+            if (staying) before = null else if (before == null || camera.free) before = camera.here()
+            staying = false
+            camera.free = false
+            if (spot != null) camera.focus(scope, spot.x, spot.y, nearFor(spot))
+            if (event != null) camera.focus(scope, event.x, event.y, 0f)
+            if (pin != null) { eraKey = map.era.key; camera.focus(scope, pin.x, pin.y, nearFor(pin)) }
+            if (power != null) camera.flyTo(scope, power.box)
+        }
         LaunchedEffect(selected, camera.covered) {
             if (!camera.placed) return@LaunchedEffect
-            if (spot != null) camera.reveal(scope, spot.x, spot.y)
-            if (event != null) camera.reveal(scope, event.x, event.y)
             // An opened card may cover the traveller; once it has its size, the map makes way.
             if (player != null && player.started && !camera.free) {
                 delay(200)
@@ -378,43 +516,56 @@ fun AtlasScreen(container: AppContainer, era: String?, place: String?, route: St
     if (legend) Legend(onDismiss = { legend = false })
 }
 
-/** Whether nothing should start moving by itself: a screen reader is on, or the phone's animations are off. */
-private fun Context.wantsStillness() =
-    getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true ||
-        Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-
-private fun String.removePrefixOrNull(prefix: String) = if (startsWith(prefix)) removePrefix(prefix) else null
-
-/** A round button that floats over the map. */
+/** Keeps the clock readable: light over the dark of space, otherwise as the rest of the app has it. */
 @Composable
-private fun MapButton(icon: Painter, label: String, selected: Boolean = false, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        onClick = onClick, Modifier.size(46.dp), shape = CircleShape, shadowElevation = 4.dp,
-        color = if (selected) colors.secondaryContainer else colors.surfaceContainerLow,
-        contentColor = if (selected) colors.onSecondaryContainer else colors.onSurface,
-    ) {
-        Box(contentAlignment = Alignment.Center) { Icon(icon, contentDescription = label) }
+private fun StatusBarOver(dark: Boolean) {
+    val view = LocalView.current
+    val night = mapColors().dark
+    val window = (LocalContext.current as? Activity)?.window ?: return
+    DisposableEffect(dark, night) {
+        val bars = WindowCompat.getInsetsController(window, view)
+        bars.isAppearanceLightStatusBars = !dark && !night
+        bars.isAppearanceLightNavigationBars = !dark && !night
+        onDispose { bars.isAppearanceLightStatusBars = !night; bars.isAppearanceLightNavigationBars = !night }
     }
 }
 
-/** Which map this is: its era and moment, or the journey and its era. A tap opens the list of eras. */
+private fun String.removePrefixOrNull(prefix: String) = if (startsWith(prefix)) removePrefix(prefix) else null
+
+/** Which map this is: its era and moment, or the [subject], a journey or what is pinned on it, and its era. A tap opens the list of eras. */
 @Composable
-private fun MapTitle(map: AtlasMap, journey: AtlasRoute?, onClick: () -> Unit, onEnd: () -> Unit) {
+private fun MapTitle(map: AtlasMap, subject: String?, onClick: () -> Unit, onEnd: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(onClick = onClick, shape = Codex.pill, color = colors.surfaceContainerLow, contentColor = colors.onSurface, shadowElevation = 4.dp) {
         Row(Modifier.heightIn(min = 46.dp).padding(start = 7.dp), verticalAlignment = Alignment.CenterVertically) {
             if (LocalDensity.current.fontScale < LARGE_TEXT) EmblemTile(eraLook(map.era.key), size = 34.dp)
             Column(Modifier.weight(1f, fill = false).padding(start = 8.dp, top = 4.dp, bottom = 4.dp)) {
-                Text(journey?.name ?: map.era.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall,
+                Text(subject ?: map.era.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(if (journey != null) map.era.name else map.moment, style = MaterialTheme.typography.labelSmall, color = Codex.colors.rubric,
+                Text(if (subject != null) map.era.name else map.moment, style = MaterialTheme.typography.labelSmall, color = Codex.colors.rubric,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (journey == null) Icon(Icons.Default.ArrowDropDown, contentDescription = null, Modifier.padding(start = 2.dp, end = 10.dp), tint = colors.onSurfaceVariant)
+            if (subject == null) Icon(Icons.Default.ArrowDropDown, contentDescription = null, Modifier.padding(start = 2.dp, end = 10.dp), tint = colors.onSurfaceVariant)
             else IconButton(onClick = onEnd, Modifier.size(44.dp)) {
                 Icon(Icons.Default.Close, contentDescription = stringResource(R.string.family_close), Modifier.size(20.dp))
             }
+        }
+    }
+}
+
+/** Which way north is, on a map that has been turned; a tap puts it at the top again. */
+@Composable
+private fun Compass(bearing: Float, modifier: Modifier, onClick: () -> Unit) {
+    val label = stringResource(R.string.atlas_north)
+    val colors = MaterialTheme.colorScheme
+    Surface(onClick = onClick, modifier.size(46.dp).semantics { contentDescription = label }, shape = CircleShape, color = colors.surfaceContainerLow, shadowElevation = 4.dp) {
+        val north = Codex.colors.rubric
+        val south = colors.onSurfaceVariant
+        Canvas(Modifier.padding(9.dp).rotate(-bearing)) {
+            val w = size.width * 0.17f
+            val c = center
+            drawPath(Path().apply { moveTo(c.x, 0f); lineTo(c.x + w, c.y); lineTo(c.x - w, c.y); close() }, north)
+            drawPath(Path().apply { moveTo(c.x, size.height); lineTo(c.x + w, c.y); lineTo(c.x - w, c.y); close() }, south, 0.55f)
         }
     }
 }
@@ -423,8 +574,8 @@ private fun MapTitle(map: AtlasMap, journey: AtlasRoute?, onClick: () -> Unit, o
 @Composable
 private fun LayersCard(mode: MapMode, onMode: (MapMode) -> Unit, onWorld: () -> Unit, onHome: () -> Unit, onLegend: () -> Unit) {
     // Under its button; where the screen is wide, no wider than it needs to be.
-    Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal = 10.dp).widthIn(max = 400.dp)) {
-        MapCard {
+    Box(Modifier.windowInsetsPadding(safeEdges().only(WindowInsetsSides.Horizontal)).padding(horizontal = 10.dp).widthIn(max = 400.dp)) {
+        FloatingCard {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = Codex.space.s)) {
                 SegmentedToggle(
                     listOf(
@@ -466,7 +617,7 @@ private fun WayBack(name: String, x: Float, y: Float, camera: MapCamera, modifie
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Codex.space.s),
         ) {
-            Icon(painterResource(R.drawable.ic_toward), contentDescription = null, Modifier.size(20.dp).rotate(turn), tint = Codex.colors.rubric)
+            Icon(painterResource(R.drawable.ic_toward), contentDescription = null, Modifier.size(20.dp).rotate(turn - camera.bearing), tint = Codex.colors.rubric)
             Text(
                 name + " · " + stringResource(R.string.atlas_km, NumberFormat.getIntegerInstance().format((km / 10).roundToInt() * 10)),
                 style = MaterialTheme.typography.labelLarge,
@@ -478,20 +629,48 @@ private fun WayBack(name: String, x: Float, y: Float, camera: MapCamera, modifie
 /** What may be under a finger: its key and where it was drawn. */
 private class Hit(val key: String, val at: Offset, var label: Rect? = null)
 
+/** A place that has been marked, to be named if there is room; a [landmark] in its own way, a mountain with its height. */
+private class Marked(val place: AtlasPlace, val main: Boolean, val hit: Hit, val landmark: AtlasLandmark? = null, val metres: Int? = null)
+
 @Composable
 private fun AtlasCanvas(
-    atlas: Atlas, map: AtlasMap, world: MapWorld, camera: MapCamera, mode: MapMode, selected: String?, player: JourneyPlayer?, lang: String,
-    onSelect: (String?) -> Unit,
+    atlas: Atlas, map: AtlasMap, world: MapWorld, land: MapLand, camera: MapCamera, mode: MapMode, hills: Boolean, selected: String?, player: JourneyPlayer?, lang: String,
+    theme: RecordTopic?, pin: RecordPin?,
+    onLean: (Boolean) -> Unit, onSelect: (String?) -> Unit,
 ) {
     val colors = mapColors()
     val branches = treeColors()
     val scheme = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
     val painter = remember { MapPainter() }
-    val picture = rememberMapPicture()
-    // While the map zooms its picture is only stretched; once it rests, it is drawn sharp.
-    var restingScale by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(camera) { snapshotFlow { camera.scale }.collectLatest { delay(80); restingScale = it } }
+    val screenDensity = LocalDensity.current.density
+    val context = LocalContext.current
+    val thrifty = remember { context.getSystemService(ActivityManager::class.java).let { it.isLowRamDevice || it.memoryClass < 192 } }
+    val tiles = remember(land) { MapTiles(screenDensity, land.relief, thrifty) }
+    val sky = remember { MapSky() }
+    val shading by produceState<Shading?>(null, land, colors.dark) { value = withContext(Dispatchers.Default) { Shading(land.relief, colors.dark) } }
+    // Lands, hills, seas and borders are drawn as tiles; the journeys come over them.
+    val shown = remember(map, mode, colors.dark, shading) { Any() }
+    LaunchedEffect(tiles, shown) {
+        val s = shading ?: return@LaunchedEffect
+        tiles.make { f, painter ->
+            drawRect(colors.land)
+            s.draw(this, f)
+            // Close in, the land itself is what there is to see.
+            val tint = 1 - 0.65f * ((f.scale / density - TINT_TO) / (TINT_THIN - TINT_TO)).coerceIn(0f, 1f)
+            if (mode != MapMode.NOW) for (p in map.powers) if (p.box.overlaps(f.visible)) painter.power(this, p.rings, f, colors.tone(p.tone), colors.dark, tint)
+            painter.water(this, world, f, colors)
+            val clear = ((BORDERS_GONE - f.scale / density) / (BORDERS_GONE - BORDERS_TO)).coerceIn(0f, 1f)
+            if (mode != MapMode.THEN && clear > 0f) painter.lines(this, world.borders, f, colors.border, if (f.scale / density < 6f) 0.6f else 0.9f, clear * if (mode == MapMode.BOTH) 0.6f else 0.85f)
+        }
+    }
+    // It leans back or lies down when it is told to; by hand it can lean in between.
+    val still = context.wantsStillness()
+    LaunchedEffect(hills) {
+        val to = if (hills) 1f else 0f
+        if ((camera.lean > 0f) == hills) return@LaunchedEffect
+        if (still) camera.lean = to else animate(camera.lean, to, animationSpec = tween(900, easing = FastOutSlowInEasing)) { v, _ -> camera.lean = v }
+    }
     val space = remember { LabelSpace() }
     val hits = remember { ArrayList<Hit>() }
     val measurer = rememberTextMeasurer(cacheSize = 0)
@@ -504,6 +683,9 @@ private fun AtlasCanvas(
         atlas.countries.associate { it.code to Locale.Builder().setRegion(it.code).build().getDisplayCountry(locale) }
     }
     val km = stringResource(R.string.atlas_km)
+    val metres = stringResource(R.string.atlas_metres)
+    val higher = stringResource(R.string.atlas_times_higher)
+    val number = remember(lang) { NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)) }
     val description = stringResource(
         R.string.atlas_description,
         map.moment,
@@ -516,6 +698,9 @@ private fun AtlasCanvas(
     val walker = painterResource(R.drawable.ic_walk)
     val ship = painterResource(R.drawable.ic_ship)
     val select by rememberUpdatedState(onSelect)
+    val pinColor = (theme?.let { RecordKind.of(it.key) } ?: RecordKind.LAND).look.color.let { if (colors.dark) lerp(it, Color.White, 0.18f) else it }
+    val pinInk = if (colors.dark) lerp(pinColor, Color.White, 0.45f) else pinColor
+    val chosen = selected?.removePrefixOrNull("power:")?.let { name -> map.powers.firstOrNull { it.name == name } }
 
     Canvas(
         Modifier
@@ -524,16 +709,12 @@ private fun AtlasCanvas(
             .background(colors.sea)
             .onSizeChanged { camera.view = it; if (camera.placed) camera.clamp() }
             .semantics { contentDescription = description }
-            .mapGestures(camera, scope)
-            .pointerInput(camera) {
-                detectTapGestures(
-                    onDoubleTap = { camera.zoomTo(scope, 2f, it) },
-                    onTap = { tap ->
-                        val hit = hits.lastOrNull { it.label?.contains(tap) == true }
-                            ?: hits.minByOrNull { (it.at - tap).getDistance() }?.takeIf { (it.at - tap).getDistance() < 28.dp.toPx() }
-                        select(hit?.key)
-                    },
-                )
+            .steerable()
+            .zoomByWheel(camera) { by, at -> camera.stop(); camera.free = true; camera.zoomBy(by, at) }
+            .mapGestures(camera, scope, leaned = { onLean(camera.lean > 0.05f) }) { tap ->
+                val hit = hits.lastOrNull { it.label?.contains(tap) == true }
+                    ?: hits.minByOrNull { (it.at - tap).getDistance() }?.takeIf { (it.at - tap).getDistance() < 28 * screenDensity }
+                select(hit?.key)
             },
     ) {
         val cam = camera
@@ -550,52 +731,88 @@ private fun AtlasCanvas(
             if (word <= width) t else lines(word)
         }
         val touring = player?.started == true
-        picture.draw(this, cam, listOf(map, mode, selectedRoute, touring, colors, world), restingScale) { f ->
-            drawRect(colors.land)
-            val part = f.visible
-            val far = f.scale / density
-            if (then) for (p in map.powers) if (p.box.overlaps(part)) painter.power(this, p.rings, f, colors.tone(p.tone), colors.dark)
-            painter.water(this, world, f, colors)
-            if (now) painter.lines(this, world.borders, f, colors.border, if (far < 4f) 0.5f else 0.9f, if (then) 0.6f else 0.85f)
-            for (r in map.routes.sortedBy { it.key == selectedRoute }) {
-                val own = r.key == selectedRoute
-                if (!r.way.line.box.overlaps(part) || !(own || (then && far > 3f))) continue
-                route(r, f, painter, colors, alpha = if (selectedRoute == null || (own && !touring)) 1f else if (own) 0.5f else 0.2f)
-            }
+        val sight = cam.sight
+        val pins = if (player == null) theme?.pins.orEmpty() else emptyList()
+        // Under pins the ways of the journeys would only be in the way.
+        val routes = (if (pins.isEmpty()) map.routes else emptyList()).filter { !it.hidden || it.key == selectedRoute }.sortedBy { it.key == selectedRoute }
+        fun strength(own: Boolean) = if (selectedRoute == null || (own && !touring)) 1f else if (own) 0.5f else 0.2f
+        val roads = if (then && zoom > ROADS_FROM) land.roads.filter { it.isOf(map.era.key) } else emptyList()
+        sky.behind(this, sight, colors)
+        tiles.draw(this, sight, shown, cam.bearing * MapSight.RAD, cam.ahead)
+        sky.over(this, sight, colors)
+        // The land that is chosen stands out from the rest.
+        chosen?.let { p ->
+            val land = Path().apply { fillType = PathFillType.EvenOdd; for (ring in p.rings) addPath(sight.around(ring)) }
+            val rest = Path().apply { addRect(Rect(Offset.Zero, size)); op(this, land, PathOperation.Difference) }
+            drawPath(rest, MapSky.SPACE, if (colors.dark) 0.5f else 0.3f)
+            drawPath(land, colors.tone(p.tone), style = Stroke(2.6.dp.toPx(), join = StrokeJoin.Round))
         }
-        if (touring) travelled(player, cam.frame(), painter, colors)
+        if (zoom > TOWN_FROM) for (t in land.town) if (sight.mayShow(t.ring.box) && (now || !t.walls)) {
+            val ring = sight.around(t.ring)
+            val shown = fade(zoom, TOWN_FROM)
+            if (!t.walls) drawPath(ring, colors.road, 0.22f * shown)
+            drawPath(ring, colors.land, 0.8f * shown, Stroke(4.4.dp.toPx(), join = StrokeJoin.Round))
+            drawPath(ring, colors.road, shown, Stroke((if (t.walls) 2.2f else 1.6f).dp.toPx(), join = StrokeJoin.Round))
+        }
+        for (r in roads) road(r, sight, cam.scale, colors)
+        for (r in routes) {
+            val own = r.key == selectedRoute
+            if (own || then) route(r, sight, cam.scale, colors, strength(own) * if (own) 1f else fade(zoom, ROUTES_FROM))
+        }
+        if (touring) travelled(player, sight, cam.scale, colors)
+        // The far land fades into the sky.
+        val haze = (cam.above + 70.dp.toPx()) * (1 - sight.c) / (1 - cos(0.84f)) * (1 - sight.round)
+        if (haze > 1f) drawRect(Brush.verticalGradient(0f to colors.sky, 0.45f to colors.sky.copy(alpha = 0.75f), 1f to colors.sky.copy(alpha = 0f), endY = haze), size = Size(size.width, haze))
 
         // Marks and names, the most important first; one that would cover another is left out.
         val low = size.height < LOW.toPx()
         val top = cam.above.toFloat()
         val foot = size.height - cam.covered
         val header = Rect(0f, 0f, size.width, top)
-        val buttons = Rect(size.width - 62.dp.toPx(), foot - (if (low) 128 else 114).dp.toPx(), size.width, foot)
-        val scaleBar = Rect(0f, top, 112.dp.toPx(), top + 32.dp.toPx())
+        val buttons = Rect(size.width - 62.dp.toPx(), foot - (if (low) 182 else 168).dp.toPx(), size.width, foot)
+        val scaleBar = Rect(0f, top, 112.dp.toPx(), top + (if (sight.hilly) 48 else 32).dp.toPx())
         space.reset(size.width, foot, header, buttons, if (zoom < SCALE_BAR_FROM) Rect.Zero else scaleBar)
         hits.clear()
-        val spots = ArrayList<Triple<AtlasPlace, Boolean, Hit>>()
+        val spots = ArrayList<Marked>()
         val r = 3.4.dp.toPx()
         fun mark(at: Offset, half: Float) = Rect(at.x - half, at.y - half, at.x + half, at.y + half)
+        /** Where a map point is on the screen, or null if it is outside it or round the back of the globe. */
+        fun where(mx: Float, my: Float, edge: Float = 0.25f): Offset? =
+            if (sight.round > 0f && sight.front(mx, my) < edge) null else cam.screen(mx, my).takeIf { it.x >= 0 && it.y >= 0 && it.x <= size.width && it.y <= size.height }
         fun spot(p: AtlasPlace, main: Boolean, must: Boolean) {
-            val at = cam.screen(p.x, p.y)
-            if (at.x < 0 || at.y < 0 || at.x > size.width || at.y > size.height) return
+            // In the city itself are its walls and what stood within them.
+            if (zoom > CITY_FROM && p.key == JERUSALEM && !must) return
+            val at = where(p.x, p.y) ?: return
             val size = if (must) r * 1.7f else if (main) r * 1.15f else r * 0.85f
             // Places on top of each other from this far away are shown when zoomed in.
             if (!space.claim(mark(at, size + (if (main) 0f else 2.dp.toPx()))) && !must) return
-            drawCircle(colors.land, size + 1.6.dp.toPx(), at)
-            drawCircle(if (must) scheme.primary else scheme.onSurface, size, at)
+            val shown = if (must) 1f else fade(zoom, if (main) MAIN_FROM else MINOR_FROM)
+            drawCircle(colors.land, size + 1.6.dp.toPx(), at, shown)
+            drawCircle(if (must) scheme.primary else scheme.onSurface, size, at, shown)
             if (must) drawCircle(scheme.primary, size + 5.dp.toPx(), at, style = Stroke(2.dp.toPx()))
             val hit = Hit("place:${p.key}", at)
             hits += hit
-            spots += Triple(p, main, hit)
+            spots += Marked(p, main, hit)
         }
-        // The stops of a journey, where the traveller is or is going first.
+        /** A mountain stands on its spot, water is a drop, anything else a standing stone. */
+        fun landmark(l: AtlasLandmark) {
+            val at = where(l.place.x, l.place.y) ?: return
+            if (!space.claim(mark(at, 5.5.dp.toPx()))) return
+            val metres = if (l.kind == AtlasLandmark.Kind.MOUNTAIN) land.peakAt(l.place)?.metres else null
+            when (l.kind) {
+                AtlasLandmark.Kind.MOUNTAIN -> peak(at, colors.ink(colors.road), colors.land)
+                AtlasLandmark.Kind.WATER -> drop(at, colors.ink(colors.river), colors.land)
+                AtlasLandmark.Kind.OTHER -> stone(at, eventColor, colors.land)
+            }
+            val hit = Hit("place:${l.place.key}", at)
+            hits += hit
+            spots += Marked(l.place, false, hit, l, metres)
+        }
+        // The stops of a journey: first where the traveller is or is going, then where it begins and ends.
         val stops = ArrayList<Pair<JourneyMark, Hit>>()
         fun here(m: JourneyMark) = player?.step in m.steps
-        if (player != null) for (m in player.marks.sortedByDescending { here(it) }) {
-            val at = cam.screen(m.x, m.y)
-            if (at.x < 0 || at.y < 0 || at.x > size.width || at.y > size.height) continue
+        if (player != null) for (m in player.marks.sortedByDescending { if (here(it)) 2 else if (0 in it.steps || player.route.steps.lastIndex in it.steps) 1 else 0 }) {
+            val at = where(m.x, m.y) ?: continue
             val color = colors.route(player.route)
             val half = r * if (here(m)) 1.7f else 1.25f
             if (!space.claim(mark(at, half)) && !here(m)) continue
@@ -608,23 +825,44 @@ private fun AtlasCanvas(
             hits += hit
             stops += m to hit
         }
-        val passed = player?.places.orEmpty()
+        // The pins: of those that would stand on each other, one with the number of all.
+        val groups = ArrayList<Pair<Offset, ArrayList<RecordPin>>>()
+        for (p in pins.sortedByDescending { if (it == pin) Int.MAX_VALUE else it.count }) {
+            val at = where(p.x, p.y) ?: continue
+            val near = groups.firstOrNull { (it.first - at).getDistance() < PIN_APART.toPx() }
+            if (near != null) near.second += p else groups += at to arrayListOf(p)
+        }
+        val pinned = groups.map { (at, own) ->
+            val on = pin in own
+            val head = pinAt(at, on)
+            // Even where it touches another pin, no name may cover it.
+            space.take(Rect(head.x - 11.dp.toPx(), head.y - 11.dp.toPx(), head.x + 11.dp.toPx(), at.y))
+            val hit = Hit(if (own.size == 1 || on) "pin:${own[0].key}" else own.joinToString(",", "pins:") { it.key }, head)
+            hits += hit
+            Triple(at, own, hit)
+        }
+        val passed = player?.places.orEmpty() + pins.mapNotNull { it.records.first().place?.key }
         atlas.places[selectedPlace]?.let { spot(it, main = true, must = true) }
         if (zoom > MAIN_FROM) for (s in map.spots) if (s.main && s.place.key != selectedPlace && s.place.key !in passed) spot(s.place, main = true, must = false)
         if (zoom > MINOR_FROM) for (s in map.spots) if (!s.main && s.place.key != selectedPlace && s.place.key !in passed) spot(s.place, main = false, must = false)
 
+        val landmarks = if (then && pins.isEmpty() && zoom > (if (player == null) LANDMARKS_FROM else LANDMARKS_BY_THE_WAY)) map.closer.filter { it.place.key != selectedPlace && it.place.key !in passed } else emptyList()
+        for (l in landmarks) landmark(l)
+
         /** A name at its place on the map, over a soft edge in the land's colour. */
         fun DrawScope.name(t: TextLayoutResult, at: Offset, color: Color) {
-            drawText(t, color = halo, topLeft = at, drawStyle = Stroke(3.2.dp.toPx(), join = StrokeJoin.Round))
+            drawText(t, color = halo.copy(alpha = halo.alpha * color.alpha), topLeft = at, drawStyle = Stroke(3.2.dp.toPx(), join = StrokeJoin.Round))
             // The outline style would otherwise stay on for the name itself.
             drawText(t, color = color, topLeft = at, drawStyle = Fill)
         }
-        fun centered(t: TextLayoutResult, at: Offset, color: Color, alpha: Float = 1f): Boolean {
+        fun centered(t: TextLayoutResult, at: Offset, color: Color, alpha: Float = 1f, key: String? = null): Boolean {
             val top = Offset(at.x - t.size.width / 2f, at.y - t.size.height / 2f)
             val box = Rect(top, Size(t.size.width.toFloat(), t.size.height.toFloat()))
             if (!space.fits(box)) return false
             space.take(box)
             name(t, top, color.copy(alpha = alpha))
+            // A name can be tapped on its letters only: around it are the places of the land.
+            if (key != null) hits.add(0, Hit(key, Offset(-1e6f, -1e6f), box))
             return true
         }
         /** Beside its mark: right, left, below or above, whichever is free; [under] a traveller standing on it. */
@@ -643,13 +881,41 @@ private fun AtlasCanvas(
         }
         /** On today's map a place goes by today's name. */
         fun nameOf(p: AtlasPlace) = if (then) p.name else p.today.substringBefore(',').substringBefore(';').substringBefore(" (")
-        fun label(s: Triple<AtlasPlace, Boolean, Hit>) {
-            val (p, main, hit) = s
+        fun label(s: Marked) {
+            val p = s.place
+            val main = s.main
+            val hit = s.hit
+            if (s.landmark != null) {
+                val high = s.metres?.let { "\n" + metres.format(number.format(it)) }.orEmpty()
+                val color = when (s.landmark.kind) {
+                    AtlasLandmark.Kind.MOUNTAIN -> colors.ink(colors.road)
+                    AtlasLandmark.Kind.WATER -> colors.ink(colors.river)
+                    AtlasLandmark.Kind.OTHER -> eventColor
+                }
+                hit.label = beside(text("m${p.key}", p.name + high, styles.landmark, ems(styles.landmark, 11f)), hit.at, color, must = false)
+                return
+            }
             val must = p.key == selectedPlace
             val t = text("p$then$main$must${p.key}", nameOf(p), if (must) styles.selected else if (main) styles.main else styles.minor)
-            hit.label = beside(t, hit.at, if (must) scheme.primary else scheme.onSurface, must)
+            hit.label = beside(t, hit.at, if (must) scheme.primary else scheme.onSurface.copy(alpha = fade(zoom, if (main) MAIN_FROM else MINOR_FROM)), must)
         }
-        spots.firstOrNull { it.first.key == selectedPlace }?.let { label(it) }
+        spots.firstOrNull { it.place.key == selectedPlace }?.let { label(it) }
+        for ((at, own, hit) in pinned) {
+            val on = pin in own
+            val first = if (on) pin!! else own[0]
+            val t = text("q$on${own.size}${first.key}", first.name + if (own.size > 1) " +${number.format(own.size - 1)}" else "", if (on) styles.selected else styles.main)
+            val w = t.size.width.toFloat()
+            val h = t.size.height.toFloat()
+            // Under its point, beside its head or over it.
+            val gap = (if (on) 17 else 14).dp.toPx()
+            val sides = listOf(
+                Offset(at.x - w / 2, at.y + 3.dp.toPx()), Offset(hit.at.x + gap, hit.at.y - h / 2), Offset(hit.at.x - gap - w, hit.at.y - h / 2), Offset(at.x - w / 2, hit.at.y - gap - h),
+            ).map { Rect(it, Size(w, h)) }
+            val box = sides.firstOrNull { space.fits(it) } ?: if (on) sides.firstOrNull { space.readable(it) } ?: sides.first() else continue
+            space.take(box)
+            name(t, box.topLeft, if (on) pinInk else scheme.onSurface)
+            hit.label = box
+        }
         for ((m, hit) in stops) {
             val on = here(m)
             val t = text("j$then$on${m.steps.first()}$selectedRoute", m.place?.let { nameOf(it) } ?: m.name, if (on) styles.selected else styles.main)
@@ -659,7 +925,7 @@ private fun AtlasCanvas(
         if (then) {
             for (p in map.powers.sortedByDescending { it.box.width * it.box.height }) {
                 val extent = max(p.box.width, p.box.height) * cam.scale
-                if (!p.box.overlaps(seen) || extent < 34.dp.toPx()) continue
+                if (!sight.mayShow(p.box) || extent < 34.dp.toPx() || sight.front(p.x, p.y) < 0.4f) continue
                 val big = extent > 150.dp.toPx()
                 val t = text("w$big${p.name}", p.name, if (big) styles.power else styles.smallPower, ems(styles.power, 8.3f))
                 val ink = colors.ink(colors.tone(p.tone))
@@ -669,23 +935,22 @@ private fun AtlasCanvas(
                 val w = t.size.width * 0.45f
                 val done = NEARBY.any { (dx, dy) ->
                     val spot = Offset(at.x + dx * w, at.y + dy * h)
-                    val own = (dx == 0 && dy == 0) || p.rings.any { it.contains(cam.x + (spot.x - cam.screenX(cam.x)) / cam.scale, cam.y + (spot.y - cam.screenY(cam.y)) / cam.scale) }
-                    own && centered(t, spot, ink)
-                } || (p.rings.size > 1 && p.rings.any { centered(t, cam.screen(it.box.centerX, it.box.centerY), ink) })
+                    val own = (dx == 0 && dy == 0) || cam.map(spot).let { m -> p.rings.any { it.contains(m.x, m.y) } }
+                    own && centered(t, spot, ink, key = "power:${p.name}")
+                } || (p.rings.size > 1 && p.rings.any { sight.front(it.box.centerX, it.box.centerY) > 0.4f && centered(t, cam.screen(it.box.centerX, it.box.centerY), ink, key = "power:${p.name}") })
                 // Close in, the name's own spot may be off the screen: say whose land this is anyway.
                 if (!done && !seen.contains(p.x, p.y) && p.rings.any { it.contains(cam.x, cam.y) }) {
-                    centered(t, Offset(size.width / 2, top + t.size.height), ink)
+                    centered(t, Offset(size.width / 2, top + t.size.height), ink, key = "power:${p.name}")
                 }
             }
             for (p in map.peoples) {
                 val color = when (p.branch) { "shem" -> branches.shem; "ham" -> branches.ham; else -> branches.japheth }
-                centered(text("n${p.name}", p.name, styles.people, ems(styles.people, 8.5f)), cam.screen(p.x, p.y), color)
+                centered(text("n${p.name}", p.name, styles.people, ems(styles.people, 8.5f)), where(p.x, p.y, WELL) ?: continue, color)
             }
         }
-        for (s in spots) if (s.second && s.first.key != selectedPlace) label(s)
-        if (then) for (e in map.elsewhere) {
-            val at = cam.screen(e.x, e.y)
-            if (at.x < 0 || at.y < 0 || at.x > size.width || at.y > size.height) continue
+        for (s in spots) if (s.main && s.place.key != selectedPlace) label(s)
+        if (then && pins.isEmpty()) for (e in map.elsewhere) {
+            val at = where(e.x, e.y, WELL) ?: continue
             val on = selected == "event:${e.key}"
             val half = if (on) 5.5.dp.toPx() else 4.dp.toPx()
             if (!space.claim(mark(at, half)) && !on) continue
@@ -699,14 +964,39 @@ private fun AtlasCanvas(
             val level = countryLevel(zoom)
             for (c in atlas.countries) {
                 if (c.rank > level) break
-                if (!seen.contains(c.x, c.y)) continue
+                val at = where(c.x, c.y, WELL) ?: continue
                 val name = countryNames[c.code]?.uppercase(Locale.forLanguageTag(lang)) ?: continue
-                centered(text("c${c.code}", name, styles.country, ems(styles.country, 11f)), cam.screen(c.x, c.y), colors.border, if (then) 0.85f else 1f)
+                centered(text("c${c.code}", name, styles.country, ems(styles.country, 11f)), at, colors.border, if (then) 0.85f else 1f)
             }
         }
-        for (s in spots) if (!s.second) label(s)
-        scaleBar(cam, colors, km) { text("km$it", it, styles.minor) }
-        if (touring) traveller(player, cam.frame(), colors, walker, ship)
+        // Mountains, seas, deserts and roads take what room is left.
+        for (n in land.names) {
+            if (zoom < n.from || (n.kind == "town" && !now && n.name("en").startsWith("Today")) || (n.kind == "peak" && landmarks.any { land.peakAt(it.place) == n })) continue
+            val high = n.metres?.let { "\n" + metres.format(number.format(it)) }.orEmpty()
+            val at = where(n.x, n.y, WELL) ?: continue
+            val color = when (n.kind) { "sea", "river" -> colors.ink(colors.river); else -> colors.ink(colors.road) }
+            val t = text("l${n.x},${n.y}", n.name(lang) + high, if (n.kind == "sea" || n.kind == "river") styles.water else styles.landscape, ems(styles.landscape, 9f))
+            if (n.kind == "peak") {
+                if (!space.claim(mark(at, 5.dp.toPx()))) continue
+                peak(at, color, colors.land)
+                beside(t, at, color, must = false)
+            } else centered(t, at, color, 0.9f)
+        }
+        for (r in roads) {
+            // Somewhere along the part of it that can be seen.
+            for (part in listOf(0.5f, 0.3f, 0.7f, 0.15f, 0.85f)) {
+                val d = r.way.length * part
+                if (seen.contains(r.way.x(d), r.way.y(d)) && zoom > ROADS_FROM * 1.6f &&
+                    beside(text("r${r.name(lang)}", r.name(lang), styles.road), cam.screen(r.way.x(d), r.way.y(d)), colors.ink(colors.road), must = false) != null) break
+            }
+        }
+        for (s in spots) if (!s.main) label(s)
+        scaleBar(cam, colors, km, if (sight.hilly) higher.format(number.format(sight.times.roundToInt())) else null) { text("km$it", it, styles.minor) }
+        for ((at, own, _) in pinned.asReversed()) {
+            val count = own.sumOf { it.count }
+            pin(at, pin in own, pinColor, colors.land, if (count > 1) text("#$count", number.format(count), styles.pin) else null)
+        }
+        if (touring) traveller(player, cam, colors, walker, ship)
     }
 }
 
@@ -719,7 +1009,67 @@ private class AtlasStyles(ink: Color) {
     val minor = TextStyle(fontSize = 11.sp, color = ink)
     val selected = TextStyle(fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = ink)
     val event = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = ink)
+    val landmark = TextStyle(fontSize = 11.sp, lineHeight = 13.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, color = ink)
+    val landscape = TextStyle(fontSize = 11.sp, lineHeight = 13.sp, fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, color = ink)
+    val water = landscape.copy(fontSize = 11.5.sp)
+    val road = landscape.copy(fontSize = 10.5.sp)
+    val pin = TextStyle(fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = Color.White)
     val country = TextStyle(fontSize = 10.sp, lineHeight = 12.5.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center, color = ink)
+}
+
+/** Where the round head of a pin is that points to [at]; the chosen one is larger. */
+private fun DrawScope.pinAt(at: Offset, on: Boolean) = Offset(at.x, at.y - (if (on) 24 else 19).dp.toPx())
+
+/** A pin that points to [at], with the number of what happened there, or a dot for one thing. */
+private fun DrawScope.pin(at: Offset, on: Boolean, color: Color, edge: Color, number: TextLayoutResult?) {
+    val head = pinAt(at, on)
+    val r = (if (on) 14 else 11).dp.toPx()
+    val shape = Path().apply {
+        arcTo(Rect(head.x - r, head.y - r, head.x + r, head.y + r), 150f, 240f, forceMoveTo = true)
+        quadraticTo(head.x + r * 0.5f, head.y + r * 0.95f, at.x, at.y)
+        quadraticTo(head.x - r * 0.5f, head.y + r * 0.95f, head.x - r * 0.866f, head.y + r * 0.5f)
+        close()
+    }
+    drawPath(shape, edge, style = Stroke(3.dp.toPx(), join = StrokeJoin.Round))
+    drawPath(shape, color)
+    if (number == null) drawCircle(Color.White, r * 0.36f, head)
+    else drawText(number, color = Color.White, topLeft = Offset(head.x - number.size.width / 2f, head.y - number.size.height / 2f))
+}
+
+/** A small mountain standing on [at]. */
+private fun DrawScope.peak(at: Offset, color: Color, edge: Color) {
+    val w = 5.dp.toPx()
+    val shape = Path().apply { moveTo(at.x, at.y - w * 1.5f); lineTo(at.x + w, at.y + w * 0.3f); lineTo(at.x - w, at.y + w * 0.3f); close() }
+    drawPath(shape, edge, style = Stroke(3.dp.toPx(), join = StrokeJoin.Round))
+    drawPath(shape, color)
+}
+
+/** A drop of water: a spring, a well or a pool. */
+private fun DrawScope.drop(at: Offset, color: Color, edge: Color) {
+    val r = 4.2.dp.toPx()
+    val shape = Path().apply {
+        moveTo(at.x, at.y - r * 1.55f)
+        cubicTo(at.x + r * 0.5f, at.y - r * 0.8f, at.x + r, at.y - r * 0.3f, at.x + r, at.y + r * 0.2f)
+        cubicTo(at.x + r, at.y + r * 1.3f, at.x - r, at.y + r * 1.3f, at.x - r, at.y + r * 0.2f)
+        cubicTo(at.x - r, at.y - r * 0.3f, at.x - r * 0.5f, at.y - r * 0.8f, at.x, at.y - r * 1.55f)
+        close()
+    }
+    drawPath(shape, edge, style = Stroke(3.dp.toPx(), join = StrokeJoin.Round))
+    drawPath(shape, color)
+}
+
+/** A stone set up to remember something by. */
+private fun DrawScope.stone(at: Offset, color: Color, edge: Color) {
+    val w = 3.3.dp.toPx()
+    val shape = Path().apply {
+        moveTo(at.x - w * 1.15f, at.y + w * 1.5f)
+        lineTo(at.x - w * 0.85f, at.y - w * 0.7f)
+        cubicTo(at.x - w * 0.7f, at.y - w * 1.9f, at.x + w * 0.7f, at.y - w * 1.9f, at.x + w * 0.85f, at.y - w * 0.7f)
+        lineTo(at.x + w * 1.15f, at.y + w * 1.5f)
+        close()
+    }
+    drawPath(shape, edge, style = Stroke(3.dp.toPx(), join = StrokeJoin.Round))
+    drawPath(shape, color)
 }
 
 private fun DrawScope.diamond(at: Offset, r: Float, color: Color) {
@@ -727,7 +1077,7 @@ private fun DrawScope.diamond(at: Offset, r: Float, color: Color) {
 }
 
 /** A round distance at the top left, under the buttons, true at the middle of the map. */
-private fun DrawScope.scaleBar(cam: MapCamera, colors: MapColors, km: String, label: (String) -> TextLayoutResult) {
+private fun DrawScope.scaleBar(cam: MapCamera, colors: MapColors, km: String, higher: String?, label: (String) -> TextLayoutResult) {
     if (cam.zoom < SCALE_BAR_FROM) return
     val perKm = cam.scale / Mercator.kmPerDegree(cam.y).toFloat()
     val room = 92.dp.toPx() / perKm
@@ -746,60 +1096,18 @@ private fun DrawScope.scaleBar(cam: MapCamera, colors: MapColors, km: String, la
     val at = Offset(x + 4.dp.toPx(), y - t.size.height - 2.dp.toPx())
     drawText(t, color = colors.land, topLeft = at, drawStyle = Stroke(3.dp.toPx(), join = StrokeJoin.Round))
     drawText(t, color = colors.border, topLeft = at, drawStyle = Fill)
-}
-
-/** One finger moves the map, two zoom it. */
-private fun Modifier.mapGestures(camera: MapCamera, scope: kotlinx.coroutines.CoroutineScope) = pointerInput(camera) {
-    val slop = viewConfiguration.touchSlop
-    awaitEachGesture {
-        val down = awaitFirstDown(requireUnconsumed = false)
-        camera.stop()
-        val tracker = VelocityTracker()
-        tracker.addPointerInputChange(down)
-        var moving = false
-        var multi = false
-        var travel = Offset.Zero
-        do {
-            val event = awaitPointerEvent()
-            if (event.changes.count { it.pressed } >= 2) multi = true
-            val zoom = event.calculateZoom()
-            val pan = event.calculatePan()
-            if (!moving) {
-                travel += pan
-                if (travel.getDistance() > slop || (multi && zoom != 1f)) moving = true
-            }
-            if (moving) {
-                // When the last finger lifts there is no centroid (it is NaN): zoom only
-                // while two fingers are down and actually pinching.
-                val centroid = event.calculateCentroid(useCurrent = true)
-                camera.free = true
-                if (zoom != 1f && centroid.isSpecified) camera.zoomBy(zoom, centroid)
-                camera.panBy(pan)
-                event.changes.forEach { if (it.positionChanged()) it.consume() }
-            }
-            event.changes.firstOrNull { it.id == down.id }?.let { tracker.addPointerInputChange(it) }
-        } while (event.changes.any { it.pressed })
-        if (moving && !multi) tracker.calculateVelocity().let { camera.fling(scope, Offset(it.x, it.y)) }
-    }
-}
-
-@Composable
-internal fun MapCard(content: @Composable () -> Unit) {
-    Surface(
-        Modifier.fillMaxWidth(),
-        shape = Codex.leaf,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shadowElevation = 6.dp,
-    ) {
-        // Inside the card: around it, it would cut off the card's shadow.
-        Box(Modifier.animateContentSize()) { content() }
-    }
+    // The leaning map says how much too high its hills are.
+    if (higher == null) return
+    val h = label(higher)
+    val below = Offset(x, y + 4.dp.toPx())
+    drawText(h, color = colors.land, topLeft = below, drawStyle = Stroke(3.dp.toPx(), join = StrokeJoin.Round))
+    drawText(h, color = colors.border, topLeft = below, drawStyle = Fill)
 }
 
 /** The era's journeys in one line; [open], also what to notice on its map. */
 @Composable
 private fun EraCard(atlas: Atlas, map: AtlasMap, mode: MapMode, open: Boolean, onOpen: (Boolean) -> Unit, onRoute: (AtlasRoute) -> Unit) {
-    MapCard {
+    FloatingCard {
         Column {
             if (open) {
                 Column(Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState()).padding(start = 18.dp, top = 12.dp, end = 18.dp)) {
@@ -844,6 +1152,60 @@ private fun EraCard(atlas: Atlas, map: AtlasMap, mode: MapMode, open: Boolean, o
     }
 }
 
+/** What is pinned on the map, by its places, for those who would rather choose from words. */
+@Composable
+private fun TopicCard(topic: RecordTopic, onPin: (RecordPin) -> Unit) {
+    FloatingCard {
+        Column(Modifier.padding(vertical = 6.dp)) {
+            Text(stringResource(R.string.records_legend), Modifier.padding(start = 18.dp, top = 6.dp, end = 18.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(Codex.space.s),
+            ) {
+                for (p in topic.pins) Surface(onClick = { onPin(p) }, shape = Codex.pill, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                    Text(p.name, Modifier.heightIn(min = 40.dp).padding(horizontal = 14.dp, vertical = 9.dp), style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        }
+    }
+}
+
+/** A pinned place: what is recorded of it, and the way to its page. */
+@Composable
+private fun PinCard(p: RecordPin, lang: String, onClose: () -> Unit, onOpenVerse: (Int) -> Unit, onRecord: (String) -> Unit) {
+    val first = p.records.first()
+    val type = MaterialTheme.typography
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    FloatingCard {
+        Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 12.dp)) {
+            CardTitle(p.name, null, onClose)
+            Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()).padding(end = 12.dp)) {
+                Text(stringResource(R.string.atlas_today, first.today ?: first.place?.todayIn(lang).orEmpty()), style = type.bodyMedium, color = quiet)
+                for (r in p.records) {
+                    if (r.items.isEmpty()) {
+                        Text(r.name, Modifier.padding(top = Codex.space.m).semantics { heading() }, style = type.titleSmall)
+                        Text(r.text, Modifier.padding(top = 2.dp), style = type.bodyMedium)
+                        RefChips(r.refs, onOpenVerse)
+                    }
+                    for (i in r.items) {
+                        Text(i.name, Modifier.padding(top = Codex.space.m).semantics { heading() }, style = type.titleSmall)
+                        Text(i.text, Modifier.padding(top = 2.dp), style = type.bodyMedium)
+                        RefChips(i.refs, onOpenVerse)
+                    }
+                    Pill(stringResource(R.string.records_read), { onRecord(r.key) }, Modifier.padding(top = Codex.space.s))
+                }
+            }
+        }
+    }
+}
+
+/** How high a place lies; near the sea that is not worth a word. */
+@Composable
+internal fun heightOf(metres: Int?, lang: String): String? = metres?.takeIf { abs(it) >= 30 }?.let {
+    stringResource(if (it > 0) R.string.way_above else R.string.way_below, NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)).format(abs(it)))
+        .replaceFirstChar { c -> c.uppercase() }
+}
+
 /** What is at a place today, and in which country. */
 internal fun AtlasPlace.todayIn(lang: String): String {
     val country = country?.let { Locale.Builder().setRegion(it).build().getDisplayCountry(Locale.forLanguageTag(lang)) }
@@ -852,25 +1214,69 @@ internal fun AtlasPlace.todayIn(lang: String): String {
 
 /** A place: what happened there, where it is today and how far from Jerusalem. */
 @Composable
-private fun PlaceCard(p: AtlasPlace, atlas: Atlas, lang: String, onClose: () -> Unit, onOpenVerse: (Int) -> Unit) {
+private fun PlaceCard(p: AtlasPlace, atlas: Atlas, metres: Int?, photo: PlacePhoto?, lang: String, onClose: () -> Unit, onOpenVerse: (Int) -> Unit, onPhoto: () -> Unit) {
     val away = atlas.places[JERUSALEM]?.takeIf { it != p }?.let { j ->
         val d = Mercator.distanceKm(p.lat, p.lon, j.lat, j.lon)
+        // What is in the city, or right beside it, is not away from it.
+        if (d < 2) return@let null
         // Near ones to the kilometre, far ones only roughly.
         val step = if (d < 20) 1 else if (d < 200) 5 else 10
         stringResource(R.string.atlas_distance, NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)).format((d / step).roundToInt() * step))
     }
-    MapCard {
+    FloatingCard {
         Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 12.dp)) {
             CardTitle(p.name, away, onClose)
             Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState()).padding(end = 12.dp)) {
-                p.note?.let { Text(it, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium) }
-                Text(
-                    stringResource(R.string.atlas_today, p.todayIn(lang)),
-                    Modifier.padding(top = 6.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(Codex.space.m)) {
+                    val enlarge = stringResource(R.string.place_photo)
+                    if (photo != null) AssetPicture(
+                        "places/${p.key}.webp", PLACE_LOOK, 84.dp,
+                        Modifier.clickable(onClickLabel = enlarge, role = Role.Image, onClick = onPhoto).semantics { contentDescription = enlarge },
+                    )
+                    Column {
+                        p.meaning?.let { Text(it, Modifier.padding(bottom = 4.dp), style = MaterialTheme.typography.titleSmall, color = Codex.colors.rubric) }
+                        Text(
+                            stringResource(R.string.atlas_today, p.todayIn(lang)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        heightOf(metres, lang)?.let { Text(it, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
+                }
+                p.story?.let { Text(it, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.bodyMedium) }
+                p.note?.let { Text(it, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.bodyMedium) }
                 RefChips(p.refs, onOpenVerse)
+            }
+        }
+    }
+}
+
+/** A kingdom: whose places are on this map, and in which countries they are today. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PowerCard(p: AtlasPower, map: AtlasMap, lang: String, onClose: () -> Unit, onPlace: (String) -> Unit) {
+    val here = remember(p, map) { map.spots.map { it.place }.filter { s -> p.rings.any { it.contains(s.x, s.y) } } }
+    val countries = remember(here, lang) {
+        val locale = Locale.forLanguageTag(lang)
+        here.mapNotNull { it.country }.distinct().joinToString(", ") { Locale.Builder().setRegion(it).build().getDisplayCountry(locale) }
+    }
+    FloatingCard {
+        Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 12.dp)) {
+            CardTitle(p.name, map.moment, onClose)
+            Column(Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()).padding(end = 12.dp)) {
+                Text(stringResource(R.string.atlas_note), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (here.isNotEmpty()) {
+                    Text(stringResource(R.string.atlas_places_here), Modifier.padding(top = Codex.space.m), style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
+                    FlowRow(Modifier.padding(top = Codex.space.xs), horizontalArrangement = Arrangement.spacedBy(Codex.space.s), verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
+                        for (s in here) Surface(onClick = { onPlace(s.key) }, shape = Codex.pill, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                            Text(s.name, Modifier.padding(horizontal = 14.dp, vertical = 9.dp), style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
+                    if (countries.isNotEmpty()) Text(
+                        stringResource(R.string.atlas_today, countries), Modifier.padding(top = Codex.space.m),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -878,7 +1284,7 @@ private fun PlaceCard(p: AtlasPlace, atlas: Atlas, lang: String, onClose: () -> 
 
 @Composable
 private fun TextCard(title: String, label: String, text: String, onClose: () -> Unit) {
-    MapCard {
+    FloatingCard {
         Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 12.dp)) {
             CardTitle(title, label, onClose)
             Text(text, Modifier.padding(top = 4.dp, end = 12.dp), style = MaterialTheme.typography.bodyMedium)
@@ -917,6 +1323,10 @@ private fun Legend(onDismiss: () -> Unit) {
                     drawLine(colors.border, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 1.2.dp.toPx())
                 }
                 LegendRow(stringResource(R.string.atlas_legend_place)) { drawCircle(scheme.onSurface, 4.dp.toPx()) }
+                LegendRow(stringResource(R.string.atlas_legend_landmark)) {
+                    stone(center.copy(x = size.width * 0.25f), event, colors.land)
+                    drop(center.copy(x = size.width * 0.75f), colors.ink(colors.river), colors.land)
+                }
                 LegendRow(stringResource(R.string.atlas_legend_route)) {
                     drawLine(colors.routes[0], Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 2.6.dp.toPx(), StrokeCap.Round)
                 }
@@ -927,7 +1337,15 @@ private fun Legend(onDismiss: () -> Unit) {
                     )
                 }
                 LegendRow(stringResource(R.string.atlas_elsewhere)) { diamond(center, 5.dp.toPx(), event) }
+                LegendRow(stringResource(R.string.atlas_legend_road)) {
+                    drawLine(
+                        colors.road, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 1.6.dp.toPx(), StrokeCap.Round,
+                        PathEffect.dashPathEffect(floatArrayOf(0.1f, 4.dp.toPx())),
+                    )
+                }
+                LegendRow(stringResource(R.string.atlas_legend_peak)) { peak(center, colors.ink(colors.road), colors.land) }
                 Text(stringResource(R.string.atlas_note_borders), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.atlas_hills_note), style = MaterialTheme.typography.bodySmall)
                 Text(stringResource(R.string.atlas_source), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             }
         },
