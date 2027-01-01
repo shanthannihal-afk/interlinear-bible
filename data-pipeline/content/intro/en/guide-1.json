@@ -171,6 +171,15 @@
       { "title": "The better fig", "text": "The true fig was eaten fresh, or dried and pressed into cakes that keep for a long time. Abigail brought David two hundred of them. Jeremiah saw a basket of very good figs, like those that ripen early. Of the safe days of Solomon it is said that each man lived under his own vine and his own fig tree.", "refs": ["1Sam 25:18", "Jer 24:1-2", "1Kgs 4:25", "Mic 4:4"] }
     ]
   },
+  "fruit": {
+    "title": "The fruit of the Spirit",
+    "summary": "Nine words of Paul, and the vine and the branches of which Jesus spoke.",
+    "sections": [
+      { "title": "The nine words", "text": "Paul wrote to the churches of Galatia: “But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control. Against such things there is no law.”", "refs": ["Gal 5:22-23"] },
+      { "title": "The vine and the branches", "text": "Jesus said: “I am the vine and you are the branches. The one who remains in Me, and I in him, will bear much fruit.”", "refs": ["John 15:4-5"] },
+      { "title": "The nine words in Greek", "text": "Love: ἀγάπη, agapē\nJoy: χαρά, chara\nPeace: εἰρήνη, eirēnē\nPatience: μακροθυμία, makrothymia\nKindness: χρηστότης, chrēstotēs\nGoodness: ἀγαθωσύνη, agathōsynē\nFaithfulness: πίστις, pistis\nGentleness: πραΰτης, praytēs\nSelf-control: ἐγκράτεια, enkrateia\n\nEach of these words stands in another verse too. The verses below follow the same order.", "refs": ["John 15:13", "John 15:11", "John 14:27", "Col 3:12", "Titus 3:4", "Rom 15:14", "Matt 23:23", "Gal 6:1", "2Pet 1:6"] }
+    ]
+  },
   "shepherds": {
     "title": "Shepherds and flocks",
     "summary": "Sheep and goats were wealth, and the shepherd became a picture of God and of good leaders.",

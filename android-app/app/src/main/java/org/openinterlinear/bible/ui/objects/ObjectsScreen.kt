@@ -20,7 +20,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -80,15 +79,8 @@ fun ObjectsScreen(container: AppContainer, onBack: () -> Unit, onObject: (String
     val store = container.objects
     val objects by produceState<List<BibleObject>?>(null, lang) { value = store.objects(lang) }
     val states by store.states.collectAsStateWithLifecycle()
-    val failed by store.failed.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    val problem = stringResource(R.string.bibles_error_network)
-    LaunchedEffect(failed) {
-        if (failed) {
-            store.clearFailure()
-            snackbar.showSnackbar(problem)
-        }
-    }
+    FailedDownload(store, snackbar)
     val bar = rememberBarScroll()
     PageScaffold(
         Modifier.barScroll(bar),

@@ -373,7 +373,6 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onOpenVerse = openVerse,
                     // The next article replaces this one, so Back returns to the guide.
                     onArticle = { key -> nav.navigate("guide/$key") { popUpTo("guide/{key}") { inclusive = true } } },
-                    onObject = { key -> nav.navigate("object/$key") },
                 )
             }
             composable("timeline") {

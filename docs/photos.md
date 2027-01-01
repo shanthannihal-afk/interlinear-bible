@@ -246,6 +246,19 @@ Written by `tools/credits.py`. All are real photos that their makers have given 
 | The judgment seat of Corinth (2020) | [Commons](https://commons.wikimedia.org/wiki/File:Bema_of_Corinth,_203028.jpg) | Zde | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | amarna (2014) | [Commons](https://commons.wikimedia.org/wiki/File:Amarna_Kleiner_Aton-Tempel_23.jpg) | Olaf Tausch | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 
+## Plants
+
+| Shown | Photo | By | Licence |
+|---|---|---|---|
+| A bare fig tree in December, Mallorca, Spain (2026) | [Commons](https://commons.wikimedia.org/wiki/File:Puigpunyent_fig_tree_in_winter.jpg) | ComfyLemur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| The first leaves of a fig tree and a small green fig, Israel | [Commons](https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_19978_Plants_of_Israel.jpg) | udi Steinwell | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+| A ripe fig in September, Jerusalem (2013) | [Commons](https://commons.wikimedia.org/wiki/File:Common_Fig_02.jpg) | SuperJew | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| A fig tree in full leaf in June, Nes Ziona, Israel (2026) | [Commons](https://commons.wikimedia.org/wiki/File:FCaricaII.jpg) | עמית לונן | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| A sycamore fig tree, Ramat Gan, Israel (2007) | [Commons](https://commons.wikimedia.org/wiki/File:%D7%AA%D7%9E%D7%95%D7%A0%D7%94_1066.jpg) | avishai teicher | Public domain |
+| Sycamore figs on the trunk of their tree, Israel | [Commons](https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_20284_Plants_of_Israel.JPG) | udi Steinwell | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+| Dried figs pressed together (2022) | [Commons](https://commons.wikimedia.org/wiki/File:F%C3%ADky_su%C5%A1en%C3%A9_02.jpg) | Pohled 111 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| A vine with its branches and grapes, Givat Yeshayahu, Israel (2024) | [Commons](https://commons.wikimedia.org/wiki/File:118268_moshav_givat_yeshayahu_-_wine_grape_vineyard_PikiWiki_Israel.jpg) | ליזי שאנן | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+
 ## Materials and stones on the 3D objects
 
 | Used for | Photo | By | Licence |

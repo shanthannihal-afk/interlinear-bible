@@ -1,7 +1,7 @@
 """Writes docs/photos.md: every photo of the app with its maker, its licence and the page it comes from,
 and assets/three/credits.json: the makers that no other file of the app names (materials, signs, fonts, software).
 
-Read are assets/finds/finds.json, assets/places/places.json (their photos stand in the app with the same credits beside
+Read are assets/finds/finds.json, assets/places/places.json, assets/plants/plants.json (their photos stand in the app with the same credits beside
 them) and tools/three/photos.json (the photos of materials and stones on the 3D objects)."""
 import json, os
 PLAIN = {'goathair': 'goat hair', 'darkstone': 'dark stone'}
@@ -36,6 +36,8 @@ out = ['# Photos in the app', '',
 out += [row(finds[x['key']], x) for x in read(A + 'finds/finds.json')['finds']]
 out += ['', '## Bible places today', '', head.format('Place')]
 out += [row(places.get(x['key'], x['key']) + f" ({x['year']})" * bool(x.get('year')), x) for x in read(A + 'places/places.json')['places']]
+out += ['', '## Plants', '', head.format('Shown')]
+out += [row(x['say']['en'] + f" ({x['year']})" * bool(x['year']), x) for x in read(A + 'plants/plants.json')['photos']]
 out += ['', '## Materials and stones on the 3D objects', '', head.format('Used for')]
 urls = {'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0',
         'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0', 'CC0': CC0}

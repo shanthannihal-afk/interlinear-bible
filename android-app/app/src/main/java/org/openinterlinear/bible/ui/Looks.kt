@@ -100,6 +100,7 @@ fun articleLook(key: String): Look = when (key) {
     "clothing" -> Look(Emblem.TUNIC, Violet)
     "farming" -> Look(Emblem.BARLEY, Gold)
     "figs" -> Look(Emblem.FIG, Violet)
+    "fruit" -> Look(Emblem.GRAPES, Olive)
     "shepherds" -> Look(Emblem.SHEEP, Olive)
     "work" -> Look(Emblem.TOOLS, Slate)
     "measures" -> Look(Emblem.SCALES, Teal)

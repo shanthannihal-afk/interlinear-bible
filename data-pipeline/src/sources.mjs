@@ -243,11 +243,13 @@ export const EXTRA_TEXTS = [
 // release of this repository, uploaded by hand after `npm run package` (see
 // README). A new tag is used whenever the files change, so old app versions keep
 // finding the files they know. Once a release is public, its files never change again
-// (published: true): what is wrong in them is put right on the phone (the table fix).
+// (published: true; `npm run package` stops if one would). The files of the first went out
+// before the verse numbers were checked (oldNumbers: true): what is wrong in them is put
+// right on the phone (the table fix).
 const release = (tag) => `https://github.com/shanthannihal-afk/interlinear-bible/releases/download/${tag}`;
 export const RELEASES = {
-  'bibles-1': { base: release('bibles-1'), published: true },
-  [INDIA_RELEASE]: { base: release(INDIA_RELEASE), published: false },
+  'bibles-1': { base: release('bibles-1'), published: true, oldNumbers: true },
+  [INDIA_RELEASE]: { base: release(INDIA_RELEASE), published: true },
 };
 
 /**
@@ -307,6 +309,8 @@ export const WORLD_SOURCES = [
     'The words quoted under "Evidence outside the Bible": George A. Barton, Archaeology and the Bible; Robert W. Rogers, Cuneiform Parallels to the Old Testament; A. Cowley, Aramaic Papyri of the Fifth Century B.C.; William Whiston\'s Josephus; Tacitus by Church and Brodribb; Suetonius by Alexander Thomson; Pliny by William Melmoth.'],
   ['figs', 'Old reference works on the fig tree', 'Public Domain', 'https://www.biblestudytools.com/encyclopedias/isbe/fig-fig-tree.html',
     'The seasons of the fig tree: E. W. G. Masterman, physician in Jerusalem, "Fig, Fig-Tree", International Standard Bible Encyclopaedia, 1915. The sycamore fig as the food of the poorest and of shepherds: Jamieson, Fausset and Brown, and Keil and Delitzsch, on Amos 7:14.'],
+  ['plants', 'Photos of the fig tree, the sycamore fig and the vine', 'CC BY, CC BY-SA, CC0 or Public Domain', 'https://commons.wikimedia.org',
+    'Real photos from Wikimedia Commons, made smaller. The maker and the licence of each photo stand beside it in the article; the full list is docs/photos.md in the app\'s repository.'],
   ['models', '3D objects of this app', 'CC BY-SA 4.0', 'https://github.com/shanthannihal-afk/interlinear-bible',
     'Models of how things may have looked, made for this app with Blender from the words of the Bible and from real finds. The person beside them is a MakeHuman figure (CC0). Letters on them: the fonts Inter and Noto Sans Hebrew (SIL Open Font License).'],
   ['materials', 'ambientCG and Poly Haven', 'CC0', 'https://ambientcg.com',

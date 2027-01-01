@@ -2,10 +2,8 @@
 words.py BUILD. Hindi, Tamil and Spanish come from ../words/{hi,ta,es}1.py and 2.py.
 Checks that every object has as many steps in each language as its model."""
 import sys,os,json,struct,glob,re
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from names import FRUIT
 MARKS=dict(camp=[(k,n) for n,t in ((0,'tabernacle cloud'),(2,'judah'),(3,'reuben'),(4,'ephraim'),(5,'dan'),(2,'issachar zebulun'),(3,'simeon gad'),(4,'manasseh benjamin'),(5,'asher naphtali'),(1,'priests kohath gershon merari levi')) for k in t.split()],
-  march=[(k,n) for n,t in ((0,'ark cloud'),(1,'judah'),(3,'reuben'),(5,'ephraim'),(6,'dan'),(4,'kohath'),(2,'gershon merari'),(1,'issachar zebulun'),(3,'simeon gad'),(5,'manasseh benjamin'),(6,'asher naphtali')) for k in t.split()],
-  fruit=[(k,i+1) for i,k in enumerate(FRUIT)],figtree=[(k,i) for i,k in enumerate(('figwinter','figpassover','figjune','figsummer','figleaves','figwithered'))])
+  march=[(k,n) for n,t in ((0,'ark cloud'),(1,'judah'),(3,'reuben'),(5,'ephraim'),(6,'dan'),(4,'kohath'),(2,'gershon merari'),(1,'issachar zebulun'),(3,'simeon gad'),(5,'manasseh benjamin'),(6,'asher naphtali')) for k in t.split()])
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); A=H+'/../../android-app/app/src/main/assets/three/'; build=sys.argv[1]; bad=[]
 L=json.load(open(A+'objects.json',encoding='utf-8')); TRIBES=json.load(open(A+'tribes.json',encoding='utf-8'))['marks']; T={k:json.load(open(f'{A}objects-{k}.json',encoding='utf-8')) for k in('en','te')}
 for f in sorted(glob.glob(H+'/words[0-9]*.py')):
@@ -26,7 +24,7 @@ for f in sorted(glob.glob(H+'/words[0-9]*.py')):
 FIELDS=('name','short','measure','about','unsure','steps'); sys.path.insert(0,H+'/../words')
 for lang in ('hi','ta','es'):
     if not os.path.exists(f'{H}/../words/{lang}1.py'): continue
-    W={k:dict(zip(FIELDS,t,strict=True)) for n in (1,2,3,4,5,6,7) for k,t in __import__(f'{lang}{n}').O.items()}; T[lang]={k:W[k] for k in T['en'] if k in W}
+    W={k:dict(zip(FIELDS,t,strict=True)) for n in (1,2,3,4,5,6) for k,t in __import__(f'{lang}{n}').O.items()}; T[lang]={k:W[k] for k in T['en'] if k in W}
     bad+=[(k,lang,'missing') for k in T['en'] if k not in W]+[(k,lang,'unknown') for k in W if k not in T['en']]+[(k,lang,len(t['steps']),'English',len(T['en'][k]['steps'])) for k,t in T[lang].items() if len(t['steps'])!=len(T['en'][k]['steps'])]
 dump=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
 json.dump(L,open(A+'objects.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False)

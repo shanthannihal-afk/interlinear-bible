@@ -80,18 +80,19 @@ English, Telugu, Hindi, Tamil and Spanish.
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
   archaeological finds, an offline map of the places, when its events happened and
   when it was written, the world at the time, and the daily life behind it
-- **Life in Bible times:** 33 short guides. 19 on daily life (homes, marriage, food, clothing,
-  farming, the fig tree, shepherds, work, money and measures, time, travel, towns and justice, honour,
-  worship, purity, synagogue, life under Rome, burial, writing) and 14 on customs and
+- **Life in Bible times:** 34 short guides. 20 on daily life (homes, marriage, food, clothing,
+  farming, the fig tree and its seasons and the fruit of the Spirit, both with real photos,
+  shepherds, work, money and measures, time, travel, towns and justice, honour, worship,
+  purity, synagogue, life under Rome, burial, writing) and 14 on customs and
   signs (the robe and the sandal, vows and Corban, betrothal and birth, mourning,
   covenants, greetings, the prophets' acted signs, what Jesus did and meant…), each
   with the verses it explains
 - **The commandments:** what God told Israel to do and not to do in the five books of
   Moses: the Ten Commandments and the other laws in 19 topics, each with its verses
-- **Objects in 3D:** 93 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
+- **Objects in 3D:** 91 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
   Temple of God as Solomon built it and as Herod built it, side by side, Noah's ark, the
   camp of Israel with the signs of the tribes, scrolls, coins, the tomb, the stones of the
-  breastpiece, the vineyard, the fruit of the Spirit, the fig tree in its seasons, the pool
+  breastpiece, the vineyard, the pool
   of Bethesda, Paul's ship…) to turn, open, watch being made step by step, and stand beside
   at true size, with the phone as a window or in a VR headset. They are models of how things may
   have looked, made from the Bible's own measures, and each says what we do not know
@@ -199,7 +200,7 @@ npm run all        # download → build → verify → package into android-app/
 ```
 
 The app works offline. It uses the internet **only** to download what you ask for: a Bible
-under Settings → Bibles, the 3D objects, or the large photos of finds and places. They come
+under Settings → Bibles, the 3D objects, or the large photos of finds, places and plants. They come
 from this repository's GitHub releases and are then kept on the phone; nothing about you is
 sent. It asks to post notifications only if you turn on the reading-plan reminder,
 and restores that reminder after a restart.
@@ -225,7 +226,7 @@ message: give that text a new release and keep the old one for older app version
 
 These are ready in `android-app/app/src/main/assets/` (lists, texts, small pictures, land
 heights) and in the GitHub release named by `base` in `assets/three/objects.json` (now
-`models-1`: the models, the photos of their materials, the large photos of finds and places;
+`models-1`: the models, the photos of their materials, the large photos of finds, places and plants;
 about 75 MB, downloaded piece by piece when the reader asks). See [tools/README.md](tools/README.md)
 for how they are made and checked, and [docs/photos.md](docs/photos.md) for every photo's maker
 and licence.

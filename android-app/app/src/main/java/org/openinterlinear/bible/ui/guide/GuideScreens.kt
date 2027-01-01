@@ -1,5 +1,7 @@
 package org.openinterlinear.bible.ui.guide
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,30 +18,37 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
-import org.openinterlinear.bible.data.BibleObject
+import org.openinterlinear.bible.data.ArticlePhoto
 import org.openinterlinear.bible.data.GuideArticle
 import org.openinterlinear.bible.data.IntroRef
+import org.openinterlinear.bible.data.ObjectStore
 import org.openinterlinear.bible.data.TimelineEra
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.ChoiceChips
@@ -47,6 +56,12 @@ import org.openinterlinear.bible.ui.Topic
 import org.openinterlinear.bible.ui.TopicCards
 import org.openinterlinear.bible.ui.articleLook
 import org.openinterlinear.bible.ui.eraLook
+import org.openinterlinear.bible.ui.objects.AssetPicture
+import org.openinterlinear.bible.ui.objects.FailedDownload
+import org.openinterlinear.bible.ui.objects.FetchPhotos
+import org.openinterlinear.bible.ui.objects.PagePhoto
+import org.openinterlinear.bible.ui.objects.WholePhoto
+import org.openinterlinear.bible.ui.objects.photoRoom
 import org.openinterlinear.bible.ui.theme.EmblemCard
 import org.openinterlinear.bible.ui.theme.EmblemTile
 import org.openinterlinear.bible.ui.theme.PageScaffold
@@ -61,7 +76,6 @@ import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
 import org.openinterlinear.bible.ui.theme.CodexPageTopBar
 import org.openinterlinear.bible.ui.theme.PageTitle
-import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.headingGone
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.openinterlinear.bible.ui.theme.SectionTitle
@@ -123,10 +137,7 @@ internal val BANNER = 128.dp
 /** An article's emblem and the first line of its title. */
 private val ARTICLE_HEADING = 92.dp
 
-/** The articles that an object in 3D shows. */
-private val IN_3D = mapOf("figs" to "figtree")
-
-/** One article: its sections, each with the verses it explains. */
+/** One article: its sections, each with its photos and the verses it explains. */
 @Composable
 fun GuideArticleScreen(
     container: AppContainer,
@@ -134,15 +145,19 @@ fun GuideArticleScreen(
     onBack: () -> Unit,
     onOpenVerse: (Int) -> Unit,
     onArticle: (String) -> Unit,
-    onObject: (String) -> Unit,
 ) {
     val lang = uiLanguage()
     val family = key.startsWith("family-")
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang, family) }
     val index = articles?.indexOfFirst { it.key == key } ?: -1
     val article = articles?.getOrNull(index)
-    // The object in 3D that shows what the article tells.
-    val shown by produceState<BibleObject?>(null, lang, key) { value = IN_3D[key]?.let { o -> container.objects.objects(lang).firstOrNull { it.key == o } } }
+    val store = container.objects
+    val photos by produceState(emptyList<ArticlePhoto>(), lang, key) { value = store.articlePhotos(lang, key) }
+    val states by store.states.collectAsStateWithLifecycle()
+    val state = states[ObjectStore.plants(key)]
+    var whole by rememberSaveable { mutableStateOf<String?>(null) }
+    val snackbar = remember { SnackbarHostState() }
+    FailedDownload(store, snackbar)
     val bar = rememberBarScroll()
     val listState = rememberLazyListState()
     PageScaffold(
@@ -156,6 +171,7 @@ fun GuideArticleScreen(
                 scroll = bar,
             )
         },
+        snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         val a = article ?: return@PageScaffold Loading(padding)
         LazyColumn(
@@ -168,14 +184,17 @@ fun GuideArticleScreen(
                 Text(a.summary, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (a.inEnglish || a.translation == "machine") TranslationNote(a.inEnglish)
-                shown?.let { Pill(stringResource(R.string.objects_see), { onObject(it.key) }, Modifier.padding(top = Codex.space.m), icon = painterResource(R.drawable.ic_model)) }
+                if (photos.isNotEmpty() && state != null && state != ObjectStore.State.Ready) {
+                    FetchPhotos(store, ObjectStore.plants(key), photos.map { it.photo.file }, state, if (photos.size == 1) R.string.place_download else R.string.finds_download)
+                }
             }
-            items(a.sections) { s ->
+            itemsIndexed(a.sections) { i, s ->
                 Column(Modifier.padding(top = Codex.space.l)) {
                     Text(s.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
                         color = Codex.colors.rubric)
                     Text(s.text, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge)
                     RefChips(s.refs, onOpenVerse)
+                    for (p in photos) if (p.section == i) ArticlePhotoView(store, p, state == ObjectStore.State.Ready) { whole = p.photo.key }
                 }
             }
             articles?.getOrNull(index + 1)?.let { next ->
@@ -185,6 +204,37 @@ fun GuideArticleScreen(
                 }
             }
         }
+    }
+    photos.firstOrNull { it.photo.key == whole }?.let { p ->
+        rememberPhoto(store, p, state == ObjectStore.State.Ready)?.let { WholePhoto(it, p.words) { whole = null } }
+    }
+}
+
+/** The large photo of [of], once it is on the phone. */
+@Composable
+private fun rememberPhoto(store: ObjectStore, of: ArticlePhoto, ready: Boolean): Bitmap? {
+    val photo by produceState<Bitmap?>(null, of, ready) {
+        if (ready) value = withContext(Dispatchers.IO) { runCatching { BitmapFactory.decodeFile(store.photo(of.photo).path) }.getOrNull() }
+    }
+    return photo
+}
+
+/** A photo of an article, what it shows and who took it: small until the large one is on the phone. */
+@Composable
+private fun ArticlePhotoView(store: ObjectStore, of: ArticlePhoto, ready: Boolean, onOpen: () -> Unit) {
+    val words: @Composable () -> Unit = {
+        Text(if (of.photo.year.isEmpty()) of.words else "${of.words}, ${of.photo.year}", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.finds_by, of.photo.author, of.photo.license), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (ready) Column(Modifier.padding(top = Codex.space.m), verticalArrangement = Arrangement.spacedBy(Codex.space.xs)) {
+        val photo = rememberPhoto(store, of, true)
+        // Its room is kept while it is being read, so that the page does not jump.
+        if (photo != null) PagePhoto(photo, of.words, onOpen = onOpen)
+        else Box(Modifier.photoRoom(of.ratio))
+        words()
+    } else Row(Modifier.padding(top = Codex.space.m), horizontalArrangement = Arrangement.spacedBy(Codex.space.m), verticalAlignment = Alignment.CenterVertically) {
+        AssetPicture("plants/${of.photo.key}.webp", articleLook("figs"), 112.dp)
+        Column(verticalArrangement = Arrangement.spacedBy(Codex.space.xs)) { words() }
     }
 }
 

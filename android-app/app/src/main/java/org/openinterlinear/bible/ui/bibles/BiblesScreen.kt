@@ -115,8 +115,8 @@ fun BiblesScreen(container: AppContainer, onBack: () -> Unit) {
     }
     LaunchedEffect(failure) {
         failure?.let { (_, problem) ->
-            downloads.clearFailure()
-            snackbar.showSnackbar(problemText(problem))
+            downloads.clearFailure() // which starts this effect anew; so the message lives in its own scope
+            scope.launch { snackbar.showSnackbar(problemText(problem)) }
         }
     }
 

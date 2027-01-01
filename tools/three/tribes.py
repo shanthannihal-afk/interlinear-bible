@@ -2,7 +2,6 @@
 Leaders and numbers from Numbers 1-3; names as each Bible of the app spells them. The signs are those of Numbers Rabbah 2:7
 (the banners of the models: banners.py), the plates those on the door of the Great Synagogue of Rehovot (docs/photos.md)."""
 import json,os,re,sys
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from names import REFS,NAMES
 H=os.path.dirname(os.path.abspath(__file__)); A=H+'/../../android-app/app/src/main/assets/three/'
 CLOTH=dict(reuben='a5281f',simeon='3e7a3b',judah='6aa9d8',issachar='26242c',zebulun='e6e0d0',dan='25459a',gad='73706c',naphtali='cb8a8c',asher='74bfae',joseph='17130f',white='e6e0d0',black='17130f')
 GOLD,INK,NAVY='e2aa3c','2a2019','1f2f5c'
@@ -65,14 +64,12 @@ if __name__=='__main__':
     assert sum(t[0] for t in T.values())==603550
     marks={k:dict(refs=[r,MARCH[c]],banner=dict(cloth=[CLOTH[x] for x in (MIXED if cl=='benjamin' else ['gad','black']*6 if cl=='gad' else [cl])],sign=sg,ink=ink,refs=sr,plate=PLATES.index('joseph' if k in ('ephraim','manasseh') else k))) for k,(m,c,r,cl,sg,ink,sr) in T.items()}
     marks|={k:dict(refs=r) for k,r in OTHER.items()}; marks['levi']['banner']=dict(cloth=[CLOTH[x] for x in ('white','black','reuben')],sign='breast',ink=GOLD,refs=['2.28.30'],plate=PLATES.index('levi'))
-    marks|={k:dict(refs=r) for k,r in REFS.items()}
     out=dict(photo=dict(year='2015',by='Chenspec',licence='CC BY-SA 4.0',licenceUrl='https://creativecommons.org/licenses/by-sa/4.0/',page='https://commons.wikimedia.org/wiki/Category:Beit_haKnesset_haGadol,_Rehovot'),marks=marks)
     for lang,s in S.items():
         w={}
         for k,(m,c,*_) in T.items():
             name,lead,father,sign=s['t'][k]; w[k]=dict(name=name,text=s['lead'](lead,father,f'{m:,}'.replace(',',s['n']),s['side'][c],s['order'][c]) if k==CHIEF[c] else s['who'](lead,father,f'{m:,}'.replace(',',s['n']),s['side'][c],s['order'][c],s['chief'][c] if 'chief' in s else s['t'][CHIEF[c]][0]),sign=sign)
         for k in OTHER: w[k]=dict(name=s['o'][k][0],text=s['o'][k][1])
-        for k in REFS: w[k]=dict(name=NAMES[lang][k][0],text=NAMES[lang][k][1])
         w['levi']['sign']=s['levi']; out[lang]=w; assert w.keys()==marks.keys(),lang
     d=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
     open(A+'tribes.json','w',encoding='utf-8',newline='\n').write('{'+',\n'.join(d(k)+':'+(d(v) if k=='photo' else '{'+',\n'.join(d(a)+':'+d(b) for a,b in v.items())+'}') for k,v in out.items())+'}\n'); print(len(marks),'marks in',len(S),'languages',os.path.getsize(A+'tribes.json'),'bytes')

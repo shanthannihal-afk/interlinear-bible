@@ -13,6 +13,7 @@ person and the cherubim).
 | `three/` | The 3D objects. `ark.py`, `temple.py` and so on model them with `kit.py` in metres from the Bible's cubits; `tiles.py` makes the photo materials; `pack.py` and `squeeze.js` pack a model for the phone; `words.py` puts the texts (`words1.py`…) into the app's lists; `publish.py` gathers the files of the release with their checksums; `thumbs.py` draws the small pictures. |
 | `finds/` | Real finds (`finds.py`) and evidence outside the Bible (`evidence.py`): lists, texts, photos and credits. |
 | `places/` | Photos of Bible places as they look today. |
+| `plants/` | Photos of the fig tree, the sycamore fig and the vine in the articles of "Life in Bible times". |
 | `relief/` | Heights of the land (`relief.py`), names of hills, streams and old roads (`land.py`), and how hilly each journey is (`ways.py`). |
 | `words/` | The Hindi, Tamil and Spanish texts of objects, finds and evidence. |
 

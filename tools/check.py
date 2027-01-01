@@ -79,6 +79,15 @@ for o in P:
     if o['key'] not in PLACES: err(o['key'],'is not a place on the maps')
     if not os.path.exists(os.path.join(A,'places',o['key']+'.webp')): err(o['key'],'has no picture')
     if o['year'] and not 1990<=int(o['year'])<=2026: err(o['key'],'is a photo of',o['year'])
+G=js('plants','plants.json')['photos']; GUIDE={l:json.load(open(os.path.join(ROOT,f'data-pipeline/content/intro/{l}/guide-1.json'),encoding='utf-8')) for l in 'en te hi ta es'.split()}
+for o in G:
+    file(f"plant-{o['key']}.webp",o); credit(o['key'],o)
+    if not os.path.exists(os.path.join(A,'plants',o['key']+'.webp')): err(o['key'],'has no picture')
+    for l,g in GUIDE.items():
+        if o['article'] not in g or o['section']>=len(g[o['article']]['sections']): err(o['key'],l,'names a part of an article that is not there')
+        if not o['say'].get(l): err(o['key'],l,'has no words')
+        elif l in 'te hi ta'.split() and re.search('[A-Za-z]',o['say'][l]): err(o['key'],l,'is not in its script')
+said.append(f'photos of plants: {len(G)}')
 said.append(f'place photos: {len(P)} of {len(PLACES)} places')
 if len(sys.argv)>2:
     # What the Bible gives in cubits of 45 cm: (model, step, material or None, axis 0 1 2 = across, up, deep, cubits, allowed difference in metres)

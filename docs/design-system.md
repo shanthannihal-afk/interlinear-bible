@@ -160,7 +160,7 @@ screen, so a reader knows it before reading a word (`Topic` in `ui/Looks.kt`).
 ## Objects in 3D
 
 - **An own small engine** (`three/`: `Studio`, `Mesh`, `Packed`, OpenGL ES 3): one room of light, shadows,
-  photo materials, gems that bend light. No library, no ads in it, 49 MB of models for 93 objects, each
+  photo materials, gems that bend light. No library, no ads in it, 48 MB of models for 91 objects, each
   downloaded once.
 - **The object is the screen**, the controls float over it as on the maps: Look inside, Watch it
   being made, Beside a person, Stand beside it. Everything a finger does has a button too, for

@@ -140,7 +140,7 @@ These are in the app's assets and in the GitHub release `models-1`; `tools/` mak
 | [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) and SRTM, data courtesy of the U.S. Geological Survey and NASA | Heights of the land on the maps, the climb of the journeys | Public domain |
 | ETOPO1, NOAA: Amante, C. and B.W. Eakins, 2009, [doi:10.7289/V5C8276M](https://doi.org/10.7289/V5C8276M) | Heights of the world and depths of the sea when zoomed out | Public domain |
 | [OpenBible.info Bible Geocoding](https://www.openbible.info/geo/), Wikipedia and Wikidata coordinates | Setting and checking the positions of places | CC BY 4.0 / CC BY-SA 4.0 / CC0 |
-| Photos of places and of real finds from Wikimedia Commons | "Landmarks and photos", "Real finds" | Each photo has its own (public domain, CC0, CC BY or CC BY-SA): [docs/photos.md](docs/photos.md), and beside the photo in the app |
+| Photos of places, of real finds and of plants from Wikimedia Commons | "Landmarks and photos", "Real finds", "Life in Bible times" | Each photo has its own (public domain, CC0, CC BY or CC BY-SA): [docs/photos.md](docs/photos.md), and beside the photo in the app |
 | Photos of materials from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com) | Gold, wood, cloth, stone and so on, on the 3D objects | CC0 |
 | Photos of real gemstones from Wikimedia Commons | The gems in 3D | Each photo has its own: [docs/photos.md](docs/photos.md) |
 | [MakeHuman](http://www.makehumancommunity.org) figure, made with the MPFB add-on | The person beside the objects, the cherubim | CC0 |

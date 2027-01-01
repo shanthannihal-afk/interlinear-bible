@@ -67,10 +67,7 @@ class BibleObject(
     /** What it needs: its model and the photos that its materials wear. */
     val files: List<ModelFile>,
     val inEnglish: Boolean,
-) {
-    /** Whether its names are of people, who stand on it already. */
-    val hasPeople get() = marks.any { it.banner != null }
-}
+)
 
 /** One thing in which the houses built for God differ: what it is, and each of [houses] in the order of [ObjectStore.houses]. */
 class Difference(val matter: String, val houses: List<BuildStep>)
@@ -112,6 +109,9 @@ class PlacePhoto(
     val page: String,
 )
 
+/** A real photo in an article of "Life in Bible times", under its [section] (from 0); [words] say what it shows, [ratio] is its width against its height. */
+class ArticlePhoto(val photo: PlacePhoto, val section: Int, val words: String, val ratio: Float)
+
 /** A person or group whose work is in the app, and what it is. */
 class Maker(val name: String, val works: List<Work>) {
     class Work(val name: String, val license: String, val page: String)
@@ -147,7 +147,8 @@ class ModelFile(val name: String, val size: Long, val sha256: String)
  * objects-en.json …); the models, about half a megabyte each, and the photos of gold, wood, stone and the like
  * that they wear are the assets of a GitHub release of this project. The app fetches what an object needs
  * when the reader asks for it and keeps it on the phone. The photos of real finds (assets/finds/) and of the
- * places on the maps (assets/places/) come the same way, all of them together, or of places one by one.
+ * places on the maps (assets/places/) come the same way, all of them together, or of places one by one; those of
+ * plants (assets/plants/) for a whole article.
  */
 class ObjectStore(context: Context, private val bible: BibleRepository) {
     private val appContext = context.applicationContext
@@ -179,6 +180,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
     private val base by lazy { list.getString("base") }
     private val found by lazy { json("finds.json", "finds").getJSONArray("finds").objects() }
     private val seen by lazy { json("places.json", PLACES).getJSONArray("places").objects() }
+    private val grown by lazy { json("plants.json", "plants").getJSONArray("photos").objects() }
     private fun fileOf(name: String, o: JSONObject) = ModelFile(name, o.getLong("size"), o.getString("sha256"))
     /** For every object, and for the figure of a person that stands beside the others for scale: the photos it wears, which others may wear too, and its model. */
     private val files: Map<String, List<ModelFile>> by lazy {
@@ -187,7 +189,8 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
             val key = o.getString("key")
             val worn = o.getJSONArray("photos").let { a -> List(a.length()) { a.getString(it) } }
             key to worn.map { fileOf("$it.webp", photos.getJSONObject(it)) } + fileOf(modelOf(key), o)
-        } + (FINDS to found.map(::photoOf)) + (PLACES to seen.map(::viewOf)) + seen.associate { place(it.getString("key")) to listOf(viewOf(it)) }
+        } + (FINDS to found.map(::photoOf)) + (PLACES to seen.map(::viewOf)) + seen.associate { place(it.getString("key")) to listOf(viewOf(it)) } +
+            grown.groupBy({ plants(it.getString("article")) }, ::plantOf)
     }
 
     private val _states = MutableStateFlow(emptyMap<String, State>())
@@ -208,6 +211,9 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
     private fun modelOf(key: String) = "$key.msh.br"
     private fun photoOf(o: JSONObject) = fileOf("find-${o.getString("key")}.webp", o)
     private fun viewOf(o: JSONObject) = fileOf("place-${o.getString("key")}.webp", o)
+    private fun plantOf(o: JSONObject) = fileOf("plant-${o.getString("key")}.webp", o)
+    private fun credited(o: JSONObject, file: ModelFile) =
+        PlacePhoto(o.getString("key"), file, o.optString("year"), o.getString("by"), o.getString("licence"), o.optString("licenceUrl"), o.getString("page"))
     private fun kept(f: ModelFile) = File(dir, f.name)
     private fun stateOf(key: String) = if (files.getValue(key).all { kept(it).exists() }) State.Ready else State.Available
 
@@ -237,7 +243,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
         }
     }
 
-    private fun String.isObject() = this != FINDS && this != PLACES && !startsWith(place(""))
+    private fun String.isObject() = this != FINDS && this != PLACES && !startsWith(place("")) && !startsWith(plants(""))
 
     /** All the photos of places are here now, or some of them: so for each one. */
     private fun refreshPlaces() = _states.update { all -> all + seen.map { place(it.getString("key")) }.associateWith(::stateOf) }
@@ -332,7 +338,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
         val words = (places ?: return emptyList()).let { ownWords("tribes", lang) ?: tribes.optJSONObject(lang) ?: tribes.getJSONObject("en") }
         val all = tribes.getJSONObject("marks")
         return places.keys().asSequence().map { key ->
-            val w = words.optJSONObject(key) ?: tribes.getJSONObject("en").getJSONObject(key)
+            val w = words.getJSONObject(key)
             val o = all.getJSONObject(key)
             val at = places.getJSONArray(key)
             val tag = point(at, 0)
@@ -389,9 +395,14 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
 
     /** The photos of places, by the place's key. */
     suspend fun places(): Map<String, PlacePhoto> = withContext(Dispatchers.IO) {
-        seen.associate { o ->
-            val key = o.getString("key")
-            key to PlacePhoto(key, viewOf(o), o.optString("year"), o.getString("by"), o.getString("licence"), o.optString("licenceUrl"), o.getString("page"))
+        seen.associate { o -> o.getString("key") to credited(o, viewOf(o)) }
+    }
+
+    /** The photos of plants: those of an [article] of "Life in Bible times", or all of them. */
+    suspend fun articlePhotos(lang: String, article: String? = null): List<ArticlePhoto> = withContext(Dispatchers.IO) {
+        grown.filter { article == null || it.getString("article") == article }.map { o ->
+            val say = o.getJSONObject("say")
+            ArticlePhoto(credited(o, plantOf(o)), o.getInt("section"), say.optString(lang, say.getString("en")), o.getInt("width").toFloat() / o.getInt("height"))
         }
     }
 
@@ -405,7 +416,8 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
         val own = json("credits.json")
         fun read(key: String) = own.getJSONArray(key).let { a -> List(a.length()) { a.getJSONArray(it) } }.map { it.getString(1) to Maker.Work(it.getString(0), it.getString(2), it.getString(3)) }
         val photos = finds(lang).map { it.author to Maker.Work(it.name, it.license, it.page) } +
-            places().values.map { it.author to Maker.Work(placeNames[it.key] ?: it.key, it.license, it.page) }
+            places().values.map { it.author to Maker.Work(placeNames[it.key] ?: it.key, it.license, it.page) } +
+            articlePhotos(lang).map { it.photo.author to Maker.Work(it.words, it.photo.license, it.photo.page) }
         all(photos + read("pictures")) to all(read("software"))
     }
 
@@ -466,6 +478,8 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
         const val PLACES = "places"
         /** What the photo of one place is downloaded as. */
         fun place(key: String) = "place:$key"
+        /** What the photos of plants of one article are downloaded as. */
+        fun plants(article: String) = "plants:$article"
         /** The photo with the signs of the tribes, and how many of them stand in a row. */
         const val PLATES = "tribes"
         const val PLATES_ACROSS = 4

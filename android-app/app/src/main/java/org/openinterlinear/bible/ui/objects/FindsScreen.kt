@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -61,6 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
@@ -112,15 +112,8 @@ fun FindsScreen(container: AppContainer, onBack: () -> Unit, onFind: (String) ->
     val store = container.objects
     val finds by produceState<List<Find>?>(null, lang) { value = store.finds(lang) }
     val states by store.states.collectAsStateWithLifecycle()
-    val failed by store.failed.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    val problem = stringResource(R.string.bibles_error_network)
-    LaunchedEffect(failed) {
-        if (failed) {
-            store.clearFailure()
-            snackbar.showSnackbar(problem)
-        }
-    }
+    FailedDownload(store, snackbar)
     val bar = rememberBarScroll()
     PageScaffold(
         Modifier.barScroll(bar),
@@ -179,6 +172,21 @@ internal fun FetchPhotos(store: ObjectStore, key: String, files: List<ModelFile>
     }
 }
 
+/** Says so when a model or a photo could not be fetched. */
+@Composable
+internal fun FailedDownload(store: ObjectStore, snackbar: SnackbarHostState) {
+    val failed by store.failed.collectAsStateWithLifecycle()
+    val problem = stringResource(R.string.bibles_error_network)
+    // The message lives in its own scope: clearing the failure starts the effect anew, which would take the message away.
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(failed) {
+        if (failed) {
+            store.clearFailure()
+            scope.launch { snackbar.showSnackbar(problem) }
+        }
+    }
+}
+
 /** One find: its photo, what it is, where it was found and is kept, and who took the photo. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -195,11 +203,14 @@ fun FindScreen(container: AppContainer, key: String, onBack: () -> Unit, onOpenV
         if (find != null && state == State.Ready) value = withContext(Dispatchers.IO) { runCatching { BitmapFactory.decodeFile(store.photo(find).path) }.getOrNull() }
     }
     var whole by rememberSaveable { mutableStateOf(false) }
+    val snackbar = remember { SnackbarHostState() }
+    FailedDownload(store, snackbar)
     val bar = rememberBarScroll()
     val scroll = rememberScrollState()
     PageScaffold(
         Modifier.barScroll(bar),
         topBar = { CodexPageTopBar(stringResource(R.string.finds_title), find?.name.orEmpty(), titleShown = scroll.value > 900, onBack = onBack, scroll = bar) },
+        snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         val f = find ?: return@PageScaffold Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         val type = MaterialTheme.typography
@@ -267,14 +278,19 @@ internal fun WholePhoto(photo: Bitmap, name: String, onClose: () -> Unit) {
     }
 }
 
-/** A photo as large as the page allows, never more than 60% of the screen's height; a tap opens it over the whole screen */
+/** The room of a photo on a page: as large as the page allows, but never more than 60% of the screen's height. */
+@Composable
+internal fun Modifier.photoRoom(ratio: Float): Modifier {
+    val tallest = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } * 0.6f
+    return heightIn(max = minOf(420.dp, tallest)).aspectRatio(ratio).clip(Codex.leaf)
+}
+
+/** A photo on a page; a tap opens it over the whole screen */
 @Composable
 internal fun PagePhoto(photo: Bitmap, of: String, modifier: Modifier = Modifier, onOpen: () -> Unit) {
-    val tallest = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } * 0.6f
     Image(
         photo.asImageBitmap(), stringResource(R.string.finds_photo, of),
-        modifier.heightIn(max = minOf(420.dp, tallest)).aspectRatio(photo.width.toFloat() / photo.height)
-            .clip(Codex.leaf).clickable(onClickLabel = stringResource(R.string.finds_enlarge), role = Role.Image, onClick = onOpen),
+        modifier.photoRoom(photo.width.toFloat() / photo.height).clickable(onClickLabel = stringResource(R.string.finds_enlarge), role = Role.Image, onClick = onOpen),
         contentScale = ContentScale.Fit,
     )
 }

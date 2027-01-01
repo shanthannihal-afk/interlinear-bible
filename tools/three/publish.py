@@ -9,7 +9,7 @@ J=json.load(open(A,encoding='utf-8')); used=set()
 def note(o,path):
     b=open(path,'rb').read(); o['size']=len(b); o['sha256']=hashlib.sha256(b).hexdigest(); shutil.copy(path,out)
 for o in J['objects']+[J['person']]:
-    k=o['key']; b=open(f'{build}/{k}.msh','rb').read(); n=struct.unpack('<I',b[4:8])[0]; o['photos']=sorted({v[0] for v in json.loads(b[8:8+n])['photos'].values()}|({'tribes'} if 'judah' in o.get('marks',()) else set())); used|=set(o['photos']); note(o,f'{build}/{k}.msh.br')
+    k=o['key']; b=open(f'{build}/{k}.msh','rb').read(); n=struct.unpack('<I',b[4:8])[0]; o['photos']=sorted({v[0] for v in json.loads(b[8:8+n])['photos'].values()}|({'tribes'} if 'marks' in o else set())); used|=set(o['photos']); note(o,f'{build}/{k}.msh.br')
 J['photos']={k:{} for k in sorted(used)}
 for k,o in J['photos'].items(): note(o,f'{build}/photos/{k}.webp')
 dump=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))

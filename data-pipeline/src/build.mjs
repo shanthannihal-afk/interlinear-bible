@@ -530,9 +530,9 @@ const MIN_VERSES = { all: 29000, ot: 22000, nt: 7900 };
 /**
  * One more complete Bible (or Testament) in its own database, verse text only.
  * Texts are stored as published, apart from the clean-ups their notice names and the
- * verse numbers (renumber.mjs). A download whose release is public keeps the numbers of
- * its file there; what is wrong in them goes into the table fix, from there into the
- * app's list of downloads, and is put right on the phone.
+ * verse numbers (renumber.mjs). A download whose file went out with the old numbers
+ * (oldNumbers in RELEASES) keeps them there; what is wrong in them goes into the table
+ * fix, from there into the app's list of downloads, and is put right on the phone.
  */
 function buildTextPack(t) {
   const db = openFresh(`text-${t.key}.db`);
@@ -552,7 +552,7 @@ function buildTextPack(t) {
     for (const [english, hebrew] of hebrewNumbering()) if (source.has(hebrew)) verses.set(english, source.get(hebrew));
   }
   const right = renumber(source, RENUMBER[t.key], t.hebrewNumbers ? fromHebrew(hebrewNumbering()) : undefined);
-  const sent = !t.bundled && RELEASES[t.release].published;
+  const sent = !t.bundled && RELEASES[t.release].oldNumbers;
   const fix = sent ? corrections(verses, right) : null;
   if (!sent) verses = right;
   inTransaction(db, () => {

@@ -67,6 +67,15 @@
       { "title": "El higo mejor", "text": "El higo verdadero se comía fresco, o seco y prensado en panes que duran mucho tiempo. Abigail llevó a David doscientos de ellos. Jeremías vio una cesta de higos muy buenos, como brevas. De los días de Salomón se dice que cada uno vivía seguro debajo de su parra y debajo de su higuera." }
     ]
   },
+  "fruit": {
+    "title": "El fruto del Espíritu",
+    "summary": "Nueve palabras de Pablo, y la vid y los pámpanos de los que habló Jesús.",
+    "sections": [
+      { "title": "Las nueve palabras", "text": "Pablo escribió a las iglesias de Galacia: «Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe, mansedumbre, templanza: contra tales cosas no hay ley.»" },
+      { "title": "La vid y los pámpanos", "text": "Jesús dijo: «Yo soy la vid, vosotros los pámpanos: el que está en mí, y yo en él, éste lleva mucho fruto.»" },
+      { "title": "Las nueve palabras en griego", "text": "Caridad: ἀγάπη, agapē\nGozo: χαρά, chara\nPaz: εἰρήνη, eirēnē\nTolerancia: μακροθυμία, makrothymia\nBenignidad: χρηστότης, chrēstotēs\nBondad: ἀγαθωσύνη, agathōsynē\nFe: πίστις, pistis\nMansedumbre: πραΰτης, praytēs\nTemplanza: ἐγκράτεια, enkrateia\n\nCada una de estas palabras está también en otro versículo. Los versículos de abajo siguen el mismo orden." }
+    ]
+  },
   "shepherds": {
     "title": "Pastores y rebaños",
     "summary": "Ovejas y cabras eran riqueza, y el pastor llegó a ser imagen de Dios y de los buenos dirigentes.",

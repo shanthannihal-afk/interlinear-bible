@@ -22,7 +22,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -58,6 +57,7 @@ import org.openinterlinear.bible.ui.Topic
 import org.openinterlinear.bible.ui.guide.BANNER
 import org.openinterlinear.bible.ui.guide.RefChips
 import org.openinterlinear.bible.ui.objects.AssetPicture
+import org.openinterlinear.bible.ui.objects.FailedDownload
 import org.openinterlinear.bible.ui.objects.FetchPhotos
 import org.openinterlinear.bible.ui.objects.PagePhoto
 import org.openinterlinear.bible.ui.objects.WholePhoto
@@ -242,18 +242,5 @@ internal fun PlaceView(store: ObjectStore, key: String, name: String, modifier: 
         PagePhoto(p, name, modifier) { whole = true }
         view?.let { Text(stringResource(R.string.finds_by, it.author, it.license), modifier.padding(top = Codex.space.xs), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         if (whole) WholePhoto(p, name) { whole = false }
-    }
-}
-
-/** Says so when a photo could not be fetched. */
-@Composable
-private fun FailedDownload(store: ObjectStore, snackbar: SnackbarHostState) {
-    val failed by store.failed.collectAsStateWithLifecycle()
-    val problem = stringResource(R.string.bibles_error_network)
-    LaunchedEffect(failed) {
-        if (failed) {
-            store.clearFailure()
-            snackbar.showSnackbar(problem)
-        }
     }
 }
