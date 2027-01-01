@@ -7,10 +7,15 @@ contain errors", names the tool, and lets readers switch to the English.
 
 - A first sample of about 100 meanings per language was translated with Claude
   (Anthropic); `"model":"claude-opus-5"`.
-- The rest were translated offline, free of charge, with
-  [IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) by AI4Bharat (IIT
-  Madras), a model under the MIT licence; `"model":"indictrans2-en-indic-dist-200M"`.
-  It translates sentence by sentence, so notes can read less smoothly.
+- The rest are translated offline, free of charge, with
+  [Sarvam-Translate](https://huggingface.co/sarvamai/sarvam-translate) by Sarvam
+  AI, an open model for the 22 official languages of India; `"model":"sarvam-translate"`.
+  Names of people and places and words such as "priest" or "covenant" do not come
+  from the model but from each language's own Bible (see "Generating more").
+- Older lines were translated with [IndicTrans2](https://github.com/AI4Bharat/IndicTrans2)
+  by AI4Bharat (IIT Madras); `"model":"indictrans2-en-indic-dist-200M"`. In a
+  comparison of 90 meanings in Telugu, Hindi and Tamil, Sarvam-Translate was the
+  better one for 60, IndicTrans2 for 9.
 
 Spanish needs no files here: the app uses the official UBS Spanish editions.
 
@@ -56,36 +61,30 @@ Biblical Hebrew (© United Bible Societies). See `../../DATA_LICENSE.md`.
 
 ## Generating more
 
-Free, on your own computer, with IndicTrans2 (Python 3.12; about 1 GB download).
-An NVIDIA graphics card takes about an hour per language; see
-`mt/requirements.txt` for the exact versions.
+Free, on your own computer, with Sarvam-Translate (Python 3.12, an NVIDIA card
+with 6 GB, about 9 GB download, about two hours per language):
 
 ```bash
-python -m venv mt/.venv
-mt/.venv/Scripts/pip install -r mt/requirements.txt
-node src/translate.mjs export                    # English meanings -> translations/.work/
-mt/.venv/Scripts/python mt/indictrans.py download   # needs HF_TOKEN, see below
-mt/.venv/Scripts/python mt/indictrans.py te         # te, hi or ta; can be stopped and resumed
+node src/translate.mjs export                # English meanings -> translations/.work/
+node src/sense-names.mjs te tel2017 s.json   # names looked up in the language's Bible
+python mt/names_in.py te s.json people.json
+node src/sense-verses.mjs te tel2017
+python mt/names_more.py te --write           # more names, by their sound in the verses
+python mt/meanings.py te                     # the model; can be stopped and resumed
+python mt/spelling.py te                     # names the model spelled its own way -> a list to read
+python mt/meanings.py te --write             # translations/te.jsonl; reviewed lines are never touched
 ```
 
-The model is gated: accept its conditions at
-huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M and set a Hugging Face
-read token in `HF_TOKEN`. Meanings already in the file are not translated again.
+Tables that are written by hand, with one column for each language: `mt/terms.json`
+(priest, covenant …), `mt/words.tsv` (gate, cedar …), `mt/names.tsv` (names),
+`mt/phrases.tsv` ("Valley of Salt", "Mount {}"), `mt/spelling/` (what the model
+got wrong and the right word).
 
-How the text is prepared: notes are split into paragraphs and sentences; Greek
-and Hebrew words, Strong's numbers and references are swapped for numbers the
-model copies unchanged, then put back ("the entry for λόγος" becomes "λόγος అనే
-పదం" / "λόγος என்ற சொல்", "the word λόγος"); NT/OT are written out. A sentence
-whose Greek or Hebrew words the model dropped stays in English.
+How the text is prepared: names and terms are put into the English sentence in the
+language itself and the model builds its sentence around them; Greek and Hebrew
+words, Strong's numbers and references travel as numbers and are put back
+afterwards. Every answer is checked: nothing lost, no English left, no rambling.
+What fails is asked again in smaller pieces and other words.
 
-With Claude (paid, better with long notes):
-
-```bash
-node src/translate.mjs plan <lang>      # what a run would send (offline)
-node src/translate.mjs pilot <lang>     # small sample, measured cost
-node src/translate.mjs submit <lang>    # everything left, as a half-price batch
-node src/translate.mjs collect <lang>   # fetch batch results
-```
-
-This needs an Anthropic API key in `ANTHROPIC_API_KEY`, set in your own
-environment. Never commit the key.
+The older way with IndicTrans2 is in `mt/indictrans.py` (needs `HF_TOKEN` and the
+model's conditions accepted on Hugging Face).

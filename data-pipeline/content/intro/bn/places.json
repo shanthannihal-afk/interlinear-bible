@@ -1,0 +1,27 @@
+{
+  "genres": {
+    "law": "ব্যবস্থা (তোরা)", "history": "ইতিহাস", "wisdom": "জ্ঞানের বই", "poetry": "কবিতা ও গান",
+    "prophecy": "ভাববাণী", "gospel": "সুসমাচার", "letter": "চিঠি", "apocalyptic": "ভাববাণী ও দর্শন (আপোকালুপ্সিস)"
+  },
+  "places": {
+    "ur": "ঊর", "haran": "হারণ", "hebron": "হিব্রোণ", "beersheba": "বের-শেবা", "memphis": "নোফ (মেমফিস, মিশর)",
+    "piramesses": "রামিষেষ (গোশন)", "sinai": "সীনয় পর্বত (চিরাচরিত জায়গা)", "kadesh": "কাদেশ-বর্ণেয়", "nebo": "নবো পর্বত (মোয়াবের সমভূমি)",
+    "jericho": "যিরীহো", "ai": "অয়", "gibeon": "গিবিয়োন", "shechem": "শিখিম", "hazor": "হাৎসোর", "shiloh": "শীলো",
+    "megiddo": "মগিদ্দো", "gaza": "ঘসা", "dan": "দান", "bethlehem": "বৈৎলেহম", "moab": "মোয়াব", "ramah": "রামা",
+    "khirbet-qeiyafa": "খিরবেত কেইয়াফা (এলা উপত্যকা)", "gath": "গাৎ", "jerusalem": "যিরূশালেম", "rabbah": "রব্বা (আম্মান)",
+    "samaria": "শমরিয়া", "carmel": "কর্মিল পর্বত", "lachish": "লাখীশ", "babylon": "বাবিল", "susa": "শূশন (সুসা)",
+    "bozrah": "বস্রা (ইদোম)", "engedi": "ঐন-গদী", "lebanon": "লিবানোন", "anathoth": "অনাথোৎ", "tahpanhes": "তফনহেষ (মিশর)",
+    "nippur": "নিপ্পুর (কবার নদী)", "bethel": "বৈথেল", "tekoa": "তকোয়", "gath-hepher": "গাৎ-হেফর", "joppa": "যাফো",
+    "nineveh": "নীনবী", "moresheth": "মোরেষৎ", "antioch": "আন্তিয়খিয়া (সুরিয়া)", "nazareth": "নাসরৎ", "capernaum": "কফরনাহূম",
+    "rome": "রোম", "ephesus": "ইফিষ", "cana": "কান্না", "philippi": "ফিলিপী", "athens": "আথীনী (এথেন্স)", "corinth": "করিন্থ",
+    "antioch-pisidia": "পিষিদিয়ার আন্তিয়খিয়া", "iconium": "ইকনিয়", "lystra": "লুস্ত্রা", "colossae": "কলসী", "laodicea": "লায়দিকেয়া",
+    "thessalonica": "থিষলনীকী", "nicopolis": "নীকপলি", "crete": "ক্রীতী", "galatia": "গালাতিয়া", "cappadocia": "কাপ্পাদকিয়া",
+    "pontus": "পন্ত", "patmos": "পাটম", "smyrna": "স্মুর্ণা", "pergamum": "পর্গাম", "thyatira": "থুয়াতীরা", "sardis": "সার্দ্দি",
+    "philadelphia": "ফিলাদিলফিয়া", "qumran": "কুমরান", "mari": "মারি", "thebes": "নো (থিবস, লাক্সর)", "arad": "অরাদ",
+    "deir-alla": "দেইর আল্লা", "fayum": "মিশর (ফাইয়ুম)", "amarna": "আমার্না", "kurkh": "কুর্খ", "dibon": "দীবোন (ধিবান)",
+    "nimrud": "নিমরুদ (কেলহ)", "elephantine": "এলিফ্যান্টাইন", "ramat-rahel": "রামাত রাহেল", "persepolis": "পার্সেপোলিস",
+    "masada": "মাসাদা", "wadi-murabbaat": "ওয়াদি মুরাব্বাত", "behistun": "বেহিস্তুন", "nahal-hever": "নাহাল হেভের",
+    "oxyrhynchus": "অক্সিরিঙ্কাস", "ginosar": "গিনোসার (গালীল সাগর)", "dishna": "দিশনা (উচ্চ মিশর)", "caesarea": "কৈসরিয়া",
+    "delphi": "দেলফি", "atfih": "আতফিহ (আফ্রোদিতোপোলিস)"
+  }
+}
