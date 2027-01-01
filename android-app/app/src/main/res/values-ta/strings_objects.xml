@@ -7,7 +7,7 @@
     <string name="objects_tabernacle">ஆசரிப்புக்கூடாரம்</string>
     <string name="objects_temple">தேவாலயம்</string>
     <string name="objects_stories">பழைய ஏற்பாட்டு நிகழ்ச்சிகளிலிருந்து</string>
-    <string name="objects_jesus">இயேசுவின் உலகம்</string>
+    <string name="objects_jesus">புதிய ஏற்பாட்டிலிருந்து</string>
     <string name="objects_gems">இரத்தினங்கள்</string>
     <string name="objects_size_mb">%1$.1f MB</string>
     <string name="objects_download">பதிவிறக்குங்கள் (%1$s)</string>
@@ -87,6 +87,8 @@
     <string name="objects_steps">படிப்படியாகப் பாருங்கள்</string>
     <string name="objects_night">இரவில்</string>
     <string name="marks_title">யார் எங்கே</string>
+    <string name="marks_names">பெயர்கள்</string>
+    <string name="objects_see">இதை 3D-இல் பாருங்கள்</string>
     <string name="marks_sign">யூத மரபில் அடையாளம்</string>
     <string name="marks_drawn">எங்கள் சித்திரம்</string>
     <string name="marks_today">இன்றைய இஸ்ரேலில்</string>

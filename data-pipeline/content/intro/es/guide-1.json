@@ -55,6 +55,18 @@
       { "title": "Viñas y olivos", "text": "Una viña tenía cerca, torre de vigilancia y lagar excavado en la roca. Las aceitunas se prensaban para sacar aceite; el nombre Getsemaní significa «prensa de aceite»." }
     ]
   },
+  "figs": {
+    "title": "La higuera y sus estaciones",
+    "summary": "Cuándo tiene hojas, cuándo tiene higos, y el sicómoro, el higo de los pobres.",
+    "sections": [
+      { "title": "El año de la higuera", "text": "En invierno la higuera está desnuda. Hacia fines de marzo salen las primeras hojas, y con ellas pequeños higos verdes. Algunos maduran en junio: son los higos tempranos de los que hablan los profetas. La cosecha principal madura en agosto y septiembre." },
+      { "title": "El árbol que solo tenía hojas", "text": "Era primavera y se acercaba la Pascua. Jesús tuvo hambre y vio de lejos una higuera que tenía hojas. Nada halló en ella sino hojas, porque no era tiempo de higos. En esa época del año, la higuera que va a dar fruto ya tiene sus pequeños higos verdes; esta no tenía ninguno. Jesús dijo que nunca más comería nadie fruto de ella. A la mañana siguiente se había secado desde las raíces." },
+      { "title": "Lo que dijo Jesús", "text": "Cuando Pedro señaló el árbol seco, Jesús habló de la fe en Dios, de la oración y de perdonar a los demás. Entre las dos mañanas, Marcos cuenta cómo echó fuera a los que vendían y compraban en el templo, la casa de oración." },
+      { "title": "La higuera e Israel", "text": "Por medio de Oseas dijo Dios que vio a los padres de Israel como la fruta temprana de la higuera. Por medio de Jeremías dijo que no habría higos en la higuera y que se caería la hoja. Jesús habló de un hombre que durante tres años buscó fruto en su higuera y no lo halló; al árbol se le dio un año más." },
+      { "title": "El higo de los pobres", "text": "El sicómoro es otro árbol. Su fruto se parece al higo, pero es más pequeño y no tan bueno. Era la comida de los más pobres y de los pastores, y a cada fruto se le hacía un corte para que madurara. Amós era boyero y cuidaba estos árboles, que la Reina-Valera llama cabrahigos. Abundaban en las tierras bajas, y Zaqueo subió a uno para ver a Jesús." },
+      { "title": "El higo mejor", "text": "El higo verdadero se comía fresco, o seco y prensado en panes que duran mucho tiempo. Abigail llevó a David doscientos de ellos. Jeremías vio una cesta de higos muy buenos, como brevas. De los días de Salomón se dice que cada uno vivía seguro debajo de su parra y debajo de su higuera." }
+    ]
+  },
   "shepherds": {
     "title": "Pastores y rebaños",
     "summary": "Ovejas y cabras eran riqueza, y el pastor llegó a ser imagen de Dios y de los buenos dirigentes.",

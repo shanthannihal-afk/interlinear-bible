@@ -159,6 +159,18 @@
       }
     ]
   },
+  "figs": {
+    "title": "The fig tree and its seasons",
+    "summary": "When it has leaves, when it has figs, and the sycamore fig, the fig of the poor.",
+    "sections": [
+      { "title": "The year of the fig tree", "text": "In winter the fig tree is bare. Around the end of March the first leaves come, and with them small green figs. Some of these ripen in June: the early figs of which the prophets speak. The main crop is ripe in August and September.", "refs": ["Song 2:11-13", "Matt 24:32", "Isa 28:4", "Hos 9:10", "Mic 7:1"] },
+      { "title": "The tree with only leaves", "text": "It was near Passover, in spring. Jesus was hungry and saw in the distance a fig tree in leaf. He found nothing on it except leaves, since it was not the season for figs. At that time of year a fig tree that will bear has its small green figs already; this one had none. Jesus said, “May no one ever eat of your fruit again.” The next morning it was withered from its roots.", "refs": ["Mark 11:12-14", "Mark 11:20-21", "Matt 21:18-19"] },
+      { "title": "What Jesus said", "text": "When Peter pointed to the withered tree, Jesus spoke of faith in God, of prayer and of forgiving others. Between the two mornings Mark tells how He drove out those who were buying and selling in the temple, the house of prayer.", "refs": ["Mark 11:22-25", "Mark 11:15-17"] },
+      { "title": "The fig tree and Israel", "text": "Through Hosea God said that He saw the fathers of Israel as the first fruit of the fig tree. Through Jeremiah He said that there would be no figs on the tree, and that even the leaf would wither. Jesus told of a man who looked for fruit on his fig tree for three years and found none; the tree was given one more year.", "refs": ["Hos 9:10", "Jer 8:13", "Luke 13:6-9"] },
+      { "title": "The fig of the poor", "text": "The sycamore fig is a different tree. Its fruit is like a fig, but smaller and not as good. It was the food of the poorest and of shepherds, and each fruit was cut so that it would ripen. Amos was a herdsman who tended sycamore figs. The tree was common in the foothills, and Zacchaeus climbed one to see Jesus.", "refs": ["Amos 7:14", "1Kgs 10:27", "Luke 19:4"] },
+      { "title": "The better fig", "text": "The true fig was eaten fresh, or dried and pressed into cakes that keep for a long time. Abigail brought David two hundred of them. Jeremiah saw a basket of very good figs, like those that ripen early. Of the safe days of Solomon it is said that each man lived under his own vine and his own fig tree.", "refs": ["1Sam 25:18", "Jer 24:1-2", "1Kgs 4:25", "Mic 4:4"] }
+    ]
+  },
   "shepherds": {
     "title": "Shepherds and flocks",
     "summary": "Sheep and goats were wealth, and the shepherd became a picture of God and of good leaders.",

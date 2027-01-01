@@ -38,6 +38,7 @@ import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.data.Shown
 import org.openinterlinear.bible.ui.about.AboutScreen
 import org.openinterlinear.bible.ui.about.ReportScreen
+import org.openinterlinear.bible.ui.about.PrivacyScreen
 import org.openinterlinear.bible.ui.about.TermsScreen
 import org.openinterlinear.bible.ui.bibles.BiblesScreen
 import org.openinterlinear.bible.ui.books.BooksScreen
@@ -372,6 +373,7 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onOpenVerse = openVerse,
                     // The next article replaces this one, so Back returns to the guide.
                     onArticle = { key -> nav.navigate("guide/$key") { popUpTo("guide/{key}") { inclusive = true } } },
+                    onObject = { key -> nav.navigate("object/$key") },
                 )
             }
             composable("timeline") {
@@ -443,11 +445,13 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null,
                     onAbout = { nav.navigate("about") },
                     onTerms = { nav.navigate("terms") },
+                    onPrivacy = { nav.navigate("privacy") },
                     onReport = { nav.navigate("report") },
                     onBibles = { nav.navigate("bibles") },
                 )
             }
             composable("about") { AboutScreen(container, onBack = { nav.navigateUp() }, onTerms = { nav.navigate("terms") }, onReport = { nav.navigate("report") }) }
+            composable("privacy") { PrivacyScreen(onBack = { nav.navigateUp() }) }
             composable("terms") { TermsScreen(onBack = { nav.navigateUp() }, onReport = { nav.navigate("report") }) }
             composable("report") {
                 val settings by container.settings.state.collectAsStateWithLifecycle()

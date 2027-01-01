@@ -609,7 +609,7 @@ private fun LookCard(
             if (reading) Column(Modifier.weight(1f, fill = false).heightIn(max = maxText).verticalScroll(rememberScrollState()).padding(end = Codex.space.m)) {
                 Text(item.about, style = MaterialTheme.typography.bodyMedium)
                 if (item.marks.isNotEmpty()) {
-                    Eyebrow(stringResource(R.string.marks_title), Modifier.padding(top = Codex.space.m, bottom = Codex.space.xs))
+                    Eyebrow(stringResource(if (item.hasPeople) R.string.marks_title else R.string.marks_names), Modifier.padding(top = Codex.space.m, bottom = Codex.space.xs))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(Codex.space.s), verticalArrangement = Arrangement.spacedBy(Codex.space.s)) {
                         for (m in item.marks) Pill(m.name, { onMark(m) })
                     }
@@ -638,7 +638,7 @@ private fun LookCard(
                 if (item.steps.size > 1) Pill(stringResource(if (item.marks.isEmpty()) R.string.objects_build else R.string.objects_steps), onBuild, icon = if (item.marks.isEmpty()) painterResource(R.drawable.ic_build) else rememberVectorPainter(Icons.Default.PlayArrow))
                 if (mesh != null && mesh.high[1] > SMALL && mesh.high[0] - mesh.low[0] < TOO_WIDE) {
                     // Where there are people already nobody needs to be put beside them.
-                    if (item.marks.isEmpty()) Pill(stringResource(R.string.objects_person), onBeside, icon = painterResource(R.drawable.ic_person), emphasized = beside)
+                    if (!item.hasPeople) Pill(stringResource(R.string.objects_person), onBeside, icon = painterResource(R.drawable.ic_person), emphasized = beside)
                     Pill(stringResource(R.string.objects_stand), onStand, icon = painterResource(R.drawable.ic_eye))
                 }
             }

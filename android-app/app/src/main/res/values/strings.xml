@@ -369,6 +369,12 @@
     <string name="terms_use_title">At your own discretion</string>
     <string name="terms_use">How you use this app, and what you conclude from it, is at your own discretion. It is free and comes as it is, without any warranty.</string>
     <string name="terms_understood">I understand</string>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_nothing">This app collects nothing about you. There are no accounts, no advertisements and no tracking.</string>
+    <string name="privacy_phone">Your bookmarks, highlights, notes, plans, searches and settings stay on this phone.</string>
+    <string name="privacy_internet">The app uses the internet only when you download something. The files come from GitHub, which then sees your IP address, as every website does.</string>
+    <string name="privacy_report">You send a report of a problem yourself, and you see all of it before.</string>
+    <string name="privacy_full">Read the full privacy policy</string>
     <string name="support">Help and support</string>
     <string name="report_title">Report a problem</string>
     <string name="report_intro">Tell us what does not work or what is wrong. You send the report yourself, and everything in it is shown on this page.</string>

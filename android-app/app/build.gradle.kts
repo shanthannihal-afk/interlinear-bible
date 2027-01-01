@@ -49,6 +49,12 @@ android {
             assets.srcDir(bibleData)
         }
     }
+    // The reader chooses the language inside the app, so Google Play must deliver all of them, not only the phone's own.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
     // No Google dependency metadata blob, as required for F-Droid.
     dependenciesInfo {
         includeInApk = false

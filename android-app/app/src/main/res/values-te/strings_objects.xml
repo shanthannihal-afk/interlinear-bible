@@ -6,7 +6,7 @@
     <string name="objects_tabernacle">ప్రత్యక్ష గుడారం</string>
     <string name="objects_temple">దేవాలయం</string>
     <string name="objects_stories">పాత నిబంధన కథల నుండి</string>
-    <string name="objects_jesus">యేసు కాలం</string>
+    <string name="objects_jesus">కొత్త నిబంధన నుండి</string>
     <string name="objects_gems">రత్నాలు</string>
     <string name="objects_size_mb">%1$.1f MB</string>
     <string name="objects_download">డౌన్‌లోడ్ చేయండి (%1$s)</string>
@@ -86,6 +86,8 @@
     <string name="objects_steps">ఒక్కో దశగా చూడండి</string>
     <string name="objects_night">రాత్రివేళ</string>
     <string name="marks_title">ఎవరు ఎక్కడ</string>
+    <string name="marks_names">పేర్లు</string>
+    <string name="objects_see">దీన్ని 3Dలో చూడండి</string>
     <string name="marks_sign">యూదుల సంప్రదాయంలో గుర్తు</string>
     <string name="marks_drawn">మా చిత్రం</string>
     <string name="marks_today">నేటి ఇశ్రాయేలులో</string>

@@ -66,7 +66,7 @@ import org.openinterlinear.bible.ui.bibles.languageToDownload
 import org.openinterlinear.bible.ui.theme.SectionTitle
 
 @Composable
-fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onTerms: () -> Unit, onReport: () -> Unit, onBibles: () -> Unit) {
+fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onTerms: () -> Unit, onPrivacy: () -> Unit, onReport: () -> Unit, onBibles: () -> Unit) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
     val changes by container.downloads.changes.collectAsStateWithLifecycle()
     val packs by produceState(emptyList<PackInfo>(), changes) { value = container.repository.packs() }
@@ -214,6 +214,7 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
             Heading(stringResource(R.string.about_credits))
             LinkText(stringResource(R.string.about_credits_link), onAbout)
             LinkText(stringResource(R.string.terms_title), onTerms)
+            LinkText(stringResource(R.string.privacy_title), onPrivacy)
             if (tipsDismissed) LinkText(stringResource(R.string.tips_show_again), { container.settings.setTipsDismissed(false) })
             Text(
                 stringResource(R.string.app_version, version),

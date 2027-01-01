@@ -67,7 +67,10 @@ class BibleObject(
     /** What it needs: its model and the photos that its materials wear. */
     val files: List<ModelFile>,
     val inEnglish: Boolean,
-)
+) {
+    /** Whether its names are of people, who stand on it already. */
+    val hasPeople get() = marks.any { it.banner != null }
+}
 
 /** One thing in which the houses built for God differ: what it is, and each of [houses] in the order of [ObjectStore.houses]. */
 class Difference(val matter: String, val houses: List<BuildStep>)
@@ -329,7 +332,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
         val words = (places ?: return emptyList()).let { ownWords("tribes", lang) ?: tribes.optJSONObject(lang) ?: tribes.getJSONObject("en") }
         val all = tribes.getJSONObject("marks")
         return places.keys().asSequence().map { key ->
-            val w = words.getJSONObject(key)
+            val w = words.optJSONObject(key) ?: tribes.getJSONObject("en").getJSONObject(key)
             val o = all.getJSONObject(key)
             val at = places.getJSONArray(key)
             val tag = point(at, 0)

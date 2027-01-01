@@ -34,7 +34,7 @@ WEAR.update(cork=('bark',.12,.6,.6,1),coin=('gold',.06,.5,.35,1),copper=('bronze
 WEAR.update(thornwood=('bark',.09,.7,.6,1),reed=('straw',.25,.8,.7,1),timber=('timber',.6,.8,1,1),oldwood=('timber',.7,.75,1.2,1),pitched=('timber',.8,.7,1.4,1.2),sail=('linen',.5,.8,1.6,.6),waterstone=('limestone',.45,.8,.6,1),lampclay=('clay',.12,1.2,.9,1))
 MATS.update(whitestone=('e6dcc6',0,.7,3,.95),pavement=('d3c5a8',0,.7,3,.75),whitewash=('efe8d8',0,.85,0,1),redpaint=('8e2f22',0,.8,0,1),whitemarble=('e9e3d8',0,.35,0,1),whitelinen=('eee7d8',0,.9,6,1.6))
 WEAR.update(whitestone=('limestone',2.4,.55,.7,1),pavement=('stone',1.6,.7,.8,1),whitewash=('plaster',1.8,.5,.7,1),whitemarble=('marble',1.7,.8,.3,1),whitelinen=('linen',.3,.6,1,.6))
-MATS.update(meat=('6e2f26',0,.5,0,1),blood=('5e0f0c',0,.42,0,1),herb=('5f7a3a',0,.8,0,1),gills=('5c5a52',0,.5,0,1),oliveleaf=('7f8d68',0,.55,0,1),myrtle=('47652f',0,.45,0,1),palmleaf=('6f8a45',0,.55,0,1),berry=('6e2f26',0,.4,0,1),olivefruit=('3d3a22',0,.30,0,1),pulp=('5a4630',0,.55,0,1),oakleaf=('4f6332',0,.55,0,1),roast=('7a4526',0,.5,0,1),ivory=('eadcbc',0,.34,0,1),horsehide=('6a4127',0,.42,0,1),horsehair=('1e1714',0,.5,0,1),oxhide=('8b5a35',0,.55,0,1),grain=('c99a4a',0,.6,0,1),chaff=('dcc488',0,.9,0,1),grape=('43203f',0,.34,0,1),vineleaf=('5f7d33',0,.6,0,1),vineleaf2=('7d9a45',0,.6,0,1),vineleaf3=('47652a',0,.6,0,1))
+MATS.update(meat=('6e2f26',0,.5,0,1),blood=('5e0f0c',0,.42,0,1),herb=('5f7a3a',0,.8,0,1),gills=('5c5a52',0,.5,0,1),oliveleaf=('7f8d68',0,.55,0,1),myrtle=('47652f',0,.45,0,1),palmleaf=('6f8a45',0,.55,0,1),berry=('6e2f26',0,.4,0,1),olivefruit=('3d3a22',0,.30,0,1),pulp=('5a4630',0,.55,0,1),oakleaf=('4f6332',0,.55,0,1),roast=('7a4526',0,.5,0,1),ivory=('eadcbc',0,.34,0,1),horsehide=('6a4127',0,.42,0,1),horsehair=('1e1714',0,.5,0,1),oxhide=('8b5a35',0,.55,0,1),grain=('c99a4a',0,.6,0,1),chaff=('dcc488',0,.9,0,1),grape=('43203f',0,.34,0,1),vineleaf=('5f7d33',0,.6,0,1),vineleaf2=('7d9a45',0,.6,0,1),vineleaf3=('47652a',0,.6,0,1),vinestalk=('7d8a45',0,.6,0,1),grapelight=('5f3054',0,.34,0,1),figleaf=('5c7a3a',0,.68,0,1),figleaf2=('6f8f48',0,.68,0,1),figyoung=('93b35a',0,.62,0,1),figyoung2=('a6c06a',0,.62,0,1),figgreen=('8fae4e',0,.5,0,1),figripe=('4a2a3d',0,.44,0,1),figfirst=('7a4a4c',0,.46,0,1),deadleaf=('8a6a42',0,.85,0,1),deadleaf2=('6f5234',0,.85,0,1),figbark=('a79d8c',0,.85,0,1),deadbark=('6d6257',0,.95,0,1))
 MATS.update(sponge=('b08a50',0,.95,0,1),myrrh=('8a4a20',0,.38,0,1),resin=('ecd9a0',0,.42,0,1),wetclay=('96694a',0,.34,12,.3),roofclay=('b99a70',0,.97,12,1))
 WEAR.update(wetclay=('clay',.4,1,.7,1),roofclay=('earth',1.1,.8,1,1))
 MATS.update(tentbrown=('6b4f3a',0,1,7,1),tentdark=('2f2620',0,1,7,1))
@@ -422,6 +422,20 @@ def loft(rings,mat=None,ends=(True,True),smooth=True,sharp=35,closed=True):
 def rock(at,s,seed,mat='stone',rough_=.2,flat=.75,detail=4):
     """A stone about s across, with its middle at the point at."""
     bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=detail,radius=1); o=mesh('rock',bm,mat,sharp=0); rough(o,rough_,.9,seed); r=random.Random(seed); o.data.transform(Matrix.Translation(at)@Matrix.Rotation(r.uniform(0,6),4,'Z')@Matrix.Diagonal((s/2,s/2*r.uniform(.7,1),s/2*flat,1))); return o
+def lobed(outline,veins,seed,mat):
+    """A leaf with lobes, lying in x,y with its tip at +y, 1 long; its stalk comes in at the origin. outline: (degrees from the tip, distance); veins: where the main veins run, lower than the blade."""
+    r=random.Random(seed); bm=bmesh.new(); O=[(radians(a),q*(1+r.uniform(-.03,.03))) for a,q in outline]; O=O+[(-a,q*(1+r.uniform(-.03,.03))) for a,q in reversed(O[1:])]; n=len(O); V=[radians(s*v) for v in veins for s in(1,-1)]; d=r.uniform(.12,.24); tw=r.uniform(-.10,.10)
+    def p(a,q): x,y=q*sin(a),q*cos(a); return Vector((x,y,-d*q*q*(.5+.5*cos(a))-.16*x*x+tw*x*y+.055*q*min(1,min(abs(a-v) for v in V)*3.2)+.018*sin(a*11+seed)*q*q))
+    c=bm.verts.new((0,0,0)); R=[[bm.verts.new(p(a,q*f*(1 if f==1 else .96+.04*f))) for a,q in O] for f in(.34,.68,1)]
+    for i in range(n): bm.faces.new((R[0][i],c,R[0][(i+1)%n]))
+    for A,B in zip(R,R[1:]):
+        for i in range(n): j=(i+1)%n; bm.faces.new((B[i],A[i],A[j],B[j]))
+    return mesh('leaf',bm,mat,sharp=0)
+def flatgrain(o,scale):
+    """Lays the picture of a material from above, as on ground."""
+    a=o.data.attributes['grain'] if 'grain' in o.data.attributes else o.data.attributes.new('grain','FLOAT_VECTOR','POINT')
+    for v,g in zip(o.data.vertices,a.data): g.vector=(v.co.x*scale,v.co.y*scale,0)
+    return o
 def straws(n,place,length=(.08,.22),r=.0014,seed=1,mat='straw'):
     """Loose stalks: place(random) gives the middle and the direction of each."""
     R=random.Random(seed); bm=bmesh.new()

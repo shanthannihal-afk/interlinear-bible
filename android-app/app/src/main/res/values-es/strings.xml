@@ -358,6 +358,12 @@
     <string name="terms_use_title">Según tu propio criterio</string>
     <string name="terms_use">Cómo usas esta app y qué concluyes de ella queda a tu propio criterio. Es gratuita y se ofrece tal como está, sin ninguna garantía.</string>
     <string name="terms_understood">Entendido</string>
+    <string name="privacy_title">Política de privacidad</string>
+    <string name="privacy_nothing">Esta app no recoge nada sobre ti. No hay cuentas, ni anuncios, ni rastreo.</string>
+    <string name="privacy_phone">Tus marcadores, resaltados, notas, planes, búsquedas y ajustes se quedan en este teléfono.</string>
+    <string name="privacy_internet">La app usa Internet solo cuando descargas algo. Los archivos vienen de GitHub, que entonces ve tu dirección IP, como todo sitio web.</string>
+    <string name="privacy_report">El informe de un problema lo envías tú, y antes lo ves entero.</string>
+    <string name="privacy_full">Leer la política de privacidad completa</string>
     <string name="support">Ayuda y asistencia</string>
     <string name="report_title">Informar de un problema</string>
     <string name="report_intro">Cuéntanos qué no funciona o qué está mal. El informe lo envías tú, y todo lo que contiene se muestra en esta página.</string>

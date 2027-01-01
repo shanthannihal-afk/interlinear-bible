@@ -115,7 +115,8 @@ fun SearchScreen(
         Page("plans", Page.Kind.TOPIC, stringResource(R.string.plans_title), "") +
         Page("bibles", Page.Kind.TOPIC, stringResource(R.string.bibles_title), "") +
         Page("report", Page.Kind.TOPIC, stringResource(R.string.report_title), stringResource(R.string.support)) +
-        Page("terms", Page.Kind.TOPIC, stringResource(R.string.terms_title), "")
+        Page("terms", Page.Kind.TOPIC, stringResource(R.string.terms_title), "") +
+        Page("privacy", Page.Kind.TOPIC, stringResource(R.string.privacy_title), "")
     val pages by produceState(emptyList<Page>(), input, lang) {
         value = if (input.isBlank()) emptyList() else withContext(Dispatchers.Default) { Page.find(topics + container.pages.pages(lang), input) }
     }

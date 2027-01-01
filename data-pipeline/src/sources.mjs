@@ -305,6 +305,8 @@ export const WORLD_SOURCES = [
     'Real photos of the original finds from Wikimedia Commons, made smaller, some cropped. The maker, the licence and the page of each photo stand beside it; the full list is docs/photos.md in the app\'s repository.'],
   ['evidence', 'Old translations of ancient writings', 'Public Domain', 'https://archive.org',
     'The words quoted under "Evidence outside the Bible": George A. Barton, Archaeology and the Bible; Robert W. Rogers, Cuneiform Parallels to the Old Testament; A. Cowley, Aramaic Papyri of the Fifth Century B.C.; William Whiston\'s Josephus; Tacitus by Church and Brodribb; Suetonius by Alexander Thomson; Pliny by William Melmoth.'],
+  ['figs', 'Old reference works on the fig tree', 'Public Domain', 'https://www.biblestudytools.com/encyclopedias/isbe/fig-fig-tree.html',
+    'The seasons of the fig tree: E. W. G. Masterman, physician in Jerusalem, "Fig, Fig-Tree", International Standard Bible Encyclopaedia, 1915. The sycamore fig as the food of the poorest and of shepherds: Jamieson, Fausset and Brown, and Keil and Delitzsch, on Amos 7:14.'],
   ['models', '3D objects of this app', 'CC BY-SA 4.0', 'https://github.com/shanthannihal-afk/interlinear-bible',
     'Models of how things may have looked, made for this app with Blender from the words of the Bible and from real finds. The person beside them is a MakeHuman figure (CC0). Letters on them: the fonts Inter and Noto Sans Hebrew (SIL Open Font License).'],
   ['materials', 'ambientCG and Poly Haven', 'CC0', 'https://ambientcg.com',

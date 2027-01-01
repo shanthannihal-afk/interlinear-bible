@@ -359,6 +359,12 @@
     <string name="terms_use_title">आपके अपने विवेक पर</string>
     <string name="terms_use">आप इस ऐप का उपयोग कैसे करते हैं और इससे क्या निष्कर्ष निकालते हैं, यह आपके अपने विवेक पर है। यह मुफ़्त है और जैसा है वैसा ही, बिना किसी गारंटी के दिया जाता है।</string>
     <string name="terms_understood">मैंने समझ लिया</string>
+    <string name="privacy_title">गोपनीयता नीति</string>
+    <string name="privacy_nothing">यह ऐप आपके बारे में कोई जानकारी इकट्ठा नहीं करता। इसमें न खाते हैं, न विज्ञापन, न ट्रैकिंग।</string>
+    <string name="privacy_phone">आपके बुकमार्क, रंग, नोट, योजनाएँ, खोजें और सेटिंग्स इसी फ़ोन में रहती हैं।</string>
+    <string name="privacy_internet">ऐप इंटरनेट का उपयोग तभी करता है जब आप कुछ डाउनलोड करते हैं। फ़ाइलें GitHub से आती हैं; हर वेबसाइट की तरह वह तब आपका IP पता देखता है।</string>
+    <string name="privacy_report">समस्या की रिपोर्ट आप ख़ुद भेजते हैं, और भेजने से पहले पूरी देख लेते हैं।</string>
+    <string name="privacy_full">पूरी गोपनीयता नीति पढ़ें</string>
     <string name="support">मदद और सहायता</string>
     <string name="report_title">समस्या बताएँ</string>
     <string name="report_intro">हमें बताएँ कि क्या काम नहीं कर रहा या क्या गलत है। रिपोर्ट आप खुद भेजते हैं, और उसमें जो कुछ है वह सब इस पेज पर दिखता है।</string>

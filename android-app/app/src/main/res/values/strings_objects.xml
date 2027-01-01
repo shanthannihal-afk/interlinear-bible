@@ -7,7 +7,7 @@
     <string name="objects_tabernacle">The tabernacle</string>
     <string name="objects_temple">The Temple</string>
     <string name="objects_stories">From the stories of the Old Testament</string>
-    <string name="objects_jesus">The world of Jesus</string>
+    <string name="objects_jesus">From the New Testament</string>
     <string name="objects_gems">Gems</string>
     <string name="objects_size_mb">%1$.1f MB</string>
     <string name="objects_download">Download (%1$s)</string>
@@ -89,6 +89,8 @@
     <string name="objects_steps">Step by step</string>
     <string name="objects_night">By night</string>
     <string name="marks_title">Who is where</string>
+    <string name="marks_names">The names</string>
+    <string name="objects_see">See it in 3D</string>
     <string name="marks_sign">The sign in Jewish tradition</string>
     <string name="marks_drawn">Our drawing</string>
     <string name="marks_today">In Israel today</string>

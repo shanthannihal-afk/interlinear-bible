@@ -80,19 +80,20 @@ English, Telugu, Hindi, Tamil and Spanish.
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
   archaeological finds, an offline map of the places, when its events happened and
   when it was written, the world at the time, and the daily life behind it
-- **Life in Bible times:** 32 short guides. 18 on daily life (homes, marriage, food, clothing,
-  farming, shepherds, work, money and measures, time, travel, towns and justice, honour,
+- **Life in Bible times:** 33 short guides. 19 on daily life (homes, marriage, food, clothing,
+  farming, the fig tree, shepherds, work, money and measures, time, travel, towns and justice, honour,
   worship, purity, synagogue, life under Rome, burial, writing) and 14 on customs and
   signs (the robe and the sandal, vows and Corban, betrothal and birth, mourning,
   covenants, greetings, the prophets' acted signs, what Jesus did and meant…), each
   with the verses it explains
 - **The commandments:** what God told Israel to do and not to do in the five books of
   Moses: the Ten Commandments and the other laws in 19 topics, each with its verses
-- **Objects in 3D:** 91 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
+- **Objects in 3D:** 93 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
   Temple of God as Solomon built it and as Herod built it, side by side, Noah's ark, the
   camp of Israel with the signs of the tribes, scrolls, coins, the tomb, the stones of the
-  breastpiece, the vineyard, the pool of Bethesda, Paul's ship…) to turn, open, watch being made step by step, and stand beside at true
-  size, with the phone as a window or in a VR headset. They are models of how things may
+  breastpiece, the vineyard, the fruit of the Spirit, the fig tree in its seasons, the pool
+  of Bethesda, Paul's ship…) to turn, open, watch being made step by step, and stand beside
+  at true size, with the phone as a window or in a VR headset. They are models of how things may
   have looked, made from the Bible's own measures, and each says what we do not know
 - **Land and wells, miracles, houses:** the field Abraham bought and what he paid, the
   wells of the patriarchs, the miracles of Jesus and the houses he was in, each at its
@@ -133,12 +134,14 @@ English, Telugu, Hindi, Tamil and Spanish.
 - Bookmarks, five highlight colours and notes, with a Saved list you can share as text
 - Reading plans (Gospels in 30 days, New Testament in 90, Psalms & Proverbs in 60,
   the Bible in a year) with an optional daily reminder
-- Hebrew calendar: this week's Hebrew dates at the top of Today, the feasts and
+- Hebrew calendar: this week's Hebrew dates on Today, the feasts and
   their readings, and the season and farm work of each month
 - Search by word, Strong's number or original-language lemma
 - App in English, Telugu, Hindi, Tamil and Spanish
 - Light / dark / system theme, high contrast, bold text, text size up to 200%,
   spacing and font choices, and TalkBack screen-reader support
+- **Private:** no accounts, no advertisements, no tracking; the app collects nothing
+  ([privacy policy](docs/privacy.md))
 
 ## Choice of translations
 

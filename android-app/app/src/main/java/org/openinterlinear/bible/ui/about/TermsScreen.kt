@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -61,6 +62,23 @@ fun TermsScreen(onBack: () -> Unit, onReport: () -> Unit) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(padding.page(top = 16.dp, bottom = 32.dp))) {
             Glory()
             Terms(onReport)
+        }
+    }
+}
+
+private const val PRIVACY = "https://github.com/shanthannihal-afk/interlinear-bible/blob/master/docs/privacy.md"
+
+/** What the app does with the reader's data: nothing. In short here, in full online (docs/privacy.md). */
+@Composable
+fun PrivacyScreen(onBack: () -> Unit) {
+    val bar = rememberBarScroll()
+    PageScaffold(Modifier.barScroll(bar), topBar = { BackTopBar(stringResource(R.string.privacy_title), onBack, bar) }) { padding ->
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(padding.page(top = 16.dp, bottom = 32.dp))) {
+            for (text in listOf(R.string.privacy_nothing, R.string.privacy_phone, R.string.privacy_internet, R.string.privacy_report)) {
+                Text(stringResource(text), Modifier.padding(bottom = 12.dp), style = MaterialTheme.typography.bodyMedium)
+            }
+            val uri = LocalUriHandler.current
+            LinkText(stringResource(R.string.privacy_full), { runCatching { uri.openUri(PRIVACY) } })
         }
     }
 }

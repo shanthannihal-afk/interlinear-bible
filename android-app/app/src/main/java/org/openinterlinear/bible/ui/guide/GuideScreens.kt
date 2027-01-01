@@ -30,12 +30,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.openinterlinear.bible.AppContainer
 import org.openinterlinear.bible.R
+import org.openinterlinear.bible.data.BibleObject
 import org.openinterlinear.bible.data.GuideArticle
 import org.openinterlinear.bible.data.IntroRef
 import org.openinterlinear.bible.data.TimelineEra
@@ -59,6 +61,7 @@ import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
 import org.openinterlinear.bible.ui.theme.CodexPageTopBar
 import org.openinterlinear.bible.ui.theme.PageTitle
+import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.headingGone
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.openinterlinear.bible.ui.theme.SectionTitle
@@ -120,6 +123,9 @@ internal val BANNER = 128.dp
 /** An article's emblem and the first line of its title. */
 private val ARTICLE_HEADING = 92.dp
 
+/** The articles that an object in 3D shows. */
+private val IN_3D = mapOf("figs" to "figtree")
+
 /** One article: its sections, each with the verses it explains. */
 @Composable
 fun GuideArticleScreen(
@@ -128,12 +134,15 @@ fun GuideArticleScreen(
     onBack: () -> Unit,
     onOpenVerse: (Int) -> Unit,
     onArticle: (String) -> Unit,
+    onObject: (String) -> Unit,
 ) {
     val lang = uiLanguage()
     val family = key.startsWith("family-")
     val articles by produceState<List<GuideArticle>?>(null, lang) { value = container.repository.guide(lang, family) }
     val index = articles?.indexOfFirst { it.key == key } ?: -1
     val article = articles?.getOrNull(index)
+    // The object in 3D that shows what the article tells.
+    val shown by produceState<BibleObject?>(null, lang, key) { value = IN_3D[key]?.let { o -> container.objects.objects(lang).firstOrNull { it.key == o } } }
     val bar = rememberBarScroll()
     val listState = rememberLazyListState()
     PageScaffold(
@@ -159,6 +168,7 @@ fun GuideArticleScreen(
                 Text(a.summary, Modifier.padding(top = Codex.space.s), style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (a.inEnglish || a.translation == "machine") TranslationNote(a.inEnglish)
+                shown?.let { Pill(stringResource(R.string.objects_see), { onObject(it.key) }, Modifier.padding(top = Codex.space.m), icon = painterResource(R.drawable.ic_model)) }
             }
             items(a.sections) { s ->
                 Column(Modifier.padding(top = Codex.space.l)) {
