@@ -24,7 +24,7 @@ for f in sorted(glob.glob(H+'/words[0-9]*.py')):
 FIELDS=('name','short','measure','about','unsure','steps'); sys.path.insert(0,H+'/../words')
 for lang in ('hi','ta','es'):
     if not os.path.exists(f'{H}/../words/{lang}1.py'): continue
-    W={k:dict(zip(FIELDS,t,strict=True)) for n in (1,2,3) for k,t in __import__(f'{lang}{n}').O.items()}; T[lang]={k:W[k] for k in T['en'] if k in W}
+    W={k:dict(zip(FIELDS,t,strict=True)) for n in (1,2,3,4,5,6) for k,t in __import__(f'{lang}{n}').O.items()}; T[lang]={k:W[k] for k in T['en'] if k in W}
     bad+=[(k,lang,'missing') for k in T['en'] if k not in W]+[(k,lang,'unknown') for k in W if k not in T['en']]+[(k,lang,len(t['steps']),'English',len(T['en'][k]['steps'])) for k,t in T[lang].items() if len(t['steps'])!=len(T['en'][k]['steps'])]
 dump=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
 json.dump(L,open(A+'objects.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False)

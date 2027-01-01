@@ -88,10 +88,10 @@ English, Telugu, Hindi, Tamil and Spanish.
   with the verses it explains
 - **The commandments:** what God told Israel to do and not to do in the five books of
   Moses: the Ten Commandments and the other laws in 19 topics, each with its verses
-- **Objects in 3D:** 48 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
+- **Objects in 3D:** 91 objects of the Bible (the Ark of the Covenant, the Tabernacle, the
   Temple of God as Solomon built it and as Herod built it, side by side, Noah's ark, the
   camp of Israel with the signs of the tribes, scrolls, coins, the tomb, the stones of the
-  breastpiece…) to turn, open, watch being made step by step, and stand beside at true
+  breastpiece, the vineyard, the pool of Bethesda, Paul's ship…) to turn, open, watch being made step by step, and stand beside at true
   size, with the phone as a window or in a VR headset. They are models of how things may
   have looked, made from the Bible's own measures, and each says what we do not know
 - **Land and wells, miracles, houses:** the field Abraham bought and what he paid, the

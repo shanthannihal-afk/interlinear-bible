@@ -34,6 +34,9 @@ WEAR.update(cork=('bark',.12,.6,.6,1),coin=('gold',.06,.5,.35,1),copper=('bronze
 WEAR.update(thornwood=('bark',.09,.7,.6,1),reed=('straw',.25,.8,.7,1),timber=('timber',.6,.8,1,1),oldwood=('timber',.7,.75,1.2,1),pitched=('timber',.8,.7,1.4,1.2),sail=('linen',.5,.8,1.6,.6),waterstone=('limestone',.45,.8,.6,1),lampclay=('clay',.12,1.2,.9,1))
 MATS.update(whitestone=('e6dcc6',0,.7,3,.95),pavement=('d3c5a8',0,.7,3,.75),whitewash=('efe8d8',0,.85,0,1),redpaint=('8e2f22',0,.8,0,1),whitemarble=('e9e3d8',0,.35,0,1),whitelinen=('eee7d8',0,.9,6,1.6))
 WEAR.update(whitestone=('limestone',2.4,.55,.7,1),pavement=('stone',1.6,.7,.8,1),whitewash=('plaster',1.8,.5,.7,1),whitemarble=('marble',1.7,.8,.3,1),whitelinen=('linen',.3,.6,1,.6))
+MATS.update(meat=('6e2f26',0,.5,0,1),blood=('5e0f0c',0,.42,0,1),herb=('5f7a3a',0,.8,0,1),gills=('5c5a52',0,.5,0,1),oliveleaf=('7f8d68',0,.55,0,1),myrtle=('47652f',0,.45,0,1),palmleaf=('6f8a45',0,.55,0,1),berry=('6e2f26',0,.4,0,1),olivefruit=('3d3a22',0,.30,0,1),pulp=('5a4630',0,.55,0,1),oakleaf=('4f6332',0,.55,0,1),roast=('7a4526',0,.5,0,1),ivory=('eadcbc',0,.34,0,1),horsehide=('6a4127',0,.42,0,1),horsehair=('1e1714',0,.5,0,1),oxhide=('8b5a35',0,.55,0,1),grain=('c99a4a',0,.6,0,1),chaff=('dcc488',0,.9,0,1),grape=('43203f',0,.34,0,1),vineleaf=('5f7d33',0,.6,0,1),vineleaf2=('7d9a45',0,.6,0,1),vineleaf3=('47652a',0,.6,0,1))
+MATS.update(sponge=('b08a50',0,.95,0,1),myrrh=('8a4a20',0,.38,0,1),resin=('ecd9a0',0,.42,0,1),wetclay=('96694a',0,.34,12,.3),roofclay=('b99a70',0,.97,12,1))
+WEAR.update(wetclay=('clay',.4,1,.7,1),roofclay=('earth',1.1,.8,1,1))
 MATS.update(tentbrown=('6b4f3a',0,1,7,1),tentdark=('2f2620',0,1,7,1))
 WEAR.update(tentbrown=('goathair',.22,.8,1.6,.6),tentdark=('goathair',.22,.8,1.6,.6))
 # the banners of the tribes: colours dull as dyed wool, b_NAME
@@ -75,6 +78,7 @@ def box(w,d,h,at=(0,0,0),bevel=.003,seg=3,mat=None,turn=None):
     """A box with rounded edges standing on at. Its grain runs along its longest side."""
     bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); bmesh.ops.scale(bm,vec=(w,d,h),verts=bm.verts); o=mesh('box',bm,mat,sharp=0)
     if bevel: apply(o,'BEVEL',width=min(bevel,.45*min(w,d,h)),segments=seg,harden_normals=True,limit_method='ANGLE')
+    else: creases(o,30)                                                             # without round edges its sides are flat
     k=max(range(3),key=lambda i:(w,d,h)[i]); _n[0]+=1; s=_n[0]*.37%1
     grain(o,lambda c:(c[(k+1)%3]+s,c[k]+s*2.3,c[(k+2)%3]+s*.7))
     M=Matrix.Translation(Vector(at)+Vector((0,0,h/2)))
@@ -152,6 +156,9 @@ def join(L):
     active(L[0])
     for o in L: o.select_set(True)
     bpy.ops.object.join(); o=bpy.context.object; o.select_set(False); return o
+def lit(o,k=.75):
+    """Small things that lie in heaps (grains, stalks): turns their light towards the sky, so that they do not show as black specks from afar."""
+    me=o.data; up=Vector((0,0,1)); me.normals_split_custom_set([(Vector(n.vector)*(1-k)+up*k).normalized()[:] for n in me.corner_normals]); return o
 def along(P,closed=True,turn=0):
     """Matrices that stand something on each point of a level path, facing outwards."""
     n=len(P); out=[]
@@ -522,6 +529,10 @@ def heaven(k,oval,z,foot,r,cloudmat,firemat,seed=5):
         return Vector((fx+c*w+.30*r*N(v*h/r*.20,2,7),fy+s*w+.30*r*N(v*h/r*.20,9,1),fz+h*v))
     o=cloth(fire,60,int(h/r*11),0,firemat); o['bake']='air'; put(part='')
     return o
+def centre():
+    """Moves all so that its middle stands over the origin, where the app looks."""
+    bpy.context.view_layer.update(); O=[o for o in bpy.context.scene.objects if o.type=='MESH']; P=[o.matrix_world@Vector(c) for o in O for c in o.bound_box]; d=Vector([-(min(p[k] for p in P)+max(p[k] for p in P))/2 for k in(0,1)]+[0])
+    for o in O: o.matrix_world=Matrix.Translation(d)@o.matrix_world
 def save(name):
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BUILD,name+'.blend'))
     T=lambda o: sum(len(p.vertices)-2 for p in o.data.polygons); print('MOST',sorted(((T(o),o.name) for o in bpy.data.objects if o.type=='MESH'),reverse=True)[:14])
