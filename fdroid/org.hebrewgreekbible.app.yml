@@ -93,7 +93,7 @@ Builds:
 
   - versionName: 1.10.0
     versionCode: 33
-    commit: cb0dc5fc27f88eacc684e9e727273d821be028be
+    commit: 4e0bca589235e787cf4021c6e68c2eae6a257465
     subdir: android-app/app
     gradle:
       - yes
