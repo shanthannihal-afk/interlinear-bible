@@ -49,10 +49,10 @@ English, Telugu, Hindi, Tamil and Spanish.
   | Telugu | Biblica® Open Telugu Contemporary Version (OTCV), © Biblica, Inc. | CC BY-SA 4.0 |
   | Spanish | Reina-Valera 1909, in modern spelling | Public domain |
 
-  **25 more free Bibles can be downloaded** in the app (Settings → Bibles, about
-  1 MB each, one at a time or all at once with Download all, 22 MB), or added from
-  a file someone shared, phone to phone without data. Once downloaded they stay on
-  the phone and work offline:
+  **80 more free Bibles can be downloaded** in the app (Settings → Bibles, about
+  1 MB each, one at a time or all at once with Download all), or added from a file
+  someone shared, phone to phone without data. Once downloaded they stay on the
+  phone and work offline:
 
   | Language | Downloadable Bibles |
   |---|---|
@@ -60,11 +60,23 @@ English, Telugu, Hindi, Tamil and Spanish.
   | English, one Testament | JPS Tanakh 1917, Leeser Tanakh, Masoretic English Tanakh, Tyndale New Testament 1534 (public domain); Family 35 New Testament (CC BY-SA) |
   | Hindi, Tamil | Biblica® Open Hindi / Indian Tamil Contemporary Versions (CC BY-SA) |
   | Spanish | Biblia en Español Sencillo, Biblia libre Latinoamericano, Biblia libre para el mundo (public domain); Palabra de Dios para ti (CC BY); Biblica® Open Nueva Biblia Viva, Versión Biblia Libre (CC BY-SA) |
+  | Bengali, Marathi, Kannada | Indian Revised Version; Biblica® Open Bengali / Marathi / Kannada Contemporary Versions (CC BY-SA) |
+  | Gujarati, Odia, Punjabi, Assamese | Indian Revised Version (CC BY-SA) |
+  | Malayalam | Indian Revised Version; Biblica® Open Malayalam Contemporary Version (CC BY-SA); Sathyavedapusthakam (CC BY-SA) |
+  | Urdu | Biblica® Open Urdu Contemporary Version; Indian Revised Version in Devanagari letters (CC BY-SA) |
+  | Nepali | Biblica® Open Nepali Contemporary Version; Unlocked Literal Bible (CC BY-SA) |
+  | Chhattisgarhi | Biblica® Open Chhattisgarhi Contemporary Version (CC BY-SA) |
+  | 37 more languages of India, from Ahirani to Vaghri | New Testament, in four of them with 10 to 13 books of the Old Testament (CC BY or CC BY-SA) |
 
   Choose them under Languages in the reader: first the language, then the
-  translation. Search looks in the Bible being read. These were chosen in
-  December 2026 after comparing every complete, freely licensed Bible in these
-  languages on eBible.org (see [Choice of translations](#choice-of-translations)).
+  translation. Search looks in the Bible being read. A book that the chosen Bible does
+  not have is shown in the app's own language, and the page says so. The first 25 were
+  chosen in December 2026 after comparing every complete, freely licensed Bible in
+  English, Hindi, Tamil and Spanish on eBible.org (see
+  [Choice of translations](#choice-of-translations)). The languages of India follow in
+  January 2027 with every whole Bible and New Testament there that may be given away
+  freely; [bibles-india.mjs](data-pipeline/src/bibles-india.mjs) names each with its
+  licence, what was put right in the computer files, and what was left out and why.
 - "About this book" for all 66 books: history, purpose, summary, manuscripts and
   archaeological finds, an offline map of the places, when its events happened and
   when it was written, the world at the time, and the daily life behind it
@@ -192,18 +204,19 @@ and restores that reminder after a restart.
 ### Downloadable Bibles
 
 `npm run package` writes the Bibles that are not in the APK to
-`data-pipeline/out/downloads/text-*.txt.br` and lists them, with size and SHA-256,
-in `android-app/app/bible-data/bibles.json`. The app downloads them from the assets
-of the GitHub release named by `DOWNLOADS.tag` in `data-pipeline/src/sources.mjs`
-(now `bibles-1`), and checks each file against the list. To publish them:
+`data-pipeline/out/downloads/<release>/text-*.txt.br` and lists them, with size and
+SHA-256, in `android-app/app/bible-data/bibles.json`. The app downloads them from the
+assets of these GitHub releases (`RELEASES` in `data-pipeline/src/sources.mjs`) and
+checks each file against the list: `bibles-1` has the first 25, `bibles-2` the languages
+of India. To publish one, and then set `published: true` for it:
 
 ```bash
-gh release create bibles-1 data-pipeline/out/downloads/*.txt.br --title "Downloadable Bibles" --notes "..."
+gh release create bibles-2 data-pipeline/out/downloads/bibles-2/*.txt.br --title "Bibles in the languages of India" --notes "..."
 ```
 
 The files are rebuilt byte for byte the same, so a rebuild does not need a new
-release. If a text changes, `npm run package` stops with a message: bump the tag
-(`bibles-2`), upload a new release and keep the old one for older app versions.
+release. If a text of a published release changes, `npm run package` stops with a
+message: give that text a new release and keep the old one for older app versions.
 
 ### 3D objects, photos and land heights
 
@@ -215,6 +228,9 @@ for how they are made and checked, and [docs/photos.md](docs/photos.md) for ever
 and licence.
 
 ## Contributing
+
+Found a mistake or something that does not work? In the app, use Settings → Report a problem,
+or open an [issue](https://github.com/shanthannihal-afk/interlinear-bible/issues).
 
 Corrections to the Hebrew/Greek data go upstream to [STEPBible](https://github.com/STEPBible/STEPBible-Data).
 Corrections to the Telugu, Hindi and Tamil meanings are welcome as issues or pull

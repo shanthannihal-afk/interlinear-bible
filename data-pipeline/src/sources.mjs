@@ -3,6 +3,8 @@
 // Raw files are downloaded into sources/ (git-ignored) and never committed:
 // STEPBible asks that their data be fetched from their repository.
 
+import { INDIA_BIBLES, INDIA_LANGUAGES, INDIA_RELEASE } from './bibles-india.mjs';
+
 const STEP = 'https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master';
 const step = (dir, file) => ({ url: `${STEP}/${encodeURIComponent(dir)}/${encodeURIComponent(file)}`, file: `stepbible/${file}` });
 const tahot = (range) => step('Translators Amalgamated OT+NT', `TAHOT ${range} - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt`);
@@ -64,6 +66,9 @@ export const BSB = {
 
 // Language packs: full verse text in the reader's language.
 // Word-level glosses for these languages come from the alignment step (planned).
+// - download: not in the APK but fetched whole on request, with the texts of all pages
+//   (content/pages/<lang>/), from the GitHub release LANGUAGES.tag. The order is that of the
+//   number of speakers in India (first language, Census 2011).
 export const PACKS = [
   {
     lang: 'te', name: 'Telugu', translation: 'Indian Revised Version (IRV) Telugu 2019', abbr: 'IRVTel',
@@ -79,6 +84,11 @@ export const PACKS = [
     lang: 'ta', name: 'Tamil', translation: 'Indian Revised Version (IRV) Tamil 2019', abbr: 'IRVTam',
     ebibleId: 'tam2017', license: 'CC BY-SA 4.0',
     copyright: 'Copyright © 2017, 2019 Bridge Connectivity Solutions',
+  },
+  {
+    lang: 'bn', name: 'Bengali', translation: 'Indian Revised Version (IRV) Bengali 2019', abbr: 'IRVBen',
+    ebibleId: 'benirv', license: 'CC BY-SA 4.0', download: true,
+    copyright: 'Copyright © 2018, 2019 Bridge Connectivity Solutions',
   },
 ].map((p) => ({
   ...p,
@@ -108,8 +118,9 @@ export const SPANISH_BIBLE = {
 // ESV and other copyrighted versions cannot be included.
 //
 // - bundled: inside the APK. The rest are downloads (a GitHub release, see
-//   DOWNLOADS) that the app fetches, or imports from a shared file, on request.
+//   RELEASES) that the app fetches, or imports from a shared file, on request.
 // - testament: 'ot' or 'nt' for texts with only one Testament.
+// - release: the GitHub release that has the file, where it is not the first (see RELEASES).
 // - hebrewNumbers: the Old Testament follows the Hebrew verse numbering
 //   (Malachi 3:19-24, Psalm titles as verse 1…) and is renumbered to the English
 //   numbering the interlinear uses, through the core verse table's alt_ref.
@@ -214,9 +225,13 @@ export const EXTRA_TEXTS = [
     notice: `Palabra de Dios para ti, copyright © 2020 Asociación Bíblica Latinoamericana. ${unchanged('CC BY 4.0')}` },
   { key: 'es-vbl', lang: 'es', short: 'VBL', translation: 'Versión Biblia Libre', ebibleId: 'spavbl', license: 'CC BY-SA 4.0',
     notice: `Versión Biblia Libre, copyright © 2025 Jonathan Gallagher. ${unchanged('CC BY-SA 4.0')}` },
+
+  // Downloads: the other languages of India
+  ...INDIA_BIBLES,
 ].map((t) => ({
   testament: 'all',
   bundled: false,
+  release: 'bibles-1',
   ...t,
   homepage: `https://ebible.org/find/details.php?id=${t.ebibleId}`,
   url: `https://ebible.org/Scriptures/${t.ebibleId}_vpl.zip`,
@@ -227,11 +242,22 @@ export const EXTRA_TEXTS = [
 // Where the app downloads the Bibles that are not in the APK: assets of a GitHub
 // release of this repository, uploaded by hand after `npm run package` (see
 // README). A new tag is used whenever the files change, so old app versions keep
-// finding the files they know.
-export const DOWNLOADS = {
-  tag: 'bibles-1',
-  base: 'https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1',
+// finding the files they know. Once a release is public, its files never change again
+// (published: true): what is wrong in them is put right on the phone (the table fix).
+const release = (tag) => `https://github.com/shanthannihal-afk/interlinear-bible/releases/download/${tag}`;
+export const RELEASES = {
+  'bibles-1': { base: release('bibles-1'), published: true },
+  [INDIA_RELEASE]: { base: release(INDIA_RELEASE), published: false },
 };
+
+/**
+ * The release with the downloadable languages (PACKS with download). Its files never change: new texts get a
+ * new tag. Until it is public the app doesn't offer them (listed: false); LANGUAGES=1 puts them in the list for a test.
+ */
+export const LANGUAGES = { tag: 'languages-1', base: release('languages-1'), listed: !!process.env.LANGUAGES };
+
+/** [own name, English name] of the languages that only Bibles are in, in the order of the app's list. */
+export const LANGUAGE_NAMES = INDIA_LANGUAGES;
 
 // Standard Spanish book names (facts, not copyrightable), for the Spanish pack.
 export const SPANISH_BOOK_NAMES = [

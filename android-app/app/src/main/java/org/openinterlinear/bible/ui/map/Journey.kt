@@ -64,7 +64,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -76,6 +75,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.openinterlinear.bible.OwnTexts
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.AtlasPlace
 import org.openinterlinear.bible.data.AtlasRoute
@@ -258,7 +258,7 @@ class JourneyPlayer(val route: AtlasRoute, private val camera: MapCamera, startA
 internal fun JourneyCard(player: JourneyPlayer, climb: WayHeights?, lang: String, scope: CoroutineScope, maxText: Dp, open: Boolean, onOpen: (Boolean) -> Unit, onOpenVerse: (Int) -> Unit) {
     val route = player.route
     val step = route.steps.getOrNull(player.step)
-    val numbers = NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang))
+    val numbers = NumberFormat.getIntegerInstance(OwnTexts.numbers(lang))
     @Composable fun about(km: Int) = km.takeIf { it > 0 }?.let { stringResource(R.string.atlas_about_km, numbers.format(it)) }
     val sea = step != null && player.step > 0 && route.way.mostlySea(route.steps[player.step - 1].at, step.at)
     SideEffect { player.telling = open }

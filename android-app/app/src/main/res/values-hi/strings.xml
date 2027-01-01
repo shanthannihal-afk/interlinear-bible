@@ -346,6 +346,31 @@
     <string name="about_credits">ऐप के बारे में और आभार</string>
     <string name="about_credits_link">स्रोत, लाइसेंस और आभार</string>
     <string name="app_version">संस्करण %1$s</string>
+    <string name="glory">परमेश्वर की महिमा के लिए, केवल परमेश्वर ही की महिमा के लिए बनाया गया</string>
+    <string name="terms_title">उपयोग की शर्तें</string>
+    <string name="terms_what_title">यह ऐप क्या है</string>
+    <string name="terms_what">यह ऐप बाइबल से और प्रकाशित, वास्तविक स्रोतों से जानकारी एक जगह इकट्ठा करता है और उसे पाठ, चित्रों, नक्शों और 3D वस्तुओं के रूप में दिखाता है।</string>
+    <string name="terms_author_title">लेखक नहीं</string>
+    <string name="terms_author">यह ऐप मैंने बनाया है, पर बाइबल, उसके अनुवादों या दूसरे स्रोतों का लेखक मैं नहीं हूँ। वे उन लोगों के हैं जिनके नाम “स्रोत, लाइसेंस और आभार” में दिए गए हैं, और उनके लाइसेंस के अनुसार इस्तेमाल किए गए हैं।</string>
+    <string name="terms_pictures_title">चित्र, नक्शे और 3D वस्तुएँ</string>
+    <string name="terms_pictures">3D वस्तुएँ, रेखाचित्र और नक्शे उन बातों के दृश्य रूप हैं जिनका वर्णन बाइबल और स्रोत करते हैं। वे दिखाते हैं कि कोई चीज़ कैसी दिखती रही होगी।</string>
+    <string name="terms_mistakes_title">गलतियाँ</string>
+    <string name="terms_mistakes">मैं भी एक इंसान हूँ, इसलिए इस ऐप में ऐसी गलतियाँ हो सकती हैं जो जाँचते समय मुझसे छूट गईं। कुछ अनुवाद कंप्यूटर से किए गए हैं। आप सबसे मेरा आग्रह है: जो भी गलती मिले, उसे सेटिंग्स में “समस्या बताएँ” से ज़रूर बताएँ, ताकि उसे ठीक किया जा सके। जो बात आपके लिए महत्वपूर्ण है, उसे स्वयं बाइबल में और स्रोतों में जाँच लें।</string>
+    <string name="terms_use_title">आपके अपने विवेक पर</string>
+    <string name="terms_use">आप इस ऐप का उपयोग कैसे करते हैं और इससे क्या निष्कर्ष निकालते हैं, यह आपके अपने विवेक पर है। यह मुफ़्त है और जैसा है वैसा ही, बिना किसी गारंटी के दिया जाता है।</string>
+    <string name="terms_understood">मैंने समझ लिया</string>
+    <string name="support">मदद और सहायता</string>
+    <string name="report_title">समस्या बताएँ</string>
+    <string name="report_intro">हमें बताएँ कि क्या काम नहीं कर रहा या क्या गलत है। रिपोर्ट आप खुद भेजते हैं, और उसमें जो कुछ है वह सब इस पेज पर दिखता है।</string>
+    <string name="report_what">क्या हुआ?</string>
+    <string name="report_hint">आप किस पेज पर थे, आपने क्या किया और क्या दिखा?</string>
+    <string name="report_email">ईमेल से भेजें</string>
+    <string name="report_github">GitHub पर बताएँ</string>
+    <string name="report_github_note">GitHub सार्वजनिक है: रिपोर्ट कोई भी पढ़ सकता है। वहाँ आपका मुफ़्त खाता होना चाहिए।</string>
+    <string name="report_share">रिपोर्ट साझा करें</string>
+    <string name="report_details">आपकी रिपोर्ट के साथ यह जाएगा</string>
+    <string name="report_crash">ऐप के पिछली बार अचानक बंद होने का विवरण जोड़ें</string>
+    <string name="report_copied">इसके लिए फ़ोन में कोई ऐप नहीं है। रिपोर्ट कॉपी कर दी गई।</string>
     <plurals name="chapter_count">
         <item quantity="one">%d अध्याय</item>
         <item quantity="other">%d अध्याय</item>
@@ -359,6 +384,7 @@
     <string name="bibles_title">बाइबल संस्करण</string>
     <string name="bibles_settings_link">और बाइबल संस्करण डाउनलोड करें, या फ़ाइल से जोड़ें</string>
     <string name="bibles_intro">“अंतर्निर्मित” वाले संस्करण हमेशा इस फ़ोन में रहते हैं। बाकी हर एक लगभग 1 MB का है: डाउनलोड करें, या किसी की भेजी फ़ाइल जोड़ें। फ़ोन में मौजूद संस्करण को छूकर उससे पढ़ें।</string>
+    <string name="bibles_more_soon">जल्द ही और भी बाइबल संस्करण तथा भाषाएँ जोड़ी जाएँगी।</string>
     <string name="bibles_add_file">फ़ाइल से बाइबल जोड़ें</string>
     <string name="bibles_built_in">अंतर्निर्मित</string>
     <string name="bibles_downloaded">इस फ़ोन में</string>
@@ -368,6 +394,9 @@
     <string name="bibles_size_mb">%1$.1f MB</string>
     <string name="bibles_ot_only">केवल पुराना नियम</string>
     <string name="bibles_nt_only">केवल नया नियम</string>
+    <string name="bibles_more_languages">और भाषाएँ</string>
+    <string name="bibles_nt_and_ot">नया नियम और पुराने नियम की %1$d पुस्तकें</string>
+    <string name="bible_without_book">यह पुस्तक %1$s में नहीं है। यहाँ दिखाया गया पाठ: %2$s।</string>
     <string name="bibles_reading">अभी पढ़ रहे हैं</string>
     <string name="bibles_more_actions">%1$s के लिए और विकल्प</string>
     <string name="bibles_share_file">फ़ाइल के रूप में भेजें</string>
@@ -421,4 +450,7 @@
     <!-- On a map or an object, for a remote control or a keyboard. -->
     <string name="keys_hold">OK दबाएँ, फिर तीर वाले बटनों से चलाएँ</string>
     <string name="keys_held">तीर वाले बटनों से चलाएँ। रोकने के लिए Back दबाएँ।</string>
+    <!-- A language that is downloaded: its Bible, meanings and the texts of all pages -->
+    <string name="language_get">सब कुछ %1$s में</string>
+    <string name="language_get_about">बाइबल, शब्दों के अर्थ और सभी पन्ने %1$s में: एक बार डाउनलोड करें, फिर ये इंटरनेट के बिना चलते हैं। तब तक ये अंग्रेज़ी में रहेंगे।</string>
 </resources>

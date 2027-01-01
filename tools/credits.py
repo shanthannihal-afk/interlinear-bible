@@ -62,6 +62,7 @@ SOFTWARE = [
     ['Kotlin, kotlinx.coroutines', 'JetBrains', 'Apache License 2.0', 'https://kotlinlang.org'],
     ['Brotli', 'The Brotli Authors', 'MIT License', 'https://github.com/google/brotli'],
     ['IndicTrans2', 'AI4Bharat, IIT Madras', 'MIT License', 'https://github.com/AI4Bharat/IndicTrans2'],
+    ['Sarvam-Translate', 'Sarvam AI', 'GNU GPL v3', 'https://huggingface.co/sarvamai/sarvam-translate'],
     ['Blender', 'Blender Foundation', 'GNU GPL', 'https://www.blender.org'],
     ['Inter', 'The Inter Project Authors', 'SIL Open Font License 1.1', 'https://github.com/rsms/inter'],
     ['Noto Sans Hebrew', 'The Noto Project Authors', 'SIL Open Font License 1.1', 'https://github.com/notofonts/hebrew'],

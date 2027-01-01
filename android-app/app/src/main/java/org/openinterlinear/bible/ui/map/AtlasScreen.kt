@@ -148,6 +148,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 import org.openinterlinear.bible.AppContainer
+import org.openinterlinear.bible.OwnTexts
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Atlas
 import org.openinterlinear.bible.data.AtlasLandmark
@@ -270,7 +271,7 @@ fun AtlasScreen(
     val lang = uiLanguage()
     val atlas by produceState<Atlas?>(null, lang) { value = container.repository.atlas(lang) }
     val world by produceState<MapWorld?>(null) { value = container.repository.mapWorld() }
-    val land by produceState<MapLand?>(null) { value = container.land.land() }
+    val land by produceState<MapLand?>(null, lang) { value = container.land.land(lang) }
     val photos by produceState(emptyMap<String, PlacePhoto>()) { value = container.objects.places() }
     var eraKey by rememberSaveable { mutableStateOf(era) }
     var mode by rememberSaveable { mutableStateOf(MapMode.BOTH) }
@@ -685,7 +686,7 @@ private fun AtlasCanvas(
     val km = stringResource(R.string.atlas_km)
     val metres = stringResource(R.string.atlas_metres)
     val higher = stringResource(R.string.atlas_times_higher)
-    val number = remember(lang) { NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)) }
+    val number = remember(lang) { NumberFormat.getIntegerInstance(OwnTexts.numbers(lang)) }
     val description = stringResource(
         R.string.atlas_description,
         map.moment,
@@ -1202,7 +1203,7 @@ private fun PinCard(p: RecordPin, lang: String, onClose: () -> Unit, onOpenVerse
 /** How high a place lies; near the sea that is not worth a word. */
 @Composable
 internal fun heightOf(metres: Int?, lang: String): String? = metres?.takeIf { abs(it) >= 30 }?.let {
-    stringResource(if (it > 0) R.string.way_above else R.string.way_below, NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)).format(abs(it)))
+    stringResource(if (it > 0) R.string.way_above else R.string.way_below, NumberFormat.getIntegerInstance(OwnTexts.numbers(lang)).format(abs(it)))
         .replaceFirstChar { c -> c.uppercase() }
 }
 
@@ -1221,7 +1222,7 @@ private fun PlaceCard(p: AtlasPlace, atlas: Atlas, metres: Int?, photo: PlacePho
         if (d < 2) return@let null
         // Near ones to the kilometre, far ones only roughly.
         val step = if (d < 20) 1 else if (d < 200) 5 else 10
-        stringResource(R.string.atlas_distance, NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)).format((d / step).roundToInt() * step))
+        stringResource(R.string.atlas_distance, NumberFormat.getIntegerInstance(OwnTexts.numbers(lang)).format((d / step).roundToInt() * step))
     }
     FloatingCard {
         Column(Modifier.padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 12.dp)) {

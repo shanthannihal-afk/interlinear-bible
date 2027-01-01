@@ -5,9 +5,20 @@ import android.database.sqlite.SQLiteDatabase
 import java.text.Normalizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.openinterlinear.bible.AppLanguage
 import org.openinterlinear.bible.text.Display
 
 class BibleRepository(private val db: BibleDatabase) {
+
+    /** The texts of the page [name] in the downloaded language [lang] ([BibleDatabase.page]). */
+    fun page(lang: String, name: String): String? = db.page(lang, name)
+
+    /** Texts of [lang] were downloaded or removed: read them again. */
+    fun forget(lang: String) {
+        bookCache.remove(lang)
+        eraCache.remove(lang)
+        atlasCache.remove(lang)
+    }
 
     private val bookCache = java.util.concurrent.ConcurrentHashMap<String, List<Book>>()
 
@@ -150,6 +161,8 @@ class BibleRepository(private val db: BibleDatabase) {
         /** Only verses from these books: 1..39 for the Old Testament, 40..66 for the New. */
         books: IntRange = 1..66,
         limit: Int = 500,
+        /** The app's language, for verses that the chosen Bible does not have. */
+        lang: String = "en",
     ): List<SearchHit> = withContext(Dispatchers.IO) {
         // Verse ids are BBCCCVVV, so a run of books is a range of ids.
         val within = "BETWEEN ${books.first * 1_000_000} AND ${books.last * 1_000_000 + 999_999}"
@@ -165,7 +178,7 @@ class BibleRepository(private val db: BibleDatabase) {
                 } else {
                     verseIdsWhere("strongs >= ? AND strongs < ? AND verse_id $within", limit, base, nextKey(base))
                 }
-                hitsFor(ids, settings.verseText)
+                hitsFor(ids, settings.verseText, lang)
             }
             q.any { it in '֐'..'׿' || it in 'Ͱ'..'Ͽ' || it in 'ἀ'..'῿' } -> {
                 val keys = db.core.list(
@@ -176,20 +189,21 @@ class BibleRepository(private val db: BibleDatabase) {
                     emptyList()
                 } else {
                     val marks = keys.joinToString(",") { "?" }
-                    hitsFor(verseIdsWhere("strongs IN ($marks) AND verse_id $within", limit, *keys.toTypedArray()), settings.verseText)
+                    hitsFor(verseIdsWhere("strongs IN ($marks) AND verse_id $within", limit, *keys.toTypedArray()), settings.verseText, lang)
                 }
             }
             else -> {
                 val like = "%" + escapeLike(q) + "%"
-                // A query in the selected Bible's script searches that Bible (KJV, the
-                // Telugu IRV…); otherwise Latin-script queries search the BSB, as when
-                // Spanish or Telugu is selected and the query is in English.
-                val latin = q.all { it.code < 0x250 }
-                val selected = if (latin == (settings.verseLang == "en")) textDb(settings.verseText) else null
-                if (selected != null) {
-                    selected.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' AND verse_id $within ORDER BY verse_id LIMIT $limit", like) {
-                        SearchHit(it.getInt(0), it.getString(1))
-                    }
+                // A query in the selected Bible's letters searches that Bible (KJV, the
+                // Telugu IRV, the Reina-Valera…). When it finds nothing there, or the letters
+                // are others, it may be English: then it searches the BSB.
+                val letters = scriptOf(q)
+                val selected = if (settings.verseText == "en") null else textDb(settings.verseText)?.takeIf { letters == null || letters == scriptIn(it) }
+                val own = selected?.list("SELECT verse_id, text FROM verse_text WHERE text LIKE ? ESCAPE '\\' AND verse_id $within ORDER BY verse_id LIMIT $limit", like) {
+                    SearchHit(it.getInt(0), it.getString(1))
+                }.orEmpty()
+                if (own.isNotEmpty() || settings.verseLang == "en" && selected != null) {
+                    own
                 } else {
                     db.core.list("SELECT id, text_en FROM verse WHERE text_en LIKE ? ESCAPE '\\' AND id $within ORDER BY id LIMIT $limit", like) {
                         SearchHit(it.getInt(0), it.getString(1))
@@ -242,7 +256,8 @@ class BibleRepository(private val db: BibleDatabase) {
             VerseTextInfo(key, m["lang"] ?: key.substringBefore('-'), m["short"] ?: key, m["translation"].orEmpty(),
                 m["license"].orEmpty(), m["copyright"].orEmpty(), m["url"].orEmpty())
         }
-        val order = listOf("en") + org.openinterlinear.bible.AppLanguage.supported.filter { it != "en" }
+        // The app's languages, then the others as the list of downloads has them.
+        val order = (listOf("en") + AppLanguage.supported + AppLanguage.ofBibles.keys).distinct()
         (listOf(bsb) + packTexts + extra).sortedWith(
             compareBy<VerseTextInfo>({ order.indexOf(it.lang).let { i -> if (i < 0) Int.MAX_VALUE else i } }, { it.key.contains('-') }),
         )
@@ -253,8 +268,25 @@ class BibleRepository(private val db: BibleDatabase) {
         withoutLoneMarks(verseTexts(textKey, ref.verseId, ref.end).toSortedMap().values.joinToString(" "))
     }
 
-    /** Text of the given verses in the Bible [textKey] (for the Saved list), in the order given. */
-    suspend fun verses(ids: List<Int>, textKey: String): List<SearchHit> = withContext(Dispatchers.IO) { hitsFor(ids, textKey) }
+    /** Text of the given verses in the Bible that [textFor] names (for the Saved list), in the order given. */
+    suspend fun verses(ids: List<Int>, textKey: String, lang: String): List<SearchHit> = withContext(Dispatchers.IO) { hitsFor(ids, textKey, lang) }
+
+    /**
+     * The Bible that [book] is read in when [key] is chosen: [key] itself or, where it has only a part
+     * of the Bible, the one in the app's language [lang], and at last the BSB.
+     */
+    suspend fun textFor(key: String, book: Int, lang: String): String = withContext(Dispatchers.IO) { textOf(key, book, lang) }
+
+    private fun textOf(key: String, book: Int, lang: String): String {
+        val verses = "BETWEEN ${book * 1_000_000} AND ${book * 1_000_000 + 999_999}"
+        return listOf(key, lang).firstOrNull { k ->
+            k == "en" || textDb(k)?.list("SELECT EXISTS (SELECT 1 FROM verse_text WHERE verse_id $verses)") { it.getInt(0) == 1 }?.first() == true
+        } ?: "en"
+    }
+
+    /** The letters that the Bible in [db] is written in. */
+    private fun scriptIn(db: SQLiteDatabase): Character.UnicodeScript? =
+        db.list("SELECT text FROM verse_text LIMIT 1") { it.getString(0) }.firstOrNull()?.let(::scriptOf)
 
     /**
      * Verses linked to [verseId] (OpenBible.info), the most helpful first, with their text in
@@ -268,7 +300,7 @@ class BibleRepository(private val db: BibleDatabase) {
         val books = books(bookLang)
         val texts = HashMap<Int, String>()
         links.flatMap { listOf(it.first / 1000, it.second / 1000) }.distinct().forEach { k ->
-            texts.putAll(verseTexts(textKey, k * 1000, k * 1000 + 999))
+            texts.putAll(verseTexts(textOf(textKey, k / 1000, bookLang), k * 1000, k * 1000 + 999))
         }
         links.map { (start, end) ->
             // A range is shown by its first verses; the reader opens at the start.
@@ -323,12 +355,12 @@ class BibleRepository(private val db: BibleDatabase) {
             it.getInt(0)
         }
 
-    private fun hitsFor(ids: List<Int>, textKey: String): List<SearchHit> {
+    private fun hitsFor(ids: List<Int>, textKey: String, lang: String): List<SearchHit> {
         if (ids.isEmpty()) return emptyList()
         val texts = HashMap<Int, String>()
         // Verse ids of one search are usually spread out; fetch per chapter range.
         ids.groupBy { it / 1000 }.forEach { (chapterKey, _) ->
-            texts.putAll(verseTexts(textKey, chapterKey * 1000, chapterKey * 1000 + 999))
+            texts.putAll(verseTexts(textOf(textKey, chapterKey / 1000, lang), chapterKey * 1000, chapterKey * 1000 + 999))
         }
         return ids.map { SearchHit(it, texts[it].orEmpty()) }
     }
@@ -700,3 +732,7 @@ internal fun withoutLoneMarks(text: String): String {
     }
     return t
 }
+
+/** The letters that [text] is written in (Latin, Devanagari, Arabic…), by its first one; null where it has none. */
+internal fun scriptOf(text: String): Character.UnicodeScript? =
+    text.firstOrNull { it.isLetter() }?.let { Character.UnicodeScript.of(it.code) }

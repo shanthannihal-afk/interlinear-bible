@@ -15,7 +15,7 @@ import java.util.Locale
  */
 object AppLanguage {
     /** Languages the UI is translated into; "" means "follow the phone". */
-    val supported = listOf("en", "te", "hi", "ta", "es")
+    val supported = listOf("en", "te", "hi", "ta", "es") + OwnTexts.languages
 
     private const val PREFS = "app_language"
     private const val KEY = "tag"
@@ -54,8 +54,11 @@ object AppLanguage {
         },
     )
 
-    /** Applies the stored language to an activity's base context (Android 12 and older). */
-    fun wrap(base: Context): Context {
+    /** [base] with the app's texts in the chosen language: for activities, and for what the app shows outside them. */
+    fun wrap(base: Context): Context = OwnTexts.wrap(stored(base))
+
+    /** Applies the stored language to a base context (Android 12 and older). */
+    private fun stored(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
         val tag = base.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "")
         if (tag.isNullOrEmpty()) return base
@@ -65,10 +68,26 @@ object AppLanguage {
         return base.createConfigurationContext(config)
     }
 
+    /** A language's [own] name, empty where nobody gives it, and its [english] name. */
+    data class Name(val own: String, val english: String)
+
+    /** The languages that only Bibles are in, from the list of downloads: Android does not know the names of most of them. */
+    @Volatile var ofBibles: Map<String, Name> = emptyMap()
+
     /** A language's name in that language, e.g. "తెలుగు", "Español". */
     fun nativeName(tag: String): String {
+        ofBibles[tag]?.let { return it.own.ifEmpty { it.english } }
         val locale = Locale.forLanguageTag(tag)
         return locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
+    }
+
+    /** A language's name in the app's language [ui]: "Gujarati", "గుజరాతీ"; in English where Android has no other. */
+    fun nameIn(tag: String, ui: String): String {
+        val english = ofBibles[tag]?.english
+        if (english != null && (ui == "en" || tag.length > 2)) return english
+        val locale = Locale.forLanguageTag(ui)
+        val name = Locale.forLanguageTag(tag).getDisplayLanguage(locale)
+        return if (name == tag) english ?: name else name.replaceFirstChar { it.titlecase(locale) }
     }
 
     private object Resources {

@@ -9,12 +9,14 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.background
@@ -286,6 +288,9 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     )
 }
 
+/** For the words of a Bible: a text in Urdu runs from the right, whatever the language of the app. */
+fun TextStyle.verse(): TextStyle = copy(textDirection = TextDirection.Content)
+
 /** A section heading with an optional link on the right ("See all ›"). */
 @Composable
 fun SectionHeader(
@@ -311,7 +316,7 @@ fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
             .padding(horizontal = Codex.space.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Text(text, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
@@ -382,7 +387,7 @@ fun Pill(
     val colors = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        modifier = modifier,
+        modifier = if (enabled) modifier else modifier.alpha(0.45f),
         enabled = enabled,
         shape = Codex.pill,
         color = if (emphasized) colors.primary else colors.surfaceContainerHigh,

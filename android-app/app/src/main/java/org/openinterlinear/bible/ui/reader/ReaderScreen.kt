@@ -101,6 +101,7 @@ import org.openinterlinear.bible.data.Word
 import org.openinterlinear.bible.speech.rememberSpeaker
 import org.openinterlinear.bible.text.Display
 import org.openinterlinear.bible.ui.languageName
+import org.openinterlinear.bible.ui.theme.verse
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -226,7 +227,15 @@ fun ReaderScreen(
                     ) { _, amount -> dx += amount }
                 },
             ) {
-                item(key = "header") { ChapterHeader(state.position.book, state.bookName, state.position.chapter) { onIntro(state.position.book) } }
+                item(key = "header") {
+                    fun name(key: String) = verseTexts.firstOrNull { it.key == key }?.translation
+                    val (chosen, shown) = name(settings.verseText) to name(state.textKey)
+                    val other = chosen != null && shown != null && state.textKey != settings.verseText && settings.showVerseText
+                    ChapterHeader(
+                        state.position.book, state.bookName, state.position.chapter,
+                        note = if (other) stringResource(R.string.bible_without_book, chosen!!, shown!!) else null,
+                    ) { onIntro(state.position.book) }
+                }
                 items(state.verses, key = { it.id }) { v ->
                     VerseItem(
                         v, settings, marks[v.id], state.crossRefs[v.id] ?: 0,
@@ -270,7 +279,7 @@ fun ReaderScreen(
         val shownOfVerse by produceState(emptyList<Shown>(), verseId, lang) { value = container.objects.ofVerse(verseId, lang) }
         val v = state.verses.firstOrNull { it.id == verseId }
         val reference = "${state.title}:${Ref.verse(verseId)}"
-        val translation = verseTexts.firstOrNull { it.key == settings.verseText }?.translation ?: BSB_NAME
+        val translation = verseTexts.firstOrNull { it.key == state.textKey }?.translation ?: BSB_NAME
         val shareText = buildString {
             append(v?.text ?: v?.words?.joinToString(" ") { Display.original(it, false) }.orEmpty())
             append("\n— ").append(reference).append(" (").append(translation).append(")")
@@ -348,7 +357,7 @@ fun ReaderScreen(
 
 /** The chapter's title page: book name in its testament's colour, a large chapter numeral, and the way to the book's introduction. */
 @Composable
-private fun ChapterHeader(book: Int, bookName: String, chapter: Int, onIntro: () -> Unit) {
+private fun ChapterHeader(book: Int, bookName: String, chapter: Int, /** Why the verses are not from the chosen Bible. */ note: String?, onIntro: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.s)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -361,6 +370,9 @@ private fun ChapterHeader(book: Int, bookName: String, chapter: Int, onIntro: ()
                 style = MaterialTheme.typography.displayMedium,
                 color = Codex.colors.rubric,
             )
+        }
+        note?.let {
+            Text(it, Modifier.padding(top = Codex.space.xs), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Rule(Modifier.padding(top = Codex.space.s))
     }
@@ -538,7 +550,7 @@ private fun VerseItem(
                     .clip(MaterialTheme.shapes.small)
                     .combinedClickable(onClickLabel = actionsLabel, onLongClick = onActions, onClick = onActions)
                     .padding(top = 4.dp, bottom = 8.dp * space),
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyLarge.verse(),
                 fontSize = 16.sp * scale,
                 lineHeight = 24.sp * scale * (1f + (space - 1f) / 3f),
             )

@@ -20,7 +20,7 @@ const load = (file) => JSON.parse(readFileSync(join(PEOPLE_DIR, file), 'utf8'));
 export const loadFamilyTexts = (lang) => (existsSync(join(PEOPLE_DIR, `${lang}.json`)) ? load(`${lang}.json`) : null);
 
 /** Languages with family texts and mined names; others show the English. */
-export const FAMILY_LANGS = ['te', 'hi', 'ta', 'es'];
+export const FAMILY_LANGS = ['te', 'hi', 'ta', 'es', 'bn'];
 /**
  * Whether a mined spelling can be trusted: a name found in many verses may score lower
  * (tribe and clan words like రూబేనీయులు pull the average down) than one found once in
@@ -29,7 +29,7 @@ export const FAMILY_LANGS = ['te', 'hi', 'ta', 'es'];
  * names-<lang>.json), so there one good match in two is enough: the 1909 Spanish Bible
  * often spells a name differently in Chronicles, and Tamil adds endings.
  */
-const PAIRS = { hi: 0.45, ta: 0.38, es: 0.38 };
+const PAIRS = { hi: 0.45, ta: 0.38, es: 0.38, kn: 0.4, or: 0.4, ml: 0.4 };
 const trusted = (m, lang) => m && m.score >= (m.verses >= 5 ? 0.35 : m.verses >= 3 ? 0.45 : m.verses === 2 ? PAIRS[lang] ?? 0.6 : 0.6);
 /** An English spelling from the BSB is used only when it is clearly the same name (Arphaxad for Arpachshad). */
 const sameName = (a, b) => !/[-_ ]/.test(b) && /ites?$/.test(a) === /ites?$/.test(b) && distance(soundKey(a), soundKey(b)) / Math.max(3, soundKey(b).length) <= 0.34;

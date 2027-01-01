@@ -3,12 +3,13 @@
 //                       lexicon, morphology codes, source attributions
 //   out/pack-<lang>.db  language packs (verse text; Spanish NT word glosses)
 //   out/text-<key>.db   more complete Bibles to switch to (KJV, WEB, LSV, Telugu OTCV)
-import { mkdirSync, rmSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { BOOKS, verseId } from './books.mjs';
-import { SOURCES_DIR, OUT_DIR } from './paths.mjs';
-import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, DOWNLOADS, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, WORLD_SOURCES, OPENBIBLE_XREF } from './sources.mjs';
+import { SOURCES_DIR, OUT_DIR, ROOT } from './paths.mjs';
+import { STEPBIBLE, BSB, PACKS, SPANISH_BIBLE, EXTRA_TEXTS, RELEASES, LANGUAGES, UBS_GREEK, UBS_HEBREW, UBS_SPANISH, SPANISH_BOOK_NAMES, NATURAL_EARTH, WORLD_SOURCES, OPENBIBLE_XREF } from './sources.mjs';
 import { introFacts, introTexts, checkIntro, parseRef } from './intro.mjs';
 import { crossReferences } from './xref.mjs';
 import { mapShapes } from './map.mjs';
@@ -376,6 +377,7 @@ function createPack(lang, info) {
       sense_id INTEGER PRIMARY KEY NOT NULL, definition TEXT, glosses TEXT, comment TEXT, domain TEXT,
       source TEXT NOT NULL, translator TEXT);
   `);
+  // A download says which release it belongs to, not the day it was built, so that building it again gives the same file.
   putMeta(db, { schema_version: SCHEMA_VERSION, data_version: DATA_VERSION, lang, ...info });
   return db;
 }
@@ -397,6 +399,7 @@ function translatorName(model) {
   if (!model) return null;
   if (model.startsWith('claude')) return 'Claude (Anthropic)';
   if (model.startsWith('indictrans2')) return 'IndicTrans2 (AI4Bharat)';
+  if (model === 'sarvam-translate') return 'Sarvam-Translate (Sarvam AI)';
   throw new Error(`unknown translation model ${model}`);
 }
 
@@ -418,7 +421,8 @@ function writeSenseTexts(db, senses, lookup, domainOf, localize = (t) => t) {
 function buildTranslationPack(pack, senses, family) {
   const db = createPack(pack.lang, {
     name: pack.name, translation: pack.translation, abbr: pack.abbr, short: 'IRV',
-    license: pack.license, copyright: pack.copyright, url: pack.homepage,
+    license: pack.license, copyright: pack.copyright, url: pack.homepage, numbers,
+    ...(pack.download ? { data_version: LANGUAGES.tag } : {}),
   });
   let n = 0, names = 0, meanings = 0;
   const translations = loadTranslations(pack.lang);
@@ -442,7 +446,35 @@ function buildTranslationPack(pack, senses, family) {
   const intros = writePackIntro(db, pack.lang);
   const people = writePackFamily(db, pack.lang, family, texts);
   const mapPlaces = writePackAtlas(db, pack.lang);
+  if (pack.download) writePages(db, pack.lang);
   finish(db, `pack-${pack.lang}.db (${n} verses, ${names} book names, ${meanings} translated meanings, ${intros} introductions, ${people} people's names, ${mapPlaces} map places)`);
+}
+
+/** The texts of the pages that are files of the app (assets/) in the languages of the APK. */
+const PAGES = ['objects', 'finds', 'evidence', 'records', 'law', 'compare', 'tribes', 'land'];
+
+function writePages(db, lang) {
+  db.exec('CREATE TABLE page (name TEXT PRIMARY KEY NOT NULL, json TEXT NOT NULL)');
+  const st = db.prepare('INSERT INTO page VALUES (?, ?)');
+  const missing = [];
+  for (const name of PAGES) {
+    const file = join(ROOT, 'content', 'pages', lang, `${name}.json`);
+    if (existsSync(file)) st.run(name, JSON.stringify(JSON.parse(readFileSync(file, 'utf8'))));
+    else missing.push(name);
+  }
+  if (missing.length && !process.env.DRAFT) throw new Error(`content/pages/${lang}: no ${missing.join(', ')}`);
+  if (missing.length) console.warn(`pages: ${lang} still misses ${missing.join(', ')}`);
+}
+
+/**
+ * Says how the words, meanings and people are numbered. A pack refers to them by number, and a downloaded one may
+ * be older or newer than the app: where this differs, the app leaves the meanings and names of the pack out.
+ */
+function numbering(words, senses, family) {
+  const h = createHash('sha256').update(`${words.length}\n`);
+  for (const s of senses) h.update(`${s.id} ${s.key}\n`);
+  for (const r of family.rows) h.update(`${r.id} ${r.tag}\n`);
+  return h.digest('hex').slice(0, 16);
 }
 
 // Spanish verse text is the Reina-Valera 1909; word glosses ship with TAGNT (from the
@@ -451,7 +483,7 @@ function buildTranslationPack(pack, senses, family) {
 function buildSpanishPack(words, senses, family) {
   const db = createPack('es', {
     name: 'Español', translation: SPANISH_BIBLE.translation, abbr: SPANISH_BIBLE.abbr, short: SPANISH_BIBLE.abbr,
-    license: SPANISH_BIBLE.license, copyright: SPANISH_BIBLE.copyright, url: SPANISH_BIBLE.homepage,
+    license: SPANISH_BIBLE.license, copyright: SPANISH_BIBLE.copyright, url: SPANISH_BIBLE.homepage, numbers,
   });
   let n = 0, verses = 0, meanings = 0;
   // Official UBS Spanish editions share sense keys with the English ones.
@@ -498,8 +530,8 @@ const MIN_VERSES = { all: 29000, ot: 22000, nt: 7900 };
 /**
  * One more complete Bible (or Testament) in its own database, verse text only.
  * Texts are stored as published, apart from the clean-ups their notice names and the
- * verse numbers (renumber.mjs). A download keeps the numbers of its file in the release
- * DOWNLOADS.tag; what is wrong in them goes into the table fix, from there into the
+ * verse numbers (renumber.mjs). A download whose release is public keeps the numbers of
+ * its file there; what is wrong in them goes into the table fix, from there into the
  * app's list of downloads, and is put right on the phone.
  */
 function buildTextPack(t) {
@@ -509,19 +541,20 @@ function buildTextPack(t) {
     CREATE TABLE verse_text (verse_id INTEGER PRIMARY KEY NOT NULL, text TEXT NOT NULL);
   `);
   putMeta(db, {
-    schema_version: SCHEMA_VERSION, data_version: t.bundled ? DATA_VERSION : DOWNLOADS.tag, key: t.key, lang: t.lang, short: t.short,
+    schema_version: SCHEMA_VERSION, data_version: t.bundled ? DATA_VERSION : t.release, key: t.key, lang: t.lang, short: t.short,
     translation: t.translation, license: t.license, copyright: t.notice, url: t.homepage, testament: t.testament,
   });
   const source = new Map();
-  for (const v of parseVplZip(src(t), t.vplEntry, CLEANERS[t.clean])) if (v.text) source.set(v.verseId, v.text);
+  for (const v of parseVplZip(src(t), t.vplEntry, CLEANERS[t.clean] ?? t.clean)) if (v.text) source.set(v.verseId, v.text);
   let verses = source;
   if (t.hebrewNumbers) {
     verses = new Map([...source].filter(([id]) => id >= 40_000_000));
     for (const [english, hebrew] of hebrewNumbering()) if (source.has(hebrew)) verses.set(english, source.get(hebrew));
   }
   const right = renumber(source, RENUMBER[t.key], t.hebrewNumbers ? fromHebrew(hebrewNumbering()) : undefined);
-  const fix = t.bundled ? null : corrections(verses, right);
-  if (t.bundled) verses = right;
+  const sent = !t.bundled && RELEASES[t.release].published;
+  const fix = sent ? corrections(verses, right) : null;
+  if (!sent) verses = right;
   inTransaction(db, () => {
     const st = db.prepare('INSERT INTO verse_text VALUES (?, ?)');
     for (const [id, text] of [...verses].sort((a, b) => a[0] - b[0])) st.run(id, text);
@@ -529,11 +562,17 @@ function buildTextPack(t) {
     if (fix) db.prepare('INSERT INTO fix VALUES (?)').run(JSON.stringify(fix));
   });
   const n = right.size;
-  if (n < MIN_VERSES[t.testament]) throw new Error(`text-${t.key}: only ${n} verses`);
+  if (n < (t.min ?? MIN_VERSES[t.testament.replace('+', '')])) throw new Error(`text-${t.key}: only ${n} verses`);
   finish(db, `text-${t.key}.db (${n} verses, ${t.license}${t.bundled ? ', in the APK' : ', download'})`);
 }
 
 const { words, senses, family } = buildCore();
+const numbers = numbering(words, senses, family);
+{
+  const db = new DatabaseSync(join(OUT_DIR, 'bible-core.db'));
+  putMeta(db, { numbers });
+  db.close();
+}
 for (const pack of PACKS) buildTranslationPack(pack, senses, family);
 for (const t of EXTRA_TEXTS) buildTextPack(t);
 buildSpanishPack(words, senses, family);

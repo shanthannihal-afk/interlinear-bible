@@ -346,6 +346,31 @@
     <string name="about_credits">செயலியைப் பற்றியும் நன்றிகளும்</string>
     <string name="about_credits_link">மூலங்கள், உரிமங்கள், நன்றிகள்</string>
     <string name="app_version">பதிப்பு %1$s</string>
+    <string name="glory">தேவனுடைய மகிமைக்காக, தேவனுடைய மகிமைக்காக மட்டுமே உருவாக்கப்பட்டது</string>
+    <string name="terms_title">பயன்பாட்டு விதிமுறைகள்</string>
+    <string name="terms_what_title">இந்தச் செயலி என்ன</string>
+    <string name="terms_what">இந்தச் செயலி வேதாகமத்திலிருந்தும் வெளியிடப்பட்ட உண்மையான மூலங்களிலிருந்தும் தகவல்களை ஒன்றாகச் சேர்த்து, உரை, படங்கள், வரைபடங்கள், 3D பொருட்கள் வடிவில் காட்டுகிறது.</string>
+    <string name="terms_author_title">ஆசிரியர் அல்ல</string>
+    <string name="terms_author">இந்தச் செயலியை நான் உருவாக்கினேன்; ஆனால் வேதாகமத்திற்கோ, அதன் மொழிபெயர்ப்புகளுக்கோ, மற்ற மூலங்களுக்கோ நான் ஆசிரியர் அல்ல. அவை “மூலங்கள், உரிமங்கள், நன்றிகள்” பக்கத்தில் பெயர் குறிப்பிடப்பட்டவர்களுக்குச் சொந்தமானவை; அவர்களுடைய உரிமங்களின்படி பயன்படுத்தப்படுகின்றன.</string>
+    <string name="terms_pictures_title">படங்கள், வரைபடங்கள், 3D பொருட்கள்</string>
+    <string name="terms_pictures">3D பொருட்கள், ஓவியங்கள், வரைபடங்கள் ஆகியவை வேதாகமமும் மூலங்களும் விவரிப்பவற்றின் காட்சி வடிவங்கள். ஒன்று எப்படித் தோன்றியிருக்கலாம் என்பதை அவை காட்டுகின்றன.</string>
+    <string name="terms_mistakes_title">தவறுகள்</string>
+    <string name="terms_mistakes">நானும் ஒரு மனிதரே; சரிபார்க்கும்போது நான் கவனிக்கத் தவறிய தவறுகள் இந்தச் செயலியில் இருக்கலாம். சில மொழிபெயர்ப்புகள் கணினியால் செய்யப்பட்டவை. நீங்கள் காணும் எந்தத் தவறையும் அமைப்புகளில் உள்ள “சிக்கலைத் தெரிவிக்கவும்” வழியாகத் தெரிவிக்குமாறு உங்கள் அனைவரையும் வேண்டிக்கொள்கிறேன்; அப்போது அதைச் சரிசெய்ய முடியும். உங்களுக்கு முக்கியமானவற்றை வேதாகமத்திலும் மூலங்களிலும் சரிபாருங்கள்.</string>
+    <string name="terms_use_title">உங்கள் சொந்த விருப்பப்படி</string>
+    <string name="terms_use">இந்தச் செயலியை எப்படிப் பயன்படுத்துகிறீர்கள், அதிலிருந்து என்ன முடிவுக்கு வருகிறீர்கள் என்பது உங்கள் சொந்த முடிவும் பொறுப்பும் ஆகும். இது இலவசம்; எந்த உத்தரவாதமும் இன்றி, உள்ளபடியே வழங்கப்படுகிறது.</string>
+    <string name="terms_understood">எனக்குப் புரிந்தது</string>
+    <string name="support">உதவியும் ஆதரவும்</string>
+    <string name="report_title">சிக்கலைத் தெரிவிக்கவும்</string>
+    <string name="report_intro">எது வேலை செய்யவில்லை, எது தவறாக உள்ளது என்று எங்களுக்குச் சொல்லுங்கள். அறிக்கையை நீங்களே அனுப்புகிறீர்கள்; அதில் உள்ள அனைத்தும் இந்தப் பக்கத்தில் காட்டப்படுகிறது.</string>
+    <string name="report_what">என்ன நடந்தது?</string>
+    <string name="report_hint">எந்தப் பக்கத்தில் இருந்தீர்கள், என்ன செய்தீர்கள், என்ன தெரிந்தது?</string>
+    <string name="report_email">மின்னஞ்சலில் அனுப்பவும்</string>
+    <string name="report_github">GitHub-இல் தெரிவிக்கவும்</string>
+    <string name="report_github_note">GitHub பொதுவானது: அறிக்கையை யார் வேண்டுமானாலும் படிக்கலாம். அங்கே உங்களுக்கு இலவசக் கணக்கு தேவை.</string>
+    <string name="report_share">அறிக்கையைப் பகிரவும்</string>
+    <string name="report_details">உங்கள் அறிக்கையுடன் செல்வது</string>
+    <string name="report_crash">செயலி கடைசியாகத் திடீரென நின்றபோதான பதிவைச் சேர்க்கவும்</string>
+    <string name="report_copied">இதற்கான செயலி இந்தத் தொலைபேசியில் இல்லை. அறிக்கை நகலெடுக்கப்பட்டது.</string>
     <plurals name="chapter_count">
         <item quantity="one">%d அதிகாரம்</item>
         <item quantity="other">%d அதிகாரங்கள்</item>
@@ -359,6 +384,7 @@
     <string name="bibles_title">வேதாகமங்கள்</string>
     <string name="bibles_settings_link">மேலும் வேதாகமங்களைப் பதிவிறக்குங்கள், அல்லது கோப்பிலிருந்து சேருங்கள்</string>
     <string name="bibles_intro">“உள்ளமைந்தது” என்று உள்ள வேதாகமங்கள் எப்போதும் இந்தத் தொலைபேசியில் இருக்கும். மற்றவை ஒவ்வொன்றும் சுமார் 1 MB: பதிவிறக்குங்கள், அல்லது யாராவது அனுப்பிய கோப்பைச் சேருங்கள். தொலைபேசியில் உள்ள வேதாகமத்தைத் தொட்டு அதனுடன் வாசியுங்கள்.</string>
+    <string name="bibles_more_soon">மேலும் வேதாகமப் பதிப்புகளும் மொழிகளும் விரைவில் சேர்க்கப்படும்.</string>
     <string name="bibles_add_file">கோப்பிலிருந்து வேதாகமம் சேர்</string>
     <string name="bibles_built_in">உள்ளமைந்தது</string>
     <string name="bibles_downloaded">இந்தத் தொலைபேசியில்</string>
@@ -368,6 +394,9 @@
     <string name="bibles_size_mb">%1$.1f MB</string>
     <string name="bibles_ot_only">பழைய ஏற்பாடு மட்டும்</string>
     <string name="bibles_nt_only">புதிய ஏற்பாடு மட்டும்</string>
+    <string name="bibles_more_languages">மேலும் மொழிகள்</string>
+    <string name="bibles_nt_and_ot">புதிய ஏற்பாடு, பழைய ஏற்பாட்டின் %1$d புத்தகங்கள்</string>
+    <string name="bible_without_book">இந்தப் புத்தகம் %1$s பதிப்பில் இல்லை. இங்கே காட்டப்படுவது: %2$s.</string>
     <string name="bibles_reading">இப்போது வாசிப்பது</string>
     <string name="bibles_more_actions">%1$s க்கு மேலும்</string>
     <string name="bibles_share_file">கோப்பாக அனுப்பு</string>
@@ -421,4 +450,7 @@
     <!-- On a map or an object, for a remote control or a keyboard. -->
     <string name="keys_hold">OK அழுத்தி, அம்பு பொத்தான்களால் நகர்த்துங்கள்</string>
     <string name="keys_held">அம்பு பொத்தான்களால் நகர்த்துங்கள். நிறுத்த Back அழுத்துங்கள்.</string>
+    <!-- A language that is downloaded: its Bible, meanings and the texts of all pages -->
+    <string name="language_get">எல்லாம் %1$s மொழியில்</string>
+    <string name="language_get_about">வேதாகமம், சொற்களின் அர்த்தங்கள், எல்லாப் பக்கங்களும் %1$s மொழியில்: ஒருமுறை பதிவிறக்கினால் இணையம் இல்லாமல் இயங்கும். அதுவரை அவை ஆங்கிலத்தில் இருக்கும்.</string>
 </resources>

@@ -356,6 +356,31 @@
     <string name="about_credits">About and credits</string>
     <string name="about_credits_link">Sources, licences and credits</string>
     <string name="app_version">Version %1$s</string>
+    <string name="glory">Made for the glory of God and only God</string>
+    <string name="terms_title">Terms of use</string>
+    <string name="terms_what_title">What this app is</string>
+    <string name="terms_what">This app brings together information from the Bible and from real, published sources, and shows it as text, pictures, maps and 3D objects.</string>
+    <string name="terms_author_title">Not the author</string>
+    <string name="terms_author">I made this app, but I am not the author of the Bible, its translations or the other sources. They belong to the people named under “Sources, licences and credits” and are used under their licences.</string>
+    <string name="terms_pictures_title">Pictures, maps and 3D objects</string>
+    <string name="terms_pictures">The 3D objects, drawings and maps are visualisations of what the Bible and the sources describe. They show what something may have looked like.</string>
+    <string name="terms_mistakes_title">Mistakes</string>
+    <string name="terms_mistakes">There could be mistakes in this app that I, as a human, have missed while checking. Some of the translations were made by computer. I urge you all: please report any mistake you find with “Report a problem” in Settings, so that it can be fixed. Check what matters to you in the Bible itself and in the sources.</string>
+    <string name="terms_use_title">At your own discretion</string>
+    <string name="terms_use">How you use this app, and what you conclude from it, is at your own discretion. It is free and comes as it is, without any warranty.</string>
+    <string name="terms_understood">I understand</string>
+    <string name="support">Help and support</string>
+    <string name="report_title">Report a problem</string>
+    <string name="report_intro">Tell us what does not work or what is wrong. You send the report yourself, and everything in it is shown on this page.</string>
+    <string name="report_what">What happened?</string>
+    <string name="report_hint">Which page were you on, what did you do, and what did you see?</string>
+    <string name="report_email">Send by e-mail</string>
+    <string name="report_github">Report on GitHub</string>
+    <string name="report_github_note">GitHub is public: everyone can read the report. You need a free account there.</string>
+    <string name="report_share">Share the report</string>
+    <string name="report_details">This goes with your report</string>
+    <string name="report_crash">Add the record of the last crash</string>
+    <string name="report_copied">No app for this on the phone. The report was copied.</string>
     <plurals name="chapter_count">
         <item quantity="one">%d chapter</item>
         <item quantity="other">%d chapters</item>
@@ -391,6 +416,7 @@
     <string name="bibles_title">Bibles</string>
     <string name="bibles_settings_link">Download more Bibles, or add one from a file</string>
     <string name="bibles_intro">Bibles marked Built in are always on this phone. The others are about 1 MB each: download one, or add a file someone shared with you. Tap a Bible on the phone to read with it.</string>
+    <string name="bibles_more_soon">More Bible versions and languages will be added soon.</string>
     <string name="bibles_add_file">Add Bible from file</string>
     <string name="bibles_built_in">Built in</string>
     <string name="bibles_downloaded">On this phone</string>
@@ -400,6 +426,9 @@
     <string name="bibles_size_mb">%1$.1f MB</string>
     <string name="bibles_ot_only">Old Testament only</string>
     <string name="bibles_nt_only">New Testament only</string>
+    <string name="bibles_more_languages">More languages</string>
+    <string name="bibles_nt_and_ot">New Testament and %1$d books of the Old Testament</string>
+    <string name="bible_without_book">This book is not in %1$s. Shown here: %2$s.</string>
     <string name="bibles_reading">Reading now</string>
     <string name="bibles_more_actions">More for %1$s</string>
     <string name="bibles_share_file">Share as a file</string>
@@ -453,4 +482,7 @@
     <!-- On a map or an object, for a remote control or a keyboard. -->
     <string name="keys_hold">Press OK, then move it with the arrows</string>
     <string name="keys_held">The arrows move it. Back lets go.</string>
+    <!-- A language that is downloaded: its Bible, meanings and the texts of all pages -->
+    <string name="language_get">Everything in %1$s</string>
+    <string name="language_get_about">The Bible, the word meanings and all pages in %1$s: download them once, then they work without internet. Until then they are in English.</string>
 </resources>

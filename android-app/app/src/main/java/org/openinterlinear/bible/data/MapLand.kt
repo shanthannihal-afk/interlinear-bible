@@ -1,6 +1,7 @@
 package org.openinterlinear.bible.data
 
 import android.content.Context
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -12,12 +13,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** A mountain, sea, river, desert or plain: [kind] is "peak", "sea", "river", "dry", "low", "high" or "town" (what people built); [from] is the zoom its name shows from. */
-class LandName(val kind: String, val x: Float, val y: Float, val from: Float, val metres: Int?, private val names: List<String>) {
+class LandName(val kind: String, val x: Float, val y: Float, val from: Float, val metres: Int?, private val names: LandWords) {
     fun name(lang: String) = names.inLanguage(lang)
 }
 
 /** A main road of old, about where it ran; [eras] are the maps it belongs on. */
-class OldRoad(private val eras: Set<String>, val way: Way, private val names: List<String>) {
+class OldRoad(private val eras: Set<String>, val way: Way, private val names: LandWords) {
     fun name(lang: String) = names.inLanguage(lang)
     fun isOf(era: String) = era in eras
 }
@@ -26,7 +27,11 @@ class OldRoad(private val eras: Set<String>, val way: Way, private val names: Li
 class TownLine(val walls: Boolean, val ring: MapLine)
 
 private val LANGUAGES = listOf("en", "te", "hi", "ta", "es")
-private fun List<String>.inLanguage(lang: String) = getOrNull(LANGUAGES.indexOf(lang)) ?: first()
+
+/** One name: [names] in the [LANGUAGES] of the app itself; [own] has those of the downloaded languages, by the English name. */
+class LandWords(private val names: List<String>, private val own: Map<String, Map<String, String>>) {
+    fun inLanguage(lang: String) = names.getOrNull(LANGUAGES.indexOf(lang)) ?: own[lang]?.get(names.first()) ?: names.first()
+}
 
 /** The land under the maps: its hills, what its parts are called, the old roads over it, and how hilly the journeys are. */
 class MapLand(
@@ -39,13 +44,22 @@ class MapLand(
     fun peakAt(place: AtlasPlace) = names.firstOrNull { it.kind == "peak" && abs(it.x - place.x) < 0.02f && abs(it.y - place.y) < 0.02f }
 }
 
-/** Reads the land from the app's own files, once. */
-class LandStore(context: Context) {
+/** Reads the land from the app's own files, once; its names in a downloaded language come from that language's pack. */
+class LandStore(context: Context, private val bible: BibleRepository) {
     private val assets = context.applicationContext.assets
     private val once = Mutex()
     private var land: MapLand? = null
+    private val own = ConcurrentHashMap<String, Map<String, String>>()
 
-    suspend fun land(): MapLand = once.withLock {
+    /** Texts of [lang] were downloaded or removed: read them again. */
+    fun forget(lang: String) {
+        own.remove(lang)
+    }
+
+    suspend fun land(lang: String): MapLand = once.withLock {
+        if (lang !in LANGUAGES && !own.containsKey(lang)) withContext(Dispatchers.IO) {
+            bible.page(lang, "land")?.let(::JSONObject)?.let { o -> own[lang] = o.keys().asSequence().associateWith(o::getString) }
+        }
         land ?: withContext(Dispatchers.Default) {
             coroutineScope {
                 val relief = async { assets.open("map/heights.bin.br").use(Relief::read) }
@@ -65,13 +79,15 @@ class LandStore(context: Context) {
     private fun <T> JSONArray.objects(read: (JSONObject) -> T) = List(length()) { read(getJSONObject(it)) }
     private fun JSONArray.strings() = List(length()) { getString(it) }
 
+    private fun words(o: JSONObject) = LandWords(o.getJSONArray("n").strings(), own)
+
     private fun name(o: JSONObject) = LandName(
         o.getString("t"), o.getDouble("x").toFloat(), Mercator.y(o.getDouble("y")), o.getDouble("z").toFloat(),
-        if (o.has("m")) o.getInt("m") else null, o.getJSONArray("n").strings(),
+        if (o.has("m")) o.getInt("m") else null, words(o),
     )
 
     private fun road(o: JSONObject): OldRoad {
-        return OldRoad(o.getJSONArray("eras").strings().toSet(), Way(MapLine.of(o.getJSONArray("line").degrees()), emptyList()), o.getJSONArray("n").strings())
+        return OldRoad(o.getJSONArray("eras").strings().toSet(), Way(MapLine.of(o.getJSONArray("line").degrees()), emptyList()), words(o))
     }
 
     private fun JSONArray.degrees() = FloatArray(length()) { getDouble(it).toFloat() }

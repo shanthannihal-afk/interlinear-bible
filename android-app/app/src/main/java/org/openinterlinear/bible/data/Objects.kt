@@ -162,6 +162,16 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
 
     private fun json(name: String, folder: String = "three") = JSONObject(appContext.assets.open("$folder/$name").bufferedReader().use { it.readText() })
 
+    /** The texts of the page [name] in [lang]: of its downloaded pack, else of the app; null if there are none. */
+    private fun ownWords(name: String, lang: String, folder: String = "three"): JSONObject? =
+        bible.page(lang, name)?.let(::JSONObject) ?: runCatching { json("$name-$lang.json", folder) }.getOrNull()
+
+    /** Texts of [lang] were downloaded or removed: read them again. */
+    fun forget(lang: String) {
+        if (recordCache?.first == lang) recordCache = null
+        if (lawCache?.first == lang) lawCache = null
+    }
+
     private val list by lazy { json("objects.json") }
     private val base by lazy { list.getString("base") }
     private val found by lazy { json("finds.json", "finds").getJSONArray("finds").objects() }
@@ -281,14 +291,14 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
 
     /** Short names of [houses], for where there is little room. */
     suspend fun houseNames(lang: String): List<String> = withContext(Dispatchers.IO) {
-        val names = compared.getJSONObject("names").let { it.optJSONArray(lang) ?: it.getJSONArray("en") }
+        val names = ownWords("compare", lang)?.getJSONArray("names") ?: compared.getJSONObject("names").let { it.optJSONArray(lang) ?: it.getJSONArray("en") }
         List(names.length()) { names.getString(it) }
     }
 
     /** What is different about [houses]. */
     suspend fun differences(lang: String): List<Difference> = withContext(Dispatchers.IO) {
         val books = bible.books(lang)
-        val words = compared.optJSONArray(lang) ?: compared.getJSONArray("en")
+        val words = ownWords("compare", lang)?.getJSONArray("rows") ?: compared.optJSONArray(lang) ?: compared.getJSONArray("en")
         val told = compared.getJSONArray("refs")
         List(words.length()) { row ->
             val w = words.getJSONArray(row)
@@ -316,7 +326,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
 
     /** The names on a model: [places] are their keys, each with x, y, z and the step that brings it, and what one looks at if that is somewhere else. */
     private fun marks(places: JSONObject?, lang: String, refs: (JSONArray?) -> List<IntroRef>): List<Named> {
-        val words = (places ?: return emptyList()).let { tribes.optJSONObject(lang) ?: tribes.getJSONObject("en") }
+        val words = (places ?: return emptyList()).let { ownWords("tribes", lang) ?: tribes.optJSONObject(lang) ?: tribes.getJSONObject("en") }
         val all = tribes.getJSONObject("marks")
         return places.keys().asSequence().map { key ->
             val w = words.getJSONObject(key)
@@ -340,7 +350,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
     suspend fun objects(lang: String): List<BibleObject> = withContext(Dispatchers.IO) {
         val books = bible.books(lang)
         val english = json("objects-en.json")
-        val own = if (lang == "en") english else runCatching { json("objects-$lang.json") }.getOrNull()
+        val own = if (lang == "en") english else ownWords("objects", lang)
         fun refs(a: JSONArray?) = a?.let { bible.refLabels(it, books) }.orEmpty()
         list.getJSONArray("objects").objects().map { o ->
             val key = o.getString("key")
@@ -362,7 +372,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
     suspend fun finds(lang: String): List<Find> = withContext(Dispatchers.IO) {
         val books = bible.books(lang)
         val english = json("finds-en.json", "finds")
-        val own = if (lang == "en") english else runCatching { json("finds-$lang.json", "finds") }.getOrNull()
+        val own = if (lang == "en") english else ownWords("finds", lang, "finds")
         found.map { o ->
             val key = o.getString("key")
             val words = own?.optJSONObject(key) ?: english.getJSONObject(key)
@@ -400,7 +410,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
     suspend fun evidence(lang: String): List<Evidence> = withContext(Dispatchers.IO) {
         val books = bible.books(lang)
         val english = json("evidence-en.json", FINDS)
-        val own = if (lang == "en") english else runCatching { json("evidence-$lang.json", FINDS) }.getOrNull()
+        val own = if (lang == "en") english else ownWords("evidence", lang, FINDS)
         json("evidence.json", FINDS).getJSONArray("evidence").objects().map { o ->
             val key = o.getString("key")
             val words = own?.optJSONObject(key) ?: english.getJSONObject(key)
@@ -417,7 +427,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
         recordCache?.takeIf { it.first == lang }?.second ?: run {
             val books = bible.books(lang)
             val english = json("records-en.json", RECORDS)
-            val own = if (lang == "en") english else runCatching { json("records-$lang.json", RECORDS) }.getOrNull()
+            val own = if (lang == "en") english else ownWords("records", lang, RECORDS)
             readRecords(json("records.json", RECORDS), own, english, bible.atlas(lang)) { bible.refLabels(it, books) }.also { recordCache = lang to it }
         }
     }
@@ -427,7 +437,7 @@ class ObjectStore(context: Context, private val bible: BibleRepository) {
     suspend fun laws(lang: String): Laws = withContext(Dispatchers.IO) {
         lawCache?.takeIf { it.first == lang }?.second ?: run {
             val books = bible.books(lang)
-            val own = if (lang == "en") null else runCatching { json("law-$lang.json", LAW) }.getOrNull()
+            val own = if (lang == "en") null else ownWords("law", lang, LAW)
             readLaws(json("law.json", LAW), own ?: json("law-en.json", LAW), own == null) { bible.refLabels(it, books) }.also { lawCache = lang to it }
         }
     }

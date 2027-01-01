@@ -55,6 +55,7 @@ import org.openinterlinear.bible.ui.theme.EmptyState
 import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.reader.color
+import org.openinterlinear.bible.ui.theme.verse
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -80,8 +81,8 @@ fun SavedScreen(container: AppContainer, onOpenVerse: (Int) -> Unit) {
         }
         .sortedByDescending { it.updated }
     val ids = shown.map { it.verseId }
-    val texts by produceState(emptyMap<Int, String>(), ids, settings.verseText) {
-        value = container.repository.verses(ids, settings.verseText).associate { it.verseId to it.text }
+    val texts by produceState(emptyMap<Int, String>(), ids, settings.verseText, lang) {
+        value = container.repository.verses(ids, settings.verseText, lang).associate { it.verseId to it.text }
     }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -177,7 +178,7 @@ private fun SavedRow(mark: Mark, reference: String, text: String?, onClick: () -
                     Modifier
                         .padding(top = 4.dp)
                         .then(mark.highlight?.let { h -> Modifier.background(h.color()) } ?: Modifier),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.verse(),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )

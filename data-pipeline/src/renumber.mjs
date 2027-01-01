@@ -63,6 +63,17 @@ export const RENUMBER = {
     cut: [['43.8.15', 'though I iudge yet', '43.8.16'], ['43.18.35', 'Pylate answered', '43.18.35']],
   },
   'es-pdt': { move: ['47.13.13 > 47.13.14'], cut: [['47.13.12', 'Los saludan todos', '47.13.13']] },
+  // The Malayalam Bible of 1910 has some chapter breaks of its own.
+  'ml-svp': {
+    move: [
+      '5.13.1 > 5.12.32', '5.13.2-19 > 5.13.1', '5.28.69 > 5.29.1', '5.29.1-28 > 5.29.2', '22.7.1 > 22.6.13', '22.7.2-14 > 22.7.1',
+      '44.15.34-40 > 44.15.35', '44.28.29-30 > 44.28.30', '45.16.24-26 > 45.16.25', '54.6.22 > 54.6.21',
+    ],
+  },
+  'ml-irv': { move: ['45.16.24 > 45.16.25'] },
+  // The short ending of Mark after the long one.
+  'sch-nt': { move: ['41.16.21 > 41.16.20', '41.16.22 > 41.16.20'] },
+  'vgr-nt': { move: ['44.23.7-34 > 44.23.8'] },
   // On top of the Hebrew numbering (see fromHebrew).
   'en-ojb': {
     move: [

@@ -49,6 +49,7 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.IntroRef
 import org.openinterlinear.bible.data.Law
 import org.openinterlinear.bible.data.Laws
+import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.ChoiceChips
 import org.openinterlinear.bible.ui.Topic
@@ -69,6 +70,7 @@ import org.openinterlinear.bible.ui.theme.barScroll
 import org.openinterlinear.bible.ui.theme.headingGone
 import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.verse
 import org.openinterlinear.bible.ui.theme.widestWord
 import org.openinterlinear.bible.ui.uiLanguage
 
@@ -106,11 +108,14 @@ private fun laws(container: AppContainer, lang: String): Laws? {
     return laws
 }
 
-/** The words of [refs] in the reader's own Bible. */
+/** The words of [refs] in the reader's own Bible, or in one that has them. */
 @Composable
 private fun passages(container: AppContainer, refs: List<IntroRef>): List<String> {
     val settings by container.settings.state.collectAsStateWithLifecycle()
-    val texts by produceState(emptyList<String>(), refs, settings.verseText) { value = refs.map { container.repository.passage(it, settings.verseText) } }
+    val lang = uiLanguage()
+    val texts by produceState(emptyList<String>(), refs, settings.verseText, lang) {
+        value = refs.map { container.repository.passage(it, container.repository.textFor(settings.verseText, Ref.book(it.verseId), lang)) }
+    }
     return texts
 }
 
@@ -182,7 +187,7 @@ fun LawScreen(container: AppContainer, onBack: () -> Unit, onOpenVerse: (Int) ->
 @Composable
 private fun VerseCard(ref: IntroRef, text: String?, onOpenVerse: (Int) -> Unit, modifier: Modifier = Modifier) {
     InkCard(modifier, onClick = { onOpenVerse(ref.verseId) }) {
-        Text(text.orEmpty(), style = MaterialTheme.typography.bodyLarge)
+        Text(text.orEmpty(), style = MaterialTheme.typography.bodyLarge.verse())
         Text(ref.label, Modifier.padding(top = Codex.space.xs), style = MaterialTheme.typography.labelMedium, color = Codex.colors.rubric)
     }
 }

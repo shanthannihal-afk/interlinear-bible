@@ -75,7 +75,10 @@ import org.openinterlinear.bible.ui.theme.bookAccent
 import org.openinterlinear.bible.ui.theme.languageAccent
 import org.openinterlinear.bible.ui.Topic
 import org.openinterlinear.bible.ui.TopicCards
+import org.openinterlinear.bible.ui.bibles.LanguageCard
+import org.openinterlinear.bible.ui.bibles.languageToDownload
 import org.openinterlinear.bible.ui.theme.SectionTitle
+import org.openinterlinear.bible.ui.theme.verse
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -106,7 +109,8 @@ fun TodayScreen(
     val lang = uiLanguage()
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val settings by container.settings.state.collectAsStateWithLifecycle()
-    val books by produceState(emptyList<Book>(), lang) { value = container.repository.books(lang) }
+    val changes by container.downloads.changes.collectAsStateWithLifecycle()
+    val books by produceState(emptyList<Book>(), lang, changes) { value = container.repository.books(lang) }
     val last by container.settings.lastPosition.collectAsStateWithLifecycle()
     val lastVerse by container.settings.lastVerse.collectAsStateWithLifecycle()
     val plan by container.user.plan.collectAsStateWithLifecycle()
@@ -126,10 +130,13 @@ fun TodayScreen(
         },
     ) { padding ->
         if (books.isEmpty()) return@PageScaffold
+        val wanted = languageToDownload(container)
         LazyColumn(
             contentPadding = padding.page(top = Codex.space.s),
             verticalArrangement = Arrangement.spacedBy(Codex.space.m),
         ) {
+            // Without its language everything below is in English.
+            if (wanted != null) item(key = "language") { LanguageCard(container, wanted) }
             // Where the reader stopped comes first.
             item(key = "continue") {
                 val pos = last ?: Position(1, 1)
@@ -185,8 +192,9 @@ private fun Tips(onDone: () -> Unit) {
 private fun ContinueCard(container: AppContainer, pos: Position, verse: Int, books: List<Book>, verseText: String, started: Boolean, onOpen: () -> Unit) {
     val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
     val first = Ref.id(pos.book, pos.chapter, verse.coerceAtLeast(1))
-    val snippet by produceState<String?>(null, first, verseText) {
-        value = container.repository.verses(listOf(first), verseText).firstOrNull()?.text
+    val lang = uiLanguage()
+    val snippet by produceState<String?>(null, first, verseText, lang) {
+        value = container.repository.verses(listOf(first), verseText, lang).firstOrNull()?.text
     }
     LeafCard(Modifier.fillMaxWidth(), onClick = onOpen, container = tint(bookAccent(pos.book)), accent = bookAccent(pos.book)) {
         // A first-time reader sees where Genesis sits; the button says "Start reading".
@@ -200,7 +208,7 @@ private fun ContinueCard(container: AppContainer, pos: Position, verse: Int, boo
             Text(
                 it,
                 Modifier.padding(top = Codex.space.xs),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.verse(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -368,7 +376,7 @@ private fun SavedCard(
     val latest = marks.maxBy { it.updated }
     val reference by produceState("", latest.verseId, lang) { value = container.repository.reference(latest.verseId, lang) }
     val text by produceState<String?>(null, latest.verseId, verseText) {
-        value = container.repository.verses(listOf(latest.verseId), verseText).firstOrNull()?.text
+        value = container.repository.verses(listOf(latest.verseId), verseText, lang).firstOrNull()?.text
     }
     InkCard(onClick = onSaved) {
         Row(horizontalArrangement = Arrangement.spacedBy(Codex.space.l)) {
@@ -382,7 +390,7 @@ private fun SavedCard(
             latest.highlight?.let { Box(Modifier.padding(end = Codex.space.s).size(10.dp).clip(CircleShape).background(it.color())) }
             Text(reference, style = MaterialTheme.typography.titleSmall, color = Codex.colors.rubric)
         }
-        text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+        text?.let { Text(it, style = MaterialTheme.typography.bodyMedium.verse(), maxLines = 2, overflow = TextOverflow.Ellipsis) }
         latest.note?.let {
             Text("— $it", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, maxLines = 2,
                 overflow = TextOverflow.Ellipsis)

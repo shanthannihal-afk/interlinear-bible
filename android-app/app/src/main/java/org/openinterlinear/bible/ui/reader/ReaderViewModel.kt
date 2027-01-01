@@ -32,6 +32,8 @@ data class ReaderState(
     val crossRefs: Map<Int, Int> = emptyMap(),
     /** Book name alone, for the chapter header and footer. */
     val bookName: String = "",
+    /** The Bible the verses are from: the chosen one, or another where that has not this book. */
+    val textKey: String = "",
     /** The chapters either side and their names ("Genesis 2"), for the footer; null at the ends of the Bible. */
     val previous: Pair<Position, String>? = null,
     val next: Pair<Position, String>? = null,
@@ -69,10 +71,12 @@ class ReaderViewModel(
         .mapLatest { (pos, lang) ->
             books = repository.books(lang)
             val name = books.getOrNull(pos.book - 1)?.name.orEmpty()
-            val verses = repository.chapter(pos.book, pos.chapter, settingsStore.state.value)
+            val settings = settingsStore.state.value
+            val textKey = repository.textFor(settings.verseText, pos.book, lang)
+            val verses = repository.chapter(pos.book, pos.chapter, settings.copy(verseText = textKey))
             val xrefs = repository.crossRefCounts(pos.book, pos.chapter)
             fun labelled(p: Position?) = p?.let { it to "${books.getOrNull(it.book - 1)?.name.orEmpty()} ${it.chapter}" }
-            ReaderState(pos, "$name ${pos.chapter}", verses, xrefs, name, labelled(step(pos, -1)), labelled(step(pos, +1)), loading = false)
+            ReaderState(pos, "$name ${pos.chapter}", verses, xrefs, name, textKey, labelled(step(pos, -1)), labelled(step(pos, +1)), loading = false)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReaderState(initialPosition))
 
@@ -97,7 +101,7 @@ class ReaderViewModel(
     init {
         // Listed in the app's own language order (తెలుగు, हिन्दी, தமிழ், Español), not by code.
         viewModelScope.launch {
-            _packs.value = repository.packs().sortedBy { AppLanguage.supported.indexOf(it.lang).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
+            bibleChanges.collect { _packs.value = repository.packs().sortedBy { AppLanguage.supported.indexOf(it.lang).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE } }
         }
         viewModelScope.launch {
             bibleChanges.collect { _verseTexts.value = repository.verseTextOptions() }

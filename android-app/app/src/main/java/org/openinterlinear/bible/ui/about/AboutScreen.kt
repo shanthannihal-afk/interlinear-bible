@@ -35,7 +35,7 @@ import org.openinterlinear.bible.ui.uiLanguage
 
 /** Credits everybody whose work is in the app: the texts and data, the pictures, and the software. */
 @Composable
-fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
+fun AboutScreen(container: AppContainer, onBack: () -> Unit, onTerms: () -> Unit, onReport: () -> Unit) {
     val lang = uiLanguage()
     val sources by produceState(emptyList<SourceInfo>()) { value = container.repository.sources() }
     val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
@@ -54,7 +54,8 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
             contentPadding = padding.page(top = 16.dp, bottom = 32.dp),
         ) {
             item {
-                Text(stringResource(R.string.app_name), style = type.headlineMedium)
+                Glory()
+                Text(stringResource(R.string.app_name), Modifier.padding(top = 16.dp), style = type.headlineMedium)
                 Text(
                     stringResource(R.string.about_text),
                     Modifier.padding(vertical = 8.dp),
@@ -62,6 +63,8 @@ fun AboutScreen(container: AppContainer, onBack: () -> Unit) {
                 )
                 Text(stringResource(R.string.about_licenses), style = type.bodyMedium)
                 val uri = LocalUriHandler.current
+                LinkText(stringResource(R.string.terms_title), onTerms)
+                LinkText(stringResource(R.string.report_title), onReport)
                 LinkText("GNU GPL v3", { runCatching { uri.openUri("https://www.gnu.org/licenses/gpl-3.0.html") } })
                 LinkText("CC BY-SA 4.0", { runCatching { uri.openUri("https://creativecommons.org/licenses/by-sa/4.0/") } })
             }

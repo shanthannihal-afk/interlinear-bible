@@ -157,7 +157,7 @@ fun PlaceScreen(container: AppContainer, key: String, onBack: () -> Unit, onOpen
     val store = container.objects
     val atlas by produceState<Atlas?>(null, lang) { value = container.repository.atlas(lang) }
     val photos by produceState<Map<String, PlacePhoto>?>(null) { value = store.places() }
-    val land by produceState<MapLand?>(null) { value = container.land.land() }
+    val land by produceState<MapLand?>(null, lang) { value = container.land.land(lang) }
     val recorded by produceState(emptyList<Record>(), lang, key) { value = store.records(lang).at(key) }
     val states by store.states.collectAsStateWithLifecycle()
     val view = photos?.get(key)

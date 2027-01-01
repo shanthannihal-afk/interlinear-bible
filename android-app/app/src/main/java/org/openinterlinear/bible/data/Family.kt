@@ -153,6 +153,11 @@ class Family(
 class FamilyRepository(private val db: BibleDatabase, private val bible: BibleRepository) {
     private val cache = ConcurrentHashMap<String, Family>()
 
+    /** Names in [lang] were downloaded or removed: read them again. */
+    fun forget(lang: String) {
+        cache.remove(lang)
+    }
+
     suspend fun family(lang: String): Family = cache[lang] ?: withContext(Dispatchers.IO) {
         val pack = if (lang == "en") null else db.pack(lang)
         fun <T> fromPack(block: (android.database.sqlite.SQLiteDatabase) -> T): T? = pack?.let { p -> runCatching { block(p) }.getOrNull() }

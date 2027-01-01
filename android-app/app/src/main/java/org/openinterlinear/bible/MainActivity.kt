@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -23,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +34,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.openinterlinear.bible.data.ThemeMode
 import org.openinterlinear.bible.notify.Reminders
 import org.openinterlinear.bible.ui.AppNavHost
+import org.openinterlinear.bible.ui.about.FirstPage
+import org.openinterlinear.bible.ui.about.ReportScreen
 import org.openinterlinear.bible.ui.theme.BibleTheme
+import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.theme.WithKeys
 
 class MainActivity : ComponentActivity() {
@@ -84,14 +89,18 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Copies the bundled databases on first launch, then shows the app. */
+/** Copies the bundled databases on first launch, behind the first page with the terms; then shows the app. */
 @Composable
 private fun InstallGate(container: AppContainer, content: @Composable () -> Unit) {
     var result by remember { mutableStateOf(if (container.repository.installed) Result.success(Unit) else null) }
     LaunchedEffect(Unit) { if (result == null) result = runCatching { container.repository.install() } }
 
+    val termsSeen by container.settings.termsSeen.collectAsStateWithLifecycle()
+    var reporting by rememberSaveable { mutableStateOf(false) }
+
     val r = result
     when {
+        !termsSeen -> FirstPage(onDone = container.settings::setTermsSeen)
         r == null -> Column(
             Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Center,
@@ -100,11 +109,11 @@ private fun InstallGate(container: AppContainer, content: @Composable () -> Unit
             CircularProgressIndicator()
             Text(stringResource(R.string.preparing), Modifier.padding(top = 16.dp))
         }
-        r.isFailure -> Text(
-            stringResource(R.string.load_error, r.exceptionOrNull()?.message.orEmpty()),
-            Modifier.padding(24.dp),
-            color = MaterialTheme.colorScheme.error,
-        )
+        r.isFailure && reporting -> ReportScreen(container.settings.state.value, onBack = { reporting = false })
+        r.isFailure -> Column(Modifier.safeDrawingPadding().padding(24.dp)) {
+            Text(stringResource(R.string.load_error, r.exceptionOrNull()?.message.orEmpty()), color = MaterialTheme.colorScheme.error)
+            Pill(stringResource(R.string.report_title), { reporting = true }, Modifier.padding(top = 16.dp))
+        }
         else -> content()
     }
 }

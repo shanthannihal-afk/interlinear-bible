@@ -1,6 +1,10 @@
 package org.openinterlinear.bible.ui.settings
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.openinterlinear.bible.ui.theme.PageScaffold
+import org.openinterlinear.bible.ui.theme.Pill
 import org.openinterlinear.bible.ui.uiLanguage
 import android.os.Build
 import androidx.activity.compose.LocalActivity
@@ -57,13 +61,16 @@ import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
+import org.openinterlinear.bible.ui.bibles.LanguageCard
+import org.openinterlinear.bible.ui.bibles.languageToDownload
 import org.openinterlinear.bible.ui.theme.SectionTitle
 
 @Composable
-fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onBibles: () -> Unit) {
+fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -> Unit, onTerms: () -> Unit, onReport: () -> Unit, onBibles: () -> Unit) {
     val settings by container.settings.state.collectAsStateWithLifecycle()
-    val packs by produceState(emptyList<PackInfo>()) { value = container.repository.packs() }
-    val texts by produceState(emptySet<String>()) { value = container.repository.verseTextOptions().map { it.key }.toSet() }
+    val changes by container.downloads.changes.collectAsStateWithLifecycle()
+    val packs by produceState(emptyList<PackInfo>(), changes) { value = container.repository.packs() }
+    val texts by produceState(emptySet<String>(), changes) { value = container.repository.verseTextOptions().map { it.key }.toSet() }
     val shownIn = uiLanguage()
     val update = container.settings::update
     val context = LocalContext.current
@@ -101,6 +108,7 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
                     activity?.let { AppLanguage.set(it, tag) }
                 },
             )
+            languageToDownload(container)?.let { LanguageCard(container, it, Modifier.padding(top = 12.dp)) }
             // The Bible text and meaning languages are switched while reading (the 文A button).
             Note(stringResource(R.string.languages_hint))
 
@@ -200,8 +208,12 @@ fun SettingsScreen(container: AppContainer, onBack: (() -> Unit)?, onAbout: () -
                 modifier = Modifier.semantics { contentDescription = speedLabel },
             )
 
+            Heading(stringResource(R.string.support))
+            Pill(stringResource(R.string.report_title), onReport, icon = rememberVectorPainter(Icons.Default.Email))
+
             Heading(stringResource(R.string.about_credits))
             LinkText(stringResource(R.string.about_credits_link), onAbout)
+            LinkText(stringResource(R.string.terms_title), onTerms)
             if (tipsDismissed) LinkText(stringResource(R.string.tips_show_again), { container.settings.setTipsDismissed(false) })
             Text(
                 stringResource(R.string.app_version, version),

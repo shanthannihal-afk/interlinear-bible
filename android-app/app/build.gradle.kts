@@ -41,7 +41,8 @@ android {
     }
     androidResources {
         noCompress += "br" // already compressed
-        localeFilters += listOf("en", "te", "hi", "ta", "es") // the app's own languages; drops the libraries' others
+        // The app's own languages; drops the libraries' others. Without a language here Android would not show the app in it (OwnTexts).
+        localeFilters += listOf("en", "te", "hi", "ta", "es", "bn")
     }
     sourceSets {
         getByName("main") {
@@ -53,6 +54,11 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+}
+
+// The app's texts in languages that are still being made (OwnLanguages.kt) stay out of the release.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { it.androidResources.ignoreAssetsPatterns.add("!<dir>ui") }
 }
 
 kotlin {

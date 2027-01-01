@@ -71,6 +71,7 @@ import org.openinterlinear.bible.ui.theme.LinkText
 import org.openinterlinear.bible.ui.theme.PageScaffold
 import org.openinterlinear.bible.ui.theme.Rule
 import org.openinterlinear.bible.ui.theme.SegmentedToggle
+import org.openinterlinear.bible.ui.theme.verse
 import org.openinterlinear.bible.ui.uiLanguage
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
 import org.openinterlinear.bible.ui.theme.barScroll
@@ -111,7 +112,10 @@ fun SearchScreen(
     val topics = Topic.entries.map { Page(it.route, Page.Kind.TOPIC, stringResource(it.title), stringResource(it.note)) } +
         RecordKind.entries.map { Page("records/${it.key}", Page.Kind.TOPIC, stringResource(it.title), stringResource(it.short)) } +
         Page("landmarks", Page.Kind.TOPIC, stringResource(R.string.landmarks_title), stringResource(R.string.landmarks_short)) +
-        Page("plans", Page.Kind.TOPIC, stringResource(R.string.plans_title), "")
+        Page("plans", Page.Kind.TOPIC, stringResource(R.string.plans_title), "") +
+        Page("bibles", Page.Kind.TOPIC, stringResource(R.string.bibles_title), "") +
+        Page("report", Page.Kind.TOPIC, stringResource(R.string.report_title), stringResource(R.string.support)) +
+        Page("terms", Page.Kind.TOPIC, stringResource(R.string.terms_title), "")
     val pages by produceState(emptyList<Page>(), input, lang) {
         value = if (input.isBlank()) emptyList() else withContext(Dispatchers.Default) { Page.find(topics + container.pages.pages(lang), input) }
     }
@@ -143,7 +147,7 @@ fun SearchScreen(
             "NT" -> 40..66
             else -> 1..66
         }
-        results = container.repository.search(submitted, settings, within).map {
+        results = container.repository.search(submitted, settings, within, lang = lang).map {
             ResultRow(it, container.repository.reference(it.verseId, lang))
         }
         searching = false
@@ -229,7 +233,7 @@ fun SearchScreen(
                             Text(row.reference, style = MaterialTheme.typography.titleSmall, color = Codex.colors.rubric)
                             Text(
                                 highlight(row.hit.text, mark, markStyle),
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyMedium.verse(),
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -302,8 +306,9 @@ private fun highlight(text: String, term: String?, style: SpanStyle): AnnotatedS
 @Composable
 private fun PlaceCard(container: AppContainer, place: TypedReference, books: List<Book>, verseText: String, onOpen: () -> Unit) {
     val id = Ref.id(place.book, place.chapter, place.verse.coerceAtLeast(1))
-    val text by produceState<String?>(null, id, verseText) {
-        value = container.repository.verses(listOf(id), verseText).firstOrNull()?.text
+    val lang = uiLanguage()
+    val text by produceState<String?>(null, id, verseText, lang) {
+        value = container.repository.verses(listOf(id), verseText, lang).firstOrNull()?.text
     }
     InkCard(Modifier.fillMaxWidth().padding(horizontal = Codex.space.l, vertical = Codex.space.xs), onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -313,7 +318,7 @@ private fun PlaceCard(container: AppContainer, place: TypedReference, books: Lis
                     style = MaterialTheme.typography.titleMedium,
                     color = Codex.colors.rubric,
                 )
-                text?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+                text?.let { Text(it, style = MaterialTheme.typography.bodyMedium.verse(), maxLines = 2, overflow = TextOverflow.Ellipsis) }
             }
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,

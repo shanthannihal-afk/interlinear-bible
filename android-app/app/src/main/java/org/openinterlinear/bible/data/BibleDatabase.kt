@@ -16,13 +16,15 @@ import java.io.InputStream
  * downloaded into files/bibles/ (see [BibleDownloads]), and are built into
  * text-<key>.db here the first time one is chosen. Several Bibles of one language
  * share a file in the APK, texts-<key>_<key>….txt.br, with their lines in turn.
+ * Languages that are not in the APK are downloaded whole (Bible, meanings, the texts of
+ * all pages): files/bibles/pack-<lang>.db.br, unpacked here like those in the APK.
  */
 class BibleDatabase(context: Context) {
     private val appContext = context.applicationContext
     private val dir: File = appContext.getDatabasePath(CORE).parentFile!!
     private val packs = HashMap<String, SQLiteDatabase>()
     private val texts = HashMap<String, SQLiteDatabase>()
-    /** Downloaded (or imported) Bibles: text-<key>.txt.br. */
+    /** Downloaded (or imported) Bibles, text-<key>.txt.br, and languages, pack-<lang>.db.br. */
     val downloadDir = File(appContext.filesDir, "bibles")
     /** The Bibles in the APK, and where each one's text is. */
     private var bundledTexts: Map<String, TextSource> = emptyMap()
@@ -31,19 +33,24 @@ class BibleDatabase(context: Context) {
     var installed = false
         private set
 
-    /** Languages with a bundled pack-<lang>.db. Valid after [install]. */
+    /** Languages with a pack-<lang>.db, from the APK or downloaded. Valid after [install]. */
+    @Volatile
     var packLanguages: List<String> = emptyList()
         private set
+    private var bundledPacks: Set<String> = emptySet()
 
     /** Keys ("en-kjv", "en-asv"…) of the extra Bibles on the phone, in the APK or downloaded. Valid after [install]. */
     @Volatile
     var textKeys: List<String> = emptyList()
         private set
 
-    private fun downloadedKeys(): List<String> =
-        downloadDir.list()?.mapNotNull { TEXT_ASSET.matchEntire(it)?.groupValues?.get(1) }.orEmpty()
+    private fun downloadedKeys(file: Regex = TEXT_ASSET): List<String> =
+        downloadDir.list()?.mapNotNull { file.matchEntire(it)?.groupValues?.get(1) }.orEmpty()
 
-    fun isDownloaded(key: String) = File(downloadDir, "text-$key.txt.br").exists()
+    /** Where the download [key] is kept: a Bible ("en-asv") or a whole language ("bn"). */
+    fun downloadedFile(key: String) = File(downloadDir, if (isLanguage(key)) "pack-$key.db.br" else "text-$key.txt.br")
+
+    fun isDownloaded(key: String) = downloadedFile(key).exists()
 
     val core: SQLiteDatabase by lazy {
         check(installed) { "install() must be called first" }
@@ -65,14 +72,20 @@ class BibleDatabase(context: Context) {
         dir.mkdirs()
         for (name in names) {
             val target = File(dir, name)
-            if (stale || !target.exists()) copyAsset(name, target)
+            if (stale || !target.exists()) unpack(name, target, { appContext.assets.open("$name.br") }) { if (name == CORE) complete(it) }
+        }
+        bundledPacks = names.mapNotNull { PACK_NAME.matchEntire(it)?.groupValues?.get(1) }.toSet()
+        val downloaded = downloadedKeys(PACK_FILE).filter { it !in bundledPacks }.filter { lang ->
+            // One that can't be read is left out: the language appears in English until it is downloaded again.
+            runCatching { if (stale || !File(dir, "pack-$lang.db").exists()) unpackLanguage(lang) }
+                .onFailure { Log.w("BibleDatabase", "language $lang", it) }.isSuccess
         }
         // The extra Bibles are built the first time one is chosen (see [text]); after an
         // update, drop the old ones so they are built again from the new data.
         if (stale) dir.listFiles { f -> f.name.startsWith("text-") }?.forEach { it.delete() }
         prefs.edit().putLong(KEY_STAMP, stamp).apply()
 
-        packLanguages = names.mapNotNull { PACK_NAME.matchEntire(it)?.groupValues?.get(1) }.sorted()
+        packLanguages = (bundledPacks + downloaded).sorted()
         bundledTexts = appContext.assets.list("").orEmpty().flatMap { name ->
             val keys = keysIn(name)
             keys.mapIndexed { i, key -> key to TextSource({ appContext.assets.open(name) }, i, keys.size) }
@@ -85,6 +98,12 @@ class BibleDatabase(context: Context) {
     fun pack(lang: String): SQLiteDatabase? {
         if (lang !in packLanguages) return null
         return packs.getOrPut(lang) { open("pack-$lang.db") }
+    }
+
+    /** The texts of the page [name] ("objects", "law"…) in [lang], if its downloaded pack brought them; those of the other languages are assets. */
+    fun page(lang: String, name: String): String? {
+        if (lang in bundledPacks) return null
+        return pack(lang)?.rawQuery("SELECT json FROM page WHERE name = ?", arrayOf(name))?.use { if (it.moveToFirst()) it.getString(0) else null }
     }
 
     /** Extra Bible [key], built from its packaged text the first time it is needed (a few seconds). */
@@ -114,29 +133,42 @@ class BibleDatabase(context: Context) {
     }
 
     /**
-     * Adds a downloaded or imported Bible: [file] (already checked) becomes
-     * files/bibles/text-<key>.txt.br, replacing any older copy.
+     * Adds a downloaded or imported Bible or language: [file] (already checked) is kept
+     * as [downloadedFile], replacing any older copy.
      */
     @Synchronized
     fun addDownloaded(key: String, file: File) {
         forget(key)
         downloadDir.mkdirs()
-        val target = File(downloadDir, "text-$key.txt.br")
+        val target = downloadedFile(key)
         target.delete()
         check(file.renameTo(target) || file.copyTo(target, overwrite = true).exists()) { "Could not save $key" }
         file.delete()
-        if (installed) textKeys = (textKeys + key).distinct().sorted()
+        if (!installed) return
+        if (isLanguage(key)) {
+            runCatching { unpackLanguage(key) }.onFailure { target.delete(); throw it }
+            packLanguages = (packLanguages + key).distinct().sorted()
+        } else {
+            textKeys = (textKeys + key).distinct().sorted()
+        }
     }
 
-    /** Removes a downloaded Bible and the database built from it. Bibles in the APK stay. */
+    /** Removes a downloaded Bible or language and the database built from it. What is in the APK stays. */
     @Synchronized
     fun removeDownloaded(key: String) {
         forget(key)
-        File(downloadDir, "text-$key.txt.br").delete()
-        if (key !in bundledTexts) textKeys = textKeys - key
+        downloadedFile(key).delete()
+        if (isLanguage(key)) packLanguages = packLanguages.filter { it != key || it in bundledPacks }
+        else if (key !in bundledTexts) textKeys = textKeys - key
     }
 
     private fun forget(key: String) {
+        if (isLanguage(key)) {
+            // Not closed: a page may still be reading from it. The file is gone once nobody does.
+            packs.remove(key)
+            File(dir, "pack-$key.db").delete()
+            return
+        }
         texts.remove(key)?.close()
         textMetas.remove(key)
         File(dir, "text-$key.db").delete()
@@ -208,15 +240,30 @@ class BibleDatabase(context: Context) {
      * may close the app at any point here; SQLite would apply a journal left by that to the
      * next copy and ruin it, so what an earlier run left behind is deleted with the old file.
      */
-    private fun copyAsset(name: String, target: File) {
+    private fun unpack(name: String, target: File, open: () -> InputStream, finish: (File) -> Unit) {
         val tmp = File(dir, "$name.tmp")
         SQLiteDatabase.deleteDatabase(tmp)
-        BrotliInputStream(appContext.assets.open("$name.br")).use { input ->
+        BrotliInputStream(open()).use { input ->
             tmp.outputStream().use { output -> input.copyTo(output, 1 shl 16) }
         }
-        if (name == CORE) complete(tmp)
+        finish(tmp)
         SQLiteDatabase.deleteDatabase(target)
         check(tmp.renameTo(target)) { "Could not install $name" }
+    }
+
+    /**
+     * Unpacks the downloaded language [lang]. Its meanings and the names of its people are numbered like those of the
+     * app's own database; a pack made for other numbers (from another version of the app) goes without them until it
+     * is downloaded again, rather than showing the meaning of another word.
+     */
+    private fun unpackLanguage(lang: String) = unpack("pack-$lang.db", File(dir, "pack-$lang.db"), { downloadedFile(lang).inputStream() }) { file ->
+        fun numbers(db: SQLiteDatabase) = db.rawQuery("SELECT value FROM meta WHERE key = 'numbers'", null).use { if (it.moveToFirst()) it.getString(0) else null }
+        val own = open(CORE).use(::numbers)
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+            db.rawQuery("PRAGMA journal_mode = OFF", null).use { it.moveToFirst() }
+            if (own == null || numbers(db) != own) for (table in NUMBERED) db.execSQL("DELETE FROM $table")
+        }
+        File("${file.path}-journal").delete()
     }
 
     /**
@@ -288,6 +335,12 @@ class BibleDatabase(context: Context) {
             }
         private const val KEY_STAMP = "installed_stamp"
         private val PACK_NAME = Regex("""pack-(\w+)\.db""")
+        private val PACK_FILE = Regex("""pack-(\w+)\.db\.br""")
+        /** What a language pack says of the words, meanings and people by their numbers. */
+        private val NUMBERED = listOf("sense_text", "word_gloss", "person_name", "person_brief")
+
+        /** Whether the download [key] is a whole language ("bn") rather than one more Bible ("en-asv"). */
+        fun isLanguage(key: String) = '-' !in key
         private val TEXT_ASSET = Regex("""text-([\w-]+)\.txt\.br""")
         private val TEXTS_ASSET = Regex("""texts-([\w-]+)\.txt\.br""")
 

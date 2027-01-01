@@ -86,9 +86,24 @@ data class Settings(
         glossLang = if (glossLang == from || glossLang == "en") to.takeIf { it in glosses } ?: "en" else glossLang,
         meaningLang = null, // meanings follow the app's language again
     )
+
+    /** The settings after the Bible [key] was removed from the phone: with [left], the first in its language, else the app's language [lang], else English. */
+    fun withoutBible(key: String, left: List<VerseTextInfo>, lang: String) = if (verseText != key) this else copy(
+        verseText = (left.firstOrNull { it.lang == verseLang && it.key != key } ?: left.firstOrNull { it.lang == lang && it.key != key })?.key ?: "en",
+    )
+
+    /** The settings after the language [lang] was removed from the phone. */
+    fun without(lang: String) = copy(
+        verseText = if (verseText == lang) "en" else verseText,
+        glossLang = if (glossLang == lang) "en" else glossLang,
+        meaningLang = meaningLang.takeIf { it != lang },
+    )
 }
 
 data class Position(val book: Int, val chapter: Int)
+
+/** Goes up when the terms of use change so much that everybody should see them again. */
+private const val TERMS = 1
 
 class SettingsStore(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -143,6 +158,15 @@ class SettingsStore(context: Context) {
     fun setTipsDismissed(dismissed: Boolean) {
         _tipsDismissed.value = dismissed
         prefs.edit().putBoolean("tipsDismissed", dismissed).apply()
+    }
+
+    private val _termsSeen = MutableStateFlow(prefs.getInt("termsSeen", 0) >= TERMS)
+    /** Whether the reader has seen the first page with the terms of use. */
+    val termsSeen: StateFlow<Boolean> = _termsSeen.asStateFlow()
+
+    fun setTermsSeen() {
+        _termsSeen.value = true
+        prefs.edit().putInt("termsSeen", TERMS).apply()
     }
 
     private val _recentSearches = MutableStateFlow(

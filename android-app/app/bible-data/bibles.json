@@ -1,5 +1,199 @@
 {
  "tag": "bibles-1",
+ "languages": {
+  "bn": [
+   "বাংলা",
+   "Bengali"
+  ],
+  "mr": [
+   "मराठी",
+   "Marathi"
+  ],
+  "gu": [
+   "ગુજરાતી",
+   "Gujarati"
+  ],
+  "ur": [
+   "اردو",
+   "Urdu"
+  ],
+  "kn": [
+   "ಕನ್ನಡ",
+   "Kannada"
+  ],
+  "or": [
+   "ଓଡ଼ିଆ",
+   "Odia"
+  ],
+  "ml": [
+   "മലയാളം",
+   "Malayalam"
+  ],
+  "pa": [
+   "ਪੰਜਾਬੀ",
+   "Punjabi"
+  ],
+  "hne": [
+   "छत्तीसगढ़ी",
+   "Chhattisgarhi"
+  ],
+  "as": [
+   "অসমীয়া",
+   "Assamese"
+  ],
+  "ne": [
+   "नेपाली",
+   "Nepali"
+  ],
+  "ahr": [
+   "अहिराणी",
+   "Ahirani"
+  ],
+  "bhd": [
+   "भद्रवाही",
+   "Bhadrawahi"
+  ],
+  "bht": [
+   "भटियाली",
+   "Bhattiyali"
+  ],
+  "bhi": [
+   "",
+   "Bhilali"
+  ],
+  "bhu": [
+   "",
+   "Bhumiya (Bhunjia)"
+  ],
+  "bdv": [
+   "ବଡ଼ ପରଜା",
+   "Bodo Parja"
+  ],
+  "bgg": [
+   "",
+   "Bugun"
+  ],
+  "dso": [
+   "ଦେଶିଆ",
+   "Desiya"
+  ],
+  "dhn": [
+   "",
+   "Dhanki"
+  ],
+  "gbl": [
+   "",
+   "Gamit"
+  ],
+  "gaq": [
+   "",
+   "Gata’ (Didayi)"
+  ],
+  "goj": [
+   "",
+   "Gowlan"
+  ],
+  "gok": [
+   "",
+   "Gowli"
+  ],
+  "bgc": [
+   "हरियाणवी",
+   "Haryanvi"
+  ],
+  "hoy": [
+   "",
+   "Holiya (Gohllaru)"
+  ],
+  "juy": [
+   "",
+   "Juray"
+  ],
+  "nit": [
+   "",
+   "Kolami, Southeastern"
+  ],
+  "kfc": [
+   "",
+   "Konda Porja"
+  ],
+  "kff": [
+   "",
+   "Koya"
+  ],
+  "kxv": [
+   "କୁୱି",
+   "Kuvi"
+  ],
+  "lbm": [
+   "",
+   "Lodhi"
+  ],
+  "bfz": [
+   "",
+   "Mahasu Pahari (Baghlayani)"
+  ],
+  "hlb": [
+   "",
+   "Mehra"
+  ],
+  "mni": [
+   "Meiteilon",
+   "Meitei (Manipuri)"
+  ],
+  "unx": [
+   "",
+   "Munda"
+  ],
+  "nag": [
+   "Nagamiz",
+   "Nagamese"
+  ],
+  "nlx": [
+   "",
+   "Nahali"
+  ],
+  "peg": [
+   "",
+   "Pengo"
+  ],
+  "thr": [
+   "",
+   "Rana Tharu"
+  ],
+  "sch": [
+   "",
+   "Sakachep"
+  ],
+  "sa": [
+   "संस्कृतम्",
+   "Sanskrit"
+  ],
+  "sle": [
+   "",
+   "Sholaga"
+  ],
+  "siddi": [
+   "",
+   "Siddi"
+  ],
+  "tgj": [
+   "",
+   "Tagin"
+  ],
+  "tvt": [
+   "",
+   "Tutsa Naga"
+  ],
+  "vaa": [
+   "",
+   "Vaagri Booli"
+  ],
+  "vgr": [
+   "",
+   "Vaghri"
+  ]
+ },
  "bibles": [
   {
    "key": "en-asv",
@@ -828,6 +1022,725 @@
    "size": 1001003,
    "sha256": "ffedfb7f380b00b05a163102379102b5c7edc5fb059d36b3d13b9150f326d668",
    "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-1/text-es-vbl.txt.br"
+  },
+  {
+   "key": "bn-irv",
+   "lang": "bn",
+   "short": "IRV",
+   "translation": "ইন্ডিয়ান রিভাইজড ভার্সন (IRV) - বেঙ্গলী",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2018, 2019 Bridge Connectivity Solutions Pvt. Ltd. Used under CC BY-SA 4.0; a reference inside Genesis 5:1 and a heading inside Exodus 37:28 were left out.",
+   "testament": "all",
+   "verses": 31096,
+   "size": 1110469,
+   "sha256": "bb007faa6b57c9c8f2e5b9ee04e0ea4fe5b29e99fc5b9419823282326f4f912c",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bn-irv.txt.br"
+  },
+  {
+   "key": "bn-obcv",
+   "lang": "bn",
+   "short": "OBCV",
+   "translation": "Biblica® মুক্তভাবে বাংলা সমকালীন সংস্করণের (Biblica® Open Bengali Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® মুক্তভাবে বাংলা সমকালীন সংস্করণের™ সর্বস্বত্ব © 2007, 2017, 2019 Biblica, Inc. Biblica® Open Bengali Contemporary Version™ Copyright © 2007, 2017, 2019 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 31100,
+   "size": 1138855,
+   "sha256": "3508d8efa909b7b3e18781731af869330334e69cea4d5e185e25777a5db52866",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bn-obcv.txt.br"
+  },
+  {
+   "key": "mr-irv",
+   "lang": "mr",
+   "short": "IRV",
+   "translation": "इंडियन रीवाइज्ड वर्जन (IRV) - मराठी",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2017, 2019 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "all",
+   "verses": 31087,
+   "size": 1223352,
+   "sha256": "2a7d77636c67ef1f844f3ddde6a678bbaaaeb4f077a1a9423ed6af1c6009e4a6",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-mr-irv.txt.br"
+  },
+  {
+   "key": "mr-omcv",
+   "lang": "mr",
+   "short": "OMCV",
+   "translation": "Biblica® मराठी समकालीन स्वतंत्र संस्करण (Biblica® Open Marathi Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® मराठी समकालीन स्वतंत्र संस्करण™ ग्रंथाची मालकी © 1978, 1982, 2008, 2022, 2024 Biblica, Inc. Biblica® Open Marathi Contemporary Version™ Copyright © 1978, 1982, 2008, 2022, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 31077,
+   "size": 1159956,
+   "sha256": "d54bde2e95c95d806bc7c9bb1fb0d97cd4b59de0945dd5cfb85b03a51c56c675",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-mr-omcv.txt.br"
+  },
+  {
+   "key": "gu-irv",
+   "lang": "gu",
+   "short": "IRV",
+   "translation": "ઇન્ડિયન રીવાઇઝ્ડ વર્ઝન ગુજરાતી - 2019",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2019 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "all",
+   "verses": 31104,
+   "size": 1145118,
+   "sha256": "4bbdf21ab4e868400a6444689f8c33a4602b52aae12346968877e874e0bde28b",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-gu-irv.txt.br"
+  },
+  {
+   "key": "ur-oucv",
+   "lang": "ur",
+   "short": "OUCV",
+   "translation": "Biblica® آزادانہ اردو ہم عصر ترجمہ (Biblica® Open Urdu Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® آزادانہ اردو ہم عصر ترجمہ™ حق اِشاعت © 1999، 2005، 2022، 2024 Biblica, Inc. Biblica® Open Urdu Contemporary Version™ Copyright © 1999, 2005, 2022, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 31099,
+   "size": 1118996,
+   "sha256": "7eb2a232b6eb76f3e4a80586adf63cc040c8f3f3ee1513e21dccbaefbc0283f5",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ur-oucv.txt.br"
+  },
+  {
+   "key": "ur-irv",
+   "lang": "ur",
+   "short": "IRV",
+   "translation": "इंडियन रिवाइज्ड वर्जन (IRV) उर्दू - 2019",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2019 Bridge Connectivity Solutions Pvt. Ltd. Used under CC BY-SA 4.0; text unchanged. Urdu in Devanagari letters.",
+   "testament": "all",
+   "verses": 31103,
+   "size": 1108862,
+   "sha256": "4904ecf6f1e083a9b8f86dabe89d1cc17a95321e694b06347e59e6f4c65e95b8",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ur-irv.txt.br"
+  },
+  {
+   "key": "kn-irv",
+   "lang": "kn",
+   "short": "IRV",
+   "translation": "ಇಂಡಿಯನ್ ರಿವೈಜ್ಡ್ ವರ್ಸನ್ (IRV) - ಕನ್ನಡ - 2019",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2017, 2019 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "all",
+   "verses": 31031,
+   "size": 1111638,
+   "sha256": "578c48ceaa65d7608d45b44e3b51769f2145f2aace9b1a770275e2db1da31434",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-kn-irv.txt.br"
+  },
+  {
+   "key": "kn-okcv",
+   "lang": "kn",
+   "short": "OKCV",
+   "translation": "Biblica® ಉಚಿತ ಕನ್ನಡ ಸಮಕಾಲಿಕ ಭಾಷಾಂತರ (Biblica® Open Kannada Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® ಉಚಿತ ಕನ್ನಡ ಸಮಕಾಲಿಕ ಭಾಷಾಂತರ™ ಕೃತಿಸ್ವಾಮ್ಯ © 1999, 2020, 2022 Biblica, Inc. Biblica® Open Kannada Contemporary Version™ Copyright © 1999, 2020, 2022 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 31090,
+   "size": 1089758,
+   "sha256": "6d8e34970487c73baa6dad3eb12459b75c83a662a1e60a9f6a9c044ab337d42b",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-kn-okcv.txt.br"
+  },
+  {
+   "key": "or-irv",
+   "lang": "or",
+   "short": "IRV",
+   "translation": "ଇଣ୍ଡିୟାନ ରିୱାଇସ୍ଡ୍ ୱରସନ୍ ଓଡିଆ",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2017, 2019, 2021 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "all",
+   "verses": 31104,
+   "size": 1079347,
+   "sha256": "68d6abcd03aacb17b6e8203d713ba07744bd42566dfbe7cd332a03aa02931d0a",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-or-irv.txt.br"
+  },
+  {
+   "key": "ml-irv",
+   "lang": "ml",
+   "short": "IRV",
+   "translation": "ഇന്ത്യൻ റിവൈസ്ഡ് വേർഷൻ (IRV) - മലയാളം",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2017, 2019 Bridge Communication Systems. Used under CC BY-SA 4.0; one verse (Romans 16:25) was given its right number.",
+   "testament": "all",
+   "verses": 31102,
+   "size": 1069224,
+   "sha256": "298987ed36dd0228c01a426cc219128aba9632a467600710b05c16ae169134c3",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ml-irv.txt.br"
+  },
+  {
+   "key": "ml-omcv",
+   "lang": "ml",
+   "short": "OMCV",
+   "translation": "Biblica® സമകാലിക മലയാള സ്വതന്ത്ര വിവർത്തനം (Biblica® Open Malayalam Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® സമകാലിക മലയാള സ്വതന്ത്ര വിവർത്തനം™ പകർപ്പവകാശം © 1997, 2005, 2017, 2020 Biblica, Inc. Biblica® Open Malayalam Contemporary Version™ Copyright © 1997, 2005, 2017, 2020 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 30940,
+   "size": 1156513,
+   "sha256": "b8af6b15ce70a51ed17196a6d1287ddc238811c4cfb8c1be1512ef074f05c7ee",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ml-omcv.txt.br"
+  },
+  {
+   "key": "ml-svp",
+   "lang": "ml",
+   "short": "1910",
+   "translation": "മലയാളം സത്യവേദപുസ്തകം 1910 - പരിഷ്കരിച്ച പതിപ്പ്, സമകാലിക ലിപിയിൽ",
+   "license": "CC BY-SA 4.0",
+   "notice": "Malayalam Bible 1910, revised and in contemporary orthography. Copyright © 2015 The Free Bible Foundation. Used under CC BY-SA 4.0; stray English words in Titus 1:1 were left out, and a few verses are numbered as in English Bibles.",
+   "testament": "all",
+   "verses": 31097,
+   "size": 1021154,
+   "sha256": "b76cf910889a680c70bd47979307810fd87cd1b41c874bbb618778f3550ddf2c",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ml-svp.txt.br"
+  },
+  {
+   "key": "pa-irv",
+   "lang": "pa",
+   "short": "IRV",
+   "translation": "ਇੰਡਿਅਨ ਰਿਵਾਇਜ਼ਡ ਵਰਜ਼ਨ (IRV) - ਪੰਜਾਬੀ",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2017, 2019 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; stray letters in the computer file were put right.",
+   "testament": "all",
+   "verses": 31104,
+   "size": 1106061,
+   "sha256": "d75062e8947b0d45ba54a8e9048a1baa5f4b7b1deae4e5ae95597f3d8ee66b58",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-pa-irv.txt.br"
+  },
+  {
+   "key": "hne-occv",
+   "lang": "hne",
+   "short": "OCCV",
+   "translation": "Biblica® सुतंतर समकालीन छत्तीसगढ़ी अनुवाद (Biblica® Open Chhattisgarhi Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® सुतंतर समकालीन छत्तीसगढ़ी अनुवाद™ कापीराईट © 2012, 2016, 2021, 2024 Biblica, Inc. Biblica® Open Chhattisgarhi Contemporary Version™ Copyright © 2012, 2016, 2021, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 31103,
+   "size": 1072947,
+   "sha256": "9d3c7f84a73aff73a339f4051e290ee90b64ae282a5f4fcabdc67472a2f8dcb0",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-hne-occv.txt.br"
+  },
+  {
+   "key": "as-irv",
+   "lang": "as",
+   "short": "IRV",
+   "translation": "ইণ্ডিয়ান ৰিভাইচ ভাৰচন (IRV) আচামিচ - 2019",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Revised Version (IRV). Copyright © 2017, 2018 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "all",
+   "verses": 31090,
+   "size": 1173949,
+   "sha256": "45308f030929e0e44b2686d8fe5888f0908e1843492e6a828893562f713a6b3d",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-as-irv.txt.br"
+  },
+  {
+   "key": "ne-ulb",
+   "lang": "ne",
+   "short": "ULB",
+   "translation": "पवित्र बाइबल (Unlocked Literal Bible)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Unlocked Literal Bible in Nepali. Copyright © 2019 Door43 World Missions Community. Used under CC BY-SA 4.0; stray letters in the computer file and the footnote of Leviticus 20:7 were left out.",
+   "testament": "all",
+   "verses": 31102,
+   "size": 1155351,
+   "sha256": "e9bc3daf15c206c7c9e24075ec1a12d000cd0c7706e66d16c14578693c7baf6c",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ne-ulb.txt.br"
+  },
+  {
+   "key": "ne-oncv",
+   "lang": "ne",
+   "short": "ONCV",
+   "translation": "Biblica® नेपाली समकालीन सर्वसुलभ संस्करण (Biblica® Open Nepali Contemporary Version)",
+   "license": "CC BY-SA 4.0",
+   "notice": "Biblica® नेपाली समकालीन सर्वसुलभ संस्करण™ प्रतिलिपि अधिकार © 1998, 2006, 2021, 2024 Biblica, Inc. Biblica® Open Nepali Contemporary Version™ Copyright © 1998, 2006, 2021, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Licensed CC BY-SA 4.0; text unchanged. The original Work by its copyright holders is available for free at www.biblica.com and open.bible.",
+   "testament": "all",
+   "verses": 31094,
+   "size": 1122187,
+   "sha256": "e19a3ba228c53ba280e80bd2d51734a234b6e90a2397459962de438a20bb15c7",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ne-oncv.txt.br"
+  },
+  {
+   "key": "ahr-nt",
+   "lang": "ahr",
+   "short": "NT",
+   "translation": "प्रेम संदेश",
+   "license": "CC BY-SA 4.0",
+   "notice": "प्रेम संदेश, the Ahirani Bible. Copyright © 2023-2025 The Word for the World International and Ahirani Christi Iswari Mandli, Sakri, Dhule, Maharashtra. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt+",
+   "otBooks": 13,
+   "verses": 16786,
+   "size": 630211,
+   "sha256": "7669c00b13841fbf255a1b70a8d19aeb3d7d65cdddf73acd5a61a4983e9a388d",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-ahr-nt.txt.br"
+  },
+  {
+   "key": "bhd-nt",
+   "lang": "bhd",
+   "short": "NT",
+   "translation": "भड्लाई बाइबिल",
+   "license": "CC BY-SA 4.0",
+   "notice": "भड्लाई बाइबिल. Copyright © 2020 The Love Fellowship. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7938,
+   "size": 317815,
+   "sha256": "63e4cb5c9d3486c7846d18ba5bf02df79f2a56afc0fe34bc04186cd462e1810c",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bhd-nt.txt.br"
+  },
+  {
+   "key": "bht-nt",
+   "lang": "bht",
+   "short": "NT",
+   "translation": "भटियाली नोआ नियम",
+   "license": "CC BY-SA 4.0",
+   "notice": "भटियाली नोआ नियम. Copyright © 2022 The Love Fellowship. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7888,
+   "size": 328495,
+   "sha256": "51c95570cf07d8b3c27e34c5a765f5bd491753e7dbcbf604cbfab1a996037eaa",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bht-nt.txt.br"
+  },
+  {
+   "key": "bhi-nt",
+   "lang": "bhi",
+   "short": "NT",
+   "translation": "भगवानेन छाचला बुल",
+   "license": "CC BY-SA 4.0",
+   "notice": "भगवानेन छाचला बुल. Copyright © 2024 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7957,
+   "size": 325548,
+   "sha256": "bab5f2729979fb422a9f813534c550dc484f301beef14b2d23e1961060ffc763",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bhi-nt.txt.br"
+  },
+  {
+   "key": "bhu-nt",
+   "lang": "bhu",
+   "short": "NT",
+   "translation": "भगवान कर सच्चा बचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "भगवान कर सच्चा बचन. Copyright © The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7956,
+   "size": 284742,
+   "sha256": "84307cb1200a6dee6166fb0afdf94a7b0c1545555fbecb625791a5ab875e446e",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bhu-nt.txt.br"
+  },
+  {
+   "key": "bdv-nt",
+   "lang": "bdv",
+   "short": "NT",
+   "translation": "ସଃର୍ଗାର୍‌ ବାଟ୍‌ ନଃଉଁଆ ନିଅମ୍‌",
+   "license": "CC BY 4.0",
+   "notice": "ସଃର୍ଗାର୍‌ ବାଟ୍‌ ନଃଉଁଆ ନିଅମ୍‌. Copyright © 2020 The Word for the World International. Used under CC BY 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 292786,
+   "sha256": "7195c4dc07983ba8708549bf0c8dc8320fa366275398f003df29e1f8480fddcc",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bdv-nt.txt.br"
+  },
+  {
+   "key": "bgg-nt",
+   "lang": "bgg",
+   "short": "NT",
+   "translation": "Iwo Surua Mua Wie Pha Bible",
+   "license": "CC BY 4.0",
+   "notice": "Iwo Surua Mua Wie Pha Bible. Copyright © 2023 The Word for the World International. Used under CC BY 4.0; two verse numbers inside Mark 16:20 were left out, and the signs < and > made quotation marks.",
+   "testament": "nt",
+   "verses": 7911,
+   "size": 265438,
+   "sha256": "5bda66ccaded354fc105517bc167e80bee9b03fcda7bb5c0736a94a8060f954b",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bgg-nt.txt.br"
+  },
+  {
+   "key": "dso-nt",
+   "lang": "dso",
+   "short": "NT",
+   "translation": "ସତିଅର୍‌ ବାଟ୍‌",
+   "license": "CC BY 4.0",
+   "notice": "ସତିଅର୍‌ ବାଟ୍‌. Copyright © 2020 The Word for the World International. Used under CC BY 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7958,
+   "size": 315002,
+   "sha256": "939e93d565c5d71f262661464a15e4ce1d09e87c642e3de2a678eb62f5eb642b",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-dso-nt.txt.br"
+  },
+  {
+   "key": "dhn-nt",
+   "lang": "dhn",
+   "short": "NT",
+   "translation": "परमेश्वरन सत्य वचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "परमेश्वरन सत्य वचन. Copyright © 2025 The Word for the World International and Dhankavi Mandli, Khargon, Raykhed, Nandurbar, Maharashtra. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt+",
+   "otBooks": 11,
+   "verses": 14540,
+   "size": 599092,
+   "sha256": "ac64f1f70b97956f2f72814d34c59f8977a49c25ae56e8c18f9b2504db808396",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-dhn-nt.txt.br"
+  },
+  {
+   "key": "gbl-nt",
+   "lang": "gbl",
+   "short": "NT",
+   "translation": "ગામીત નોવો કરાર",
+   "license": "CC BY-SA 4.0",
+   "notice": "ગામીત નોવો કરાર. Copyright © 2022 Beyond Translation. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7923,
+   "size": 318677,
+   "sha256": "e6d074ca411f1d5870196fbcf7bafeccfbb86d1e56b8adb0cd2b1b973b758c71",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-gbl-nt.txt.br"
+  },
+  {
+   "key": "gaq-nt",
+   "lang": "gaq",
+   "short": "NT",
+   "translation": "ସତ୍‌ ଗାଲି",
+   "license": "CC BY 4.0",
+   "notice": "ସତ୍‌ ଗାଲି. Copyright © 2020 The Word for the World International. Used under CC BY 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 336570,
+   "sha256": "921e482bf578e012ba6d04cf0163aea2753e47f2b8f4c33ab5330cb56fc152e8",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-gaq-nt.txt.br"
+  },
+  {
+   "key": "goj-nt",
+   "lang": "goj",
+   "short": "NT",
+   "translation": "परमेश्वर को पवित्र वचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "परमेश्वर को पवित्र वचन. Copyright © 2024 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 297578,
+   "sha256": "0edc2af176ea306df6394584bd60251a365dec50842169fe0688e9f779ad52f0",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-goj-nt.txt.br"
+  },
+  {
+   "key": "gok-nt",
+   "lang": "gok",
+   "short": "NT",
+   "translation": "ದೆವಾಚಿ ಖರಿ ಕಬರ್",
+   "license": "CC BY-SA 4.0",
+   "notice": "ದೆವಾಚಿ ಖರಿ ಕಬರ್. Copyright © 2023 The Word for the World International and Gowly Marathi Translation Samti, Karnataka. Used under CC BY-SA 4.0; the letter o in place of ಂ was put right in seven words.",
+   "testament": "nt",
+   "verses": 7945,
+   "size": 311834,
+   "sha256": "b5ecf41daf23e983aef42b16f88a84002c56f4665c428c62b0bc7f4478feea62",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-gok-nt.txt.br"
+  },
+  {
+   "key": "bgc-nt",
+   "lang": "bgc",
+   "short": "NT",
+   "translation": "हरियाणवी बाइबिल",
+   "license": "CC BY-SA 4.0",
+   "notice": "हरियाणवी बाइबिल. Copyright © 2021 The Love Fellowship. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7918,
+   "size": 311779,
+   "sha256": "b4e69f4be8a22bc30dde09a9ab8d7c0bb0588198df0ff346a15e146b18fc1517",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bgc-nt.txt.br"
+  },
+  {
+   "key": "hoy-nt",
+   "lang": "hoy",
+   "short": "NT",
+   "translation": "परमेश्‍वर उन वचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "परमेश्‍वर उन वचन. Copyright © 2020 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt+",
+   "otBooks": 11,
+   "verses": 14538,
+   "size": 564760,
+   "sha256": "f2d883950ed2142cc9caa4648c2fae07d2c8c179d629139bfa44f893837f9b8d",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-hoy-nt.txt.br"
+  },
+  {
+   "key": "juy-nt",
+   "lang": "juy",
+   "short": "NT",
+   "translation": "ଆଜାଡ଼ି ତଙରନ୍‌",
+   "license": "CC BY 4.0",
+   "notice": "ଆଜାଡ଼ି ତଙରନ୍‌. Copyright © 2020 The Word for the World International. Used under CC BY 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 286312,
+   "sha256": "8d1dcb0ce053f415e7c8c610e6c775dd4d58a403fb9f9867716a21d43822f78d",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-juy-nt.txt.br"
+  },
+  {
+   "key": "nit-nt",
+   "lang": "nit",
+   "short": "NT",
+   "translation": "కొత్త కరార్",
+   "license": "CC BY-SA 4.0",
+   "notice": "కొత్త కరార్. Copyright © 2024 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7933,
+   "size": 340660,
+   "sha256": "9052ffd2a3876f148472a2b81405b3f7b3f6f28012e9816c3b464f0756a3d585",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-nit-nt.txt.br"
+  },
+  {
+   "key": "kfc-nt",
+   "lang": "kfc",
+   "short": "NT",
+   "translation": "ମାପୁରୁଦି ସତ୍‌ ବାକ୍ୟ",
+   "license": "CC BY-SA 4.0",
+   "notice": "ମାପୁରୁଦି ସତ୍‌ ବାକ୍ୟ. Copyright © 2020 The Word for the World International and Konda Porja Translation Samithi, Dasamanthpur, Odisha. Used under CC BY-SA 4.0; text unchanged. 2 Peter is missing in the source.",
+   "testament": "nt",
+   "verses": 7897,
+   "size": 320231,
+   "sha256": "f4a5f3a28142e5bc777cc69e4c200d3db4a1cdeb04f464a18684adc97301c94e",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-kfc-nt.txt.br"
+  },
+  {
+   "key": "kff-nt",
+   "lang": "kff",
+   "short": "NT",
+   "translation": "ପୁନାଦ୍ ଆର୍ର୍",
+   "license": "CC BY-SA 4.0",
+   "notice": "ପୁନାଦ୍ ଆର୍ର୍. Copyright © 2020 The Word for the World International and Koya Translation Samithi, Malkangiri, Odisha. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 343922,
+   "sha256": "61e4b717e96c7bcbe007f9811cc473d8586bbf99e5b4da5edde8d1c2b6243b3a",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-kff-nt.txt.br"
+  },
+  {
+   "key": "kxv-nt",
+   "lang": "kxv",
+   "short": "NT",
+   "translation": "ପୁଃନି ମେ଼ରା",
+   "license": "CC BY-SA 4.0",
+   "notice": "ପୁଃନି ମେ଼ରା. Copyright © 2020 The Word for the World International. Used under CC BY-SA 4.0; text unchanged. 1 Thessalonians is missing in the source.",
+   "testament": "nt",
+   "verses": 7870,
+   "size": 274765,
+   "sha256": "16f77cc9c95f9fcb8da69b0dda89f3b6a6d4e3990616147e346e7fa87461dea2",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-kxv-nt.txt.br"
+  },
+  {
+   "key": "lbm-nt",
+   "lang": "lbm",
+   "short": "NT",
+   "translation": "जीवन को वचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "जीवन को वचन. Copyright © 2020-2025 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt+",
+   "otBooks": 10,
+   "verses": 14434,
+   "size": 525421,
+   "sha256": "321ab5e119b5c9d277aa8a4b0b2153ae7b0477bf99aab0a55c7d50effec9b6c3",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-lbm-nt.txt.br"
+  },
+  {
+   "key": "bfz-nt",
+   "lang": "bfz",
+   "short": "NT",
+   "translation": "बघल्याणी नवां विधान",
+   "license": "CC BY-SA 4.0",
+   "notice": "बघल्याणी नवां विधान. Copyright © 2021 The Love Fellowship. Used under CC BY-SA 4.0; a stray number in John 16:1 was left out.",
+   "testament": "nt",
+   "verses": 7954,
+   "size": 290515,
+   "sha256": "435fb0a5e1a7fea39eb7ae303cd15401f43c1b017b1849148d629f574368817e",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-bfz-nt.txt.br"
+  },
+  {
+   "key": "hlb-nt",
+   "lang": "hlb",
+   "short": "NT",
+   "translation": "परमेस्वर को सच्चो वचन ख जाननू",
+   "license": "CC BY-SA 4.0",
+   "notice": "परमेस्वर को सच्चो वचन ख जाननू, the New Testament in the Mehra language (eBible.org lists it as Halbi). Copyright © 2023 The Word for the World International and Mehra Bhasha Samiti, Betul, (M.P.). Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 314708,
+   "sha256": "8051dc5e883da4734e053cf0a22726c6c389782cdc23fdaef2ce9b86fb9503ed",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-hlb-nt.txt.br"
+  },
+  {
+   "key": "mni-nt",
+   "lang": "mni",
+   "short": "NT",
+   "translation": "ANOUBA WAREPNABA",
+   "license": "CC BY 4.0",
+   "notice": "ANOUBA WAREPNABA, Meitei in Roman letters. Copyright © 2022 The Word for the World International. Used under CC BY 4.0; damaged quotation marks were put right.",
+   "testament": "nt",
+   "verses": 7929,
+   "size": 265287,
+   "sha256": "84033f79ced768c10968949927120353f7885a5e091dd92d75d9750f0f2fda0e",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-mni-nt.txt.br"
+  },
+  {
+   "key": "unx-nt",
+   "lang": "unx",
+   "short": "NT",
+   "translation": "ପାର୍‌ମେଶ୍ୱାର୍‌ଆଃ ଜୀନିଦ୍‌ ବାଚାନ୍‌",
+   "license": "CC BY 4.0",
+   "notice": "ପାର୍‌ମେଶ୍ୱାର୍‌ଆଃ ଜୀନିଦ୍‌ ବାଚାନ୍‌. Copyright © 2020 The Word for the World International. Used under CC BY 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7958,
+   "size": 305694,
+   "sha256": "5afb826df41cdc1112ce7f8e49689ce00d1c27608dee689c893201934b13608c",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-unx-nt.txt.br"
+  },
+  {
+   "key": "nag-nt",
+   "lang": "nag",
+   "short": "NT",
+   "translation": "Indian Standard Version (ISV) Nagamese",
+   "license": "CC BY-SA 4.0",
+   "notice": "Indian Standard Version (ISV) Nagamese. Copyright © 2019 Bridge Connectivity Solutions. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 245638,
+   "sha256": "cdaf49f0d012078d91d0aa26adcab50e9d1891bb491674ea5ccee80047e57406",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-nag-nt.txt.br"
+  },
+  {
+   "key": "nlx-nt",
+   "lang": "nlx",
+   "short": "NT",
+   "translation": "खेरलो वचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "खेरलो वचन. Copyright © 2020 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 285532,
+   "sha256": "d77df1d779284342895c7070f3f9427763c1f3912757311b74f81782ffe49ef7",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-nlx-nt.txt.br"
+  },
+  {
+   "key": "peg-nt",
+   "lang": "peg",
+   "short": "NT",
+   "translation": "ସତ୍‌ ବଚନ୍‌",
+   "license": "CC BY-SA 4.0",
+   "notice": "ସତ୍‌ ବଚନ୍‌. Copyright © 2020 The Word for the World International. Used under CC BY-SA 4.0; text unchanged. 2 Timothy and Titus are missing in the source.",
+   "testament": "nt",
+   "verses": 7829,
+   "size": 305246,
+   "sha256": "4bdb73fc51748a54e412bf3f8041e4221c82012d7d4ff2b36663e78b72380c5b",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-peg-nt.txt.br"
+  },
+  {
+   "key": "thr-nt",
+   "lang": "thr",
+   "short": "NT",
+   "translation": "परमेस्वर को सच्चो वचन",
+   "license": "CC BY-SA 4.0",
+   "notice": "परमेस्वर को सच्चो वचन. Copyright © 2024 The Word for the World International and Rana Tharu Translation Samithi, Khatima, UttraKhanda, India. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 307813,
+   "sha256": "be50b6f23378be0f3e5eef210f97aebee61f5368dc335a46c27d8b71ecd42743",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-thr-nt.txt.br"
+  },
+  {
+   "key": "sch-nt",
+   "lang": "sch",
+   "short": "NT",
+   "translation": "Pathien Lekhabu Inthieng Chongtung Thar",
+   "license": "CC BY 4.0",
+   "notice": "Pathien Lekhabu Inthieng Chongtung Thar. Copyright © 2017 The Word for the World International. Used under CC BY 4.0; the words unchanged; Mark 16:21-22 stands with verse 20.",
+   "testament": "nt",
+   "verses": 7910,
+   "size": 268254,
+   "sha256": "947fd39c52d9e21b9e300eeab0109f51c7ff24226825231f5bc7504e6f6dd952",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-sch-nt.txt.br"
+  },
+  {
+   "key": "sa-nt",
+   "lang": "sa",
+   "short": "NT",
+   "translation": "Sanskrit Bible (NT) in Devanagari Script (सत्यवेदः।)",
+   "license": "CC BY-SA 4.0",
+   "notice": "सत्यवेदः।, based on the Sanskrit translation by the Calcutta Baptist Missionaries, 1851. Copyright © 2018 SanskritBible.in. Used under CC BY-SA 4.0; stray letters in the computer file were put right.",
+   "testament": "nt",
+   "verses": 7959,
+   "size": 315755,
+   "sha256": "c13446d90162c50e4ab40ff1f3bae338c9f05866897693ec663a41e6121830e4",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-sa-nt.txt.br"
+  },
+  {
+   "key": "sle-nt",
+   "lang": "sle",
+   "short": "NT",
+   "translation": "ಕ್ಹುದಾನಿ ಕ್ಹರಿನಿ ವಾಕ್ಯಾ",
+   "license": "CC BY-SA 4.0",
+   "notice": "ಕ್ಹುದಾನಿ ಕ್ಹರಿನಿ ವಾಕ್ಯಾ. Copyright © 2023 The Word for the World International. Used under CC BY-SA 4.0; the letters O and x in place of signs of the Kannada script were put right.",
+   "testament": "nt",
+   "verses": 7957,
+   "size": 306938,
+   "sha256": "7fae14a46def5b6dca0ee9f5585ed99cc1e6a797f8bc19ea7d14d324113ed183",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-sle-nt.txt.br"
+  },
+  {
+   "key": "siddi-nt",
+   "lang": "siddi",
+   "short": "NT",
+   "translation": "ದೆವಾಚಿ ಖರಿ ಖಬರ್",
+   "license": "CC BY-SA 4.0",
+   "notice": "ದೆವಾಚಿ ಖರಿ ಖಬರ್, the New Testament in the Siddi language. Copyright © 2024 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7957,
+   "size": 326071,
+   "sha256": "7f91ce9344118f8e51ecacd962bdd5137911b9a52c2af08fea14dbcd3c3ee4e3",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-siddi-nt.txt.br"
+  },
+  {
+   "key": "tgj-nt",
+   "lang": "tgj",
+   "short": "NT",
+   "translation": "ANWNV GAMLV",
+   "license": "CC BY 4.0",
+   "notice": "ANWNV GAMLV. Copyright © 2018 The Word for the World International NECTAR. Used under CC BY 4.0; damaged quotation marks were put right.",
+   "testament": "nt",
+   "verses": 7922,
+   "size": 304297,
+   "sha256": "978001809127ab78aa0266792ed95d378c7712bee49edfbdd97aca4a57901fc4",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-tgj-nt.txt.br"
+  },
+  {
+   "key": "tvt-nt",
+   "lang": "tvt",
+   "short": "NT",
+   "translation": "Esa Leedap Ena Banlam",
+   "license": "CC BY 4.0",
+   "notice": "Esa Leedap Ena Banlam. Copyright © 2018 The Word for the World International. Used under CC BY 4.0; the signs << and >> were made quotation marks.",
+   "testament": "nt",
+   "verses": 7916,
+   "size": 281754,
+   "sha256": "b51a4ae7d9aeeb36bf6f061f5f4840dfe28cf675378f3257e975df8d0932b3f3",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-tvt-nt.txt.br"
+  },
+  {
+   "key": "vaa-nt",
+   "lang": "vaa",
+   "short": "NT",
+   "translation": "ದೇವ್ನಿ ಖ್ಹಾಚಿ ವಚನ್",
+   "license": "CC BY-SA 4.0",
+   "notice": "ದೇವ್ನಿ ಖ್ಹಾಚಿ ವಚನ್. Copyright © 2023 The Word for the World International. Used under CC BY-SA 4.0; text unchanged.",
+   "testament": "nt",
+   "verses": 7936,
+   "size": 324628,
+   "sha256": "a8731b6653860ef3c0de71055349f3275e0d78b596ca400bf48ee0dfa11a1d09",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-vaa-nt.txt.br"
+  },
+  {
+   "key": "vgr-nt",
+   "lang": "vgr",
+   "short": "NT",
+   "translation": "పవిత్ర్ బైబిల్‍",
+   "license": "CC BY-SA 4.0",
+   "notice": "పవిత్ర్ బైబిల్‍. Copyright © 2024 The Word for the World International. Used under CC BY-SA 4.0; two stray letters were put right, and the verses of Acts 23 given their right numbers.",
+   "testament": "nt",
+   "verses": 7948,
+   "size": 351197,
+   "sha256": "05fe808d3b05ef062fe19be3124da7471b10cc3114bc44f663872571c8670231",
+   "url": "https://github.com/shanthannihal-afk/interlinear-bible/releases/download/bibles-2/text-vgr-nt.txt.br"
   }
  ]
 }

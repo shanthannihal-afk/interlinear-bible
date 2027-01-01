@@ -139,6 +139,14 @@ for (const p of [...PACKS.map((x) => x.lang), 'es']) {
   const same = ['family_text', 'atlas_text', 'guide'].filter((t) => keys(t) !== keys(t, core));
   check(`pack-${p} family tree and maps`, nameless.length === 0 && same.length === 0,
     `${named.size} names${nameless.length ? `, none for ${nameless.slice(0, 8).map((r) => r.name).join(', ')}` : ''}${same.length ? `, incomplete: ${same.join(', ')}` : ''}`);
+  // A downloaded language brings the texts of all pages with it, and nothing in it is English.
+  if (PACKS.find((x) => x.lang === p)?.download) {
+    const pages = db.prepare('SELECT name, json FROM page').all();
+    const latin = pages.flatMap((r) => (r.json.replace(/"[^"]*"\s*:/g, '').match(/[a-z]{4,}(?: [a-z]{2,}){2,}/g) ?? []).map((t) => `${r.name}: ${t}`));
+    check(`pack-${p} pages`, pages.length === 8 && latin.length === 0, `${pages.map((r) => r.name).join(', ')}${latin.length ? `; English: ${latin.slice(0, 5).join(' / ')}` : ''}`);
+  }
+  const meta = (d) => d.prepare("SELECT value FROM meta WHERE key = 'numbers'").get()?.value;
+  check(`pack-${p} numbered like the app`, meta(db) && meta(db) === meta(core), meta(db));
   db.close();
 }
 
@@ -153,8 +161,13 @@ for (const t of EXTRA_TEXTS) {
   const sample = one(t.testament === 'ot' ? 1001001 : 43003016);
   const marks = db.prepare("SELECT COUNT(*) n FROM verse_text WHERE text LIKE '%¶%' OR text GLOB '*([0-9]*-[0-9]*)*'").get().n;
   const meta = Object.fromEntries(db.prepare('SELECT key, value FROM meta').all().map((r) => [r.key, r.value]));
-  const numbered = t.testament === 'nt' || (one(39004001) !== '' && one(39003019) === '');
-  check(`text-${t.key}`, v > MIN[t.testament] && sample.length > 30 && marks === 0 && numbered && meta.copyright && meta.license,
+  const numbered = t.testament.startsWith('nt') || (one(39004001) !== '' && one(39003019) === '');
+  // Signs that only a damaged file has, and how many books there are.
+  const bad = db.prepare("SELECT text FROM verse_text").all().filter((r) => /[\x00-\x1f\x7f-\x9f<>{}\\|]|Testing/.test(r.text)).length;
+  const books = db.prepare('SELECT COUNT(DISTINCT verse_id / 1000000) n FROM verse_text WHERE verse_id < 40000000').get().n;
+  const old = { all: 39, ot: 39, nt: 0, 'nt+': t.otBooks }[t.testament];
+  if (t.release !== 'bibles-1') check(`file of text-${t.key}`, bad === 0 && books === old, `${bad} damaged, ${books} books of the Old Testament`);
+  check(`text-${t.key}`, v > (t.min ?? MIN[t.testament.replace('+', '')]) && sample.length > 30 && marks === 0 && numbered && meta.copyright && meta.license,
     `${v} verses, ${marks} marks, Mal 4:1 ${numbered ? 'ok' : 'MISSING'}, ${sample.slice(0, 40)}`);
   db.close();
 }
@@ -186,6 +199,9 @@ for (const t of EXTRA_TEXTS) {
     'text-en-gnv.db': [[4013033, 'For there we saw'], [18041034, 'He beholdeth'], [21005001, 'Take heede to thy foote'], [27004001, 'Nebuchad-nezzar King'], [37001015, 'In the foure and twentieth']],
     'text-en-tnt.db': [[43008012, 'Then spake Iesus agayne'], [43008017, 'It is also written'], [43018006, 'But assone as']],
     'text-en-ojb.db': [[2020014, 'Thou shalt not commit'], [2020026, 'Neither shalt thou go up'], [5005021, '[[YOD]]'], [6021045, 'There naphal'], [18003001, 'After this opened'], [24031001, 'At the same time']],
+    'text-ml-svp.db': [[5012032, 'ഞാൻ നിങ്ങളോടു'], [5029029, 'മറഞ്ഞിരിക്കുന്ന'], [22006013, 'മടങ്ങിവരിക'], [44015035, 'എന്നാൽ പൗലൊസും'], [44028030, 'അവൻ കൂലിക്കു'], [45016027, 'ഏകജ്ഞാനിയായ']],
+    'text-ml-irv.db': [[45016025, 'വളരെ കാലങ്ങളായി']],
+    'text-vgr-nt.db': [[44023008, 'సద్దూకయ్యుల్'], [44023035, 'తారఫర్']],
     'text-en-met.db': [[9020042, 'And Jonathan said'], [11018033, 'Next, he arranged'], [11022022, 'And he replied']],
   };
   const wrong = Object.entries(EDGES).flatMap(([f, edges]) => edges.filter(([i, start]) => !(bibles.get(f).get(i) ?? '').startsWith(start))

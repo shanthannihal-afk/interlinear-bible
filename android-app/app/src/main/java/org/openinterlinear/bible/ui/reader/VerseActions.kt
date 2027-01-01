@@ -69,6 +69,7 @@ import org.openinterlinear.bible.data.Shown
 import org.openinterlinear.bible.ui.theme.Codex
 import org.openinterlinear.bible.ui.theme.Eyebrow
 import org.openinterlinear.bible.ui.theme.Pill
+import org.openinterlinear.bible.ui.theme.verse
 
 /** Highlight colour behind a verse; softer in the dark theme so text stays readable. */
 @Composable
@@ -295,7 +296,7 @@ private fun CrossRefTab(crossRefs: List<CrossRef>?, onOpenRef: (Int) -> Unit) {
                 ) {
                     Text(ref.label, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     if (ref.text.isNotEmpty()) {
-                        Text(ref.text, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(ref.text, style = MaterialTheme.typography.bodyMedium.verse(), maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 24.dp))

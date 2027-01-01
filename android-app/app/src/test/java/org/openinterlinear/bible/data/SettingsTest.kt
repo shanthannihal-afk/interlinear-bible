@@ -31,6 +31,17 @@ class SettingsTest {
     }
 
     @Test
+    fun afterRemovingABibleAnotherOneIsRead() {
+        fun bible(key: String) = VerseTextInfo(key, key.substringBefore('-'), "", "", "", "", "")
+        val phone = listOf("en", "te", "mr-irv", "mr-omcv", "koya-nt").map(::bible)
+        assertEquals("mr-omcv", Settings(verseText = "mr-irv").withoutBible("mr-irv", phone, "te").verseText)
+        assertEquals("te", Settings(verseText = "koya-nt").withoutBible("koya-nt", phone, "te").verseText)
+        assertEquals("en", Settings(verseText = "koya-nt").withoutBible("koya-nt", phone, "gu").verseText)
+        // The one being read is another: it stays.
+        assertEquals("mr-irv", Settings(verseText = "mr-irv").withoutBible("koya-nt", phone, "te").verseText)
+    }
+
+    @Test
     fun wordGlossesFollowWhereThereAreSome() {
         val spanish = Settings(glossLang = "en").to("te", "es")
         assertEquals("es", spanish.glossLang)

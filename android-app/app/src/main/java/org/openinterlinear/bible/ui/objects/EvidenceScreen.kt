@@ -32,6 +32,7 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.BibleObject
 import org.openinterlinear.bible.data.Evidence
 import org.openinterlinear.bible.data.Find
+import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.data.VerseTextInfo
 import org.openinterlinear.bible.ui.BackTopBar
 import org.openinterlinear.bible.ui.Topic
@@ -50,6 +51,7 @@ import org.openinterlinear.bible.ui.theme.SectionTitle
 import org.openinterlinear.bible.ui.theme.barScroll
 import org.openinterlinear.bible.ui.theme.page
 import org.openinterlinear.bible.ui.theme.rememberBarScroll
+import org.openinterlinear.bible.ui.theme.verse
 import org.openinterlinear.bible.ui.uiLanguage
 
 /** The parts of the list, in order, by their key in evidence.json. */
@@ -103,9 +105,12 @@ fun EvidenceScreen(container: AppContainer, key: String, onBack: () -> Unit, onO
     val item by produceState<Evidence?>(null, lang, key) { value = store.evidence(lang).firstOrNull { it.key == key } }
     val find by produceState<Find?>(null, item) { value = item?.find?.takeIf { it.isNotEmpty() }?.let { f -> store.finds(lang).firstOrNull { it.key == f } } }
     val model by produceState<BibleObject?>(null, item) { value = item?.model?.takeIf { it.isNotEmpty() }?.let { m -> store.objects(lang).firstOrNull { it.key == m } } }
-    // In the Bible that the reader reads.
-    val text by produceState<VerseTextInfo?>(null, settings.verseText) { value = container.repository.verseTextOptions().firstOrNull { it.key == settings.verseText } }
-    val passage by produceState("", item, settings.verseText) { value = item?.let { container.repository.passage(it.refs.first(), settings.verseText) }.orEmpty() }
+    // In the Bible that the reader reads, or in one that has the passage.
+    val text by produceState<VerseTextInfo?>(null, item, settings.verseText) {
+        val key = item?.let { container.repository.textFor(settings.verseText, Ref.book(it.refs.first().verseId), lang) }
+        value = container.repository.verseTextOptions().firstOrNull { it.key == key }
+    }
+    val passage by produceState("", item, text) { value = item?.let { i -> text?.let { container.repository.passage(i.refs.first(), it.key) } }.orEmpty() }
     val bar = rememberBarScroll()
     val scroll = rememberScrollState()
     PageScaffold(
@@ -121,7 +126,7 @@ fun EvidenceScreen(container: AppContainer, key: String, onBack: () -> Unit, onO
             Text(e.date, Modifier.padding(top = Codex.space.xs), style = type.titleSmall, color = Codex.colors.rubric)
             if (passage.isNotEmpty()) InkCard(Modifier.padding(top = Codex.space.l), onClick = { onOpenVerse(e.refs.first().verseId) }) {
                 Eyebrow(stringResource(R.string.evidence_bible))
-                Text(passage, Modifier.padding(top = Codex.space.xs), style = type.bodyLarge)
+                Text(passage, Modifier.padding(top = Codex.space.xs), style = type.bodyLarge.verse())
                 Text(listOfNotNull(e.refs.first().label, text?.short).joinToString(" · "), Modifier.padding(top = Codex.space.xs), style = type.bodySmall, color = quiet)
             }
             InkCard(Modifier.padding(top = Codex.space.m)) {

@@ -56,6 +56,11 @@ class Page(val route: String, val kind: Kind, val name: String, val about: Strin
 class PageStore(private val bible: BibleRepository, private val objects: ObjectStore, private val family: FamilyRepository) {
     @Volatile private var kept: Pair<String, List<Page>>? = null
 
+    /** A language was downloaded or removed: list the pages again. */
+    fun forget() {
+        kept = null
+    }
+
     suspend fun pages(lang: String): List<Page> = kept?.takeIf { it.first == lang }?.second ?: withContext(Dispatchers.Default) {
         val atlas = bible.atlas(lang); val laws = objects.laws(lang); val people = family.family(lang)
         buildList {

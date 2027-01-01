@@ -3,12 +3,19 @@
 //
 // The verse texts carry no word numbers, so for each verse that names the person
 // (known from the Hebrew/Greek words) we look for the word that sounds most like the
-// name. Indic words are romanized first: Devanagari, Tamil and Telugu share one
-// Unicode layout, so one table serves all three. Telugu and Tamil add case endings
+// name. Indic words are romanized first: the scripts of India share one
+// Unicode layout, so one table serves them all. Telugu and Tamil add case endings
 // to names (యాకోబుకు "to Jacob"), so a word's beginnings, cut between syllables, are
 // candidates too. The spelling that wins across the person's verses is their name.
 
-const BLOCKS = [0x0900, 0x0b80, 0x0c00]; // Devanagari, Tamil, Telugu
+// Devanagari, Bengali and Assamese, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam
+const BLOCKS = [0x0900, 0x0980, 0x0a00, 0x0a80, 0x0b00, 0x0b80, 0x0c00, 0x0c80, 0x0d00];
+/** Languages written in these scripts; those in SILENT_A don't say the last "a" of a word (याकूब, যাকোব: Yakub, Yakob). */
+const INDIC_LANGS = new Set(['te', 'hi', 'ta', 'bn', 'mr', 'gu', 'kn', 'or', 'ml', 'pa', 'as', 'ur']);
+const SILENT_A = new Set(['hi', 'bn', 'mr', 'gu', 'pa', 'as', 'ur']);
+/** Letters of one script only: Bengali ৎ, Assamese ৰ and ৱ, Bengali and Odia য় (y), Malayalam letters without a vowel. */
+const OWN = { 'ৎ': 't', 'ৰ': 'r', 'ৱ': 'v', 'য়': 'y', 'ୟ': 'y', 'ൺ': 'n', 'ൻ': 'n', 'ർ': 'r', 'ൽ': 'l', 'ൾ': 'l', 'ൿ': 'k' };
+const NO_VOWEL = new Set('ৎൺൻർൽൾൿ');
 const CONSONANTS = {
   // ja is written for Hebrew z (జెబూలూను Zebulun), so it is read as z.
   0x15: 'k', 0x16: 'kh', 0x17: 'g', 0x18: 'gh', 0x19: 'n', 0x1a: 's', 0x1b: 's', 0x1c: 'z', 0x1d: 'z', 0x1e: 'n',
@@ -32,22 +39,26 @@ const offset = (cp) => {
   return -1;
 };
 
-/** Latin letters for an Indic word; [hindi] drops the silent final "a". */
-export function romanize(word, hindi = false) {
+/** Latin letters for an Indic word; [silent] drops the final "a" that is not said. */
+export function romanize(word, silent = false) {
   const cps = [...word].map((c) => c.codePointAt(0));
   let out = '';
   for (let i = 0; i < cps.length; i++) {
     const o = offset(cps[i]);
     if (o < 0) { out += String.fromCodePoint(cps[i]); continue; }
-    if (CONSONANTS[o]) {
-      let c = CONSONANTS[o];
+    const own = OWN[String.fromCodePoint(cps[i])];
+    if (own && NO_VOWEL.has(String.fromCodePoint(cps[i]))) { out += own; continue; }
+    if (own || CONSONANTS[o]) {
+      let c = own ?? CONSONANTS[o];
       if (offset(cps[i + 1]) === NUKTA) { c = { ph: 'f', k: 'q', d: 'r', dh: 'rh' }[c] ?? c; i++; }
       const next = offset(cps[i + 1]);
       out += c;
       if (next === VIRAMA) i++;
-      else if (SIGNS[next]) { out += SIGNS[next]; i++; } else if (!(hindi && i === cps.length - 1)) out += 'a';
+      else if (SIGNS[next]) { out += SIGNS[next]; i++; } else if (!(silent && i === cps.length - 1)) out += 'a';
     } else if (VOWELS[o]) out += VOWELS[o];
     else if (SIGNS[o]) out += SIGNS[o];
+    // Punjabi ੰ doubles an m or n (ਅੰਮੋਨੀ, ਯੂਹੰਨਾ); ੱ doubles the letter after it and has no sound of its own.
+    else if (o === 0x70) out += offset(cps[i + 1]) === 0x2e ? 'm' : 'n';
     else if (o === 0x02 || o === 0x01) out += 'n';
     else if (o === 0x03) out += 'h';
   }
@@ -93,9 +104,11 @@ export function distance(a, b) {
 }
 
 const WORD = /[\p{L}\p{M}]+/gu;
+/** Names in the languages with ENDINGS may have an invisible sign that keeps two letters apart (সল্‌মোন Salmon). */
+const JOINED = /[\p{L}\p{M}]+(?:[\u200c\u200d]+[\p{L}\p{M}]+)*/gu;
 /** Spanish names keep their hyphens (Obed-edom). */
 const HYPHENATED = /[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu;
-const INDIC = /[\u0900-\u097f\u0b80-\u0bff\u0c00-\u0c7f]/;
+const INDIC = /[\u0900-\u0d7f]/;
 
 /**
  * Where an Indic word may be cut: before a letter that starts a syllable. Tamil names
@@ -119,6 +132,93 @@ function syllablePrefixes(word, tamil) {
 }
 
 /**
+ * Marathi puts a vowel between a name and its ending (अब्राहाम, अब्राहामाने "by Abraham"; राहेल, राहेलीचा "of Rachel"), or
+ * changes the last one (सारा, सारेला "to Sarah"; नहेम्या, नहेम्याचा).
+ */
+const MARATHI = ['ांच्याकडे', 'ांच्या', 'ांना', 'ांनी', 'ांचा', 'ांची', 'ांचे', 'ांस', 'ांत', 'ां', ...['', 'ा', 'ी', 'े'].flatMap((v) =>
+  ['कडून', 'पासून', 'साठी', 'बरोबर', 'पर्यंत', 'च्या', 'मध्ये', 'कडे', 'हून', 'सह', 'शी', 'ने', 'नी', 'ला', 'चा', 'ची', 'चे', 'स', 'त', 'च', 'ही'].map((e) => v + e))];
+
+/** Gujarati endings: દાઉદે, દાઉદનો, મૂસાએ, હેબ્રોનમાં, ગાલીલથી, પલિસ્તીઓના. */
+const GUJARATI = ['', 'ઓ'].flatMap((v) => ['માંથી', 'માંના', 'માંનો', 'નાઓ', 'માં', 'નાં', 'ને', 'નો', 'ની', 'નું', 'ના', 'થી', 'એ', 'ે', 'ઓ', 'ય', ''].map((e) => v + e)).filter(Boolean);
+
+/**
+ * Kannada endings: ದಾವೀದನು, ದಾವೀದನಿಗೆ, ಸಾರಳನ್ನು, ಮೋಶೆಯ, ಕೊರಿಂಥಕ್ಕೆ, ಯೆರೂಸಲೇಮಿನಲ್ಲಿ. One that starts with a vowel sign
+ * (or ನ್ನು) stands on a name that ends in a consonant: ಯೆರೂಸಲೇಮ್.
+ */
+const KANNADA = [
+  ...['ನ', 'ಳ'].flatMap((v) => ['', 'ು', 'ೂ', 'ನ್ನು', 'ನ್ನೂ', 'ಿಗೆ', 'ಿಗೂ', 'ಿಗಾಗಿ', 'ಿಂದ', 'ಿಂದಲೂ', 'ಿಂದಲೇ', 'ೊಂದಿಗೆ', 'ೊಂದಿಗೂ', 'ೊಡನೆ', 'ಲ್ಲಿ', 'ಲ್ಲಿಯೂ', 'ೇ', 'ಾದ', 'ೆಂಬ', 'ೆಂಬವನು',
+    'ೆಂಬುವವನು', 'ೆಂಬುವನು', 'ಂತೆ', 'ಾಗಿ'].map((e) => v + e)),
+  'ವು', 'ವೂ', 'ವನ್ನು', 'ವನ್ನೂ', 'ದ', 'ದಲ್ಲಿ', 'ದಲ್ಲಿಯೂ', 'ದಲ್ಲಿದ್ದ', 'ದಲ್ಲಿರುವ', 'ದಿಂದ', 'ಕ್ಕೆ', 'ಕ್ಕೂ', 'ದವರು', 'ದವರೆಗೆ', 'ದವರೆಗೂ', 'ದವನಾದ',
+  ...['ಯ', 'ವಿ', 'ಿ'].flatMap((v) => (v === 'ಯ' ? ['', 'ು', 'ೂ', 'ನ್ನು', 'ನ್ನೂ', 'ಲ್ಲಿ', 'ಲ್ಲಿಯೂ', 'ಲ್ಲಿದ್ದ', 'ಲ್ಲಿರುವ', 'ಿಂದ', 'ವರು', 'ವರೆಗೆ', 'ವರೆಗೂ', 'ವನಾದ', 'ೆಂಬ', 'ಾದ']
+    : ['ನ', 'ನಲ್ಲಿ', 'ನಲ್ಲಿಯೂ', 'ನಲ್ಲಿದ್ದ', 'ನಲ್ಲಿರುವ', 'ನಿಂದ', 'ಗೆ', 'ಗೂ', 'ನವರು', 'ನವರೆಗೆ', 'ನವರೆಗೂ', 'ನವನಾದ', 'ಂದ']).map((e) => v + e)),
+  'ಗೆ', 'ಗೂ', 'ವೆಂಬ', 'ನ್ನು', 'ನ್ನೂ', 'ೆಂಬ', 'ೂ', 'ು',
+];
+
+/** Odia endings: ଦାଉଦଙ୍କର, ମୋଶାଙ୍କୁ, ଯିରୂଶାଲମରେ, ମିସରରୁ, ମୋୟାବୀୟମାନଙ୍କର, ଗିଲୀୟଦସ୍ଥ. */
+const ODIA = ['ମାନଙ୍କଠାରୁ', 'ମାନଙ୍କଠାରେ', 'ମାନଙ୍କର', 'ମାନଙ୍କୁ', 'ମାନଙ୍କ', 'ମାନେ', 'ଙ୍କଠାରେ', 'ଙ୍କଠାରୁ', 'ଙ୍କଦ୍ୱାରା', 'ଙ୍କର', 'ଙ୍କୁ', 'ଙ୍କ', 'ଠାରେ', 'ଠାରୁ', 'ଦ୍ୱାରା', 'ସ୍ଥିତ', 'ସ୍ଥ', 'କୁ', 'ରେ', 'ରୁ', 'ର'];
+
+/**
+ * Malayalam endings: ദാവീദിന്‍റെ, അഹരോനോട്, മോശെയുടെ, യേശുവിനെ, യെരൂശലേമിൽ. One that starts with a vowel sign stands on a name that
+ * ends in a consonant, which then has its own letter again: അഹരോൻ, ശമൂവേൽ, യെരൂശലേം, ദാവീദ്.
+ */
+const MALAYALAM = [
+  ...['ിന്\u200dറെ', 'ിന്റെ', 'ിൻ്റെ', '്\u200dറെ', '്റെ', 'ിനെ', 'െ', 'ിനോട്', 'ിനോട', 'ോട്', 'ോട', 'ിന്', 'ിന', 'ിനാൽ', 'ാൽ', 'ിൽ', 'ില', 'ിൽനിന്ന്', 'ിൽനിന്ന', 'ിലേക്ക്', 'ിലേക്ക']
+    .flatMap((e) => (/[്ൽ]$/.test(e) ? [e] : /[റനല]െ$|െ$/.test(e) ? [e, `${e}യും`] : [`${e}ു`, `${e}ും`, ...(e === 'ില' ? ['ിലെ', 'ിലേയും', 'ിലെയും'] : [])])),
+  'ിനോടുകൂടെ', 'ിനെക്കുറിച്ച്', 'ിനുവേണ്ടി', 'ിങ്കൽ', 'ിന്മേൽ', 'ിൻ', 'ും', 'േ', 'ോ', '്', 'ു',
+  ...['യുടെ', 'യുടെയും', 'യെ', 'യെയും', 'യോട്', 'യോടു', 'യോടും', 'യും', 'യിൽ', 'യിലെ', 'യിലും', 'യിലെയും', 'യിലേക്ക്', 'യിലേക്കു', 'യിൽനിന്ന്', 'യിൽനിന്നു', 'യ്ക്ക്', 'യ്ക്കും', 'യ്ക്കു', 'ക്ക്', 'ക്കും', 'ക്കു', 'യേ', 'യോ', 'യാൽ'],
+  ...['വിന്\u200dറെ', 'വിൻ്റെ', 'വിന്\u200dറെയും', 'വിനെ', 'വിനെയും', 'വിനോട്', 'വിനോടു', 'വിനോടും', 'വിന്', 'വിനു', 'വിനും', 'വിൽ', 'വിലെ', 'വിലും', 'വും', 'വേ', 'വോ'],
+];
+const CHILLU = { ന: 'ൻ', ല: 'ൽ', ര: 'ർ', ള: 'ൾ', ണ: 'ൺ', മ: 'ം' };
+/** One way of writing the letters without a vowel: ശൗല്‍ is ശൗൽ. */
+const oneChillu = (text) => text.replace(/([നരലളണ])്\u200d(?!റ)/g, (_, c) => CHILLU[c]);
+
+/** Punjabi writes "of", "to" and "in" as words of their own; only the plural and "from" are endings: ਫ਼ਲਿਸਤੀਆਂ, ਮਿਸਰੋਂ. */
+const PUNJABI = ['ਆਂ', 'ੋਂ', 'ਓਂ'];
+
+/** Assamese endings: দায়ূদৰ, মোচিক, যীচুৱে, যিহোৱাই, যিৰূচালেমলৈ, লেবীয়াসকলৰ. */
+const ASSAMESE = [...['সকল', 'বোৰ', 'হঁত', 'জন'].flatMap((v) => ['ৰ', 'ক', 'ে', 'লৈ', 'ত', ''].map((e) => v + e)),
+  'তকৈ', 'লৈকে', 'লৈও', 'েৰে', 'ৰেই', 'ৰে', 'য়েও', 'ৱেও', 'েও', 'য়েই', 'ৱেই', 'েই', 'য়ে', 'ৱে', 'কেই', 'কে', 'কো', 'তো', 'তে', 'হে', 'লৈ', 'ে', 'ই', 'ক', 'ত', 'ৰ', 'ো', 'ও'].map((e) => e.normalize('NFC'));
+/** The text writes Bengali র for Assamese ৰ here and there. */
+const assameseR = (text) => text.replaceAll('র', 'ৰ');
+
+/** Bengali endings, "of", "to", "in", "they": যিহূদার, দায়ূদকে, যাকোবের, মিশরে. */
+const ENDINGS = { mr: MARATHI, gu: GUJARATI, kn: KANNADA, or: ODIA, ml: MALAYALAM, pa: PUNJABI, as: ASSAMESE, bn: ['দেরকে', 'য়েরা', 'য়ের', 'েরা', 'ের', 'দের', 'কে', 'তে', 'রা', 'য়', 'র', 'ে', 'ও', 'ই'] };
+
+/** [word] itself and without each ending it may have. */
+const stems = (word, endings) => [word, ...endings.filter((e) => word.endsWith(e)).map((e) => without(word, e)).filter((s) => s && [...s].length >= 2),
+  // Malayalam writes a name and what follows it as one word: എഫ്രയീംമലനാട് "the hills of Ephraim".
+  ...(endings === MALAYALAM ? [...word.matchAll(/[ംൻൽർൾൺ](?=.)/g)].filter((m) => m.index >= 2).map((m) => word.slice(0, m.index + 1)) : [])];
+
+/** [word] without its [ending], as it is written then, or null: "in" is য় only after আ (যিহূদায়, but হনানিয় is a name), and ৎ is ত before a vowel (কহাতের, কহাৎ). */
+function without(word, ending) {
+  // Odia keeps an invisible sign between a last consonant and an ending (ଯୋୟାଶ୍ର): it goes with the ending.
+  const s = /[\u0b00-\u0b7f]$/.test(word) ? word.slice(0, -ending.length).replace(/[\u200c\u200d]+$/, '') : word.slice(0, -ending.length);
+  if (ending === 'য়' && !s.endsWith('া')) return null;
+  if (/[\u0d00-\u0d7f]/.test(ending)) {
+    if (ending === '്' && !CHILLU[s.at(-1)]) return null; // ദാവീദ് is the name; അഹരോന് "to Aaron" is not
+    if (/^\p{M}/u.test(ending)) return CHILLU[s.at(-1)] ? s.slice(0, -1) + CHILLU[s.at(-1)] : /[ക-ഹ]$/.test(s) ? `${s}\u0d4d` : /[ൻൽർൾൺ]$/.test(s) ? s : null;
+    // സെരായാവിന്‍റെ is of സെരായാവ്, യേശുവിന്‍റെ of യേശു.
+    return /[്ംൻൽർൾൺ]$/.test(s) || (ending[0] === 'വ' && /[ാേ]$/.test(s)) ? null : s;
+  }
+  if (/[\u0c80-\u0cff]/.test(ending) && (/^\p{M}/u.test(ending) || /^ನ್ನ/.test(ending))) return /[\u0c95-\u0cb9]$/.test(s) ? `${s}\u0ccd` : null;
+  return /^\p{M}/u.test(ending) && s.endsWith('ত') && !s.endsWith('\u09cdত') ? `${s.slice(0, -1)}ৎ` : s;
+}
+
+/**
+ * [word] without its ending, if the text also has the bare name on its own and often enough (আশের "Asher" is not
+ * an ending on আশ), and [close] says that it still sounds like the name.
+ */
+function bareName(word, endings, whole, close) {
+  for (let name = word; ;) {
+    const shorter = endings.filter((e) => name.endsWith(e)).map((e) => without(name, e))
+      .filter((s) => s && [...s].length >= 2 && !s.endsWith('\u09cd') && (whole.get(s) ?? 0) >= Math.max(2, 0.15 * (whole.get(name) ?? 0)) && close(s, name))
+      .sort((a, b) => (whole.get(b) ?? 0) - (whole.get(a) ?? 0))[0];
+    if (!shorter) return name;
+    name = shorter;
+  }
+}
+
+/**
  * A Tamil name without the vowel its ending brought: ரூத்து → ரூத் (the doubled letter goes
  * too), பினெகாசு → பினெகாஸ் (s is written ச between vowels). Null after ய or வ, which only
  * join the ending on (ஏசாவின் "of Esau" is ஏசா, a cut of its own).
@@ -137,17 +237,25 @@ function tamilEnding(cps) {
  * spelling sounded like the name across the verses).
  */
 export function mineNames(people, texts, lang) {
-  const indic = ['te', 'hi', 'ta'].includes(lang);
-  const keyCache = new Map();
+  if (lang === 'ml') texts = new Map([...texts].map(([id, t]) => [id, oneChillu(t)]));
+  if (lang === 'as') texts = new Map([...texts].map(([id, t]) => [id, assameseR(t.normalize('NFC'))]));
+  const indic = INDIC_LANGS.has(lang);
+  const keyCache = new Map(), cuts = new Map();
+  const cutsOf = (word) => {
+    let c = cuts.get(word);
+    if (!c) { c = ENDINGS[lang] ? stems(word, ENDINGS[lang]) : INDIC_LANGS.has(lang) && lang !== 'hi' ? syllablePrefixes(word, lang === 'ta') : [word]; cuts.set(word, c); }
+    return c;
+  };
   const keyOf = (w) => {
     let k = keyCache.get(w);
-    if (k === undefined) { k = soundKey(indic ? romanize(w, lang === 'hi') : w); keyCache.set(w, k); }
+    if (k === undefined) { k = soundKey(indic ? romanize(w, SILENT_A.has(lang)) : w); keyCache.set(w, k); }
     return k;
   };
-  const words = lang === 'es' ? HYPHENATED : WORD;
+  const words = lang === 'es' ? HYPHENATED : ENDINGS[lang] ? JOINED : WORD;
   // The 1909 Spanish Bible spells one name in several ways (Tiras, Thiras), and Tamil
   // endings change a name's last letter: spellings that sound the same are counted together.
-  const together = lang === 'es' || lang === 'ta';
+  // Marathi shortens a vowel before an ending (दावीद, दाविदाने).
+  const together = lang === 'es' || lang === 'ta' || lang === 'mr' || lang === 'gu' || lang === 'kn' || lang === 'ml' || lang === 'pa' || lang === 'as';
   // Words that stand alone somewhere in the text: a name cut out of a longer word must be one of them.
   const whole = new Map();
   for (const text of texts.values()) for (const m of text.matchAll(words)) whole.set(m[0], (whole.get(m[0]) ?? 0) + 1);
@@ -169,13 +277,13 @@ export function mineNames(people, texts, lang) {
       for (const m of text.matchAll(words)) {
         const word = m[0];
         if (indic ? !INDIC.test(word) : !/^\p{Lu}/u.test(word)) continue;
-        for (const cand of indic && lang !== 'hi' ? syllablePrefixes(word, lang === 'ta') : [word]) {
+        for (const cand of cutsOf(word)) {
           const k = keyOf(cand);
           if (k.length < 2) continue;
           // Distance to the closest reference, relative to its length; a cut-off ending costs a little.
           let d = Infinity;
           for (const r of refs) d = Math.min(d, distance(k, r) / Math.max(3, r.length));
-          if (cand !== word) d += whole.has(cand) ? 0.02 : 0.12;
+          if (cand !== word) d += whole.has(cand) ? 0.02 : lang === 'kn' ? 0.04 : 0.12; // a Kannada name hardly ever stands without an ending
           if (!best || d < best.d) best = { d, cand, word };
         }
       }
@@ -186,6 +294,18 @@ export function mineNames(people, texts, lang) {
         votes.set(best.cand, v);
       }
     }
+    if (ENDINGS[lang]) {
+      const far = (w) => Math.min(...refs.map((r) => distance(keyOf(w), r) / Math.max(3, r.length)));
+      for (const [cand, x] of [...votes]) {
+        const bare = bareName(cand, ENDINGS[lang], whole, (s, w) => far(s) <= Math.min(0.55, far(w) + 0.15));
+        if (bare === cand) continue;
+        votes.delete(cand);
+        const g = votes.get(bare) ?? { score: 0, words: new Map() };
+        g.score += x.score;
+        for (const [w, n] of x.words) g.words.set(w, (g.words.get(w) ?? 0) + n);
+        votes.set(bare, g);
+      }
+    }
     let [name, v] = [...votes].sort((a, b) => b[1].score - a[1].score)[0] ?? [];
     if (!name) continue;
     if (together) {
@@ -194,7 +314,7 @@ export function mineNames(people, texts, lang) {
         const g = groups.get(keyOf(cand)) ?? { score: 0, best: 0, name: null, words: new Map() };
         g.score += x.score;
         // Of these, the spelling found most; in Tamil one that stands alone in the text first.
-        const rank = x.score + (lang === 'ta' && whole.has(cand) ? 100 : 0);
+        const rank = x.score + ((lang === 'ta' || lang === 'mr' || lang === 'gu' || lang === 'ml' || lang === 'pa' || lang === 'as') && whole.has(cand) ? 100 : 0);
         if (rank > g.best) { g.best = rank; g.name = cand; }
         for (const [w, n] of x.words) g.words.set(w, (g.words.get(w) ?? 0) + n);
         groups.set(keyOf(cand), g);
@@ -208,7 +328,7 @@ export function mineNames(people, texts, lang) {
     // A nation is named in full ("అమోరీయులు"), not by the part that sounds like its founder.
     // Telugu: the plural itself (అమోరీయులు), not the form before a noun (అమోరీయుల దేశం).
     const forms = [...v.words].sort((a, b) => b[1] - a[1]).map((w) => w[0]);
-    const plural = lang === 'te' ? forms.find((w) => w.endsWith('ులు')) ?? (forms[0].endsWith('ుల') ? `${forms[0]}ు` : null) : null;
+    const plural = lang === 'as' ? forms.map((w) => w.match(/^.*ীয\u09bc(?:া)?(?=সকল|বোৰ|[ৰক]?$)/u)?.[0]).find(Boolean)?.concat('সকল') : lang === 'pa' ? forms[0].replace(/ਆਂ$/, '') : lang === 'ml' ? forms.map((w) => w.match(/^.*യ(?=ർ|ര[ുെോി]|രാ)/)?.[0]).find(Boolean)?.concat('ർ') : lang === 'or' ? forms.map((w) => w.match(/^.*ୀ(?:ୟ|ଯ଼)(?=ମାନ|ଙ୍କ|ର?$)/u)?.[0]).find(Boolean)?.concat('ମାନେ') : lang === 'kn' ? forms.map((w) => w.match(/^.*?ಯರ(?=ು|ನ್ನು|ಿಗೆ|ಿಂದ|ಲ್ಲಿ|ೂ|$)|^.*್ಯರ(?=ು|ನ್ನು|ಿಗೆ|ಿಂದ|ಲ್ಲಿ|ೂ|$)/)?.[0]).find(Boolean)?.concat('ು') : lang === 'te' ? forms.find((w) => w.endsWith('ులు')) ?? (forms[0].endsWith('ుల') ? `${forms[0]}ు` : null) : null;
     const shown = p.group ? plural ?? forms[0] : name;
     result.set(p.key, { name: shown, score: v.score / Math.max(1, counted), verses: counted });
   }

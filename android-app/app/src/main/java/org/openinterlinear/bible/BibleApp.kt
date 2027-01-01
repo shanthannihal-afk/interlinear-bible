@@ -16,6 +16,7 @@ class BibleApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        CrashLog.keep(this)
         container = AppContainer(this)
         // An app update clears the alarm; set the next reading reminder again.
         val plan = Reminders.savedPlan(this)
@@ -36,9 +37,23 @@ class AppContainer(context: Context) {
     /** The pages of the app by their names, for the search. */
     val pages = org.openinterlinear.bible.data.PageStore(repository, objects, family)
     /** The hills, land names and old roads of the maps. */
-    val land = org.openinterlinear.bible.data.LandStore(context)
+    val land = org.openinterlinear.bible.data.LandStore(context, repository)
     val settings = SettingsStore(context)
     /** Bookmarks, highlights, notes and reading-plan progress. */
     val user = UserStore(context)
     val pronouncer = Pronouncer(context)
+
+    init {
+        downloads.onLanguage = { lang ->
+            repository.forget(lang)
+            family.forget(lang)
+            objects.forget(lang)
+            land.forget(lang)
+            pages.forget()
+            val here = lang in repository.packs().map { it.lang }
+            if (!here) settings.update { it.without(lang) }
+            // Whoever fetches the language that the app is shown in wants to read in it.
+            else if (AppLanguage.shown(context, AppLanguage.current(context)) == lang) settings.update { it.followLanguage("en", lang, setOf(lang), emptySet(), null) }
+        }
+    }
 }

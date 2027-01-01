@@ -346,6 +346,31 @@
     <string name="about_credits">యాప్ గురించి, కృతజ్ఞతలు</string>
     <string name="about_credits_link">మూలాలు, లైసెన్సులు, కృతజ్ఞతలు</string>
     <string name="app_version">వెర్షన్ %1$s</string>
+    <string name="glory">దేవుని మహిమ కొరకు, కేవలం దేవుని మహిమ కొరకే చేయబడింది</string>
+    <string name="terms_title">ఉపయోగ నిబంధనలు</string>
+    <string name="terms_what_title">ఈ యాప్ ఏమిటి</string>
+    <string name="terms_what">ఈ యాప్ బైబిల్ నుండి, ప్రచురించబడిన నిజమైన మూలాల నుండి సమాచారాన్ని ఒకచోట చేర్చి, వచనం, చిత్రాలు, పటాలు, 3D వస్తువులుగా చూపిస్తుంది.</string>
+    <string name="terms_author_title">రచయిత కాదు</string>
+    <string name="terms_author">ఈ యాప్‌ను నేను తయారు చేశాను, కానీ బైబిల్‌కు గానీ, దాని అనువాదాలకు గానీ, ఇతర మూలాలకు గానీ నేను రచయితను కాను. అవి “మూలాలు, లైసెన్సులు, కృతజ్ఞతలు” పేజీలో పేర్కొన్నవారికి చెందినవి; వారి లైసెన్సుల ప్రకారమే ఇక్కడ ఉపయోగించబడ్డాయి.</string>
+    <string name="terms_pictures_title">చిత్రాలు, పటాలు, 3D వస్తువులు</string>
+    <string name="terms_pictures">3D వస్తువులు, గీసిన చిత్రాలు, పటాలు బైబిల్, ఇతర మూలాలు వర్ణించినదాని దృశ్య రూపాలు. అవి ఎలా ఉండి ఉండవచ్చో చూపిస్తాయి.</string>
+    <string name="terms_mistakes_title">తప్పులు</string>
+    <string name="terms_mistakes">నేనూ మనిషినే; సరిచూసేటప్పుడు నా దృష్టికి రాని తప్పులు ఈ యాప్‌లో ఉండవచ్చు. కొన్ని అనువాదాలు కంప్యూటర్ చేసినవి. మీకు కనిపించిన ప్రతి తప్పును సెట్టింగ్‌లలోని “సమస్యను తెలియజేయండి” ద్వారా దయచేసి తెలియజేయమని మీ అందరినీ కోరుతున్నాను, అప్పుడు దాన్ని సరిచేయవచ్చు. మీకు ముఖ్యమైన వాటిని బైబిల్‌లోనే, మూలాలలోనే సరిచూసుకోండి.</string>
+    <string name="terms_use_title">మీ స్వంత విచక్షణ</string>
+    <string name="terms_use">ఈ యాప్‌ను ఎలా ఉపయోగించాలి, దాని నుండి ఏ నిర్ణయానికి రావాలి అనేది మీ స్వంత విచక్షణకు సంబంధించినది. ఇది ఉచితం; ఎలాంటి హామీ లేకుండా ఉన్నది ఉన్నట్టుగా ఇవ్వబడుతోంది.</string>
+    <string name="terms_understood">నాకు అర్థమైంది</string>
+    <string name="support">సహాయం, మద్దతు</string>
+    <string name="report_title">సమస్యను తెలియజేయండి</string>
+    <string name="report_intro">ఏది పని చేయడం లేదో, ఏది తప్పుగా ఉందో మాకు చెప్పండి. నివేదికను మీరే పంపుతారు; అందులో ఉన్నదంతా ఈ పేజీలో కనిపిస్తుంది.</string>
+    <string name="report_what">ఏమి జరిగింది?</string>
+    <string name="report_hint">మీరు ఏ పేజీలో ఉన్నారు, ఏమి చేశారు, ఏమి కనిపించింది?</string>
+    <string name="report_email">ఈమెయిల్ ద్వారా పంపండి</string>
+    <string name="report_github">GitHubలో తెలియజేయండి</string>
+    <string name="report_github_note">GitHub అందరికీ కనిపిస్తుంది: నివేదికను ఎవరైనా చదవగలరు. అక్కడ మీకు ఉచిత ఖాతా ఉండాలి.</string>
+    <string name="report_share">నివేదికను పంచుకోండి</string>
+    <string name="report_details">మీ నివేదికతో పాటు వెళ్లేది</string>
+    <string name="report_crash">యాప్ చివరిసారి ఆగిపోయినప్పటి వివరాలను చేర్చండి</string>
+    <string name="report_copied">దీనికి తగిన యాప్ ఈ ఫోన్‌లో లేదు. నివేదిక కాపీ చేయబడింది.</string>
     <plurals name="chapter_count">
         <item quantity="one">%d అధ్యాయం</item>
         <item quantity="other">%d అధ్యాయాలు</item>
@@ -359,6 +384,7 @@
     <string name="bibles_title">బైబిళ్లు</string>
     <string name="bibles_settings_link">మరిన్ని బైబిళ్లను డౌన్‌లోడ్ చేయండి, లేదా ఫైల్ నుండి చేర్చండి</string>
     <string name="bibles_intro">“అంతర్నిర్మితం” అని ఉన్న బైబిళ్లు ఎప్పుడూ ఈ ఫోన్‌లోనే ఉంటాయి. మిగతావి ఒక్కొక్కటి సుమారు 1 MB: డౌన్‌లోడ్ చేయండి, లేదా ఎవరైనా పంపిన ఫైల్‌ను చేర్చండి. ఫోన్‌లో ఉన్న బైబిల్‌ను తాకితే దానితో చదవవచ్చు.</string>
+    <string name="bibles_more_soon">మరిన్ని బైబిల్ అనువాదాలు, భాషలు త్వరలో చేర్చబడతాయి.</string>
     <string name="bibles_add_file">ఫైల్ నుండి బైబిల్ చేర్చండి</string>
     <string name="bibles_built_in">అంతర్నిర్మితం</string>
     <string name="bibles_downloaded">ఈ ఫోన్‌లో ఉంది</string>
@@ -368,6 +394,9 @@
     <string name="bibles_size_mb">%1$.1f MB</string>
     <string name="bibles_ot_only">పాత నిబంధన మాత్రమే</string>
     <string name="bibles_nt_only">క్రొత్త నిబంధన మాత్రమే</string>
+    <string name="bibles_more_languages">మరిన్ని భాషలు</string>
+    <string name="bibles_nt_and_ot">క్రొత్త నిబంధన, పాత నిబంధనలోని %1$d పుస్తకాలు</string>
+    <string name="bible_without_book">ఈ పుస్తకం %1$s బైబిల్‌లో లేదు. ఇక్కడ చూపిస్తున్నది: %2$s.</string>
     <string name="bibles_reading">ఇప్పుడు చదువుతున్నది</string>
     <string name="bibles_more_actions">%1$s కోసం మరిన్ని</string>
     <string name="bibles_share_file">ఫైల్‌గా పంపండి</string>
@@ -421,4 +450,7 @@
     <!-- On a map or an object, for a remote control or a keyboard. -->
     <string name="keys_hold">OK నొక్కి, బాణం బటన్లతో కదపండి</string>
     <string name="keys_held">బాణం బటన్లతో కదపండి. ఆపడానికి Back నొక్కండి.</string>
+    <!-- A language that is downloaded: its Bible, meanings and the texts of all pages -->
+    <string name="language_get">అన్నీ %1$sలో</string>
+    <string name="language_get_about">బైబిల్, పదాల అర్థాలు, అన్ని పేజీలు %1$sలో: ఒక్కసారి డౌన్‌లోడ్ చేస్తే ఇంటర్నెట్ లేకుండా పనిచేస్తాయి. అప్పటివరకు అవి ఇంగ్లీషులో ఉంటాయి.</string>
 </resources>

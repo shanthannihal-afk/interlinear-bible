@@ -1,9 +1,11 @@
 // Compresses the databases for the app: out/*.db -> android-app/app/bible-data/*.db.br.
 // The extra Bibles (out/text-*.db) become compact text, text-*.txt.br (see textLines):
 // those in the APK go to bible-data/ too, Bibles of one language together in one file
-// (see together); the downloads go to out/downloads/, to be
-// uploaded as the assets of the GitHub release DOWNLOADS.tag, and are listed with
-// their size and SHA-256 in bible-data/bibles.json, which the app reads.
+// (see together); the downloads go to out/downloads/<release>/, to be
+// uploaded as the assets of that GitHub release (RELEASES), and are listed with
+// their size and SHA-256 in bible-data/bibles.json, which the app reads. So are the
+// languages that are not in the APK (PACKS with download): out/downloads/languages-1/pack-<lang>.db.br,
+// once that release is to be offered (LANGUAGES.listed).
 //
 // The compressed files are committed, so the app builds from a plain checkout
 // (F-Droid builds it that way) without downloading the sources again.
@@ -20,7 +22,7 @@ import { promisify } from 'node:util';
 import { brotliCompress, constants } from 'node:zlib';
 import { OUT_DIR as OUT, ROOT } from './paths.mjs';
 import { correct } from './renumber.mjs';
-import { DOWNLOADS, EXTRA_TEXTS } from './sources.mjs';
+import { EXTRA_TEXTS, LANGUAGES, LANGUAGE_NAMES, PACKS, RELEASES } from './sources.mjs';
 
 const APP = join(ROOT, '..', 'android-app', 'app', 'bible-data');
 const DOWNLOAD_DIR = join(OUT, 'downloads');
@@ -31,7 +33,7 @@ const previous = existsSync(CATALOG) ? JSON.parse(readFileSync(CATALOG, 'utf8'))
 rmSync(APP, { recursive: true, force: true });
 rmSync(DOWNLOAD_DIR, { recursive: true, force: true });
 mkdirSync(APP, { recursive: true });
-mkdirSync(DOWNLOAD_DIR, { recursive: true });
+for (const tag of [...Object.keys(RELEASES), LANGUAGES.tag]) mkdirSync(join(DOWNLOAD_DIR, tag), { recursive: true });
 
 const compress = promisify(brotliCompress);
 /** Compressing takes minutes; what has been compressed before is kept in out/packed/, named by what it was made from. */
@@ -53,6 +55,7 @@ const brotli = async (data) => {
 
 const texts = new Map(EXTRA_TEXTS.map((t) => [t.key, t]));
 const catalog = [];
+const languages = new Map(PACKS.filter((p) => p.download).map((p) => [`pack-${p.lang}.db`, p]));
 const files = readdirSync(OUT).filter((f) => f.endsWith('.db')).sort().flatMap((name) => {
   const data = name === 'bible-core.db' ? slim(join(OUT, name)) : readFileSync(join(OUT, name));
   const key = /^text-(.+)\.db$/.exec(name)?.[1];
@@ -79,7 +82,7 @@ for (const lang of new Set(EXTRA_TEXTS.map((t) => t.lang))) {
 let raw = 0, packed = 0, downloads = 0;
 for (const { name, key, text, data, file, out } of files) {
   if (text && !text.bundled) {
-    writeFileSync(join(DOWNLOAD_DIR, file), out);
+    writeFileSync(join(DOWNLOAD_DIR, text.release, file), out);
     const db = new DatabaseSync(join(OUT, name), { readOnly: true });
     const sent = new Map(db.prepare('SELECT verse_id, text FROM verse_text').all().map((r) => [r.verse_id, r.text]));
     // Verse numbers that the released file has wrong, put right on the phone (renumber.mjs).
@@ -89,8 +92,19 @@ for (const { name, key, text, data, file, out } of files) {
     db.close();
     catalog.push({
       key, lang: text.lang, short: text.short, translation: text.translation, license: text.license,
-      notice: text.notice, testament: text.testament, verses, size: out.length,
-      sha256: createHash('sha256').update(out).digest('hex'), url: `${DOWNLOADS.base}/${file}`, fix,
+      notice: text.notice, testament: text.testament, otBooks: text.otBooks, verses, size: out.length,
+      sha256: createHash('sha256').update(out).digest('hex'), url: `${RELEASES[text.release].base}/${file}`, fix,
+    });
+    downloads += out.length;
+  } else if (languages.has(name)) {
+    const p = languages.get(name);
+    writeFileSync(join(DOWNLOAD_DIR, LANGUAGES.tag, file), out);
+    const db = new DatabaseSync(join(OUT, name), { readOnly: true });
+    const verses = db.prepare('SELECT COUNT(*) n FROM verse_text').get().n;
+    db.close();
+    if (LANGUAGES.listed) catalog.push({
+      key: p.lang, lang: p.lang, short: 'IRV', translation: p.translation, license: p.license, notice: p.copyright, testament: 'all',
+      verses, size: out.length, sha256: createHash('sha256').update(out).digest('hex'), url: `${LANGUAGES.base}/${file}`,
     });
     downloads += out.length;
   } else {
@@ -98,21 +112,23 @@ for (const { name, key, text, data, file, out } of files) {
     raw += data.length;
     packed += out.length;
   }
-  console.log(`${file.padEnd(22)} ${mb(data.length)} -> ${mb(out.length)}${text && !text.bundled ? '  (download)' : ''}`);
+  console.log(`${file.padEnd(22)} ${mb(data.length)} -> ${mb(out.length)}${(text && !text.bundled) || languages.has(name) ? '  (download)' : ''}`);
 }
 
 // In the app's order: by language as the app lists them, then as in sources.mjs.
-const LANGS = ['en', 'te', 'hi', 'ta', 'es'];
+const LANGS = ['en', 'te', 'hi', 'ta', 'es', ...Object.keys(LANGUAGE_NAMES)];
 const order = [...texts.keys()];
 catalog.sort((a, b) => LANGS.indexOf(a.lang) - LANGS.indexOf(b.lang) || order.indexOf(a.key) - order.indexOf(b.key));
-writeFileSync(CATALOG, JSON.stringify({ tag: DOWNLOADS.tag, bibles: catalog }, null, 1) + '\n');
+const unnamed = catalog.filter((c) => !LANGS.includes(c.lang)).map((c) => c.key);
+if (unnamed.length) throw new Error(`no name for the language of ${unnamed.join(', ')} (LANGUAGE_NAMES)`);
+writeFileSync(CATALOG, JSON.stringify({ tag: 'bibles-1', languages: LANGUAGE_NAMES, bibles: catalog }, null, 1) + '\n');
 
-const changed = previous?.tag === DOWNLOADS.tag
-  ? catalog.filter((c) => previous.bibles.some((p) => p.key === c.key && p.sha256 !== c.sha256)).map((c) => c.key)
-  : [];
+// The files of a release that is public must stay as they are.
+const changed = (previous?.bibles ?? []).filter((p) => catalog.some((c) => p.url === c.url && p.sha256 !== c.sha256))
+  .map((p) => p.key).filter((key) => RELEASES[texts.get(key)?.release]?.published);
 if (changed.length) {
-  console.error(`\nThese downloads changed but the release tag is still ${DOWNLOADS.tag}: ${changed.join(', ')}.`
-    + '\nBump DOWNLOADS.tag in sources.mjs and upload a new release (README: "Downloadable Bibles").');
+  console.error(`\nThese downloads changed but their release is public already: ${changed.join(', ')}.`
+    + '\nGive them a new release in sources.mjs (RELEASES) and upload it (README: "Downloadable Bibles").');
   process.exitCode = 1;
 }
 
@@ -173,7 +189,7 @@ function together(texts) {
   return Buffer.from(Array.from({ length: longest }, (_, i) => lines.map((l) => l[i] ?? '\u0004').join('\n')).join('\n'));
 }
 console.log(`total ${mb(raw)} -> ${mb(packed)} in android-app/app/bible-data/`);
-console.log(`${catalog.length} downloads, ${mb(downloads)} in out/downloads/ (release ${DOWNLOADS.tag}), listed in bible-data/bibles.json`);
+console.log(`${catalog.length} downloads, ${mb(downloads)} in out/downloads/, listed in bible-data/bibles.json`);
 
 function mb(n) {
   return `${(n / 1e6).toFixed(1)} MB`;

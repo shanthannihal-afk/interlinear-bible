@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.openinterlinear.bible.AppLanguage
 
 /**
  * The free Bibles that are not inside the APK. data-pipeline/src/package.mjs lists them
@@ -23,6 +24,8 @@ import org.json.JSONObject
  * assets of a GitHub release of this project. The app fetches one only when the reader
  * taps Download; nothing else goes over the internet. A Bible can also be added from a
  * file shared by someone else (WhatsApp, Bluetooth…), for phones without data.
+ * A whole language (its Bible, meanings and the texts of all pages) is an entry like
+ * the others; its key is the language alone ("bn").
  */
 class BibleDownloads(context: Context, private val db: BibleDatabase) {
     private val appContext = context.applicationContext
@@ -37,13 +40,17 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
         val translation: String,
         val license: String,
         val notice: String,
-        /** "all", "ot" or "nt". */
+        /** "all", "ot", "nt", or "nt+": the New Testament and [otBooks] books of the Old. */
         val testament: String,
+        val otBooks: Int,
         val verses: Int,
         val size: Long,
         val sha256: String,
         val url: String,
-    )
+    ) {
+        /** A whole language, not one more Bible. */
+        val isLanguage get() = BibleDatabase.isLanguage(key)
+    }
 
     sealed interface State {
         data object Available : State
@@ -58,13 +65,16 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
 
     val catalog: List<Entry> by lazy {
         val root = JSONObject(appContext.assets.open(CATALOG).bufferedReader().use { it.readText() })
+        root.getJSONObject("languages").let { names ->
+            AppLanguage.ofBibles = names.keys().asSequence().associateWith { tag -> names.getJSONArray(tag).let { AppLanguage.Name(it.getString(0), it.getString(1)) } }
+        }
         val list = root.getJSONArray("bibles")
         (0 until list.length()).map { i ->
             val o = list.getJSONObject(i)
             Entry(
                 key = o.getString("key"), lang = o.getString("lang"), short = o.getString("short"),
                 translation = o.getString("translation"), license = o.getString("license"),
-                notice = o.getString("notice"), testament = o.getString("testament"), verses = o.getInt("verses"),
+                notice = o.getString("notice"), testament = o.getString("testament"), otBooks = o.optInt("otBooks"), verses = o.getInt("verses"),
                 size = o.getLong("size"), sha256 = o.getString("sha256"), url = o.getString("url"),
             )
         }
@@ -88,6 +98,17 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
         }
     }
 
+    /** Told of a language that came or went, before [changes] goes up: what was read of it is out of date. */
+    var onLanguage: suspend (String) -> Unit = {}
+
+    private suspend fun changed(key: String) {
+        if (BibleDatabase.isLanguage(key)) onLanguage(key)
+        _changes.update { it + 1 }
+    }
+
+    /** The download of the app's language [lang], if it isn't in the APK. */
+    fun language(lang: String): Entry? = catalog.firstOrNull { it.key == lang }
+
     fun clearFailure() {
         _failures.value = null
     }
@@ -103,8 +124,8 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
                 fetchFile(entry.url, entry.size, MAX_SIZE, tmp) { set(key, State.Downloading(it)) }
                 if (sha256(tmp) != entry.sha256) throw Failure(Problem.DAMAGED)
                 db.addDownloaded(key, tmp)
+                changed(key)
                 set(key, State.Downloaded)
-                _changes.update { it + 1 }
             } catch (e: Exception) {
                 set(key, if (db.isDownloaded(key)) State.Downloaded else State.Available)
                 if (e !is kotlinx.coroutines.CancellationException) {
@@ -157,10 +178,17 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
                     }
                 }
             }
+            val sum = sha256(tmp)
+            catalog.firstOrNull { it.isLanguage && it.sha256 == sum }?.let { language ->
+                db.addDownloaded(language.key, tmp)
+                changed(language.key)
+                set(language.key, State.Downloaded)
+                return@withContext language
+            }
             val meta = runCatching { BibleDatabase.readMeta(TextSource({ tmp.inputStream() })) }.getOrNull()
                 ?: throw Failure(Problem.NOT_A_BIBLE)
             val entry = catalog.firstOrNull { it.key == meta["key"] } ?: throw Failure(Problem.NOT_A_BIBLE)
-            if (sha256(tmp) != entry.sha256) {
+            if (sum != entry.sha256) {
                 // Not byte for byte the file this version knows (it may come from another
                 // version of the app): accept it only if it reads as that whole Bible.
                 val count = runCatching {
@@ -171,8 +199,8 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
                 if (count < entry.verses * 95 / 100) throw Failure(Problem.DAMAGED)
             }
             db.addDownloaded(entry.key, tmp)
+            changed(entry.key)
             set(entry.key, State.Downloaded)
-            _changes.update { it + 1 }
             entry
         } finally {
             tmp.delete()
@@ -181,14 +209,16 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
 
     fun remove(key: String) {
         cancel(key)
-        db.removeDownloaded(key)
-        set(key, State.Available)
-        _changes.update { it + 1 }
+        scope.launch {
+            db.removeDownloaded(key)
+            changed(key)
+            set(key, State.Available)
+        }
     }
 
     /** A share sheet for the downloaded file of [key], so another phone can add it without data. */
     fun shareIntent(key: String, message: String): Intent? {
-        val source = File(db.downloadDir, "text-$key.txt.br")
+        val source = db.downloadedFile(key)
         if (!source.exists()) return null
         val dir = File(appContext.cacheDir, "shared").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }

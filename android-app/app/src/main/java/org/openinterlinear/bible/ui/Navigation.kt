@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -36,6 +37,8 @@ import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Ref
 import org.openinterlinear.bible.data.Shown
 import org.openinterlinear.bible.ui.about.AboutScreen
+import org.openinterlinear.bible.ui.about.ReportScreen
+import org.openinterlinear.bible.ui.about.TermsScreen
 import org.openinterlinear.bible.ui.bibles.BiblesScreen
 import org.openinterlinear.bible.ui.books.BooksScreen
 import org.openinterlinear.bible.ui.calendar.CalendarScreen
@@ -439,10 +442,17 @@ fun AppNavHost(container: AppContainer, openRequest: String? = null, onOpened: (
                     container,
                     onBack = if (e.arguments?.getBoolean("back") == true) ({ nav.navigateUp() }) else null,
                     onAbout = { nav.navigate("about") },
+                    onTerms = { nav.navigate("terms") },
+                    onReport = { nav.navigate("report") },
                     onBibles = { nav.navigate("bibles") },
                 )
             }
-            composable("about") { AboutScreen(container, onBack = { nav.navigateUp() }) }
+            composable("about") { AboutScreen(container, onBack = { nav.navigateUp() }, onTerms = { nav.navigate("terms") }, onReport = { nav.navigate("report") }) }
+            composable("terms") { TermsScreen(onBack = { nav.navigateUp() }, onReport = { nav.navigate("report") }) }
+            composable("report") {
+                val settings by container.settings.state.collectAsStateWithLifecycle()
+                ReportScreen(settings, onBack = { nav.navigateUp() })
+            }
             composable("bibles") { BiblesScreen(container, onBack = { nav.navigateUp() }) }
         } }
     } }

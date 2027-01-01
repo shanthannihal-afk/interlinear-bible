@@ -45,11 +45,11 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
-import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import org.openinterlinear.bible.AppContainer
+import org.openinterlinear.bible.OwnTexts
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.Record
 import org.openinterlinear.bible.data.Records
@@ -235,7 +235,7 @@ private const val BACK_Y = 0.55f
 private fun GroundPlan(name: String, plan: Pair<Float, Float>, lang: String, modifier: Modifier) {
     val (long, wide) = plan
     val metres = stringResource(R.string.atlas_metres)
-    val number = remember(lang) { NumberFormat.getInstance(Locale.forLanguageTag(lang)) }
+    val number = remember(lang) { NumberFormat.getInstance(OwnTexts.numbers(lang)) }
     val size = metres.format(number.format(long) + " × " + number.format(wide))
     val scheme = MaterialTheme.colorScheme
     val ground = Codex.colors.rubric
@@ -277,7 +277,7 @@ private fun GroundPlan(name: String, plan: Pair<Float, Float>, lang: String, mod
 @Composable
 private fun WellShaft(name: String, depth: Float, lang: String, modifier: Modifier) {
     val metres = stringResource(R.string.atlas_metres)
-    val number = remember(lang) { NumberFormat.getIntegerInstance(Locale.forLanguageTag(lang)) }
+    val number = remember(lang) { NumberFormat.getIntegerInstance(OwnTexts.numbers(lang)) }
     val deep = metres.format(number.format(depth.roundToInt()))
     val scheme = MaterialTheme.colorScheme
     val earth = Codex.colors.rubric

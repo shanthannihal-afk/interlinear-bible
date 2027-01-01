@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import org.openinterlinear.bible.AppLanguage
 import org.openinterlinear.bible.MainActivity
 import org.openinterlinear.bible.R
 import org.openinterlinear.bible.data.PlanState
@@ -70,7 +71,8 @@ object Reminders {
         )
     }
 
-    fun notify(context: Context) {
+    fun notify(outside: Context) {
+        val context = AppLanguage.wrap(outside) // in the language of the app
         val state = savedPlan(context)
         val plan = ReadingPlan.byId(state.planId) ?: return
         val day = state.today() ?: return
