@@ -6,6 +6,7 @@ are in `fastlane/metadata/android/`.
 
 | File | Screen |
 |---|---|
+| `1.jpg` | Today |
 | `2.jpg` | Reader, Genesis 1 |
 | `3.jpg` | Word sheet, λόγος |
 | `4.jpg` | The Commandments |
