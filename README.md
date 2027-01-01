@@ -1,4 +1,4 @@
-# Hebrew Greek Bible
+# Bible-Infographic
 
 A free, open-source Android app for reading the Bible word by word in its
 original languages (Hebrew, Aramaic and Greek), with the meaning of each word in

@@ -1,12 +1,12 @@
-# New app: Hebrew Greek Bible (org.hebrewgreekbible.app)
+# New app: Bible-Infographic (org.hebrewgreekbible.app)
 
-Title for the merge request: **New app: Hebrew Greek Bible**
+Title for the merge request: **New app: Bible-Infographic**
 
 Text for the merge request (paste everything below the line):
 
 ---
 
-Hebrew Greek Bible lets you read the Bible word by word in its original languages
+Bible-Infographic lets you read the Bible word by word in its original languages
 (Hebrew and Aramaic for the Old Testament, Greek for the New Testament). Each word
 shows its transliteration and meaning in that verse, with grammar, pronunciation,
 cross-references, bookmarks, notes and reading plans. The app and the word meanings

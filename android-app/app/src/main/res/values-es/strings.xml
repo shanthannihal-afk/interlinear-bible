@@ -406,7 +406,7 @@
     <string name="bibles_more_actions">Más opciones para %1$s</string>
     <string name="bibles_share_file">Compartir como archivo</string>
     <string name="bibles_remove">Quitar del teléfono</string>
-    <string name="bibles_share_text">%1$s para la app Hebrew Greek Bible. Para añadirla, abre la app: Ajustes → Biblias → Añadir Biblia desde archivo.</string>
+    <string name="bibles_share_text">%1$s para la app Bible-Infographic. Para añadirla, abre la app: Ajustes → Biblias → Añadir Biblia desde archivo.</string>
     <string name="bibles_added">Añadida: %1$s</string>
     <string name="bibles_error_network">No se pudo descargar. Revisa la conexión a internet e inténtalo de nuevo.</string>
     <string name="bibles_error_damaged">El archivo llegó incompleto o dañado. Inténtalo de nuevo.</string>

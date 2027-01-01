@@ -20,7 +20,7 @@ class ReportTest {
     @Test
     fun allOfAReportIsInTheLinks() {
         val words = "యాప్ ఆగిపోయింది & more + 100 %"
-        for (url in listOf(Report.issueUrl(words, details), Report.mailUrl(words, details, "Hebrew Greek Bible"))) {
+        for (url in listOf(Report.issueUrl(words, details), Report.mailUrl(words, details, "Bible-Infographic"))) {
             assertEquals(Report.body(words, details), body(url))
             assertTrue(url, ' ' !in url && '+' !in url)
         }

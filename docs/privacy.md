@@ -1,4 +1,4 @@
-# Privacy policy of Hebrew Greek Bible
+# Privacy policy of Bible-Infographic
 
 *Android app `org.hebrewgreekbible.app`. Valid from 1 January 2027.*
 
