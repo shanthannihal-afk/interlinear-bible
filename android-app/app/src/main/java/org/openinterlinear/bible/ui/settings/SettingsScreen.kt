@@ -253,7 +253,7 @@ private fun Note(text: String) {
 
 private val SAMPLE_WORDS = listOf(
     // בְּ/רֵאשִׁ֖ית (Gen 1:1) and λόγος (John 1:1)
-    Word(0, 'H', "בְּ/רֵאשִׁ֖ית", "bereshit", "be·re·SHIT",
+    Word(0, 'H', "בְּ/רֵאשִׁ֖ית", "bereshit", "be·re·SHEET",
         "in/ beginning", "H7225G", "HR/Ncfsa", null, "L", null),
     Word(1, 'G', "λόγος", "logos", "LO·gos", "word", "G3056", "N-NSM", 1, "NKO", null),
 )

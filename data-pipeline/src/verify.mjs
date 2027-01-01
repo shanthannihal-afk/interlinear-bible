@@ -43,7 +43,7 @@ check('Mat 6:13 doxology only in TR', doxTR > 10, `${doxTR} TR-only words`);
 
 // Pronunciation guides
 const pron = (vid, pos) => one('SELECT pron FROM word WHERE verse_id = ? AND pos = ?', vid, pos)?.pron;
-check('Hebrew guide: Gen 1:1 bereshit', pron(1001001, 1) === 'be·re·SHIT', pron(1001001, 1));
+check('Hebrew guide: Gen 1:1 bereshit', pron(1001001, 1) === 'be·re·SHEET', pron(1001001, 1));
 check('Hebrew guide: Gen 1:1 Elohim', pron(1001001, 3) === "'e·lo·HIM", pron(1001001, 3));
 const jhn11 = all('SELECT translit, pron FROM word WHERE verse_id = 43001001 AND editions & 1 ORDER BY pos');
 check('Greek guide: John 1:1 archē', jhn11[1]?.pron === 'ar·CHĒ' && jhn11[1]?.translit === 'archē', JSON.stringify(jhn11[1]));

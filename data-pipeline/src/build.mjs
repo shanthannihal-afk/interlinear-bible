@@ -117,7 +117,7 @@ function buildCore() {
       lang TEXT NOT NULL,                       -- H Hebrew, A Aramaic, G Greek
       text TEXT NOT NULL,                       -- Hebrew keeps "/" morpheme and "\\" punctuation splits
       translit TEXT,
-      pron TEXT,                                -- syllables "·", stressed in capitals: be·re·SHIT
+      pron TEXT,                                -- syllables "·", stressed in capitals: be·re·SHEET
       gloss TEXT NOT NULL,                      -- English; "/" mirrors Hebrew morphemes
       strongs TEXT,                             -- root, disambiguated (e.g. H7225G)
       morph TEXT NOT NULL,                      -- STEPBible/OpenScriptures codes

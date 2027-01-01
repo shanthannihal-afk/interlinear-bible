@@ -1,16 +1,19 @@
 // Pronunciation guides: syllables separated by "·", stressed syllable in capitals.
 //   Hebrew: from STEPBible's transliteration, which marks the stressed syllable
-//           with a capital letter ("be./re.Shit" -> "be·re·SHIT").
+//           with a capital letter ("be./re.Shit" -> "be·re·SHEET").
 //   Greek:  generated from the Greek letters (SBL-style transliteration); the
 //           accent mark gives the stressed syllable ("οὕτως" -> "HOU·tōs").
 
-/** "be./re.Shit" -> "be·re·SHIT". The last capitalised syllable carries the main
+/** "be./re.Shit" -> "be·re·SHEET". The last capitalised syllable carries the main
  *  stress; earlier capitals are proper-noun initials or secondary stress. */
 export function hebrewPron(raw) {
   const syllables = raw.replace(/\//g, '').split('.').map((s) => s.trim()).filter(Boolean);
   let stressed = -1;
   syllables.forEach((s, i) => { if (/[A-Z]/.test(s)) stressed = i; });
-  return syllables.map((s, i) => (i === stressed ? s.toUpperCase() : s.toLowerCase())).join('·');
+  return syllables.map((s, i) => {
+    const said = s.toLowerCase().replace(/^shit(?=-?$)/, 'sheet'); // the same sound, without the English word
+    return i === stressed ? said.toUpperCase() : said;
+  }).join('·');
 }
 
 const LETTERS = {

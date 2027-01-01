@@ -35,7 +35,7 @@ English, Telugu, Hindi, Tamil and Spanish.
 - Lexicon entry and a plain-language parsing ("Verb, Qal, Perfect, 3rd masc. sing.")
 - Pronunciation: hear any word, dictionary form or whole verse through the phone's
   Hebrew and Greek voices (modern pronunciation), plus a written stress guide
-  (`be·re·SHIT`, `ē·GA·pē·sen`)
+  (`be·re·SHEET`, `ē·GA·pē·sen`)
 - Critical text (NA28) or Textus Receptus / Byzantine for the NT
 - Full verse text beside the interlinear:
 

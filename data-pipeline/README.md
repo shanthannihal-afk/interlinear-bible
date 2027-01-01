@@ -28,7 +28,7 @@ npm run all        # all three
   - `text`: Hebrew keeps `/` between prefix/root/suffix and `\` before punctuation,
     so the app can show morpheme breakdowns. Strip both characters to display the plain word.
   - `translit` / `pron`: plain transliteration, and a pronunciation guide with
-    syllables joined by `·` and the stressed syllable in capitals (`be·re·SHIT`).
+    syllables joined by `·` and the stressed syllable in capitals (`be·re·SHEET`).
     Greek transliteration is generated from the Greek text (`src/pronounce.mjs`).
   - `gloss`: English. For Hebrew, `/` mirrors the morpheme boundaries.
     `<obj.>` marks a word that is best left untranslated; `[the]` marks an implied word.
