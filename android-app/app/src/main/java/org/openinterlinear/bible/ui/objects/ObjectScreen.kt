@@ -160,10 +160,11 @@ fun ObjectScreen(container: AppContainer, key: String, onBack: () -> Unit, onOpe
     }
     val state = states[key]
     // The person is small and comes with the first model; without it the model is still shown.
-    if (state == State.Ready && states[ObjectStore.PERSON] !is State.Downloading) Viewer(
+    val person = states[ObjectStore.PERSON]
+    if (state == State.Ready && person !is State.Downloading) Viewer(
         store, item, objects?.firstOrNull { it.key == item.other }, finds, onBack, onOpenVerse, onFind, onCompare.takeIf { key in store.houses }, onOther,
     )
-    else ToFetch(store, item, state, onBack)
+    else ToFetch(store, item, if (state == State.Ready) person else state, onBack)
 }
 
 /** Before the model is on the phone: what it is, and the way to get it. */
