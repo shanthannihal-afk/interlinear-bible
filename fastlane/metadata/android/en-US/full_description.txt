@@ -1,4 +1,4 @@
-Hebrew Greek Bible lets you read the Bible word by word in its original languages: Hebrew and Aramaic for the Old Testament, Greek for the New Testament.
+Bible-Infographic lets you read the Bible word by word in its original languages: Hebrew and Aramaic for the Old Testament, Greek for the New Testament.
 
 Every word shows its original form, transliteration and meaning. Tap a word to see:
 • Its meaning in that verse, from the UBS semantic dictionaries (for example, how ἀγαπάω "love based on high regard" differs from φιλέω "love based on association")

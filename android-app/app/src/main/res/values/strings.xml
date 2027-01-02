@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Hebrew Greek Bible</string>
+    <string name="app_name" translatable="false">Bible-Infographic</string>
 
     <!-- Start-up -->
     <string name="preparing">Preparing the Bible text…</string>
@@ -439,7 +439,7 @@
     <string name="bibles_more_actions">More for %1$s</string>
     <string name="bibles_share_file">Share as a file</string>
     <string name="bibles_remove">Remove from phone</string>
-    <string name="bibles_share_text">%1$s for the Hebrew Greek Bible app. To add it, open the app: Settings → Bibles → Add Bible from file.</string>
+    <string name="bibles_share_text">%1$s for the Bible-Infographic app. To add it, open the app: Settings → Bibles → Add Bible from file.</string>
     <string name="bibles_added">Added: %1$s</string>
     <string name="bibles_error_network">Could not download. Check the internet connection and try again.</string>
     <string name="bibles_error_damaged">The file was incomplete or damaged. Please try again.</string>

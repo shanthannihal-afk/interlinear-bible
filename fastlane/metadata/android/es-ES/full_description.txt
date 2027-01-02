@@ -1,4 +1,4 @@
-Biblia en Hebreo y Griego te permite leer la Biblia palabra por palabra en sus idiomas originales: hebreo y arameo para el Antiguo Testamento, griego para el Nuevo Testamento.
+Bible-Infographic te permite leer la Biblia palabra por palabra en sus idiomas originales: hebreo y arameo para el Antiguo Testamento, griego para el Nuevo Testamento.
 
 Cada palabra muestra su forma original, su transliteración y su significado. Toca una palabra para ver:
 • Su significado en ese versículo, de los diccionarios de las Sociedades Bíblicas Unidas (por ejemplo, en qué se diferencian ἀγαπάω y φιλέω, dos verbos griegos para «amar»)

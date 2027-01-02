@@ -407,7 +407,7 @@
     <string name="bibles_more_actions">%1$s కోసం మరిన్ని</string>
     <string name="bibles_share_file">ఫైల్‌గా పంపండి</string>
     <string name="bibles_remove">ఫోన్ నుండి తీసివేయండి</string>
-    <string name="bibles_share_text">Hebrew Greek Bible యాప్ కోసం %1$s. చేర్చడానికి యాప్‌ను తెరవండి: సెట్టింగ్‌లు → బైబిళ్లు → ఫైల్ నుండి బైబిల్ చేర్చండి.</string>
+    <string name="bibles_share_text">Bible-Infographic యాప్ కోసం %1$s. చేర్చడానికి యాప్‌ను తెరవండి: సెట్టింగ్‌లు → బైబిళ్లు → ఫైల్ నుండి బైబిల్ చేర్చండి.</string>
     <string name="bibles_added">చేర్చబడింది: %1$s</string>
     <string name="bibles_error_network">డౌన్‌లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="bibles_error_damaged">ఫైల్ పూర్తిగా రాలేదు లేదా పాడైంది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>

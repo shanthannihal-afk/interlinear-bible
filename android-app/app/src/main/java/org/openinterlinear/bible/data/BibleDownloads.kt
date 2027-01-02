@@ -222,7 +222,7 @@ class BibleDownloads(context: Context, private val db: BibleDatabase) {
         if (!source.exists()) return null
         val dir = File(appContext.cacheDir, "shared").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
-        val copy = source.copyTo(File(dir, "HebrewGreekBible-$key.hgbible"), overwrite = true)
+        val copy = source.copyTo(File(dir, "Bible-Infographic-$key.hgbible"), overwrite = true)
         val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.files", copy)
         val send = Intent(Intent.ACTION_SEND)
             .setType("application/octet-stream")
